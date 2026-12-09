@@ -40,11 +40,7 @@ class LatinLine {
 /// [masks] holds one bitmask per cell: bit `v - 1` set means value `v` is still
 /// possible. A cell with a single bit set is decided.
 class LatinModel implements DeductionModel<LatinModel> {
-  LatinModel({
-    required this.n,
-    required this.masks,
-    required this.lines,
-  });
+  LatinModel({required this.n, required this.masks, required this.lines});
 
   final int n;
   final List<int> masks;
@@ -58,6 +54,39 @@ class LatinModel implements DeductionModel<LatinModel> {
 
   @override
   LatinModel copy() => LatinModel(n: n, masks: [...masks], lines: lines);
+
+  /// Serialises solver state without serialising puzzle-specific line rules.
+  ///
+  /// Callers must provide the same [lines] to [fromJson]. Line predicates are
+  /// executable code, so they are intentionally not part of the data format.
+  Map<String, Object> toJson() => {
+        'n': n,
+        'masks': [...masks],
+      };
+
+  /// Restores solver state produced by [toJson].
+  factory LatinModel.fromJson(
+    Map<String, dynamic> json, {
+    required List<LatinLine> lines,
+  }) {
+    final rawN = json['n'];
+    final rawMasks = json['masks'];
+    if (rawN is! int || rawN < 1 || rawN > 32) {
+      throw FormatException('Latin model n must be an integer from 1 to 32');
+    }
+    if (rawMasks is! List || rawMasks.length != rawN * rawN) {
+      throw FormatException('Latin model masks must contain n² entries');
+    }
+    final masks = <int>[];
+    final fullMask = (1 << rawN) - 1;
+    for (final rawMask in rawMasks) {
+      if (rawMask is! int || rawMask == 0 || rawMask & ~fullMask != 0) {
+        throw FormatException('Latin model mask is outside the puzzle domain');
+      }
+      masks.add(rawMask);
+    }
+    return LatinModel(n: rawN, masks: masks, lines: lines);
+  }
 
   @override
   bool get isComplete => masks.every(isDecided);
@@ -123,7 +152,9 @@ class LatinElimination implements DeductionRule<LatinModel> {
     for (final line in model.lines) {
       final taken = <int>{};
       for (final cell in line.cells) {
-        if (LatinModel.isDecided(model.masks[cell])) taken.add(model.masks[cell]);
+        final mask = model.masks[cell];
+        if (mask == 0) return -1;
+        if (LatinModel.isDecided(mask) && !taken.add(mask)) return -1;
       }
       if (taken.isEmpty) continue;
       for (final cell in line.cells) {
@@ -204,9 +235,6 @@ class LatinLineFilter implements DeductionRule<LatinModel> {
   int apply(LatinModel model) {
     var settled = 0;
     for (final line in model.lines) {
-      final open = line.cells.where((c) => !LatinModel.isDecided(model.masks[c]));
-      if (open.isEmpty) continue;
-
       final allowed = List<int>.filled(line.cells.length, 0);
       final values = List<int>.filled(line.cells.length, 0);
       final used = <int>{};

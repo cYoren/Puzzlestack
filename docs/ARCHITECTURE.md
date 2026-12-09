@@ -49,7 +49,6 @@ lib/
 │   ├── tangible.dart            # Reusable UI primitives
 │   ├── game_completion_dialog.dart
 │   ├── error_boundary.dart      # Global error handling
-│   └── super_streak_action.dart
 └── l10n/                        # 22 language translations
 ```
 
