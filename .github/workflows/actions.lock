@@ -8,11 +8,6 @@ workflows:
         - 'actions/setup-java@v4.9.1'
         - 'softprops/action-gh-release@v1'
         - 'subosito/flutter-action@v2.23.0'
-    '.github/workflows/ci.yml':
-        - 'actions/checkout@v5.1.0'
-        - 'subosito/flutter-action@v2.23.0'
-    '.github/workflows/lockfile-verify.yml':
-        - 'actions/checkout@v4.4.0'
     '.github/workflows/macos-test.yml':
         - 'actions/checkout@v4.4.0'
         - 'actions/setup-node@v4.4.0'
