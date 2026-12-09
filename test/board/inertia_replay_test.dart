@@ -53,7 +53,7 @@ void main() {
 
     final container =
         ProviderScope.containerOf(tester.element(find.byType(InertiaScreen)));
-    final notifier = container.read(inertiaNotifierProvider.notifier);
+    final notifier = container.read(inertiaProvider.notifier);
 
     for (var round = 0; round < 3; round++) {
       // Solve, let the transition and the win dialog run, then replay.
@@ -74,7 +74,7 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 400));
       expect(find.byType(GameCompletionDialog), findsNothing);
       expect(tester.takeException(), isNull, reason: 'after replay $round');
-      expect(container.read(inertiaNotifierProvider).isSolved, isFalse);
+      expect(container.read(inertiaProvider).isSolved, isFalse);
     }
   });
 }
@@ -96,7 +96,7 @@ void _monkeyTests() {
 
     final container =
         ProviderScope.containerOf(tester.element(find.byType(InertiaScreen)));
-    final notifier = container.read(inertiaNotifierProvider.notifier);
+    final notifier = container.read(inertiaProvider.notifier);
     final random = Random(11);
 
     for (var step = 0; step < 120; step++) {

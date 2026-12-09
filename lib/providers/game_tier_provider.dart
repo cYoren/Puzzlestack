@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 
 import '../data/game_tiers.dart';
 import '../data/key_value_store.dart';
@@ -20,8 +21,18 @@ final Provider<GameTierStore> gameTierStoreProvider = Provider<GameTierStore>(
 const int feedStepUpTargetMs = 120 * 1000;
 
 /// Bumped for one game when a size is chosen for a board that is about to open.
-final StateProviderFamily<int, String> tierRevisionProvider =
-    StateProvider.family<int, String>((ref, gameId) => 0);
+class TierRevision extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  /// Record that a size was chosen. The board watches this provider, so the
+  /// bump is what makes it rebuild at the new tier. `state` is protected in
+  /// Riverpod 3, so callers go through this instead of setting it.
+  void bump() => state++;
+}
+
+final NotifierProviderFamily<TierRevision, int, String> tierRevisionProvider =
+    NotifierProvider.family<TierRevision, int, String>((_) => TierRevision());
 
 /// The tier [gameId] should open at.
 ///
@@ -58,31 +69,6 @@ T _startTier<T>(
 }
 
 extension GameTierRef on Ref {
-  T startTier<T>(
-    String gameId,
-    List<T> tiers,
-    T fallback,
-    String Function(T tier) key,
-  ) {
-    watch(tierRevisionProvider(gameId));
-    final GameStat stat = read(gameStatsProvider)[gameId] ??
-        GameStatsRepository.instance.statFor(gameId);
-    return _startTier(
-      read(gameTierStoreProvider),
-      stat,
-      gameId,
-      tiers,
-      fallback,
-      key,
-    );
-  }
-
-  Future<void> rememberTier(String gameId, String tierId) =>
-      read(gameTierStoreProvider).remember(gameId, tierId);
-}
-
-// ignore: deprecated_member_use
-extension GameTierNotifierRef on AutoDisposeNotifierProviderRef<dynamic> {
   T startTier<T>(
     String gameId,
     List<T> tiers,

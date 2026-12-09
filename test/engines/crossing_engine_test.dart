@@ -676,7 +676,7 @@ void main() {
     test('the board starts empty with its list under it', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final state = container.read(crossingNotifierProvider);
+      final state = container.read(crossingProvider);
       expect(state.size, CrossingSize.small);
       expect(state.puzzle.numbers, isNotEmpty);
       for (var cell = 0; cell < state.puzzle.cellCount; cell++) {
@@ -688,14 +688,14 @@ void main() {
     test('a wall takes no digit, and a cell cycles', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(crossingNotifierProvider.notifier);
-      final puzzle = container.read(crossingNotifierProvider).puzzle;
+      final notifier = container.read(crossingProvider.notifier);
+      final puzzle = container.read(crossingProvider).puzzle;
       final wall = [
         for (var cell = 0; cell < puzzle.cellCount; cell++)
           if (puzzle.isWall(cell)) cell
       ].first;
       notifier.tap(wall);
-      expect(container.read(crossingNotifierProvider).values[wall],
+      expect(container.read(crossingProvider).values[wall],
           kCrossingEmpty);
 
       final open = [
@@ -703,16 +703,16 @@ void main() {
           if (!puzzle.isWall(cell)) cell
       ].first;
       notifier.tap(open);
-      expect(container.read(crossingNotifierProvider).values[open], 1);
+      expect(container.read(crossingProvider).values[open], 1);
       notifier.tap(open);
-      expect(container.read(crossingNotifierProvider).values[open], 2);
+      expect(container.read(crossingProvider).values[open], 2);
     });
 
     test('a board can be finished by playing it', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(crossingNotifierProvider.notifier);
-      final puzzle = container.read(crossingNotifierProvider).puzzle;
+      final notifier = container.read(crossingProvider.notifier);
+      final puzzle = container.read(crossingProvider).puzzle;
       for (final cell in [
         for (var cell = 0; cell < puzzle.cellCount; cell++)
           if (!puzzle.isWall(cell)) cell
@@ -720,24 +720,24 @@ void main() {
         // The only input is the tap cycle, so write the answer the way a player
         // does: tap until the digit is there.
         var guard = 0;
-        while (container.read(crossingNotifierProvider).values[cell] !=
+        while (container.read(crossingProvider).values[cell] !=
             puzzle.solution[cell]) {
           notifier.tap(cell);
           if (++guard > 11) fail('the cycle never reached it');
         }
       }
-      expect(container.read(crossingNotifierProvider).isSolved, isTrue);
-      expect(container.read(crossingNotifierProvider).values, puzzle.solution);
-      expect(container.read(crossingNotifierProvider).satisfied,
+      expect(container.read(crossingProvider).isSolved, isTrue);
+      expect(container.read(crossingProvider).values, puzzle.solution);
+      expect(container.read(crossingProvider).satisfied,
           hasLength(puzzle.numbers.length));
     });
 
     test('the hint writes the rules, and the board marks it', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(crossingNotifierProvider.notifier);
+      final notifier = container.read(crossingProvider.notifier);
       notifier.hint();
-      final state = container.read(crossingNotifierProvider);
+      final state = container.read(crossingProvider);
       expect(state.hintCells, isNotEmpty);
       for (final cell in state.hintCells) {
         expect(state.values[cell], state.puzzle.solution[cell]);

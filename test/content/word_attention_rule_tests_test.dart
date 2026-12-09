@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzle/data/models/game_streak.dart';
 import 'package:puzzle/data/models/user_data.dart';
@@ -133,13 +134,13 @@ void main() {
 
       final ProviderContainer container = ProviderContainer();
       addTearDown(container.dispose);
-      final sub = container.listen(missingVowelsNotifierProvider, (_, __) {});
+      final sub = container.listen(missingVowelsProvider, (_, __) {});
       addTearDown(sub.close);
       final MissingVowelsNotifier notifier =
-          container.read(missingVowelsNotifierProvider.notifier);
+          container.read(missingVowelsProvider.notifier);
       await notifier.initGame();
       final MissingVowelsState ready =
-          container.read(missingVowelsNotifierProvider);
+          container.read(missingVowelsProvider);
       expect(ready.targetWord.length, greaterThanOrEqualTo(5));
       expect(ready.hiddenWord.contains('_'), isTrue);
 
@@ -150,9 +151,9 @@ void main() {
         notifier.onLetterPressed(ch);
       }
       notifier.submitGuess();
-      expect(container.read(missingVowelsNotifierProvider).isGameWon, isFalse);
+      expect(container.read(missingVowelsProvider).isGameWon, isFalse);
       expect(
-          container.read(missingVowelsNotifierProvider).isInvalidGuess, isTrue);
+          container.read(missingVowelsProvider).isInvalidGuess, isTrue);
 
       for (int i = 0; i < wrongGuess.length; i++) {
         notifier.onBackspace();
@@ -161,8 +162,8 @@ void main() {
         notifier.onLetterPressed(ch);
       }
       notifier.submitGuess();
-      expect(container.read(missingVowelsNotifierProvider).isGameWon, isTrue);
-      expect(container.read(missingVowelsNotifierProvider).isGameOver, isTrue);
+      expect(container.read(missingVowelsProvider).isGameWon, isTrue);
+      expect(container.read(missingVowelsProvider).isGameOver, isTrue);
     });
   });
 
@@ -213,31 +214,31 @@ void main() {
       final ProviderContainer winContainer = ProviderContainer();
       addTearDown(winContainer.dispose);
       final CognateCatchNotifier winNotifier =
-          winContainer.read(cognateCatchNotifierProvider.notifier);
+          winContainer.read(cognateCatchProvider.notifier);
       winNotifier.initGame();
       final CognateCatchState task =
-          winContainer.read(cognateCatchNotifierProvider);
+          winContainer.read(cognateCatchProvider);
       expect(task.word1, isNotEmpty);
       expect(task.word2, isNotEmpty);
 
       winNotifier.selectAnswer(task.isCognate);
       expect(
-          winContainer.read(cognateCatchNotifierProvider).isGameOver, isTrue);
-      expect(winContainer.read(cognateCatchNotifierProvider).isGameWon, isTrue,
+          winContainer.read(cognateCatchProvider).isGameOver, isTrue);
+      expect(winContainer.read(cognateCatchProvider).isGameWon, isTrue,
           reason: 'matching the pair\'s cognate truth wins');
 
       final ProviderContainer loseContainer = ProviderContainer();
       addTearDown(loseContainer.dispose);
       final CognateCatchNotifier loseNotifier =
-          loseContainer.read(cognateCatchNotifierProvider.notifier);
+          loseContainer.read(cognateCatchProvider.notifier);
       loseNotifier.initGame();
       final CognateCatchState second =
-          loseContainer.read(cognateCatchNotifierProvider);
+          loseContainer.read(cognateCatchProvider);
       loseNotifier.selectAnswer(!second.isCognate);
       expect(
-          loseContainer.read(cognateCatchNotifierProvider).isGameOver, isTrue);
+          loseContainer.read(cognateCatchProvider).isGameOver, isTrue);
       expect(
-          loseContainer.read(cognateCatchNotifierProvider).isGameWon, isFalse,
+          loseContainer.read(cognateCatchProvider).isGameWon, isFalse,
           reason: 'inverting the cognate verdict loses');
     });
   });

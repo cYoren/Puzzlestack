@@ -443,8 +443,18 @@ class PostHog {
 PostHog get postHog => PostHog.instance;
 
 /// The Settings switch, as state so the row repaints.
-final StateProvider<bool> analyticsConsentProvider =
-    StateProvider<bool>((ref) => postHog.consent);
+class AnalyticsConsent extends Notifier<bool> {
+  @override
+  bool build() => postHog.consent;
+
+  /// The Settings switch flips this before `setAnalyticsConsent` has written it
+  /// to storage, so the row repaints at once. `state` is protected in Riverpod
+  /// 3, so the caller goes through this instead of setting it.
+  void set(bool enabled) => state = enabled;
+}
+
+final NotifierProvider<AnalyticsConsent, bool> analyticsConsentProvider =
+    NotifierProvider<AnalyticsConsent, bool>(AnalyticsConsent.new);
 
 /// What the Settings row calls.
 Future<void> setAnalyticsConsent(bool enabled) async {

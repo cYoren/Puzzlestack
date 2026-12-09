@@ -188,35 +188,35 @@ void main() {
       ],
     );
 
-    container.read(baseShiftNotifierProvider.notifier)
+    container.read(baseShiftProvider.notifier)
       ..initGame()
       ..submitAnswer('wrong');
-    container.read(calculationSprintNotifierProvider.notifier)
+    container.read(calculationSprintProvider.notifier)
       ..startGame()
       ..submitAnswer(-9999);
-    container.read(definitionDashNotifierProvider.notifier)
+    container.read(definitionDashProvider.notifier)
       ..startGame()
       ..selectOption('nonexistent');
-    container.read(factorFinderNotifierProvider.notifier)
+    container.read(factorFinderProvider.notifier)
       ..initGame()
       ..tapNumber(0);
-    container.read(homophoneHuntNotifierProvider.notifier)
+    container.read(homophoneHuntProvider.notifier)
       ..startGame()
       ..checkAnswer('wrong');
-    container.read(oxymoronHuntNotifierProvider.notifier).startGame();
-    container.read(portmanteauSplitNotifierProvider.notifier).startGame();
-    container.read(romanArithmeticNotifierProvider.notifier)
+    container.read(oxymoronHuntProvider.notifier).startGame();
+    container.read(portmanteauSplitProvider.notifier).startGame();
+    container.read(romanArithmeticProvider.notifier)
       ..startGame()
       ..submitAnswer(-9999);
-    container.read(sentenceUnscrambleNotifierProvider.notifier).startGame();
-    container.read(syllableStackNotifierProvider.notifier).startGame();
-    container.read(topologyNotifierProvider.notifier)
+    container.read(sentenceUnscrambleProvider.notifier).startGame();
+    container.read(syllableStackProvider.notifier).startGame();
+    container.read(topologyProvider.notifier)
       ..initGame()
       ..submitAnswer(false);
-    container.read(verbalAnalogiesNotifierProvider.notifier)
+    container.read(verbalAnalogiesProvider.notifier)
       ..initGame()
       ..selectOption('wrong');
-    container.read(wordSurgeNotifierProvider.notifier)
+    container.read(wordSurgeProvider.notifier)
       ..initGame()
       ..selectOption('wrong');
 

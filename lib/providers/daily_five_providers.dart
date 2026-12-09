@@ -38,11 +38,12 @@ class DailyFiveSummaryState {
   DailyFiveProgress get today => progressFor(todayKey);
 }
 
-class DailyFiveController extends StateNotifier<DailyFiveSummaryState> {
-  DailyFiveController(this._store, this._clock) : super(_load(_store, _clock));
-
-  final DailyFiveStore _store;
-  final DateTime Function() _clock;
+class DailyFiveController extends Notifier<DailyFiveSummaryState> {
+  @override
+  DailyFiveSummaryState build() => _load(
+        ref.watch(dailyFiveStoreProvider),
+        ref.watch(dailyFiveClockProvider),
+      );
 
   static DailyFiveSummaryState _load(
     DailyFiveStore store,
@@ -52,7 +53,10 @@ class DailyFiveController extends StateNotifier<DailyFiveSummaryState> {
   }
 
   void refresh() {
-    state = _load(_store, _clock);
+    state = _load(
+      ref.read(dailyFiveStoreProvider),
+      ref.read(dailyFiveClockProvider),
+    );
   }
 
   Future<DailyFiveProgress> recordSlot({
@@ -61,7 +65,7 @@ class DailyFiveController extends StateNotifier<DailyFiveSummaryState> {
     required int elapsedMs,
     String? badge,
   }) async {
-    final DailyFiveProgress updated = await _store.recordSlot(
+    final DailyFiveProgress updated = await ref.read(dailyFiveStoreProvider).recordSlot(
       dayKey: dayKey,
       slot: slot,
       elapsedMs: elapsedMs,
@@ -71,16 +75,11 @@ class DailyFiveController extends StateNotifier<DailyFiveSummaryState> {
     if (!wasComplete && updated.isComplete) {
       postHog.capture('daily_completed');
     }
-    state = _load(_store, _clock);
+    state = _load(ref.read(dailyFiveStoreProvider), ref.read(dailyFiveClockProvider));
     return updated;
   }
 }
 
-final StateNotifierProvider<DailyFiveController, DailyFiveSummaryState>
-    dailyFiveProvider =
-    StateNotifierProvider<DailyFiveController, DailyFiveSummaryState>(
-  (ref) => DailyFiveController(
-    ref.watch(dailyFiveStoreProvider),
-    ref.watch(dailyFiveClockProvider),
-  ),
-);
+final NotifierProvider<DailyFiveController, DailyFiveSummaryState>
+    dailyFiveProvider = NotifierProvider<DailyFiveController,
+        DailyFiveSummaryState>(DailyFiveController.new);

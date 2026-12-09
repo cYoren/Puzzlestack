@@ -307,7 +307,7 @@ void main() {
     test('the board starts blank, with its clues on the border', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final state = container.read(saladNotifierProvider);
+      final state = container.read(saladProvider);
       expect(state.values.every((value) => value == kSaladBlank), isTrue);
       expect(state.puzzle.clues.where((c) => c != kSaladNoClue), isNotEmpty);
       // No in-grid givens: nothing is printed inside the grid at all.
@@ -318,20 +318,20 @@ void main() {
     test('a board can be finished by playing it', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(saladNotifierProvider.notifier);
-      final puzzle = container.read(saladNotifierProvider).puzzle;
+      final notifier = container.read(saladProvider.notifier);
+      final puzzle = container.read(saladProvider).puzzle;
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
         // The only input is the tap cycle, so write the answer the way a player
         // does: tap until the symbol is there.
         var guard = 0;
-        while (container.read(saladNotifierProvider).values[cell] !=
+        while (container.read(saladProvider).values[cell] !=
             puzzle.solution[cell]) {
           notifier.tap(cell);
           if (++guard > puzzle.nums + 2) fail('the cycle never reached it');
         }
       }
-      expect(container.read(saladNotifierProvider).isSolved, isTrue);
-      expect(container.read(saladNotifierProvider).values, puzzle.solution);
+      expect(container.read(saladProvider).isSolved, isTrue);
+      expect(container.read(saladProvider).values, puzzle.solution);
     });
 
     test('the tap cycle runs hole, the letters, and back to a hole', () {

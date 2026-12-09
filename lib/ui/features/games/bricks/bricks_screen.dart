@@ -21,7 +21,7 @@ class BricksScreen extends ConsumerWidget {
   ) async {
     final l10n = AppLocalizations.of(context)!;
     await ref
-        .read(gameStreakNotifierProvider.notifier)
+        .read(gameStreakProvider.notifier)
         .completeGame('bricks', xpAmount: 30);
     if (!context.mounted) return;
     await showDialog(
@@ -45,8 +45,8 @@ class BricksScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(bricksNotifierProvider);
-    final notifier = ref.read(bricksNotifierProvider.notifier);
+    final state = ref.watch(bricksProvider);
+    final notifier = ref.read(bricksProvider.notifier);
 
     return BoardGameScaffold(
       title: l10n.bricksTitle,

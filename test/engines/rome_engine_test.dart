@@ -334,7 +334,7 @@ void main() {
     test('the board starts with its givens on and nothing else written', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final state = container.read(romeNotifierProvider);
+      final state = container.read(romeProvider);
       expect(state.size, RomeSize.small, reason: '5x5 is the feed size');
       expect(state.puzzle.goals, isNotEmpty);
       for (var cell = 0; cell < state.cellCount; cell++) {
@@ -353,8 +353,8 @@ void main() {
     test('a board can be finished by tapping it', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(romeNotifierProvider.notifier);
-      final puzzle = container.read(romeNotifierProvider).puzzle;
+      final notifier = container.read(romeProvider.notifier);
+      final puzzle = container.read(romeProvider).puzzle;
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
         // The only input is the tap cycle, so write the answer the way a player
         // does: tap until the arrow is there. Goals and printed arrows are not
@@ -362,14 +362,14 @@ void main() {
         if (puzzle.isGoal(cell)) continue;
         if (puzzle.given(cell) != kRomeNoGiven) continue;
         var guard = 0;
-        while (container.read(romeNotifierProvider).values[cell] !=
+        while (container.read(romeProvider).values[cell] !=
             puzzle.solution[cell]) {
           notifier.tap(cell);
           if (++guard > kRomeArrowCount + 2) fail('the cycle never reached it');
         }
       }
-      expect(container.read(romeNotifierProvider).isSolved, isTrue);
-      expect(container.read(romeNotifierProvider).values, puzzle.solution);
+      expect(container.read(romeProvider).isSolved, isTrue);
+      expect(container.read(romeProvider).values, puzzle.solution);
     });
 
     test('a tap cycles the four arrows and then back to blank', () {
@@ -383,17 +383,17 @@ void main() {
     test('a tap does nothing to a goal or a printed arrow', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(romeNotifierProvider.notifier);
-      final puzzle = container.read(romeNotifierProvider).puzzle;
+      final notifier = container.read(romeProvider.notifier);
+      final puzzle = container.read(romeProvider).puzzle;
       final goal = puzzle.goals.first;
       final given = [
         for (var cell = 0; cell < puzzle.cellCount; cell++)
           if (puzzle.given(cell) != kRomeNoGiven) cell
       ].first;
-      final before = container.read(romeNotifierProvider).values;
+      final before = container.read(romeProvider).values;
       notifier.tap(goal);
       notifier.tap(given);
-      expect(container.read(romeNotifierProvider).values, before);
+      expect(container.read(romeProvider).values, before);
     });
   });
 }

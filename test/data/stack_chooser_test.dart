@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/data/game_tiers.dart';
@@ -173,20 +174,20 @@ void main() {
 
       // The Deal keeps the current card mounted behind its tabs, so this board
       // exists before the player opens the same game from the Stack.
-      expect(container.read(cubeNotifierProvider).difficulty,
+      expect(container.read(cubeProvider).difficulty,
           CubeDifficulty.medium);
 
       // What the chooser's write alone leaves behind: the row is stored, the
       // live board has not heard about it. That was the defect.
       await GameTierStore(rows).remember('cube', 'hard');
-      expect(container.read(cubeNotifierProvider).difficulty,
+      expect(container.read(cubeProvider).difficulty,
           CubeDifficulty.medium);
 
       // The launch bumps this game's revision, and the board that is opening is
       // rebuilt at the size the player just picked.
       container.read(tierRevisionProvider('cube').notifier).state++;
       expect(
-          container.read(cubeNotifierProvider).difficulty, CubeDifficulty.hard);
+          container.read(cubeProvider).difficulty, CubeDifficulty.hard);
     });
 
     test('choosing a size for one game leaves every other live board untouched',
@@ -198,16 +199,16 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      container.listen(cubeNotifierProvider, (_, __) {}, fireImmediately: true);
+      container.listen(cubeProvider, (_, __) {}, fireImmediately: true);
       container.listen(
-        dominosaNotifierProvider,
+        dominosaProvider,
         (_, __) {},
         fireImmediately: true,
       );
 
-      final CubeState cubeInDeal = container.read(cubeNotifierProvider);
+      final CubeState cubeInDeal = container.read(cubeProvider);
       expect(
-        container.read(dominosaNotifierProvider).difficulty,
+        container.read(dominosaProvider).difficulty,
         DominosaDifficulty.medium,
       );
 
@@ -215,11 +216,11 @@ void main() {
       container.read(tierRevisionProvider('dominosa').notifier).state++;
 
       expect(
-        container.read(dominosaNotifierProvider).difficulty,
+        container.read(dominosaProvider).difficulty,
         DominosaDifficulty.hard,
       );
       expect(
-        identical(container.read(cubeNotifierProvider), cubeInDeal),
+        identical(container.read(cubeProvider), cubeInDeal),
         isTrue,
         reason: 'opening Dominosa from Stack must not re-deal Cube in the Deal',
       );
@@ -267,8 +268,8 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      container.listen(cubeNotifierProvider, (_, __) {}, fireImmediately: true);
-      expect(container.read(cubeNotifierProvider).difficulty.name, 'medium');
+      container.listen(cubeProvider, (_, __) {}, fireImmediately: true);
+      expect(container.read(cubeProvider).difficulty.name, 'medium');
 
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -317,7 +318,7 @@ void main() {
 
       // The next board of this game opens at the size just chosen.
       final ProviderContainer next = _open(rows, 'cube');
-      expect(next.read(cubeNotifierProvider).difficulty, CubeDifficulty.hard);
+      expect(next.read(cubeProvider).difficulty, CubeDifficulty.hard);
       next.dispose();
     });
 
@@ -361,12 +362,12 @@ void main() {
         // Dominosa is held by the Deal behind the tabs; Cube has been played
         // and today's three picks are spent.
         container.listen(
-          dominosaNotifierProvider,
+          dominosaProvider,
           (_, __) {},
           fireImmediately: true,
         );
         final DominosaState dominosaInDeal =
-            container.read(dominosaNotifierProvider);
+            container.read(dominosaProvider);
         final PickGate picks = container.read(pickGateProvider);
         await picks.request('cube');
         for (int i = 0; i < 3; i++) {
@@ -391,7 +392,7 @@ void main() {
         expect(find.text('board:hard'), findsOneWidget);
         expect(GameTierStore(rows).tierFor('cube'), 'hard');
         expect(
-          identical(container.read(dominosaNotifierProvider), dominosaInDeal),
+          identical(container.read(dominosaProvider), dominosaInDeal),
           isTrue,
         );
       },
@@ -472,7 +473,7 @@ Widget _launchHarness(ProviderContainer container) {
     subtitleGetter: (_) => 'Roll the cube',
     builder: (_) => Consumer(
       builder: (_, WidgetRef ref, __) {
-        final CubeState state = ref.watch(cubeNotifierProvider);
+        final CubeState state = ref.watch(cubeProvider);
         return Scaffold(
             body: Center(child: Text('board:${state.difficulty.name}')));
       },
@@ -544,119 +545,119 @@ _Game _enumGame<T extends Enum>({
 
 final Map<String, _Game> _games = <String, _Game>{
   'cube': _enumGame<CubeDifficulty>(
-    provider: cubeNotifierProvider,
+    provider: cubeProvider,
     values: CubeDifficulty.values,
-    current: (c) => c.read(cubeNotifierProvider).difficulty,
+    current: (c) => c.read(cubeProvider).difficulty,
     choose: (c, tier) =>
-        c.read(cubeNotifierProvider.notifier).setDifficulty(tier),
+        c.read(cubeProvider.notifier).setDifficulty(tier),
   ),
   'dominosa': _enumGame<DominosaDifficulty>(
-    provider: dominosaNotifierProvider,
+    provider: dominosaProvider,
     values: DominosaDifficulty.values,
-    current: (c) => c.read(dominosaNotifierProvider).difficulty,
+    current: (c) => c.read(dominosaProvider).difficulty,
     choose: (c, tier) =>
-        c.read(dominosaNotifierProvider.notifier).setDifficulty(tier),
+        c.read(dominosaProvider.notifier).setDifficulty(tier),
   ),
   'futoshiki': _enumGame<FutoshikiDifficulty>(
-    provider: futoshikiNotifierProvider,
+    provider: futoshikiProvider,
     values: FutoshikiDifficulty.values,
-    current: (c) => c.read(futoshikiNotifierProvider).difficulty,
+    current: (c) => c.read(futoshikiProvider).difficulty,
     choose: (c, tier) =>
-        c.read(futoshikiNotifierProvider.notifier).setDifficulty(tier),
+        c.read(futoshikiProvider.notifier).setDifficulty(tier),
   ),
   'galaxies': _enumGame<GalaxiesDifficulty>(
-    provider: galaxiesNotifierProvider,
+    provider: galaxiesProvider,
     values: GalaxiesDifficulty.values,
-    current: (c) => c.read(galaxiesNotifierProvider).difficulty,
+    current: (c) => c.read(galaxiesProvider).difficulty,
     choose: (c, tier) =>
-        c.read(galaxiesNotifierProvider.notifier).setDifficulty(tier),
+        c.read(galaxiesProvider.notifier).setDifficulty(tier),
   ),
   'inertia': _enumGame<InertiaDifficulty>(
-    provider: inertiaNotifierProvider,
+    provider: inertiaProvider,
     values: InertiaDifficulty.values,
-    current: (c) => c.read(inertiaNotifierProvider).difficulty,
+    current: (c) => c.read(inertiaProvider).difficulty,
     choose: (c, tier) =>
-        c.read(inertiaNotifierProvider.notifier).setDifficulty(tier),
+        c.read(inertiaProvider.notifier).setDifficulty(tier),
   ),
   // Kurodoko's three tiers are static constants, not an enum, so its id is the
   // label the engine already carries.
   'kurodoko': _Game(
-    provider: kurodokoNotifierProvider,
-    tierNow: (c) => c.read(kurodokoNotifierProvider).difficulty.label,
+    provider: kurodokoProvider,
+    tierNow: (c) => c.read(kurodokoProvider).difficulty.label,
     choose: (c, tierId) {
       final KurodokoDifficulty tier = KurodokoDifficulty.values
           .firstWhere((KurodokoDifficulty value) => value.label == tierId);
-      c.read(kurodokoNotifierProvider.notifier).setDifficulty(tier);
+      c.read(kurodokoProvider.notifier).setDifficulty(tier);
     },
   ),
   'lights_out': _enumGame<LightsOutDifficulty>(
-    provider: lightsOutNotifierProvider,
+    provider: lightsOutProvider,
     values: LightsOutDifficulty.values,
-    current: (c) => c.read(lightsOutNotifierProvider).difficulty,
+    current: (c) => c.read(lightsOutProvider).difficulty,
     choose: (c, tier) =>
-        c.read(lightsOutNotifierProvider.notifier).setDifficulty(tier),
+        c.read(lightsOutProvider.notifier).setDifficulty(tier),
   ),
   'magnets': _enumGame<MagnetsDifficulty>(
-    provider: magnetsNotifierProvider,
+    provider: magnetsProvider,
     values: MagnetsDifficulty.values,
-    current: (c) => c.read(magnetsNotifierProvider).difficulty,
+    current: (c) => c.read(magnetsProvider).difficulty,
     choose: (c, tier) =>
-        c.read(magnetsNotifierProvider.notifier).setDifficulty(tier),
+        c.read(magnetsProvider.notifier).setDifficulty(tier),
   ),
   'map': _enumGame<MapDifficulty>(
-    provider: mapNotifierProvider,
+    provider: mapProvider,
     values: MapDifficulty.values,
-    current: (c) => c.read(mapNotifierProvider).difficulty,
+    current: (c) => c.read(mapProvider).difficulty,
     choose: (c, tier) =>
-        c.read(mapNotifierProvider.notifier).setDifficulty(tier),
+        c.read(mapProvider.notifier).setDifficulty(tier),
   ),
   'netslide': _enumGame<NetDifficulty>(
-    provider: netslideNotifierProvider,
+    provider: netslideProvider,
     values: NetDifficulty.values,
-    current: (c) => c.read(netslideNotifierProvider).difficulty,
+    current: (c) => c.read(netslideProvider).difficulty,
     choose: (c, tier) =>
-        c.read(netslideNotifierProvider.notifier).setDifficulty(tier),
+        c.read(netslideProvider.notifier).setDifficulty(tier),
   ),
   'pegs': _enumGame<PegsDifficulty>(
-    provider: pegsNotifierProvider,
+    provider: pegsProvider,
     values: PegsDifficulty.values,
-    current: (c) => c.read(pegsNotifierProvider).difficulty,
+    current: (c) => c.read(pegsProvider).difficulty,
     choose: (c, tier) =>
-        c.read(pegsNotifierProvider.notifier).setDifficulty(tier),
+        c.read(pegsProvider.notifier).setDifficulty(tier),
   ),
   'same_game': _enumGame<SameGameDifficulty>(
-    provider: sameGameNotifierProvider,
+    provider: sameGameProvider,
     values: SameGameDifficulty.values,
-    current: (c) => c.read(sameGameNotifierProvider).difficulty,
+    current: (c) => c.read(sameGameProvider).difficulty,
     choose: (c, tier) =>
-        c.read(sameGameNotifierProvider.notifier).setDifficulty(tier),
+        c.read(sameGameProvider.notifier).setDifficulty(tier),
   ),
   'signpost': _enumGame<SignpostDifficulty>(
-    provider: signpostNotifierProvider,
+    provider: signpostProvider,
     values: SignpostDifficulty.values,
-    current: (c) => c.read(signpostNotifierProvider).difficulty,
+    current: (c) => c.read(signpostProvider).difficulty,
     choose: (c, tier) =>
-        c.read(signpostNotifierProvider.notifier).setDifficulty(tier),
+        c.read(signpostProvider.notifier).setDifficulty(tier),
   ),
   'skyscrapers': _enumGame<SkyscrapersDifficulty>(
-    provider: skyscrapersNotifierProvider,
+    provider: skyscrapersProvider,
     values: SkyscrapersDifficulty.values,
-    current: (c) => c.read(skyscrapersNotifierProvider).difficulty,
+    current: (c) => c.read(skyscrapersProvider).difficulty,
     choose: (c, tier) =>
-        c.read(skyscrapersNotifierProvider.notifier).setDifficulty(tier),
+        c.read(skyscrapersProvider.notifier).setDifficulty(tier),
   ),
   'tents_and_trees': _enumGame<TentsDifficulty>(
-    provider: tentsAndTreesNotifierProvider,
+    provider: tentsAndTreesProvider,
     values: TentsDifficulty.values,
-    current: (c) => c.read(tentsAndTreesNotifierProvider).difficulty,
+    current: (c) => c.read(tentsAndTreesProvider).difficulty,
     choose: (c, tier) =>
-        c.read(tentsAndTreesNotifierProvider.notifier).setDifficulty(tier),
+        c.read(tentsAndTreesProvider.notifier).setDifficulty(tier),
   ),
   'twiddle': _enumGame<TwiddleDifficulty>(
-    provider: twiddleNotifierProvider,
+    provider: twiddleProvider,
     values: TwiddleDifficulty.values,
-    current: (c) => c.read(twiddleNotifierProvider).difficulty,
+    current: (c) => c.read(twiddleProvider).difficulty,
     choose: (c, tier) =>
-        c.read(twiddleNotifierProvider.notifier).setDifficulty(tier),
+        c.read(twiddleProvider.notifier).setDifficulty(tier),
   ),
 };

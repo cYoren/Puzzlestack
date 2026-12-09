@@ -107,8 +107,8 @@ void main() {
       addTearDown(c2.dispose);
       addTearDown(() => FeedSession.deactivate(s1));
 
-      final List<bool> grid1 = c1.read(lightsOutNotifierProvider).grid;
-      final List<bool> grid2 = c2.read(lightsOutNotifierProvider).grid;
+      final List<bool> grid1 = c1.read(lightsOutProvider).grid;
+      final List<bool> grid2 = c2.read(lightsOutProvider).grid;
       expect(grid1, grid2);
     });
   });
@@ -312,7 +312,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      final FutoshikiState dealBefore = root.read(futoshikiNotifierProvider);
+      final FutoshikiState dealBefore = root.read(futoshikiProvider);
 
       // Advance clock to targetDay without restarting the app or container,
       // verify dailyFiveProvider.todayKey updates immediately, and open Daily
@@ -334,7 +334,7 @@ void main() {
       await tester.tap(dailyHint);
       await tester.pump();
       expect(
-          identical(root.read(futoshikiNotifierProvider), dealBefore), isTrue);
+          identical(root.read(futoshikiProvider), dealBefore), isTrue);
 
       // Showing a loss dialog (isVictory: false) and tapping NEXT PUZZLE
       // advances to slot 2 WITHOUT marking slot 0 solved.

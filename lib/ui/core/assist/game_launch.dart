@@ -109,7 +109,7 @@ Future<void> launchGame(
     // the Deal keeps the current card mounted behind its tabs, so this game's
     // provider can exist with the old size. Scoped by id so every other live
     // game keeps its puzzle untouched.
-    ref.read(tierRevisionProvider(game.id).notifier).state++;
+    ref.read(tierRevisionProvider(game.id).notifier).bump();
     if (!context.mounted) return;
   }
 
@@ -126,7 +126,7 @@ Future<void> launchGame(
 Route<void> _open(BuildContext context, WidgetRef ref, GameMetadata game) {
   final VoidCallback releaseFeed = FeedSession.suspend();
   if (!offersTierChoice(game.id)) {
-    ref.read(tierRevisionProvider(game.id).notifier).state++;
+    ref.read(tierRevisionProvider(game.id).notifier).bump();
   }
   final Route<void> route = CustomPageRoute<void>(
     page: GameScope(gameId: game.id, child: game.builder(context)),

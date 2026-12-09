@@ -6,21 +6,57 @@ part of 'tangle_fix_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$tangleFixNotifierHash() => r'44d2ec4f582eca69b285e4256b2145bb8a7330ce';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [TangleFixNotifier].
 @ProviderFor(TangleFixNotifier)
-final tangleFixNotifierProvider =
-    AutoDisposeNotifierProvider<TangleFixNotifier, TangleFixState>.internal(
-  TangleFixNotifier.new,
-  name: r'tangleFixNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$tangleFixNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final tangleFixProvider = TangleFixNotifierProvider._();
 
-typedef _$TangleFixNotifier = AutoDisposeNotifier<TangleFixState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class TangleFixNotifierProvider
+    extends $NotifierProvider<TangleFixNotifier, TangleFixState> {
+  TangleFixNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'tangleFixProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$tangleFixNotifierHash();
+
+  @$internal
+  @override
+  TangleFixNotifier create() => TangleFixNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TangleFixState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TangleFixState>(value),
+    );
+  }
+}
+
+String _$tangleFixNotifierHash() => r'a9bcd30a486262fb3b65e0f086069df1bd2d2c4a';
+
+abstract class _$TangleFixNotifier extends $Notifier<TangleFixState> {
+  TangleFixState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<TangleFixState, TangleFixState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<TangleFixState, TangleFixState>,
+              TangleFixState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

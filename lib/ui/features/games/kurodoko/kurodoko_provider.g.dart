@@ -6,21 +6,57 @@ part of 'kurodoko_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$kurodokoNotifierHash() => r'e76df30099b8c74eb3f35cd941b636fc07d25bba';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [KurodokoNotifier].
 @ProviderFor(KurodokoNotifier)
-final kurodokoNotifierProvider =
-    AutoDisposeNotifierProvider<KurodokoNotifier, KurodokoState>.internal(
-  KurodokoNotifier.new,
-  name: r'kurodokoNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$kurodokoNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final kurodokoProvider = KurodokoNotifierProvider._();
 
-typedef _$KurodokoNotifier = AutoDisposeNotifier<KurodokoState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class KurodokoNotifierProvider
+    extends $NotifierProvider<KurodokoNotifier, KurodokoState> {
+  KurodokoNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'kurodokoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$kurodokoNotifierHash();
+
+  @$internal
+  @override
+  KurodokoNotifier create() => KurodokoNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(KurodokoState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<KurodokoState>(value),
+    );
+  }
+}
+
+String _$kurodokoNotifierHash() => r'8d78663798f0d349e5aea0f7641b2f3ca71e2a85';
+
+abstract class _$KurodokoNotifier extends $Notifier<KurodokoState> {
+  KurodokoState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<KurodokoState, KurodokoState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<KurodokoState, KurodokoState>,
+              KurodokoState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

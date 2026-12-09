@@ -84,7 +84,7 @@ void main() {
 
   test('mid-drag, the marble moves: none left at the old cell', () async {
     final container = containerForTest();
-    final state = container.read(inertiaNotifierProvider);
+    final state = container.read(inertiaProvider);
     final board = InertiaBoard(state: state);
     final int ball = state.position.cell;
     final ElementRef ballCell =
@@ -125,7 +125,7 @@ void main() {
 
   test('after a drag lands, the marble is only at the new cell', () async {
     final container = containerForTest();
-    final state = container.read(inertiaNotifierProvider);
+    final state = container.read(inertiaProvider);
     final board = InertiaBoard(state: state);
     final int ball = state.position.cell;
     final ElementRef ballCell =

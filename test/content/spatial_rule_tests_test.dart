@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzle/data/models/game_streak.dart';
 import 'package:puzzle/data/models/user_data.dart';
@@ -42,16 +43,16 @@ void main() {
       final ProviderContainer container = ProviderContainer();
       addTearDown(container.dispose);
       final MirrorImageState initial =
-          container.read(mirrorImageNotifierProvider);
+          container.read(mirrorImageProvider);
       final int wrong = (initial.level.correctIndex + 1) % 4;
 
-      container.read(mirrorImageNotifierProvider.notifier).selectOption(wrong);
-      expect(container.read(mirrorImageNotifierProvider).isSolved, isFalse);
+      container.read(mirrorImageProvider.notifier).selectOption(wrong);
+      expect(container.read(mirrorImageProvider).isSolved, isFalse);
 
       container
-          .read(mirrorImageNotifierProvider.notifier)
+          .read(mirrorImageProvider.notifier)
           .selectOption(initial.level.correctIndex);
-      expect(container.read(mirrorImageNotifierProvider).isSolved, isTrue);
+      expect(container.read(mirrorImageProvider).isSolved, isTrue);
     });
   });
 
@@ -70,30 +71,30 @@ void main() {
 
       final ProviderContainer win = ProviderContainer();
       addTearDown(win.dispose);
-      win.read(negativeSpaceDetectionNotifierProvider.notifier).initGame();
+      win.read(negativeSpaceDetectionProvider.notifier).initGame();
       final int right =
-          win.read(negativeSpaceDetectionNotifierProvider).correctIndex;
+          win.read(negativeSpaceDetectionProvider).correctIndex;
       win
-          .read(negativeSpaceDetectionNotifierProvider.notifier)
+          .read(negativeSpaceDetectionProvider.notifier)
           .selectOption(right);
       expect(
-          win.read(negativeSpaceDetectionNotifierProvider).isVictory, isTrue);
+          win.read(negativeSpaceDetectionProvider).isVictory, isTrue);
       expect(
-          win.read(negativeSpaceDetectionNotifierProvider).isFailed, isFalse);
+          win.read(negativeSpaceDetectionProvider).isFailed, isFalse);
 
       final ProviderContainer lose = ProviderContainer();
       addTearDown(lose.dispose);
-      lose.read(negativeSpaceDetectionNotifierProvider.notifier).initGame();
+      lose.read(negativeSpaceDetectionProvider.notifier).initGame();
       final int wrong =
-          (lose.read(negativeSpaceDetectionNotifierProvider).correctIndex + 1) %
+          (lose.read(negativeSpaceDetectionProvider).correctIndex + 1) %
               4;
       lose
-          .read(negativeSpaceDetectionNotifierProvider.notifier)
+          .read(negativeSpaceDetectionProvider.notifier)
           .selectOption(wrong);
       expect(
-          lose.read(negativeSpaceDetectionNotifierProvider).isVictory, isFalse);
+          lose.read(negativeSpaceDetectionProvider).isVictory, isFalse);
       expect(
-          lose.read(negativeSpaceDetectionNotifierProvider).isFailed, isTrue);
+          lose.read(negativeSpaceDetectionProvider).isFailed, isTrue);
     });
   });
 

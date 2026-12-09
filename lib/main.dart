@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/foundation.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 
-import 'data/models/user_data.dart';
-import 'data/models/game_streak.dart';
+import 'hive_registrar.g.dart';
 import 'data/key_value_store.dart';
 import 'data/game_tiers.dart';
 import 'data/picks/pick_ledger.dart';
@@ -79,17 +78,18 @@ void main() async {
       (defaultTargetPlatform == TargetPlatform.windows ||
           defaultTargetPlatform == TargetPlatform.linux ||
           defaultTargetPlatform == TargetPlatform.macOS)) {
-    await windowManager.ensureInitialized();
-    WindowOptions windowOptions = const WindowOptions(
-      size: Size(1280, 720),
-      minimumSize: Size(800, 600),
-      center: true,
-      title: "Puzzlestack",
-    );
-    windowManager.waitUntilReadyToShow(windowOptions, () async {
-      await windowManager.show();
-      await windowManager.focus();
-    });
+    // Desktop window: default size, centred, titled as the OS reports it.
+    // window_manager 0.7 is built on nativeapi; the old `windowManager`
+    // bridge is deprecated and this is the supported API.
+    final Window? window = WindowManager.instance.getCurrent();
+    if (window != null) {
+      window.title = 'Puzzlestack';
+      window.setSize(const Size(1280, 720).toNative(), false);
+      window.minimumSize = const Size(800, 600).toNative();
+      window.center();
+      window.show();
+      window.focus();
+    }
   }
 
   // Performance monitoring
@@ -102,8 +102,9 @@ void main() async {
 
   await Hive.initFlutter();
 
-  Hive.registerAdapter(UserDataAdapter());
-  Hive.registerAdapter(GameStreakAdapter());
+  // Every generated adapter, from the registrar hive_ce_generator writes, so a
+  // new persisted model cannot be added without being registered.
+  Hive.registerAdapters();
 
   final userRepository = UserRepository();
   await userRepository.init();
@@ -182,8 +183,8 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    final appThemeMode = ref.watch(themeNotifierProvider);
-    final appLocale = ref.watch(localeNotifierProvider);
+    final appThemeMode = ref.watch(themeProvider);
+    final appLocale = ref.watch(localeProvider);
 
     ThemeMode themeMode;
     switch (appThemeMode) {

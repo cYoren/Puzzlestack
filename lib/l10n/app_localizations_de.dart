@@ -5516,7 +5516,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String snackbarIncorrectInequality(
-      String left, int leftVal, String correct, String right, int rightVal) {
+    String left,
+    int leftVal,
+    String correct,
+    String right,
+    int rightVal,
+  ) {
     return 'Falsch! $left ($leftVal) $correct $right ($rightVal)';
   }
 

@@ -126,7 +126,7 @@ class MinesweeperNotifier extends _$MinesweeperNotifier {
 
     if (isWon) {
       ref
-          .read(gameStreakNotifierProvider.notifier)
+          .read(gameStreakProvider.notifier)
           .completeGame('minesweeper', xpAmount: 30);
     }
   }

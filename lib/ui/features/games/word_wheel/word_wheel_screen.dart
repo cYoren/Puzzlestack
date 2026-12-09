@@ -1627,7 +1627,7 @@ class _WordWheelScreenState extends ConsumerState<WordWheelScreen> {
   void _onGameComplete() async {
     HapticFeedbackUtil.victory();
     await ref
-        .read(gameStreakNotifierProvider.notifier)
+        .read(gameStreakProvider.notifier)
         .completeGame('word_wheel');
     if (!mounted) return;
     showDialog(
