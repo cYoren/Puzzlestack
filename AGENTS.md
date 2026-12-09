@@ -51,6 +51,8 @@ your PR.
   (`gh ... -R cYoren/Puzzlestack`; plain `gh` resolves to upstream). Docs may go straight to `main`.
 - `flock ~/.cache/flutter-test.lock env TMPDIR=$HOME/.cache/tmp flutter test -j 4`, because two test
   runs at once stall each other on this machine.
+- There is no CI. Before a PR also run `flutter analyze --no-fatal-infos`,
+  `dart run tool/check_boundaries.dart` and `dart run tool/check_dead_code.dart`.
 - `dart format <file>`, never a directory.
 - The Dart package is `puzzle`; the product is Puzzlestack.
 - PR body: the job id, what a player sees differently, before and after (screenshots for
