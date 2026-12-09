@@ -216,7 +216,7 @@ return $default(_that.gameId,_that.currentStreak,_that.lastSolvedDate,_that.solv
 
 /// @nodoc
 @JsonSerializable()
-@HiveType(typeId: 1, adapterName: 'GameStreakAdapter')
+
 class _GameStreak implements GameStreak {
   const _GameStreak({@HiveField(0) required this.gameId, @HiveField(1) required this.currentStreak, @HiveField(2) required this.lastSolvedDate, @HiveField(3) required this.solvedToday});
   factory _GameStreak.fromJson(Map<String, dynamic> json) => _$GameStreakFromJson(json);

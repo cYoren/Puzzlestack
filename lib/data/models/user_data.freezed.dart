@@ -222,7 +222,7 @@ return $default(_that.xp,_that.level,_that.superStreak,_that.lastSuperStreakDate
 
 /// @nodoc
 @JsonSerializable()
-@HiveType(typeId: 0, adapterName: 'UserDataAdapter')
+
 class _UserData implements UserData {
   const _UserData({@HiveField(0) required this.xp, @HiveField(1) required this.level, @HiveField(2) this.superStreak, @HiveField(3) this.lastSuperStreakDate, @HiveField(4) this.totalSolved, @HiveField(5)  List<String>? favoriteGameIds, @HiveField(6) this.isTrialModeEnabled, @HiveField(7)  List<String>? hiddenGameIds, @HiveField(8) this.isKeepScreenAwakeEnabled, @HiveField(9) this.showArchivedGames}): _favoriteGameIds = favoriteGameIds,_hiddenGameIds = hiddenGameIds;
   factory _UserData.fromJson(Map<String, dynamic> json) => _$UserDataFromJson(json);

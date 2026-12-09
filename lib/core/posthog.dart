@@ -446,6 +446,11 @@ PostHog get postHog => PostHog.instance;
 class AnalyticsConsent extends Notifier<bool> {
   @override
   bool build() => postHog.consent;
+
+  /// The Settings switch flips this before `setAnalyticsConsent` has written it
+  /// to storage, so the row repaints at once. `state` is protected in Riverpod
+  /// 3, so the caller goes through this instead of setting it.
+  void set(bool enabled) => state = enabled;
 }
 
 final NotifierProvider<AnalyticsConsent, bool> analyticsConsentProvider =

@@ -24,6 +24,11 @@ const int feedStepUpTargetMs = 120 * 1000;
 class TierRevision extends Notifier<int> {
   @override
   int build() => 0;
+
+  /// Record that a size was chosen. The board watches this provider, so the
+  /// bump is what makes it rebuild at the new tier. `state` is protected in
+  /// Riverpod 3, so callers go through this instead of setting it.
+  void bump() => state++;
 }
 
 final NotifierProviderFamily<TierRevision, int, String> tierRevisionProvider =

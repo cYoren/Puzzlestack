@@ -5,9 +5,12 @@ import 'package:hive_ce/hive.dart';
 part 'game_streak.freezed.dart';
 part 'game_streak.g.dart';
 
+// `@HiveType` sits on the class, not on the factory: hive_ce's annotation is
+// `@Target({TargetKind.type})`, so a factory constructor is not a legal place
+// for it any more.
 @freezed
+@HiveType(typeId: 1, adapterName: 'GameStreakAdapter')
 abstract class GameStreak with _$GameStreak {
-  @HiveType(typeId: 1, adapterName: 'GameStreakAdapter')
   const factory GameStreak({
     @HiveField(0) required String gameId,
     @HiveField(1) required int currentStreak,

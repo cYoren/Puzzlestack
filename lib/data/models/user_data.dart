@@ -5,9 +5,12 @@ import 'package:hive_ce/hive.dart';
 part 'user_data.freezed.dart';
 part 'user_data.g.dart';
 
+// `@HiveType` sits on the class, not on the factory: hive_ce's annotation is
+// `@Target({TargetKind.type})`, so a factory constructor is not a legal place
+// for it any more.
 @freezed
+@HiveType(typeId: 0, adapterName: 'UserDataAdapter')
 abstract class UserData with _$UserData {
-  @HiveType(typeId: 0, adapterName: 'UserDataAdapter')
   const factory UserData({
     @HiveField(0) required int xp,
     @HiveField(1) required int level,

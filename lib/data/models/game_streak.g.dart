@@ -6,17 +6,17 @@ part of 'game_streak.dart';
 // TypeAdapterGenerator
 // **************************************************************************
 
-class GameStreakAdapter extends TypeAdapter<_GameStreak> {
+class GameStreakAdapter extends TypeAdapter<GameStreak> {
   @override
   final typeId = 1;
 
   @override
-  _GameStreak read(BinaryReader reader) {
+  GameStreak read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return _GameStreak(
+    return GameStreak(
       gameId: fields[0] as String,
       currentStreak: (fields[1] as num).toInt(),
       lastSolvedDate: fields[2] as DateTime,
@@ -25,7 +25,7 @@ class GameStreakAdapter extends TypeAdapter<_GameStreak> {
   }
 
   @override
-  void write(BinaryWriter writer, _GameStreak obj) {
+  void write(BinaryWriter writer, GameStreak obj) {
     writer
       ..writeByte(4)
       ..writeByte(0)

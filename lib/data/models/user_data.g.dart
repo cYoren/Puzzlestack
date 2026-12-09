@@ -6,17 +6,17 @@ part of 'user_data.dart';
 // TypeAdapterGenerator
 // **************************************************************************
 
-class UserDataAdapter extends TypeAdapter<_UserData> {
+class UserDataAdapter extends TypeAdapter<UserData> {
   @override
   final typeId = 0;
 
   @override
-  _UserData read(BinaryReader reader) {
+  UserData read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return _UserData(
+    return UserData(
       xp: (fields[0] as num).toInt(),
       level: (fields[1] as num).toInt(),
       superStreak: (fields[2] as num?)?.toInt(),
@@ -31,7 +31,7 @@ class UserDataAdapter extends TypeAdapter<_UserData> {
   }
 
   @override
-  void write(BinaryWriter writer, _UserData obj) {
+  void write(BinaryWriter writer, UserData obj) {
     writer
       ..writeByte(10)
       ..writeByte(0)

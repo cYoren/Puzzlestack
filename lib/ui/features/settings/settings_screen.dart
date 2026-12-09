@@ -328,7 +328,7 @@ class SettingsScreen extends ConsumerWidget {
       subtitle: l10n.shareUsageDataDescription,
       value: enabled,
       onChanged: (bool value) {
-        ref.read(analyticsConsentProvider.notifier).state = value;
+        ref.read(analyticsConsentProvider.notifier).set(value);
         unawaited(setAnalyticsConsent(value));
       },
     );
