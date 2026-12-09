@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzle/data/models/game_streak.dart';
 import 'package:puzzle/data/models/user_data.dart';
@@ -242,9 +243,9 @@ void main() {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
-      final notifier = container.read(missingOperatorNotifierProvider.notifier);
+      final notifier = container.read(missingOperatorProvider.notifier);
       notifier.initGame();
-      final problem = container.read(missingOperatorNotifierProvider).problem!;
+      final problem = container.read(missingOperatorProvider).problem!;
 
       const ops = ['+', '-', '*', '/'];
       List<String>? wrongPair;
@@ -261,17 +262,17 @@ void main() {
       expect(wrongPair, isNotNull);
       notifier.setOperator(0, wrongPair![0]);
       notifier.setOperator(1, wrongPair[1]);
-      final afterWrong = container.read(missingOperatorNotifierProvider);
+      final afterWrong = container.read(missingOperatorProvider);
       expect(afterWrong.isGameOver, isTrue);
       expect(afterWrong.isLastAnswerCorrect, isFalse);
       expect(afterWrong.score, 0);
 
       notifier.initGame();
       final nextProblem =
-          container.read(missingOperatorNotifierProvider).problem!;
+          container.read(missingOperatorProvider).problem!;
       notifier.setOperator(0, nextProblem.operators[0]);
       notifier.setOperator(1, nextProblem.operators[1]);
-      final afterRight = container.read(missingOperatorNotifierProvider);
+      final afterRight = container.read(missingOperatorProvider);
       expect(afterRight.isGameOver, isTrue);
       expect(afterRight.isLastAnswerCorrect, isTrue);
       expect(afterRight.score, 1);

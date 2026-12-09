@@ -100,7 +100,7 @@ class _GameScaffoldState extends ConsumerState<GameScaffold> {
   @override
   Widget build(BuildContext context) {
     final keepAwake = ref.watch(
-      userDataNotifierProvider.select(
+      userDataProvider.select(
         (u) => u.isKeepScreenAwakeEnabled ?? false,
       ),
     );

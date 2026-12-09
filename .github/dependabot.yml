@@ -1,0 +1,26 @@
+# Dependency updates for the Dart package (`puzzle` under the product name
+# Puzzlestack). One grouped pull request a week for minor and patch bumps, so a
+# routine upgrade is one review instead of ten. Majors are deliberately left
+# out: `flutter pub upgrade --major-versions` plus a migration is a decision,
+# not a chore (see `ROADMAP.md`).
+version: 2
+updates:
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "UTC"
+    # Wait two days after a release before proposing it, the same cooldown the
+    # other repositories use. A yanked or broken publish is usually reported
+    # inside that window.
+    cooldown:
+      default-days: 2
+    open-pull-requests-limit: 5
+    groups:
+      pub-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"

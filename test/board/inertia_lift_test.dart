@@ -68,7 +68,7 @@ void main() {
   test('the lifted copy of the ball is the ball, not its cell', () async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final state = container.read(inertiaNotifierProvider);
+    final state = container.read(inertiaProvider);
     final board = InertiaBoard(state: state);
     final int ball = state.position.cell;
     final ElementRef ballCell =
@@ -96,7 +96,7 @@ void main() {
   test('a floor cell still lifts as a cell', () async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
-    final state = container.read(inertiaNotifierProvider);
+    final state = container.read(inertiaProvider);
     final board = InertiaBoard(state: state);
 
     // Some cell that is not the ball's.

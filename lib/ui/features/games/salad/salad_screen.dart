@@ -21,7 +21,7 @@ class SaladScreen extends ConsumerWidget {
   ) async {
     final l10n = AppLocalizations.of(context)!;
     await ref
-        .read(gameStreakNotifierProvider.notifier)
+        .read(gameStreakProvider.notifier)
         .completeGame('salad', xpAmount: 30);
     if (!context.mounted) return;
     await showDialog(
@@ -45,8 +45,8 @@ class SaladScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(saladNotifierProvider);
-    final notifier = ref.read(saladNotifierProvider.notifier);
+    final state = ref.watch(saladProvider);
+    final notifier = ref.read(saladProvider.notifier);
 
     return BoardGameScaffold(
       title: l10n.saladTitle,

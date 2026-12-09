@@ -6,21 +6,57 @@ part of 'dominosa_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$dominosaNotifierHash() => r'1b33f1d1e601667ba4371e39782e5ca7e77b7b50';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [DominosaNotifier].
 @ProviderFor(DominosaNotifier)
-final dominosaNotifierProvider =
-    AutoDisposeNotifierProvider<DominosaNotifier, DominosaState>.internal(
-  DominosaNotifier.new,
-  name: r'dominosaNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$dominosaNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final dominosaProvider = DominosaNotifierProvider._();
 
-typedef _$DominosaNotifier = AutoDisposeNotifier<DominosaState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class DominosaNotifierProvider
+    extends $NotifierProvider<DominosaNotifier, DominosaState> {
+  DominosaNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dominosaProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dominosaNotifierHash();
+
+  @$internal
+  @override
+  DominosaNotifier create() => DominosaNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DominosaState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DominosaState>(value),
+    );
+  }
+}
+
+String _$dominosaNotifierHash() => r'13fbfdfc46cb4b24ccedc51f80c4515b929e0405';
+
+abstract class _$DominosaNotifier extends $Notifier<DominosaState> {
+  DominosaState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<DominosaState, DominosaState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<DominosaState, DominosaState>,
+              DominosaState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

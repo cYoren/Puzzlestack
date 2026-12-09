@@ -34,7 +34,7 @@ class DiscoveryHomeScreen extends ConsumerWidget {
     HapticFeedbackUtil.selectionClick();
     // The stack has no shelf of its own; "next" after a solve should draw from
     // the whole catalogue rather than from the row the game was found in.
-    ref.read(gameSessionNotifierProvider.notifier).setSession(
+    ref.read(gameSessionProvider.notifier).setSession(
           gameId: game.id,
           category: 'ALL',
           query: '',
@@ -44,10 +44,10 @@ class DiscoveryHomeScreen extends ConsumerWidget {
 
   List<GameMetadata> _favorites(WidgetRef ref, {required bool showArchived}) {
     final List<String> ids = ref.watch(
-        userDataNotifierProvider.select((d) => d.favoriteGameIds ?? const []));
+        userDataProvider.select((d) => d.favoriteGameIds ?? const []));
     if (ids.isEmpty) return const [];
     final hidden = ref.watch(
-        userDataNotifierProvider.select((d) => d.hiddenGameIds ?? const []));
+        userDataProvider.select((d) => d.hiddenGameIds ?? const []));
     // The shelf is built from the pool the player can see. A star on an archived
     // game is a real star: with the switch on it belongs on the shelf, and with
     // the switch off the shelf must not smuggle the archive back in.
@@ -65,13 +65,13 @@ class DiscoveryHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final Set<String> hidden = ref
         .watch(
-            userDataNotifierProvider.select((d) => d.hiddenGameIds ?? const []))
+            userDataProvider.select((d) => d.hiddenGameIds ?? const []))
         .toSet();
     final List<GameMetadata> quick = GameFeed.quickPlay
         .where((g) => !hidden.contains(g.id))
         .toList(growable: false);
     final bool showArchived = ref.watch(
-        userDataNotifierProvider.select((d) => d.showArchivedGames ?? false));
+        userDataProvider.select((d) => d.showArchivedGames ?? false));
     final List<GameMetadata> favorites =
         _favorites(ref, showArchived: showArchived);
 
@@ -401,7 +401,7 @@ class DiscoveryHomeScreen extends ConsumerWidget {
                   onTap: () {
                     HapticFeedbackUtil.lightImpact();
                     ref
-                        .read(userDataNotifierProvider.notifier)
+                        .read(userDataProvider.notifier)
                         .toggleFavorite(game.id);
                   },
                   child: Icon(Icons.close_rounded,

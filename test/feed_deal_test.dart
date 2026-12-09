@@ -91,7 +91,7 @@ void main() {
     await tester.pump();
 
     final container = ProviderScope.containerOf(tester.element(screen));
-    expect(container.read(sumSnakeNotifierProvider).currentPath, hasLength(1));
+    expect(container.read(sumSnakeProvider).currentPath, hasLength(1));
     expect(tester.takeException(), isNull);
     await _teardown(tester);
   });

@@ -443,8 +443,13 @@ class PostHog {
 PostHog get postHog => PostHog.instance;
 
 /// The Settings switch, as state so the row repaints.
-final StateProvider<bool> analyticsConsentProvider =
-    StateProvider<bool>((ref) => postHog.consent);
+class AnalyticsConsent extends Notifier<bool> {
+  @override
+  bool build() => postHog.consent;
+}
+
+final NotifierProvider<AnalyticsConsent, bool> analyticsConsentProvider =
+    NotifierProvider<AnalyticsConsent, bool>(AnalyticsConsent.new);
 
 /// What the Settings row calls.
 Future<void> setAnalyticsConsent(bool enabled) async {

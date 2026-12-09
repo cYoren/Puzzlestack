@@ -194,13 +194,13 @@ void main() {
       addTearDown(container.dispose);
 
       const bounds = Size(320, 480);
-      final notifier = container.read(tangleFixNotifierProvider.notifier);
+      final notifier = container.read(tangleFixProvider.notifier);
       notifier.initGame(bounds);
 
-      final nodes = container.read(tangleFixNotifierProvider).nodes;
+      final nodes = container.read(tangleFixProvider).nodes;
       final firstNode = nodes.first;
       notifier.onTap(firstNode.position, bounds);
-      expect(container.read(tangleFixNotifierProvider).draggingNodeId, firstNode.id);
+      expect(container.read(tangleFixProvider).draggingNodeId, firstNode.id);
 
       // Pick a destination far (> 50px) from every node so onTap moves rather
       // than selecting another node.
@@ -216,11 +216,11 @@ void main() {
       }
       notifier.onTap(destination, bounds);
       final movedNode = container
-          .read(tangleFixNotifierProvider)
+          .read(tangleFixProvider)
           .nodes
           .firstWhere((n) => n.id == firstNode.id);
       expect(movedNode.position, destination);
-      expect(container.read(tangleFixNotifierProvider).draggingNodeId, isNull);
+      expect(container.read(tangleFixProvider).draggingNodeId, isNull);
     });
   });
 }

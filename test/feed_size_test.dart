@@ -62,7 +62,7 @@ void main() {
     );
     addTearDown(stackContainer.dispose);
     expect(
-      stackContainer.read(futoshikiNotifierProvider).difficulty,
+      stackContainer.read(futoshikiProvider).difficulty,
       FutoshikiDifficulty.hard,
     );
 
@@ -83,11 +83,11 @@ void main() {
     );
     addTearDown(feedContainer.dispose);
     expect(
-      feedContainer.read(futoshikiNotifierProvider).difficulty,
+      feedContainer.read(futoshikiProvider).difficulty,
       FutoshikiDifficulty.easy,
     );
     expect(
-      feedContainer.read(lightsOutNotifierProvider).difficulty,
+      feedContainer.read(lightsOutProvider).difficulty,
       LightsOutDifficulty.easy,
     );
     expect(GameTierStore(tierRows).tierFor('futoshiki'), 'hard');
@@ -96,7 +96,7 @@ void main() {
     final release = FeedSession.suspend();
     feedContainer.read(tierRevisionProvider('futoshiki').notifier).state++;
     expect(
-      feedContainer.read(futoshikiNotifierProvider).difficulty,
+      feedContainer.read(futoshikiProvider).difficulty,
       FutoshikiDifficulty.hard,
     );
     release();
@@ -114,7 +114,7 @@ void main() {
     );
     addTearDown(steppedContainer.dispose);
     expect(
-      steppedContainer.read(futoshikiNotifierProvider).difficulty,
+      steppedContainer.read(futoshikiProvider).difficulty,
       FutoshikiDifficulty.medium,
     );
   });
@@ -140,29 +140,29 @@ void main() {
     );
     addTearDown(inFeed.dispose);
 
-    inFeed.listen(sudokuNotifierProvider, (_, __) {}, fireImmediately: true);
-    inFeed.listen(nonogramNotifierProvider, (_, __) {}, fireImmediately: true);
+    inFeed.listen(sudokuProvider, (_, __) {}, fireImmediately: true);
+    inFeed.listen(nonogramProvider, (_, __) {}, fireImmediately: true);
     inFeed.listen(
-      minesweeperNotifierProvider,
+      minesweeperProvider,
       (_, __) {},
       fireImmediately: true,
     );
     inFeed.listen(
-      wordSearchNotifierProvider,
+      wordSearchProvider,
       (_, __) {},
       fireImmediately: true,
     );
 
     final SudokuState sudokuFeed =
-        await inFeed.read(sudokuNotifierProvider.future);
+        await inFeed.read(sudokuProvider.future);
     expect(sudokuFeed.currentBoard.length, 4);
 
     // Sudoku hint fills one cell cleanly.
     final int beforeZeros =
         sudokuFeed.currentBoard.expand((r) => r).where((v) => v == 0).length;
-    inFeed.read(sudokuNotifierProvider.notifier).hint();
+    inFeed.read(sudokuProvider.notifier).hint();
     final int afterZeros = inFeed
-        .read(sudokuNotifierProvider)
+        .read(sudokuProvider)
         .value!
         .currentBoard
         .expand((r) => r)
@@ -171,16 +171,16 @@ void main() {
     expect(afterZeros, beforeZeros - 1);
 
     final NonogramState nonogramFeed =
-        await inFeed.read(nonogramNotifierProvider.future);
+        await inFeed.read(nonogramProvider.future);
     expect(nonogramFeed.size, 5);
 
-    final MinesweeperState minesFeed = inFeed.read(minesweeperNotifierProvider);
+    final MinesweeperState minesFeed = inFeed.read(minesweeperProvider);
     expect(minesFeed.rows, 6);
     expect(minesFeed.cols, 6);
     expect(minesFeed.minesRemaining, 5);
 
-    await inFeed.read(wordSearchNotifierProvider.notifier).initGame();
-    final WordSearchState wsFeed = inFeed.read(wordSearchNotifierProvider);
+    await inFeed.read(wordSearchProvider.notifier).initGame();
+    final WordSearchState wsFeed = inFeed.read(wordSearchProvider);
     expect(wsFeed.board!.size, 6);
     expect(wsFeed.board!.words.length, lessThanOrEqualTo(4));
 
@@ -193,7 +193,7 @@ void main() {
     );
     addTearDown(inStack.dispose);
     final MinesweeperState minesStack =
-        inStack.read(minesweeperNotifierProvider);
+        inStack.read(minesweeperProvider);
     expect(minesStack.rows, 10);
     expect(minesStack.cols, 8);
     expect(minesStack.minesRemaining, 12);

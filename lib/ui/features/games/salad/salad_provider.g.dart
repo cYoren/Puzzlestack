@@ -6,21 +6,57 @@ part of 'salad_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$saladNotifierHash() => r'9d1e9c4ccf2053535a4025bb3ddb202a7e8dd85c';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [SaladNotifier].
 @ProviderFor(SaladNotifier)
-final saladNotifierProvider =
-    AutoDisposeNotifierProvider<SaladNotifier, SaladState>.internal(
-  SaladNotifier.new,
-  name: r'saladNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$saladNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final saladProvider = SaladNotifierProvider._();
 
-typedef _$SaladNotifier = AutoDisposeNotifier<SaladState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class SaladNotifierProvider
+    extends $NotifierProvider<SaladNotifier, SaladState> {
+  SaladNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'saladProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$saladNotifierHash();
+
+  @$internal
+  @override
+  SaladNotifier create() => SaladNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SaladState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SaladState>(value),
+    );
+  }
+}
+
+String _$saladNotifierHash() => r'8e3905e54cdfdfffb5976f2d949c7f6665205513';
+
+abstract class _$SaladNotifier extends $Notifier<SaladState> {
+  SaladState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<SaladState, SaladState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<SaladState, SaladState>,
+              SaladState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

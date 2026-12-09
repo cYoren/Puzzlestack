@@ -267,14 +267,14 @@ void main() {
 
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(bricksNotifierProvider.notifier);
-      final puzzle = container.read(bricksNotifierProvider).puzzle;
+      final notifier = container.read(bricksProvider.notifier);
+      final puzzle = container.read(bricksProvider).puzzle;
       final numbered = [
         for (var cell = 0; cell < puzzle.cellCount; cell++)
           if (puzzle.hasClue(cell)) cell,
       ].first;
       notifier.tap(numbered);
-      expect(container.read(bricksNotifierProvider).values[numbered],
+      expect(container.read(bricksProvider).values[numbered],
           kBricksUnshaded);
 
       final free = [
@@ -283,24 +283,24 @@ void main() {
       ].first;
       notifier.tap(free);
       expect(
-          container.read(bricksNotifierProvider).values[free], kBricksShaded);
+          container.read(bricksProvider).values[free], kBricksShaded);
       notifier.tap(free);
       expect(
-          container.read(bricksNotifierProvider).values[free], kBricksUnshaded);
+          container.read(bricksProvider).values[free], kBricksUnshaded);
     });
 
     test('a board can be finished by playing it', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-      final notifier = container.read(bricksNotifierProvider.notifier);
-      final puzzle = container.read(bricksNotifierProvider).puzzle;
-      expect(container.read(bricksNotifierProvider).isSolved, isFalse);
+      final notifier = container.read(bricksProvider.notifier);
+      final puzzle = container.read(bricksProvider).puzzle;
+      expect(container.read(bricksProvider).isSolved, isFalse);
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
         if (puzzle.solution[cell] != kBricksShaded) continue;
         notifier.tap(cell);
       }
-      expect(container.read(bricksNotifierProvider).isSolved, isTrue);
-      expect(container.read(bricksNotifierProvider).conflicts, isEmpty);
+      expect(container.read(bricksProvider).isSolved, isTrue);
+      expect(container.read(bricksProvider).conflicts, isEmpty);
     });
 
     test('the six neighbours are the six hexagons that touch', () {

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:puzzle/core/posthog.dart';
 import 'package:puzzle/data/models/user_data.dart';
 import 'package:puzzle/data/repositories/user_repository.dart';
@@ -26,7 +26,7 @@ class _FakeRepository extends UserRepository {
 Widget _app() => ProviderScope(
       overrides: [
         userRepositoryProvider.overrideWithValue(_FakeRepository()),
-        analyticsConsentProvider.overrideWith((ref) => true),
+        analyticsConsentProvider.overrideWithBuild((ref, notifier) => true),
       ],
       child: MaterialApp(
         theme: DesignSystem.lightTheme,

@@ -118,7 +118,7 @@ class _GhostTapScreenState extends ConsumerState<GhostTapScreen>
     _pulseController.stop();
     HapticFeedbackUtil.victory();
     await ref
-        .read(gameStreakNotifierProvider.notifier)
+        .read(gameStreakProvider.notifier)
         .completeGame('ghost_tap');
     if (!mounted) return;
     showDialog(

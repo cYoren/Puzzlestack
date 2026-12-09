@@ -29,8 +29,8 @@ class _Harness extends ConsumerWidget {
     // Watched, so both notifiers are created inside a frame: the warm-up is a
     // post-frame callback, and a provider first read from the test body would
     // register one for a frame nobody is going to draw.
-    ref.watch(saladNotifierProvider);
-    ref.watch(mathraxNotifierProvider);
+    ref.watch(saladProvider);
+    ref.watch(mathraxProvider);
     onRef(ref);
     return const SizedBox.shrink();
   }
@@ -67,10 +67,10 @@ void main() {
     // The frame that showed the board is the one the warm-up waited for.
     await tester.pump();
 
-    final medium = ref.read(saladNotifierProvider);
+    final medium = ref.read(saladProvider);
     expect(medium.size, SaladSize.medium);
 
-    final notifier = ref.read(saladNotifierProvider.notifier);
+    final notifier = ref.read(saladProvider.notifier);
     expect(notifier.boardsBuilt, SaladSize.values.length + 1,
         reason: 'the board on screen plus one waiting for each size');
 
@@ -80,7 +80,7 @@ void main() {
     notifier.newGame();
     expect(notifier.boardsBuilt, builtBefore,
         reason: 'play again generated a board on the tap');
-    final played = ref.read(saladNotifierProvider);
+    final played = ref.read(saladProvider);
     expect(played.size, SaladSize.medium);
     expect(played.puzzle, isNot(medium.puzzle));
 
@@ -95,7 +95,7 @@ void main() {
     notifier.setSize(SaladSize.large);
     expect(notifier.boardsBuilt, builtBeforeChip,
         reason: 'the 7x7 chip generated a board on the tap');
-    expect(ref.read(saladNotifierProvider).size, SaladSize.large);
+    expect(ref.read(saladProvider).size, SaladSize.large);
   });
 
   testWidgets('mathrax: play again and a size chip take the board made ahead',
@@ -106,10 +106,10 @@ void main() {
     );
     await tester.pump();
 
-    final medium = ref.read(mathraxNotifierProvider);
+    final medium = ref.read(mathraxProvider);
     expect(medium.size, MathraxSize.medium);
 
-    final notifier = ref.read(mathraxNotifierProvider.notifier);
+    final notifier = ref.read(mathraxProvider.notifier);
     expect(notifier.boardsBuilt, MathraxSize.values.length + 1,
         reason: 'the board on screen plus one waiting for each size');
 
@@ -117,7 +117,7 @@ void main() {
     notifier.newGame();
     expect(notifier.boardsBuilt, builtBefore,
         reason: 'play again generated a board on the tap');
-    final played = ref.read(mathraxNotifierProvider);
+    final played = ref.read(mathraxProvider);
     expect(played.size, MathraxSize.medium);
     expect(played.puzzle, isNot(medium.puzzle));
 
@@ -125,6 +125,6 @@ void main() {
     notifier.setSize(MathraxSize.large);
     expect(notifier.boardsBuilt, builtBeforeChip,
         reason: 'the size chip generated a board on the tap');
-    expect(ref.read(mathraxNotifierProvider).size, MathraxSize.large);
+    expect(ref.read(mathraxProvider).size, MathraxSize.large);
   });
 }

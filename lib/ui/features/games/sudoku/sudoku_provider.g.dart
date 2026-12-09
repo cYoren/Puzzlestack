@@ -6,21 +6,49 @@ part of 'sudoku_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$sudokuNotifierHash() => r'711d0d3936b5ac2727223f29846f17b909b0e53f';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [SudokuNotifier].
 @ProviderFor(SudokuNotifier)
-final sudokuNotifierProvider =
-    AutoDisposeAsyncNotifierProvider<SudokuNotifier, SudokuState>.internal(
-  SudokuNotifier.new,
-  name: r'sudokuNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$sudokuNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final sudokuProvider = SudokuNotifierProvider._();
 
-typedef _$SudokuNotifier = AutoDisposeAsyncNotifier<SudokuState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+final class SudokuNotifierProvider
+    extends $AsyncNotifierProvider<SudokuNotifier, SudokuState> {
+  SudokuNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sudokuProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sudokuNotifierHash();
+
+  @$internal
+  @override
+  SudokuNotifier create() => SudokuNotifier();
+}
+
+String _$sudokuNotifierHash() => r'f6f9746bf53d86baac18bfeaca198274a3cbbfdb';
+
+abstract class _$SudokuNotifier extends $AsyncNotifier<SudokuState> {
+  FutureOr<SudokuState> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<SudokuState>, SudokuState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<SudokuState>, SudokuState>,
+              AsyncValue<SudokuState>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

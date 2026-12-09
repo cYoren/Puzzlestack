@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 
 import '../../../data/daily/daily_five.dart';
 import '../../../data/game_categories.dart';
@@ -91,46 +92,46 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
   static List<Override> _isolatedGameOverrides(String gameId) {
     return switch (gameId) {
       'sudoku' => <Override>[
-          sudokuNotifierProvider.overrideWith(SudokuNotifier.new),
+          sudokuProvider.overrideWith(SudokuNotifier.new),
         ],
       'futoshiki' => <Override>[
-          futoshikiNotifierProvider.overrideWith(FutoshikiNotifier.new),
+          futoshikiProvider.overrideWith(FutoshikiNotifier.new),
         ],
       'lights_out' => <Override>[
-          lightsOutNotifierProvider.overrideWith(LightsOutNotifier.new),
+          lightsOutProvider.overrideWith(LightsOutNotifier.new),
         ],
       'signpost' => <Override>[
-          signpostNotifierProvider.overrideWith(SignpostNotifier.new),
+          signpostProvider.overrideWith(SignpostNotifier.new),
         ],
       'skyscrapers' => <Override>[
-          skyscrapersNotifierProvider.overrideWith(SkyscrapersNotifier.new),
+          skyscrapersProvider.overrideWith(SkyscrapersNotifier.new),
         ],
       'dominosa' => <Override>[
-          dominosaNotifierProvider.overrideWith(DominosaNotifier.new),
+          dominosaProvider.overrideWith(DominosaNotifier.new),
         ],
       'cube' => <Override>[
-          cubeNotifierProvider.overrideWith(CubeNotifier.new),
+          cubeProvider.overrideWith(CubeNotifier.new),
         ],
       'twiddle' => <Override>[
-          twiddleNotifierProvider.overrideWith(TwiddleNotifier.new),
+          twiddleProvider.overrideWith(TwiddleNotifier.new),
         ],
       'minesweeper' => <Override>[
-          minesweeperNotifierProvider.overrideWith(MinesweeperNotifier.new),
+          minesweeperProvider.overrideWith(MinesweeperNotifier.new),
         ],
       'find_word' => <Override>[
-          findWordNotifierProvider.overrideWith(FindWordNotifier.new),
+          findWordProvider.overrideWith(FindWordNotifier.new),
         ],
       'word_scramble' => <Override>[
-          wordScrambleNotifierProvider.overrideWith(WordScrambleNotifier.new),
+          wordScrambleProvider.overrideWith(WordScrambleNotifier.new),
         ],
       'word_search' => <Override>[
-          wordSearchNotifierProvider.overrideWith(WordSearchNotifier.new),
+          wordSearchProvider.overrideWith(WordSearchNotifier.new),
         ],
       'schulte_table' => <Override>[
-          schulteTableNotifierProvider.overrideWith(SchulteTableNotifier.new),
+          schulteTableProvider.overrideWith(SchulteTableNotifier.new),
         ],
       'color_match' => <Override>[
-          colorMatchNotifierProvider.overrideWith(ColorMatchNotifier.new),
+          colorMatchProvider.overrideWith(ColorMatchNotifier.new),
         ],
       _ => const <Override>[],
     };

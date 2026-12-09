@@ -74,7 +74,7 @@ class NumericalEstimationNotifier extends _$NumericalEstimationNotifier {
 
   void startGame() {
     _timer?.cancel();
-    final isTrialMode = ref.read(userDataNotifierProvider).isTrialModeEnabled ?? false;
+    final isTrialMode = ref.read(userDataProvider).isTrialModeEnabled ?? false;
     
     state = NumericalEstimationState(
       currentPuzzle: _engine.generatePuzzle(),

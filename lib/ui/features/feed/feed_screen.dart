@@ -172,7 +172,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   }
 
   DealHistory _buildHistory({String? localeCode}) {
-    final userData = ref.read(userDataNotifierProvider);
+    final userData = ref.read(userDataProvider);
     final stats = ref.read(gameStatsProvider);
     final Set<String> solvedIds = <String>{
       for (final entry in stats.entries)
@@ -336,20 +336,20 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   }
 
   bool _isLiked(GameMetadata game) => ref.watch(
-        userDataNotifierProvider
+        userDataProvider
             .select((d) => (d.favoriteGameIds ?? const []).contains(game.id)),
       );
 
   void _toggleLike(GameMetadata game) {
     HapticFeedbackUtil.lightImpact();
-    ref.read(userDataNotifierProvider.notifier).toggleFavorite(game.id);
+    ref.read(userDataProvider.notifier).toggleFavorite(game.id);
     _deck.updateHistory(_buildHistory());
   }
 
   void _block(GameMetadata game) {
     final l10n = AppLocalizations.of(context);
     HapticFeedbackUtil.mediumImpact();
-    ref.read(userDataNotifierProvider.notifier).toggleHideGame(game.id);
+    ref.read(userDataProvider.notifier).toggleHideGame(game.id);
     _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
@@ -362,7 +362,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
             label: l10n?.undo ?? 'Undo',
             onPressed: () {
               ref
-                  .read(userDataNotifierProvider.notifier)
+                  .read(userDataProvider.notifier)
                   .toggleHideGame(game.id);
               _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
             },

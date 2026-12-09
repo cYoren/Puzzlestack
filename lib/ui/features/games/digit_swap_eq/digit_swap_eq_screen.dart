@@ -136,7 +136,7 @@ class _DigitSwapEqScreenState extends ConsumerState<DigitSwapEqScreen> {
   void _onGameComplete() async {
     HapticFeedbackUtil.victory();
     await ref
-        .read(gameStreakNotifierProvider.notifier)
+        .read(gameStreakProvider.notifier)
         .completeGame('digit_swap_eq');
     if (!mounted) return;
     showDialog(

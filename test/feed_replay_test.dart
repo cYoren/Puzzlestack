@@ -53,7 +53,7 @@ void main() {
 
     final container =
         ProviderScope.containerOf(tester.element(find.byType(FeedScreen)));
-    container.read(inertiaNotifierProvider.notifier).solve();
+    container.read(inertiaProvider.notifier).solve();
     await tester.pumpAndSettle(const Duration(milliseconds: 600));
 
     expect(find.byType(GameCompletionDialog), findsOneWidget);
@@ -71,7 +71,7 @@ void main() {
     expect(find.byType(FeedScreen), findsOneWidget,
         reason: 'replay popped the feed instead of re-dealing the card');
     expect(find.byType(GameCompletionDialog), findsNothing);
-    expect(container.read(inertiaNotifierProvider).isSolved, isFalse,
+    expect(container.read(inertiaProvider).isSolved, isFalse,
         reason: 'the re-dealt card is a fresh board');
   });
 }
