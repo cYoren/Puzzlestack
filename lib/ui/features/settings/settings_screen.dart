@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 
 import '../../../core/posthog.dart';
+import '../../../data/game_registry.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../providers/theme_provider.dart';
 
@@ -59,16 +60,13 @@ class SettingsScreen extends ConsumerWidget {
       userDataProvider.select((s) => s.isTrialModeEnabled ?? false),
     );
     final keepAwake = ref.watch(
-      userDataProvider.select(
-        (s) => s.isKeepScreenAwakeEnabled ?? false,
-      ),
-    );
-    final showArchived = ref.watch(
-      userDataProvider.select((s) => s.showArchivedGames ?? false),
+      userDataProvider.select((s) => s.isKeepScreenAwakeEnabled ?? false),
     );
     final hiddenIds = ref.watch(
       userDataProvider.select((s) => s.hiddenGameIds ?? const []),
     );
+    final releaseIds = allGamesMetadata.map((game) => game.id).toSet();
+    final visibleHiddenIds = hiddenIds.where(releaseIds.contains).toList();
     final currentLocale = ref.watch(localeProvider);
     final l10n = AppLocalizations.of(context)!;
 
@@ -134,25 +132,18 @@ class SettingsScreen extends ConsumerWidget {
                             .setKeepScreenAwake(value),
                       ),
                       const SizedBox(height: DesignSystem.spaceSM),
-                      _buildToggleRow(
-                        context,
-                        icon: Icons.inventory_2_outlined,
-                        title: l10n.showArchivedGames,
-                        subtitle: l10n.showArchivedGamesDescription,
-                        value: showArchived,
-                        onChanged: (value) => ref
-                            .read(userDataProvider.notifier)
-                            .setShowArchivedGames(value),
-                      ),
-                      if (hiddenIds.isNotEmpty) ...[
+                      if (visibleHiddenIds.isNotEmpty) ...[
                         const SizedBox(height: DesignSystem.spaceSM),
                         _buildGroup(context, [
                           _buildRow(
                             context,
-                            '${l10n.hiddenGames} (${hiddenIds.length})',
+                            '${l10n.hiddenGames} (${visibleHiddenIds.length})',
                             Icons.visibility_off_outlined,
-                            () =>
-                                _showHiddenGamesDialog(context, ref, hiddenIds),
+                            () => _showHiddenGamesDialog(
+                              context,
+                              ref,
+                              visibleHiddenIds,
+                            ),
                           ),
                         ]),
                       ],
@@ -415,12 +406,13 @@ class SettingsScreen extends ConsumerWidget {
     WidgetRef ref,
     Locale? currentLocale,
   ) {
-    final supportedCodes =
-        AppLocalizations.supportedLocales.map((l) => l.languageCode).toList();
+    final supportedCodes = AppLocalizations.supportedLocales
+        .map((l) => l.languageCode)
+        .toList();
     final currentLabel = currentLocale == null
         ? 'System Default'
         : (_nativeNames[currentLocale.languageCode] ??
-            currentLocale.languageCode.toUpperCase());
+              currentLocale.languageCode.toUpperCase());
 
     return PopupMenuButton<String>(
       tooltip: '',
@@ -506,9 +498,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 trailing: IconButton(
                   icon: const Icon(Icons.restore_rounded, size: 20),
-                  onPressed: () => ref
-                      .read(userDataProvider.notifier)
-                      .toggleHideGame(id),
+                  onPressed: () =>
+                      ref.read(userDataProvider.notifier).toggleHideGame(id),
                 ),
               );
             },

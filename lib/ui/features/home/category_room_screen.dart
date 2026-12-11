@@ -26,11 +26,9 @@ class CategoryRoomScreen extends ConsumerWidget {
     HapticFeedbackUtil.selectionClick();
     // Tells the result card which shelf the player is browsing, so "next" stays
     // inside this room instead of jumping anywhere.
-    ref.read(gameSessionProvider.notifier).setSession(
-          gameId: game.id,
-          category: categoryId,
-          query: '',
-        );
+    ref
+        .read(gameSessionProvider.notifier)
+        .setSession(gameId: game.id, category: categoryId, query: '');
     launchGame(context, ref, game);
   }
 
@@ -38,15 +36,11 @@ class CategoryRoomScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final CategoryInfo cat = GameCategories.info(categoryId);
     final List<String> hidden = ref.watch(
-        userDataProvider.select((d) => d.hiddenGameIds ?? const []));
-    // Off by default: the archive is material for rebuilding a puzzle, not a
-    // shelf. The switch in settings is the only way to see it.
-    final bool showArchived = ref.watch(
-        userDataProvider.select((d) => d.showArchivedGames ?? false));
-    final List<GameMetadata> games =
-        GameCategories.inCategory(categoryId, includeArchived: showArchived)
-            .where((g) => !hidden.contains(g.id))
-            .toList(growable: false);
+      userDataProvider.select((d) => d.hiddenGameIds ?? const []),
+    );
+    final List<GameMetadata> games = GameCategories.inCategory(categoryId)
+        .where((g) => !hidden.contains(g.id))
+        .toList(growable: false);
 
     return Scaffold(
       backgroundColor: DesignSystem.paperOf(context),
@@ -102,13 +96,19 @@ class CategoryRoomScreen extends ConsumerWidget {
                 child: SizedBox(
                   width: 44,
                   height: 44,
-                  child: Icon(Icons.arrow_back_rounded,
-                      size: 20, color: DesignSystem.muted(context)),
+                  child: Icon(
+                    Icons.arrow_back_rounded,
+                    size: 20,
+                    color: DesignSystem.muted(context),
+                  ),
                 ),
               ),
               const Spacer(),
-              DeckNumber('$count',
-                  size: 22, color: DesignSystem.muted(context)),
+              DeckNumber(
+                '$count',
+                size: 22,
+                color: DesignSystem.muted(context),
+              ),
             ],
           ),
           const SizedBox(height: DesignSystem.spaceSM),
@@ -139,7 +139,10 @@ class CategoryRoomScreen extends ConsumerWidget {
   }
 
   Widget _dealRow(
-      BuildContext context, CategoryInfo cat, AppLocalizations? l10n) {
+    BuildContext context,
+    CategoryInfo cat,
+    AppLocalizations? l10n,
+  ) {
     return Semantics(
       button: true,
       label: l10n?.shuffleCategory ?? 'Deal this room',
@@ -181,8 +184,11 @@ class CategoryRoomScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Icon(Icons.arrow_downward_rounded,
-                  size: 18, color: DesignSystem.onAccent(context)),
+              Icon(
+                Icons.arrow_downward_rounded,
+                size: 18,
+                color: DesignSystem.onAccent(context),
+              ),
             ],
           ),
         ),
@@ -191,10 +197,16 @@ class CategoryRoomScreen extends ConsumerWidget {
   }
 
   Widget _gameTile(
-      BuildContext context, WidgetRef ref, GameMetadata game, int position) {
-    final bool isFavorite = ref.watch(userDataProvider
-        .select((d) => (d.favoriteGameIds ?? const []).contains(game.id)));
-    final bool archived = GameCategories.isArchived(game.id);
+    BuildContext context,
+    WidgetRef ref,
+    GameMetadata game,
+    int position,
+  ) {
+    final bool isFavorite = ref.watch(
+      userDataProvider.select(
+        (d) => (d.favoriteGameIds ?? const []).contains(game.id),
+      ),
+    );
     final String title = game.titleGetter(context);
     return DeckCard(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
@@ -215,7 +227,7 @@ class CategoryRoomScreen extends ConsumerWidget {
                     game: game,
                     title: title,
                     size: 62,
-                    dimmed: archived,
+                    dimmed: false,
                   ),
                 ),
               ),
@@ -232,19 +244,6 @@ class CategoryRoomScreen extends ConsumerWidget {
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
-              if (archived) ...[
-                const SizedBox(height: 2),
-                Text(
-                  AppLocalizations.of(context)?.archived ?? 'ARCHIVED',
-                  style: TextStyle(
-                    fontFamily: 'Bebas Neue',
-                    fontSize: DesignSystem.fontSize2XS,
-                    letterSpacing: 1.2,
-                    height: 1,
-                    color: DesignSystem.hairline(context),
-                  ),
-                ),
-              ],
             ],
           ),
           Positioned(
@@ -270,7 +269,11 @@ class CategoryRoomScreen extends ConsumerWidget {
   /// learns from a room: the stack shows a favourites row, and hidden games
   /// drop out of every browse surface.
   Widget _favoriteStar(
-      BuildContext context, WidgetRef ref, GameMetadata game, bool isFavorite) {
+    BuildContext context,
+    WidgetRef ref,
+    GameMetadata game,
+    bool isFavorite,
+  ) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
@@ -298,9 +301,8 @@ class CategoryRoomScreen extends ConsumerWidget {
         content: Text(l10n.gameHidden),
         action: SnackBarAction(
           label: l10n.undo,
-          onPressed: () => ref
-              .read(userDataProvider.notifier)
-              .toggleHideGame(game.id),
+          onPressed: () =>
+              ref.read(userDataProvider.notifier).toggleHideGame(game.id),
         ),
         duration: const Duration(seconds: 4),
       ),

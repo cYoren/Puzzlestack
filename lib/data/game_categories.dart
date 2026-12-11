@@ -79,49 +79,17 @@ class GameCategories {
   static CategoryInfo info(String id) =>
       all.firstWhere((c) => c.id == id, orElse: () => all.first);
 
-  /// A room shows the games a player can open: the deal and the library.
-  /// Archived games stay in the repo and out of every list.
-  ///
-  /// [includeArchived] is the settings switch, and the only way in: a room with
-  /// it on lists the archived games after the playable ones, each marked.
-  static List<GameMetadata> inCategory(String id,
-          {bool includeArchived = false}) =>
-      _playableFirst(allGamesMetadata.where((game) =>
-          game.category == id &&
-          (includeArchived || visibleIds.contains(game.id))));
+  /// The release registry contains only games a player can open.
+  static List<GameMetadata> inCategory(String id) =>
+      allGamesMetadata.where((game) => game.category == id).toList();
 
-  static int countIn(String id, {bool includeArchived = false}) =>
-      allGamesMetadata
-          .where((game) =>
-              game.category == id &&
-              (includeArchived || visibleIds.contains(game.id)))
-          .length;
+  static int countIn(String id) =>
+      allGamesMetadata.where((game) => game.category == id).length;
 
   /// Every game a player can open, across all rooms.
-  static List<GameMetadata> get visible => allGamesMetadata
-      .where((game) => visibleIds.contains(game.id))
-      .toList(growable: false);
+  static List<GameMetadata> get visible => allGamesMetadata;
 
-  /// Every game in the registry, archived ones last.
-  static List<GameMetadata> library({bool includeArchived = false}) {
-    if (!includeArchived) return visible;
-    return _playableFirst(allGamesMetadata);
-  }
-
-  /// Playable games keep their order; the archive follows in one block, so an
-  /// opt-in shelf reads as reference material instead of interrupting the room.
-  static List<GameMetadata> _playableFirst(Iterable<GameMetadata> games) {
-    final List<GameMetadata> playable = [];
-    final List<GameMetadata> archived = [];
-    for (final GameMetadata game in games) {
-      (visibleIds.contains(game.id) ? playable : archived).add(game);
-    }
-    return [...playable, ...archived];
-  }
-
-  /// Whether this game is archived (kept, but not dealt and not searched by
-  /// default).
-  static bool isArchived(String id) => !visibleIds.contains(id);
+  static List<GameMetadata> library() => allGamesMetadata;
 
   /// Every game in the deal.
   static List<GameMetadata> get deck => allGamesMetadata
@@ -148,59 +116,44 @@ class GameFeed {
   /// `test/content/quick_play_test.dart` keeps it honest.
   static const List<String> _quickPlayIds = [
     // Reflex and speed drills.
-    'reflex_tap',
     'quick_math',
-    'orbit_tap',
-    'stroop_test',
-    'go_no_go',
     'color_match',
     'math_guess',
     'schulte_table',
     'target_10',
-    'odd_one_out',
-    'reverse_stroop',
-    'flanker_test',
     // One answer, then the run is over.
     'affix_factory',
     'anagram_definition',
-    'attentional_blink',
     'balance_scale',
     'cognate_catch',
     'collatz',
     'compound_connect',
     'cryptogram',
-    'dual_mirror',
     'etymology_origin',
-    'etymon_oddball',
     'letter_bridge',
-    'letter_frequency_scan',
     'magic_squares',
     'missing_vowels',
-    'object_shuffle',
-    'odd_rotation',
     'one_letter_shift',
     'palindrome_builder',
-    'path_recall',
     'phonetic_guess',
-    'pixel_mimic',
     'silent_letter_search',
-    'sopt',
     'spoonerism_solver',
     'symbol_logic',
-    'target_number',
     'word_scramble',
   ];
 
   static List<GameMetadata> get quickPlay => GameCategories.deck
-      .where((g) =>
-          profileOf(g.id)?.kind == CardKind.snap ||
-          _quickPlayIds.contains(g.id))
+      .where(
+        (g) =>
+            profileOf(g.id)?.kind == CardKind.snap ||
+            _quickPlayIds.contains(g.id),
+      )
       .toList(growable: false);
 
   /// The browse list: what the player can reach, filtered and ordered.
   ///
-  /// Pure on purpose. It decides which games a surface may show — archived games
-  /// only behind the settings switch, hidden games never, one room at a time —
+  /// Pure on purpose. It decides which games a surface may show: hidden games
+  /// never, one room at a time.
   /// and a decision about the game belongs somewhere a test can call it without
   /// a Hive box (`filteredGamesProvider` is a two-line wrapper over this).
   static List<GameMetadata> browse({
@@ -209,16 +162,16 @@ class GameFeed {
     required Map<String, String> localizedTitles,
     Set<String> favoriteIds = const {},
     Set<String> hiddenIds = const {},
-    bool includeArchived = false,
     List<GameMetadata>? registry,
   }) {
     final pool = registry ?? allGamesMetadata;
     final query = searchQuery.toLowerCase();
     final filtered = pool.where((game) {
       if (hiddenIds.contains(game.id)) return false;
-      if (!includeArchived && !visibleIds.contains(game.id)) return false;
+      if (!visibleIds.contains(game.id)) return false;
       final title = localizedTitles[game.id]?.toLowerCase() ?? '';
-      final matchesSearch = game.id.toLowerCase().contains(query) ||
+      final matchesSearch =
+          game.id.toLowerCase().contains(query) ||
           title.contains(query) ||
           game.category.toLowerCase().contains(query);
       final matchesCategory =
@@ -233,13 +186,8 @@ class GameFeed {
       return 1;
     }
 
-    // Archived games are listed last whatever their popularity: they are the
-    // reference shelf, not a better card.
-    int tier(GameMetadata game) => visibleIds.contains(game.id) ? 0 : 1;
-
     filtered.sort((a, b) {
-      final int byTier = tier(a).compareTo(tier(b));
-      return byTier != 0 ? byTier : priority(a).compareTo(priority(b));
+      return priority(a).compareTo(priority(b));
     });
     return filtered;
   }
@@ -275,18 +223,20 @@ class GameFeed {
 
   /// Whether the player's own hidden list covers today's pick. The daily stays
   /// shared; the card is simply not offered, exactly as the reel hides it.
-  static bool dailyPickIsHidden(
-          {DateTime? now, required Set<String> exclude}) =>
-      exclude.contains(dailyPick(now: now).id);
+  static bool dailyPickIsHidden({
+    DateTime? now,
+    required Set<String> exclude,
+  }) => exclude.contains(dailyPick(now: now).id);
 
   /// Days since the epoch, counted on the calendar date the player sees. A
   /// `year * 10000 + month * 100 + day` seed looks equivalent and is not: at a
   /// month boundary it jumps by 70 instead of 1, so the stride skips entries and
   /// a third of the catalogue could never be a daily pick.
-  static int _dayNumber(DateTime date) =>
-      DateTime.utc(date.year, date.month, date.day)
-          .difference(DateTime.utc(1970))
-          .inDays;
+  static int _dayNumber(DateTime date) => DateTime.utc(
+    date.year,
+    date.month,
+    date.day,
+  ).difference(DateTime.utc(1970)).inDays;
 
   /// The deal in a stable order that also spreads the rooms, for the daily.
   ///
@@ -326,8 +276,9 @@ class GameFeed {
       final byKey = a.key.compareTo(b.key);
       return byKey != 0 ? byKey : a.value.id.compareTo(b.value.id);
     });
-    return _hashOrder =
-        List<GameMetadata>.unmodifiable(keyed.map((entry) => entry.value));
+    return _hashOrder = List<GameMetadata>.unmodifiable(
+      keyed.map((entry) => entry.value),
+    );
   }
 
   static List<GameMetadata>? _hashOrder;

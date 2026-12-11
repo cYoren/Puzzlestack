@@ -12,10 +12,10 @@ cannot reach the Library floor below is archived: hidden from the app, kept in t
 | --- | --- | --- |
 | **Deck** | the feed, Daily Five, the Library | all ten checks |
 | **Library** | its room and search only | the Library floor |
-| **Archive** | nowhere in the app; code, tests and strings stay in the repo | it compiles and its tests pass |
+| **Archive** | nowhere in the release app; source, tests and strings stay in the repo | source and tests remain available for rebuild |
 
 Nothing is deleted. An archived game is raw material: it can come back as a mode of another
-game, be rebuilt into a real puzzle, or stay on the shelf. It costs a compile and nothing else.
+game, be rebuilt into a real puzzle, or stay on the shelf. It is absent from the shipped runtime registry and routes.
 
 ## Tags
 

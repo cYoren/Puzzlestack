@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
+import 'package:puzzle/data/game_profiles.dart';
 
 class BoundaryViolation {
   const BoundaryViolation(this.source, this.target, this.reason);
@@ -91,8 +92,13 @@ List<BoundaryViolation> findImportBoundaryViolations(
           {'ui-core', 'ui-feature', 'widgets'}.contains(targetArea)) {
         reason = 'data must not depend on UI';
       } else if (sourceArea == 'utils' &&
-          {'data', 'providers', 'ui-core', 'ui-feature', 'widgets'}
-              .contains(targetArea)) {
+          {
+            'data',
+            'providers',
+            'ui-core',
+            'ui-feature',
+            'widgets',
+          }.contains(targetArea)) {
         reason = 'utils must not depend on app or UI state';
       } else if (sourceArea == 'widgets' &&
           {'ui-core', 'ui-feature'}.contains(targetArea)) {
@@ -113,15 +119,17 @@ List<BoundaryViolation> findImportBoundaryViolations(
         if (exceptions.contains(edge)) {
           usedExceptions.add(edge);
         } else {
-          violations
-              .add(BoundaryViolation(sourceRelative, targetRelative, reason));
+          violations.add(
+            BoundaryViolation(sourceRelative, targetRelative, reason),
+          );
         }
       }
     }
   }
   for (final stale in exceptions.difference(usedExceptions)) {
-    violations
-        .add(BoundaryViolation(stale, '', 'stale exception must be removed'));
+    violations.add(
+      BoundaryViolation(stale, '', 'stale exception must be removed'),
+    );
   }
   return violations;
 }
@@ -131,6 +139,42 @@ List<String> findDeadFiles(
   List<String> entryPoints = const ['main.dart'],
 }) {
   final files = _sourceFiles(libDirectory);
+  final reachable = _reachableFiles(libDirectory, files, entryPoints);
+
+  return files
+      .difference(reachable)
+      .map((file) => _relative(libDirectory, file))
+      .where((file) {
+        // Archived games leave the release graph but keep their source in lib.
+        final game = _game(file);
+        return game == null || gameProfiles[game]?.tier != GameTier.archive;
+      })
+      .toList()
+    ..sort();
+}
+
+/// Archived source must remain in the repo without entering the release graph.
+List<String> findReachableArchivedFiles(
+  Directory libDirectory, {
+  List<String> entryPoints = const ['main.dart'],
+}) {
+  final files = _sourceFiles(libDirectory);
+  return _reachableFiles(
+      libDirectory,
+      files,
+      entryPoints,
+    ).map((file) => _relative(libDirectory, file)).where((file) {
+      final game = _game(file);
+      return game != null && gameProfiles[game]?.tier == GameTier.archive;
+    }).toList()
+    ..sort();
+}
+
+Set<String> _reachableFiles(
+  Directory libDirectory,
+  Set<String> files,
+  List<String> entryPoints,
+) {
   final reachable = <String>{};
   final pending = <String>[];
   for (final entryPoint in entryPoints) {
@@ -150,11 +194,7 @@ List<String> findDeadFiles(
     }
   }
 
-  return files
-      .difference(reachable)
-      .map((file) => _relative(libDirectory, file))
-      .toList()
-    ..sort();
+  return reachable;
 }
 
 Set<String> _sourceFiles(Directory libDirectory) => libDirectory.absolute
@@ -199,8 +239,9 @@ String? _resolve(
     return null;
   }
   final target = uri.startsWith('package:puzzle/')
-      ? libDirectory.absolute.uri
-          .resolve(uri.substring('package:puzzle/'.length))
+      ? libDirectory.absolute.uri.resolve(
+          uri.substring('package:puzzle/'.length),
+        )
       : File(source).uri.resolve(uri);
   final path = target.normalizePath().toFilePath();
   return files.contains(path) ? path : null;

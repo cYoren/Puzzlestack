@@ -8552,7 +8552,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsSolved.
   ///
   /// In en, this message translates to:
-  /// **'Solved'**
+  /// **'Streak solves'**
   String get statsSolved;
 
   /// No description provided for @statsLevel.

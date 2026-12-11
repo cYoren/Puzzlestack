@@ -27,8 +27,7 @@ void main() {
     const double cell = 104;
     const int columns = 6;
     const double pad = 24;
-    final List<GameMetadata> games =
-        GameCategories.library(includeArchived: true);
+    final List<GameMetadata> games = GameCategories.library();
     final int rows = (games.length / columns).ceil();
     final double width = columns * cell + pad * 2;
     final double height = rows * (cell + 20) + pad * 2;
@@ -52,7 +51,7 @@ void main() {
         ink: DesignSystem.cardInk,
         hair: DesignSystem.hair,
         signal: DesignSystem.primary,
-        dimmed: GameCategories.isArchived(game.id),
+        dimmed: false,
       );
       canvas.save();
       canvas.translate(x, y);
@@ -76,10 +75,13 @@ void main() {
       label.paint(canvas, Offset(x + 4, y + cell - 6));
     }
 
-    final ui.Image image =
-        await recorder.endRecording().toImage(width.toInt(), height.toInt());
-    final ByteData? png =
-        await image.toByteData(format: ui.ImageByteFormat.png);
+    final ui.Image image = await recorder.endRecording().toImage(
+      width.toInt(),
+      height.toInt(),
+    );
+    final ByteData? png = await image.toByteData(
+      format: ui.ImageByteFormat.png,
+    );
     image.dispose();
 
     final Directory out = Directory('docs/previews')
