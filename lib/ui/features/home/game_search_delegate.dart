@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../data/game_categories.dart';
 import '../../../data/game_metadata.dart';
 import '../../core/preview/game_preview.dart';
@@ -11,47 +12,41 @@ class GameSearchDelegate extends SearchDelegate<void> {
   /// Games the player has hidden; they are not searchable either.
   final Set<String> hiddenIds;
 
-  /// The settings switch. When it is on, the archive is searchable too, which is
-  /// the only way a player can reach a lab task by name.
-  final bool includeArchived;
+  GameSearchDelegate({required this.onSelected, this.hiddenIds = const {}})
+    : super(
+        searchFieldLabel: 'Search ${GameCategories.visible.length} puzzles',
+      );
 
-  GameSearchDelegate({
-    required this.onSelected,
-    this.hiddenIds = const {},
-    this.includeArchived = false,
-  }) : super(
-            searchFieldLabel: includeArchived
-                ? 'Search ${GameCategories.all.length} puzzles'
-                : 'Search ${GameCategories.visible.length} puzzles');
-
-  List<GameMetadata> get _pool =>
-      GameCategories.library(includeArchived: includeArchived);
+  List<GameMetadata> get _pool => GameCategories.library();
 
   List<GameMetadata> _results(BuildContext context) {
     final q = query.trim().toLowerCase();
-    final pool =
-        _pool.where((g) => !hiddenIds.contains(g.id)).toList(growable: false);
+    final pool = _pool
+        .where((g) => !hiddenIds.contains(g.id))
+        .toList(growable: false);
     if (q.isEmpty) return pool;
-    return pool.where((g) {
-      return g.titleGetter(context).toLowerCase().contains(q) ||
-          g.category.toLowerCase().contains(q);
-    }).toList(growable: false);
+    return pool
+        .where((g) {
+          return g.titleGetter(context).toLowerCase().contains(q) ||
+              g.category.toLowerCase().contains(q);
+        })
+        .toList(growable: false);
   }
 
   @override
   List<Widget> buildActions(BuildContext context) => [
-        if (query.isNotEmpty)
-          IconButton(
-            icon: const Icon(Icons.clear_rounded),
-            onPressed: () => query = '',
-          ),
-      ];
+    if (query.isNotEmpty)
+      IconButton(
+        icon: const Icon(Icons.clear_rounded),
+        onPressed: () => query = '',
+      ),
+  ];
 
   @override
   Widget buildLeading(BuildContext context) => IconButton(
-        icon: const Icon(Icons.arrow_back_rounded),
-        onPressed: () => close(context, null),
-      );
+    icon: const Icon(Icons.arrow_back_rounded),
+    onPressed: () => close(context, null),
+  );
 
   @override
   Widget buildResults(BuildContext context) => _list(context);
@@ -66,8 +61,8 @@ class GameSearchDelegate extends SearchDelegate<void> {
         child: Text(
           'No puzzles match "$query"',
           style: TextStyle(
-            color:
-                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+            color: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: 0.6),
           ),
         ),
       );
@@ -89,7 +84,7 @@ class GameSearchDelegate extends SearchDelegate<void> {
                 game: g,
                 title: g.titleGetter(context),
                 size: 40,
-                dimmed: GameCategories.isArchived(g.id),
+                dimmed: false,
               ),
             ),
           ),

@@ -175,7 +175,7 @@ Galaxies, Kurodoko.
    test, moved out of the Deck the same day, or archived.
 3. **Quality sets the count.** Never keep, pad or add a game to hold a number. The count is
    the games a player can open; archived games are not in it.
-   **Nothing is deleted.** A game that leaves the app is archived, tagged, and stays in the repo.
+   **Nothing is deleted.** A game that leaves the app is archived, tagged, and stays in the repo, but leaves the release registry and routes.
 4. **One mechanism, not N.** Feed size, kind, hints, the result line: each lives in one place
    that every game uses. A change that edits 100 screens the same way is the wrong change.
 5. **No puzzle owns its gestures.** Input through the board contract, haptics through the five

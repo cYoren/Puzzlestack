@@ -6,9 +6,9 @@ import 'package:puzzle/data/models/user_data.dart';
 import 'package:puzzle/data/repositories/user_repository.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/providers/user_providers.dart';
+import 'package:puzzle/ui/core/juice/game_scaffold.dart';
 import 'package:puzzle/ui/core/juice/game_scope.dart';
 import 'package:puzzle/ui/features/games/silhouette_match/silhouette_match_screen.dart';
-import 'package:puzzle/ui/features/games/silhouette_match_ortho/silhouette_match_ortho_screen.dart';
 import 'package:puzzle/utils/design_system.dart';
 import 'package:puzzle/utils/game_clock.dart';
 
@@ -38,26 +38,30 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(_app(
-      const GameScope(gameId: 'silhouette_match', child: SilhouetteMatchScreen()),
+      const GameScope(
+          gameId: 'sudoku',
+          child: GameScaffold(
+              key: ValueKey('sudoku'), title: 'SAME TITLE', body: SizedBox())),
     ));
     await tester.pump();
     await tester.pump();
 
     // The clock is the observable: `completeGame` stops it by id, so a clock
     // under the wrong id is a game that records no time and no personal best.
-    expect(GameClock.lastGameId, 'silhouette_match');
-    expect(GameClock.stop('silhouette_match'), isNotNull);
+    expect(GameClock.lastGameId, 'sudoku');
+    expect(GameClock.stop('sudoku'), isNotNull);
 
     await tester.pumpWidget(_app(
       const GameScope(
-          gameId: 'silhouette_match_ortho',
-          child: SilhouetteMatchOrthoScreen()),
+          gameId: 'kenken',
+          child: GameScaffold(
+              key: ValueKey('kenken'), title: 'SAME TITLE', body: SizedBox())),
     ));
     await tester.pump();
     await tester.pump();
 
-    expect(GameClock.lastGameId, 'silhouette_match_ortho');
-    expect(GameClock.stop('silhouette_match_ortho'), isNotNull);
+    expect(GameClock.lastGameId, 'kenken');
+    expect(GameClock.stop('kenken'), isNotNull);
   });
 
   testWidgets('without a scope the screen still resolves by its title',
@@ -66,12 +70,12 @@ void main() {
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(_app(const SilhouetteMatchOrthoScreen()));
+    await tester.pumpWidget(_app(const SilhouetteMatchScreen()));
     await tester.pump();
     await tester.pump();
 
     // No id in scope, so the title decides, as it did before the scope existed.
-    expect(GameClock.lastGameId, isNotNull);
+    expect(GameClock.lastGameId, 'silhouette_match');
   });
 
   testWidgets('every registry id resolves to itself', (tester) async {

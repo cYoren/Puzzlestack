@@ -4916,7 +4916,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statsTotalXp => 'Total XP';
 
   @override
-  String get statsSolved => 'Solved';
+  String get statsSolved => 'Streak solves';
 
   @override
   String statsLevel(int level) {

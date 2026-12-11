@@ -144,12 +144,6 @@ class UserDataNotifier extends _$UserDataNotifier {
     state = newState;
     await ref.read(userRepositoryProvider).saveUserData(newState);
   }
-
-  Future<void> setShowArchivedGames(bool enabled) async {
-    final newState = state.copyWith(showArchivedGames: enabled);
-    state = newState;
-    await ref.read(userRepositoryProvider).saveUserData(newState);
-  }
 }
 
 @Riverpod(keepAlive: true)
@@ -208,8 +202,7 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     final elapsed = GameClock.stop(gameId);
     // Counted before the streak's early return: an assisted solve is still a
     // finished board, it just is not the player's first real one.
-    final int solvedBefore =
-        ref.read(userDataProvider).totalSolved ?? 0;
+    final int solvedBefore = ref.read(userDataProvider).totalSolved ?? 0;
     postHog.boardFinished(
       gameId: gameId,
       difficulty: ref.read(gameTierStoreProvider).startFor(gameId),
@@ -260,13 +253,13 @@ class GameStreakNotifier extends _$GameStreakNotifier {
 
     // Batch user data updates
     final newXp = ref.read(userDataProvider).xp + xpAmount;
-    final newLevel =
-        ref.read(userDataProvider.notifier).calculateLevel(newXp);
-    final newUserData = ref.read(userDataProvider).copyWith(
+    final newLevel = ref.read(userDataProvider.notifier).calculateLevel(newXp);
+    final newUserData = ref
+        .read(userDataProvider)
+        .copyWith(
           xp: newXp,
           level: newLevel,
-          totalSolved:
-              (ref.read(userDataProvider).totalSolved ?? 0) + 1,
+          totalSolved: (ref.read(userDataProvider).totalSolved ?? 0) + 1,
         );
 
     state = {...state, gameId: newStreak};

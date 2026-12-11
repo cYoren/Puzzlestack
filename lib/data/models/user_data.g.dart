@@ -26,14 +26,13 @@ class UserDataAdapter extends TypeAdapter<UserData> {
       isTrialModeEnabled: fields[6] as bool?,
       hiddenGameIds: (fields[7] as List?)?.cast<String>(),
       isKeepScreenAwakeEnabled: fields[8] as bool?,
-      showArchivedGames: fields[9] as bool?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserData obj) {
     writer
-      ..writeByte(10)
+      ..writeByte(9)
       ..writeByte(0)
       ..write(obj.xp)
       ..writeByte(1)
@@ -51,9 +50,7 @@ class UserDataAdapter extends TypeAdapter<UserData> {
       ..writeByte(7)
       ..write(obj.hiddenGameIds)
       ..writeByte(8)
-      ..write(obj.isKeepScreenAwakeEnabled)
-      ..writeByte(9)
-      ..write(obj.showArchivedGames);
+      ..write(obj.isKeepScreenAwakeEnabled);
   }
 
   @override
@@ -87,7 +84,6 @@ _UserData _$UserDataFromJson(Map<String, dynamic> json) => _UserData(
       ?.map((e) => e as String)
       .toList(),
   isKeepScreenAwakeEnabled: json['isKeepScreenAwakeEnabled'] as bool?,
-  showArchivedGames: json['showArchivedGames'] as bool?,
 );
 
 Map<String, dynamic> _$UserDataToJson(_UserData instance) => <String, dynamic>{
@@ -100,5 +96,4 @@ Map<String, dynamic> _$UserDataToJson(_UserData instance) => <String, dynamic>{
   'isTrialModeEnabled': instance.isTrialModeEnabled,
   'hiddenGameIds': instance.hiddenGameIds,
   'isKeepScreenAwakeEnabled': instance.isKeepScreenAwakeEnabled,
-  'showArchivedGames': instance.showArchivedGames,
 };

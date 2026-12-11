@@ -2547,7 +2547,7 @@
     }
   },
   "statsTotalXp": "Total XP",
-  "statsSolved": "Solved",
+  "statsSolved": "Streak solves",
   "statsLevel": "Level {level}",
   "@statsLevel": {
     "placeholders": {

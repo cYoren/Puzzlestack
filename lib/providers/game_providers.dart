@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../data/game_categories.dart';
 import '../data/game_metadata.dart';
 import '../data/game_registry.dart';
@@ -8,10 +9,12 @@ import '../providers/user_providers.dart';
 part 'game_providers.g.dart';
 
 @riverpod
-List<GameMetadata> filteredGames(Ref ref,
-    {required String searchQuery,
-    required String selectedCategory,
-    required Map<String, String> localizedTitles}) {
+List<GameMetadata> filteredGames(
+  Ref ref, {
+  required String searchQuery,
+  required String selectedCategory,
+  required Map<String, String> localizedTitles,
+}) {
   final data = ref.watch(userDataProvider);
   return GameFeed.browse(
     searchQuery: searchQuery,
@@ -19,10 +22,6 @@ List<GameMetadata> filteredGames(Ref ref,
     localizedTitles: localizedTitles,
     favoriteIds: (data.favoriteGameIds ?? const []).toSet(),
     hiddenIds: (data.hiddenGameIds ?? const []).toSet(),
-    // Archived games are kept in the registry but are not part of the app unless
-    // the player turns them on in settings. This provider feeds the "next game"
-    // after a solve, which is how a lab task used to come back after a win.
-    includeArchived: data.showArchivedGames ?? false,
   );
 }
 
@@ -54,7 +53,9 @@ Map<String, int> solvedStats(Ref ref) {
 
 @riverpod
 int solvedTodayCount(Ref ref) {
-  return ref.watch(gameStreakProvider.select(
-    (streaks) => streaks.values.where((s) => s.solvedToday).length,
-  ));
+  return ref.watch(
+    gameStreakProvider.select(
+      (streaks) => streaks.values.where((s) => s.solvedToday).length,
+    ),
+  );
 }

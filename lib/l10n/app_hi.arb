@@ -1402,7 +1402,7 @@
   "statsWeeklyActivity": "Weekly Activity",
   "statsDayStreak": "{days} Day Streak",
   "statsTotalXp": "Total XP",
-  "statsSolved": "Solved",
+  "statsSolved": "Streak solves",
   "statsLevel": "Level {level}",
   "statsMaintainStreak": "Maintain your streak!",
   "statsPercentToLevel": "{percent}% to Level {level}",
