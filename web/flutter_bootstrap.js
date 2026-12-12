@@ -6,7 +6,9 @@ _flutter.loader.load({
     const appRunner = await engineInitializer.initializeEngine();
     await appRunner.runApp();
     const loader = document.getElementById('loading');
-    if (loader) {
+    if (loader && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      loader.remove();
+    } else if (loader) {
       loader.style.opacity = '0';
       loader.style.transition = 'opacity 0.2s ease';
       setTimeout(function() {
