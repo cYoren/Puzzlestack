@@ -34,27 +34,21 @@ class DiscoveryHomeScreen extends ConsumerWidget {
     HapticFeedbackUtil.selectionClick();
     // The stack has no shelf of its own; "next" after a solve should draw from
     // the whole catalogue rather than from the row the game was found in.
-    ref.read(gameSessionProvider.notifier).setSession(
-          gameId: game.id,
-          category: 'ALL',
-          query: '',
-        );
+    ref
+        .read(gameSessionProvider.notifier)
+        .setSession(gameId: game.id, category: 'ALL', query: '');
     launchGame(context, ref, game);
   }
 
-  List<GameMetadata> _favorites(WidgetRef ref, {required bool showArchived}) {
+  List<GameMetadata> _favorites(WidgetRef ref) {
     final List<String> ids = ref.watch(
-        userDataProvider.select((d) => d.favoriteGameIds ?? const []));
+      userDataProvider.select((d) => d.favoriteGameIds ?? const []),
+    );
     if (ids.isEmpty) return const [];
     final hidden = ref.watch(
-        userDataProvider.select((d) => d.hiddenGameIds ?? const []));
-    // The shelf is built from the pool the player can see. A star on an archived
-    // game is a real star: with the switch on it belongs on the shelf, and with
-    // the switch off the shelf must not smuggle the archive back in.
-    final byId = {
-      for (final g in GameCategories.library(includeArchived: showArchived))
-        g.id: g,
-    };
+      userDataProvider.select((d) => d.hiddenGameIds ?? const []),
+    );
+    final byId = {for (final g in GameCategories.library()) g.id: g};
     return [
       for (final id in ids)
         if (byId[id] != null && !hidden.contains(id)) byId[id]!,
@@ -64,16 +58,12 @@ class DiscoveryHomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final Set<String> hidden = ref
-        .watch(
-            userDataProvider.select((d) => d.hiddenGameIds ?? const []))
+        .watch(userDataProvider.select((d) => d.hiddenGameIds ?? const []))
         .toSet();
     final List<GameMetadata> quick = GameFeed.quickPlay
         .where((g) => !hidden.contains(g.id))
         .toList(growable: false);
-    final bool showArchived = ref.watch(
-        userDataProvider.select((d) => d.showArchivedGames ?? false));
-    final List<GameMetadata> favorites =
-        _favorites(ref, showArchived: showArchived);
+    final List<GameMetadata> favorites = _favorites(ref);
 
     return Scaffold(
       backgroundColor: DesignSystem.paperOf(context),
@@ -85,29 +75,31 @@ class DiscoveryHomeScreen extends ConsumerWidget {
               physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverToBoxAdapter(
-                    child:
-                        _header(context, ref, hidden.toList(), showArchived)),
+                  child: _header(context, ref, hidden.toList()),
+                ),
                 SliverToBoxAdapter(child: _dailyFiveCard(context, ref)),
                 SliverToBoxAdapter(child: _dealCard(context, ref)),
                 if (favorites.isNotEmpty) ...[
+                  SliverToBoxAdapter(child: _section(context, 'Your games')),
                   SliverToBoxAdapter(
-                    child: _section(context, 'Your games'),
+                    child: _favoritesRow(context, ref, favorites),
                   ),
-                  SliverToBoxAdapter(
-                      child: _favoritesRow(context, ref, favorites)),
                 ],
                 if (quick.isNotEmpty) ...[
                   SliverToBoxAdapter(
                     child: _section(
-                        context,
-                        AppLocalizations.of(context)?.quickPlay ??
-                            'Under two minutes'),
+                      context,
+                      AppLocalizations.of(context)?.quickPlay ??
+                          'Under two minutes',
+                    ),
                   ),
                   SliverToBoxAdapter(child: _quickRow(context, ref, quick)),
                 ],
                 SliverToBoxAdapter(
-                  child: _section(context,
-                      AppLocalizations.of(context)?.rooms ?? 'Six rooms'),
+                  child: _section(
+                    context,
+                    AppLocalizations.of(context)?.rooms ?? 'Six rooms',
+                  ),
                 ),
                 _roomGrid(context),
                 const SliverToBoxAdapter(
@@ -121,8 +113,7 @@ class DiscoveryHomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _header(BuildContext context, WidgetRef ref, List<String> hidden,
-      bool showArchived) {
+  Widget _header(BuildContext context, WidgetRef ref, List<String> hidden) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         DesignSystem.spaceLG,
@@ -141,7 +132,6 @@ class DiscoveryHomeScreen extends ConsumerWidget {
               context: context,
               delegate: GameSearchDelegate(
                 hiddenIds: hidden.toSet(),
-                includeArchived: showArchived,
                 onSelected: (g) => _openGame(context, ref, g),
               ),
             ),
@@ -318,8 +308,11 @@ class DiscoveryHomeScreen extends ConsumerWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                DeckNumber('$total',
-                    size: 44, color: DesignSystem.accent(context)),
+                DeckNumber(
+                  '$total',
+                  size: 44,
+                  color: DesignSystem.accent(context),
+                ),
                 Text(
                   (AppLocalizations.of(context)?.puzzles ?? 'puzzles')
                       .toUpperCase(),
@@ -361,7 +354,10 @@ class DiscoveryHomeScreen extends ConsumerWidget {
   }
 
   Widget _quickRow(
-      BuildContext context, WidgetRef ref, List<GameMetadata> games) {
+    BuildContext context,
+    WidgetRef ref,
+    List<GameMetadata> games,
+  ) {
     return SizedBox(
       height: 106,
       child: ListView.separated(
@@ -379,7 +375,10 @@ class DiscoveryHomeScreen extends ConsumerWidget {
   /// Favourites are the player's own shelf: a short row above the daily card,
   /// each tile with a way off the shelf.
   Widget _favoritesRow(
-      BuildContext context, WidgetRef ref, List<GameMetadata> games) {
+    BuildContext context,
+    WidgetRef ref,
+    List<GameMetadata> games,
+  ) {
     return SizedBox(
       height: 106,
       child: ListView.separated(
@@ -400,12 +399,13 @@ class DiscoveryHomeScreen extends ConsumerWidget {
                 child: GestureDetector(
                   onTap: () {
                     HapticFeedbackUtil.lightImpact();
-                    ref
-                        .read(userDataProvider.notifier)
-                        .toggleFavorite(game.id);
+                    ref.read(userDataProvider.notifier).toggleFavorite(game.id);
                   },
-                  child: Icon(Icons.close_rounded,
-                      size: 14, color: DesignSystem.muted(context)),
+                  child: Icon(
+                    Icons.close_rounded,
+                    size: 14,
+                    color: DesignSystem.muted(context),
+                  ),
                 ),
               ),
             ],
@@ -429,7 +429,7 @@ class DiscoveryHomeScreen extends ConsumerWidget {
               game: game,
               title: game.titleGetter(context),
               size: 38,
-              dimmed: GameCategories.isArchived(game.id),
+              dimmed: false,
             ),
             const SizedBox(height: 8),
             Text(
@@ -456,7 +456,8 @@ class DiscoveryHomeScreen extends ConsumerWidget {
     // overflows, so take whichever is taller.
     final double width = math.min(MediaQuery.sizeOf(context).width, 760);
     final int columns = width > 620 ? 3 : 2;
-    final double tileWidth = (width -
+    final double tileWidth =
+        (width -
             2 * DesignSystem.spaceLG -
             (columns - 1) * DesignSystem.spaceSM) /
         columns;
@@ -513,8 +514,11 @@ class DiscoveryHomeScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              DeckNumber('$count',
-                  size: 18, color: DesignSystem.muted(context)),
+              DeckNumber(
+                '$count',
+                size: 18,
+                color: DesignSystem.muted(context),
+              ),
             ],
           ),
           const SizedBox(height: 5),

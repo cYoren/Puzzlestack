@@ -48,7 +48,6 @@ void main() {
       isTrialModeEnabled: true,
       hiddenGameIds: <String>['pegs'],
       isKeepScreenAwakeEnabled: true,
-      showArchivedGames: true,
     );
 
     final Box<UserData> userBox = await Hive.openBox<UserData>('user');
@@ -100,5 +99,16 @@ void main() {
     expect(read.superStreak, isNull);
     expect(read.lastSuperStreakDate, isNull);
     expect(read.favoriteGameIds, isNull);
+  });
+
+  test('legacy archive preference is discarded while hidden games survive', () {
+    final data = UserData.fromJson({
+      'xp': 1,
+      'level': 1,
+      'hiddenGameIds': ['sudoku'],
+      'showArchivedGames': true,
+    });
+    expect(data.hiddenGameIds, ['sudoku']);
+    expect(data.toJson(), isNot(contains('showArchivedGames')));
   });
 }

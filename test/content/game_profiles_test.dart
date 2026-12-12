@@ -28,8 +28,12 @@ void main() {
           mismatched.add('${entry.key}: doc ${entry.value}, code $tier');
         }
       }
-      expect(mismatched, isEmpty,
-          reason: 'run tool/gen_game_profiles.py: ${mismatched.take(10).join('; ')}');
+      expect(
+        mismatched,
+        isEmpty,
+        reason:
+            'run tool/gen_game_profiles.py: ${mismatched.take(10).join('; ')}',
+      );
     });
 
     test('the table has no game the document does not', () {
@@ -40,14 +44,28 @@ void main() {
     test('merged twins point at their keeper, and the keeper is playable', () {
       for (final entry in docFamilies.entries) {
         final profile = gameProfiles[entry.key];
-        expect(profile, isNotNull, reason: '${entry.key} is missing from the table');
-        expect(profile!.tier, GameTier.archive,
-            reason: '${entry.key} was absorbed by ${entry.value}');
+        expect(
+          profile,
+          isNotNull,
+          reason: '${entry.key} is missing from the table',
+        );
+        expect(
+          profile!.tier,
+          GameTier.archive,
+          reason: '${entry.key} was absorbed by ${entry.value}',
+        );
         expect(profile.reason, ArchiveReason.twin);
-        expect(profile.family, entry.value,
-            reason: '${entry.key} should name ${entry.value} as its family');
-        expect(visibleIds, contains(entry.value),
-            reason: '${entry.value} absorbs ${entry.key} but is not playable itself');
+        expect(
+          profile.family,
+          entry.value,
+          reason: '${entry.key} should name ${entry.value} as its family',
+        );
+        expect(
+          visibleIds,
+          contains(entry.value),
+          reason:
+              '${entry.value} absorbs ${entry.key} but is not playable itself',
+        );
       }
     });
 
@@ -57,8 +75,12 @@ void main() {
         if (profile.tier == GameTier.archive) {
           expect(profile.reason, isNotNull, reason: entry.key);
         } else {
-          expect(profile.reason, isNull,
-              reason: '${entry.key} is ${profile.tier.name} and cannot be archived');
+          expect(
+            profile.reason,
+            isNull,
+            reason:
+                '${entry.key} is ${profile.tier.name} and cannot be archived',
+          );
         }
       }
     });
@@ -66,7 +88,7 @@ void main() {
 
   group('every registry game has exactly one verdict', () {
     test('the table covers the registry and nothing else', () {
-      expect(gameProfiles.keys.toSet(), registryIds);
+      expect(visibleIds, registryIds);
     });
 
     test('nothing is both playable and archived', () {
@@ -84,8 +106,11 @@ void main() {
 
   group('G1: the deal is big enough to feed, and no room takes it over', () {
     test('at least a hundred games are in the deal', () {
-      expect(deckIds.length, greaterThanOrEqualTo(100),
-          reason: 'the deal cannot feed a session from ${deckIds.length} games');
+      expect(
+        deckIds.length,
+        greaterThanOrEqualTo(100),
+        reason: 'the deal cannot feed a session from ${deckIds.length} games',
+      );
     });
 
     test('no room is more than 40% of the deal', () {
@@ -97,9 +122,13 @@ void main() {
       }
       final limit = deck.length * 40 ~/ 100;
       final over = perRoom.entries.where((e) => e.value > limit).toList();
-      expect(over, isEmpty,
-          reason: 'over $limit of ${deck.length} cards: '
-              '${over.map((e) => '${e.key} ${e.value}').join(', ')}');
+      expect(
+        over,
+        isEmpty,
+        reason:
+            'over $limit of ${deck.length} cards: '
+            '${over.map((e) => '${e.key} ${e.value}').join(', ')}',
+      );
     });
   });
 
@@ -110,12 +139,12 @@ void main() {
         expect(game.tier, GameTier.deck);
         expect(game.profile, isNotNull);
       }
-      final merged = gameProfiles.entries
-          .firstWhere((e) => e.value.reason == ArchiveReason.twin);
-      final twin = GameFeed.find(merged.key)!;
-      expect(twin.tier, GameTier.archive);
-      expect(twin.family, merged.value.family);
-      expect(twin.archiveReason, ArchiveReason.twin);
+      final merged = gameProfiles.entries.firstWhere(
+        (e) => e.value.reason == ArchiveReason.twin,
+      );
+      expect(GameFeed.find(merged.key), isNull);
+      expect(merged.value.tier, GameTier.archive);
+      expect(merged.value.family, isNotNull);
     });
 
     test('a game with no verdict is not shown', () {
@@ -147,7 +176,10 @@ void main() {
       expect(GameFeed.feedPool(exclude: hidden), isNotEmpty);
       expect(GameFeed.randomGame(exclude: hidden), isNotNull);
       final one = deckIds.first;
-      expect(GameFeed.feedPool(exclude: {one}).map((g) => g.id), isNot(contains(one)));
+      expect(
+        GameFeed.feedPool(exclude: {one}).map((g) => g.id),
+        isNot(contains(one)),
+      );
     });
 
     test('today\'s pick is a deck game', () {
@@ -155,7 +187,10 @@ void main() {
     });
 
     test('quick play skips the archive', () {
-      expect(GameFeed.quickPlay.where((g) => !visibleIds.contains(g.id)), isEmpty);
+      expect(
+        GameFeed.quickPlay.where((g) => !visibleIds.contains(g.id)),
+        isEmpty,
+      );
     });
   });
 }
@@ -174,7 +209,8 @@ Map<String, String> _parseTiers(String text) {
       continue;
     }
     if (room == null) continue;
-    final fence = RegExp(r'^```(deck|library|merge|archive)$').firstMatch(line.trim());
+    final fence = RegExp(r'^```(deck|library|merge|archive)$')
+        .firstMatch(line.trim());
     if (fence != null) {
       block = fence.group(1);
       continue;
@@ -183,7 +219,8 @@ Map<String, String> _parseTiers(String text) {
       block = null;
       continue;
     }
-    if (block == null || line.trim().isEmpty || line.trim().startsWith('#')) continue;
+    if (block == null || line.trim().isEmpty || line.trim().startsWith('#'))
+      continue;
     final current = block;
     for (final id in _idsIn(line, current)) {
       tiers[id] = current == 'merge' ? 'archive' : current;
@@ -204,7 +241,8 @@ Map<String, String> _parseFamilies(String text) {
       continue;
     }
     if (room == null) continue;
-    final fence = RegExp(r'^```(deck|library|merge|archive)$').firstMatch(line.trim());
+    final fence = RegExp(r'^```(deck|library|merge|archive)$')
+        .firstMatch(line.trim());
     if (fence != null) {
       block = fence.group(1);
       continue;
@@ -225,7 +263,12 @@ Map<String, String> _parseFamilies(String text) {
 
 Iterable<String> _idsIn(String line, String block) {
   if (block == 'merge') {
-    return line.split('<-').last.trim().split(RegExp(r'\s+')).where((id) => id.isNotEmpty);
+    return line
+        .split('<-')
+        .last
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((id) => id.isNotEmpty);
   }
   return line
       .trim()

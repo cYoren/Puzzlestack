@@ -1402,7 +1402,7 @@
   "statsWeeklyActivity": "Wöchentliche Aktivität",
   "statsDayStreak": "{days} Tage in Folge",
   "statsTotalXp": "Gesamt-XP",
-  "statsSolved": "Gelöst",
+  "statsSolved": "Serien-Lösungen",
   "statsLevel": "Level {level}",
   "statsMaintainStreak": "Halte deine Serie aufrecht!",
   "statsPercentToLevel": "{percent}% bis Level {level}",
