@@ -1,1 +1,1 @@
-puzzle,brain,logic,sudoku,nonogram,crossword,word,memory,attention,iq,offline,minimal
+logic,brain,memory,attention,kakuro,hitori,akari,math,word,spatial,grid,deduction
