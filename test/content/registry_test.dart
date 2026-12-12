@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -27,8 +28,11 @@ void main() {
 
   test('every guide belongs to a game', () {
     final orphans = gameGuides.keys.where((key) => !ids.contains(key)).toList();
-    expect(orphans, isEmpty,
-        reason: 'guides for no game: ${orphans.join(', ')}');
+    expect(
+      orphans,
+      isEmpty,
+      reason: 'guides for no game: ${orphans.join(', ')}',
+    );
   });
 
   test('every guide has the shape the rules page needs', () {
@@ -41,6 +45,20 @@ void main() {
       expect(guide.walkthrough, isNotEmpty, reason: entry.key);
       expect(guide.strategies, isNotEmpty, reason: entry.key);
     }
+  });
+
+  test('web and installed descriptions agree without a stale puzzle count', () {
+    final manifest =
+        jsonDecode(File('web/manifest.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final description = manifest['description'] as String;
+    final html = File('web/index.html').readAsStringSync();
+    final meta = RegExp(
+      r'<meta\s+name="description"\s+content="([^"]+)"',
+    ).firstMatch(html);
+    expect(description.trim(), isNotEmpty);
+    expect(meta?.group(1), description);
+    expect(description, isNot(matches(RegExp(r'\d'))));
   });
 
   test('every store file says the number of games a player can open', () {
@@ -60,10 +78,10 @@ void main() {
       'fastlane/metadata/ios/en-US/promotional_text.txt',
       'fastlane/metadata/ios/en-US/description.txt',
       'docs/index.html',
-      'web/manifest.json',
-      'web/index.html',
     ];
     const noStaleCount = [
+      'web/manifest.json',
+      'web/index.html',
       'README.md',
       'fastlane/metadata/ios/en-US/name.txt',
       ...withCount,
@@ -82,11 +100,19 @@ void main() {
         archived.add('$path still says $total, which counts the archive');
       }
     }
-    expect(missing, isEmpty,
-        reason: 'the copy must say how many games a player can open:\n'
-            '${missing.join('\n')}');
-    expect(archived, isEmpty,
-        reason: 'the count in the copy is the visible one, not the registry:\n'
-            '${archived.join('\n')}');
+    expect(
+      missing,
+      isEmpty,
+      reason:
+          'the copy must say how many games a player can open:\n'
+          '${missing.join('\n')}',
+    );
+    expect(
+      archived,
+      isEmpty,
+      reason:
+          'the count in the copy is the visible one, not the registry:\n'
+          '${archived.join('\n')}',
+    );
   });
 }

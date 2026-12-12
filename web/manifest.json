@@ -3,9 +3,9 @@
     "short_name": "Puzzlestack",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0A0A0A",
-    "theme_color": "#0A0A0A",
-    "description": "One good puzzle, then another. 184 brain puzzles, one swipe away.",
+    "background_color": "#EBE6D8",
+    "theme_color": "#EBE6D8",
+    "description": "Solve a puzzle, then swipe to play the next one.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

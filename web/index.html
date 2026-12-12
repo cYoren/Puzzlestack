@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <!--
@@ -19,7 +19,10 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="One good puzzle, then another: 184 brain puzzles, one swipe away.">
+  <meta name="description" content="Solve a puzzle, then swipe to play the next one.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EBE6D8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08080A">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -34,31 +37,42 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: #f8fafc;
+      background-color: #EBE6D8;
+      color: #14130E;
+      --hair: #D8D1BE;
+      --signal: #4338CA;
     }
     @media (prefers-color-scheme: dark) {
       body {
-        background-color: #121212;
+        background-color: #08080A;
+        color: #F1EFE7;
+        --hair: #26262A;
+        --signal: #9C97FF;
       }
     }
     .loading-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
       display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font: 500 1rem/1.5 system-ui, sans-serif;
+      text-align: center;
+      pointer-events: none;
       justify-content: center;
       align-items: center;
       z-index: 99999;
     }
     .spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid rgba(99, 102, 241, 0.2);
-      border-top-color: #6366f1;
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--hair);
+      border-top-color: var(--signal);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { display: none; animation: none; }
     }
     @keyframes spin {
       to { transform: rotate(360deg); }
@@ -67,8 +81,9 @@
 </head>
 
 <body>
-  <div id="loading" class="loading-container">
-    <div class="spinner"></div>
+  <div id="loading" class="loading-container" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+    Loading Puzzlestack…
   </div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
