@@ -1,20 +1,9 @@
-Puzzlestack is a feed of real puzzles. Open it and you are already playing: swipe up and the next one is dealt.
+Finish a Sudoku and swipe up. Your next card might be a nonogram or a crossword. Play offline and move between puzzles at your own pace.
 
-One good puzzle, then another. Each card is fair, each one is made to be finished, and none of them is filler. 184 puzzles across six rooms: logic, math, memory, spatial, attention and word.
+Open Stack to choose a puzzle by name. Browse the rooms for logic, math, memory, spatial, attention and word puzzles.
 
-THE DEAL
-- A vertical feed of puzzle cards. Swipe up for the next one, or stay on the one that has you.
-- The same puzzles in six rooms when you want to choose instead of be dealt to: Logic, Math, Memory, Spatial, Attention, Word.
-- Every board works with one finger; the newer ones take a drag as well.
-- Offline. No ads. No account. Nothing tracked.
+Play offline without ads or an account. Keep your Daily Five streak going and share your results as text. The daily puzzles can vary by language.
 
-WHY IT FEELS DIFFERENT
-- One card, one screen, one decision. The rules are a tap away, never a wall of text before the first move.
-- Daily Five deals the same five seeded cards to everyone each day, with plain-text result sharing and a daily streak.
-- Three Stack picks and three hints a day are free, along with the endless Deal and today's Daily Five. Puzzlestack Plus is one optional, one-time unlock for unlimited picks, hints, and the full Daily Five archive.
-- Your own times and your streak, against yourself only. No leaderboards, no invented percentiles.
+The Deal and today’s Daily Five are free. You also get three Stack picks and three hints each day. A one-time purchase of Puzzlestack Plus unlocks unlimited picks, unlimited hints and past Daily Five sets.
 
-HIGHLIGHTS
 Sudoku, Nonogram, Slitherlink, Kakuro, Minesweeper, Water Sort, 2048, KenKen, Dominosa, Skyscrapers, Futoshiki, Magnets, Tents & Trees, Galaxies, Signpost, Hitori, Akari, Nurikabe, Tapa, Yajilin, Crossword, Word Search, Word Ladder, Word Wheel.
-
-Two minutes or an hour, there is a board for it.

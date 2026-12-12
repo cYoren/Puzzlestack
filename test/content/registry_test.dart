@@ -63,34 +63,45 @@ void main() {
     expect(description, isNot(matches(RegExp(r'\d'))));
   });
 
-  test('every store file says the number of games a player can open', () {
+  test('only the generated catalog publishes a game count', () {
     final visible = visibleIds.length.toString();
     final total = '${gameProfiles.length}';
-    // The README describes the catalog without a count. The store and web
-    // files that publish a count must use the visible total.
-    const withCount = [
+    // Store metadata can outlive a release. Only the site generated with the
+    // registry should advertise the current visible total.
+    const storeFiles = [
       'fastlane/metadata/android/en-US/title.txt',
       'fastlane/metadata/android/en-US/short_description.txt',
       'fastlane/metadata/android/en-US/full_description.txt',
       'fastlane/metadata/ios/en-US/subtitle.txt',
       'fastlane/metadata/ios/en-US/promotional_text.txt',
       'fastlane/metadata/ios/en-US/description.txt',
-      'docs/index.html',
+      'fastlane/metadata/ios/en-US/name.txt',
     ];
     const noStaleCount = [
       'web/manifest.json',
       'web/index.html',
       'README.md',
-      'fastlane/metadata/ios/en-US/name.txt',
-      ...withCount,
+      'docs/index.html',
     ];
-    final missing = <String>[];
+    expect(
+      File('docs/index.html').readAsStringSync(),
+      matches('\\b$visible\\b'),
+    );
     final archived = <String>[];
-    for (final path in withCount) {
+    for (final path in storeFiles) {
       final text = File(path).readAsStringSync();
-      if (!RegExp('\\b$visible\\b').hasMatch(text)) {
-        missing.add('$path does not say $visible');
-      }
+      expect(
+        text,
+        isNot(
+          matches(
+            RegExp(
+              r'\b\d+\+? (?:\w+ )*(puzzles|games)\b',
+              caseSensitive: false,
+            ),
+          ),
+        ),
+        reason: path,
+      );
     }
     for (final path in noStaleCount) {
       final text = File(path).readAsStringSync();
@@ -98,13 +109,6 @@ void main() {
         archived.add('$path still says $total, which counts the archive');
       }
     }
-    expect(
-      missing,
-      isEmpty,
-      reason:
-          'the copy must say how many games a player can open:\n'
-          '${missing.join('\n')}',
-    );
     expect(
       archived,
       isEmpty,
