@@ -134,13 +134,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'ป้องกันไม่ให้หน้าจอดับระหว่างเล่นเกม';
 
   @override
-  String get showArchivedGames => 'แสดงปริศนาที่เก็บถาวร';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'แบบฝึกหัดที่เก็บไว้เป็นข้อมูลอ้างอิง';
-
-  @override
   String get privacy => 'ความเป็นส่วนตัว';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'นับจำนวนปริศนาที่เปิดและทำเสร็จแบบไม่ระบุตัวตน ไม่มีชื่อคุณหรือตัวปริศนา';
-
-  @override
-  String get archived => 'เก็บถาวร';
 
   @override
   String get appearance => 'รูปลักษณ์';

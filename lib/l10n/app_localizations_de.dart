@@ -133,13 +133,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verhindert das Ausschalten des Bildschirms beim Spielen';
 
   @override
-  String get showArchivedGames => 'Archivierte Rätsel zeigen';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Laboraufgaben und Übungen als Referenz behalten.';
-
-  @override
   String get privacy => 'Datenschutz';
 
   @override
@@ -148,9 +141,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Anonyme Zählungen geöffneter und gelöster Rätsel. Nie dein Name oder ein Rätsel selbst.';
-
-  @override
-  String get archived => 'ARCHIVIERT';
 
   @override
   String get appearance => 'Erscheinungsbild';

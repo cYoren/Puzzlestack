@@ -133,13 +133,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get keepScreenAwakeDescription => 'Cegah layar mati saat bermain game';
 
   @override
-  String get showArchivedGames => 'Tampilkan teka-teki arsip';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Latihan kognitif yang disimpan sebagai referensi.';
-
-  @override
   String get privacy => 'Privasi';
 
   @override
@@ -148,9 +141,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Hitungan anonim teka-teki yang dibuka dan diselesaikan. Bukan nama Anda atau teka-tekinya.';
-
-  @override
-  String get archived => 'DIARSIPKAN';
 
   @override
   String get appearance => 'Tampilan';

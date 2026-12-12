@@ -1,0 +1,7 @@
+No account is required. Open the app to play a puzzle. Swipe up to change puzzles or open Stack to choose one.
+
+Guideline 5.6: The previous version included a Settings switch for retired puzzles. We removed the switch and excluded the retired game implementations from the release. The same catalog is available to reviewers and players.
+
+To check the remaining visibility controls, long-press a puzzle in a room and hide it. Open Settings, then Hidden Games to restore it. This list contains only puzzles the player hid. It is empty on first use. Daily Five replaces its English word puzzle with a non-word puzzle in other languages.
+
+Today's Daily Five is free. The Daily Five archive contains earlier daily sets, not retired games. Open a past set or use the free daily picks or hints to reach the Plus purchase sheet. Puzzlestack Plus (puzzlestack_plus) is a one-time purchase for unlimited picks, hints and past daily sets. Buy and Restore are on the same sheet.

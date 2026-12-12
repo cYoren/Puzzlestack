@@ -134,12 +134,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'గేమ్‌ప్లే సమయంలో స్క్రీన్ ఆఫ్ కాకుండా నిరోధించండి';
 
   @override
-  String get showArchivedGames => 'ఆర్కైవ్ చేసిన పజిల్స్ చూపు';
-
-  @override
-  String get showArchivedGamesDescription => 'సూచన కోసం ఉంచిన అభ్యాసాలు.';
-
-  @override
   String get privacy => 'గోప్యత';
 
   @override
@@ -148,9 +142,6 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'తెరిచిన, పూర్తి చేసిన పజిల్స్ యొక్క అనామక లెక్కలు. మీ పేరు లేదా పజిల్ కాదు.';
-
-  @override
-  String get archived => 'ఆర్కైవ్';
 
   @override
   String get appearance => 'రూపురేఖలు';

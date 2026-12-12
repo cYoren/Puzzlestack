@@ -134,13 +134,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zapobiegaj wyłączaniu ekranu podczas rozgrywki';
 
   @override
-  String get showArchivedGames => 'Pokaż zarchiwizowane łamigłówki';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Zadania poznawcze i ćwiczenia zachowane jako materiał.';
-
-  @override
   String get privacy => 'Prywatność';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Anonimowe zliczenia otwartych i rozwiązanych łamigłówek. Nigdy Twoje imię ani sama łamigłówka.';
-
-  @override
-  String get archived => 'ARCHIWUM';
 
   @override
   String get appearance => 'Wygląd';

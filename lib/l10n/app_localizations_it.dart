@@ -134,13 +134,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Evita che lo schermo si spenga durante il gioco';
 
   @override
-  String get showArchivedGames => 'Mostra rompicapi archiviati';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Esercizi e test cognitivi conservati per consultazione.';
-
-  @override
   String get privacy => 'Privacy';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Conteggi anonimi dei puzzle aperti e risolti. Mai il tuo nome né un puzzle.';
-
-  @override
-  String get archived => 'ARCHIVIATO';
 
   @override
   String get appearance => 'Aspetto';

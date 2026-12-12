@@ -134,13 +134,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'খেলার সময় স্ক্রিন বন্ধ হওয়া প্রতিরোধ করুন';
 
   @override
-  String get showArchivedGames => 'আর্কাইভ করা ধাঁধা দেখান';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'রেফারেন্সের জন্য রাখা পুরনো অনুশীলনী।';
-
-  @override
   String get privacy => 'গোপনীয়তা';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'খোলা ও শেষ করা ধাঁধার বেনামী গণনা। আপনার নাম বা ধাঁধার বিষয়বস্তু নয়।';
-
-  @override
-  String get archived => 'আর্কাইভ';
 
   @override
   String get appearance => 'চেহারা';

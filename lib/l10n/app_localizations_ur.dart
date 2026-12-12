@@ -134,12 +134,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'گیم پلے کے دوران اسکرین بند ہونے سے روکیں';
 
   @override
-  String get showArchivedGames => 'محفوظ شدہ پہیلیاں دکھائیں';
-
-  @override
-  String get showArchivedGamesDescription => 'حوالے کے لیے رکھی گئی مشقیں۔';
-
-  @override
   String get privacy => 'رازداری';
 
   @override
@@ -148,9 +142,6 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'کھیلے اور مکمل کیے گئے پہیلیوں کی گمنام گنتی۔ نہ آپ کا نام، نہ پہیلی۔';
-
-  @override
-  String get archived => 'محفوظ شدہ';
 
   @override
   String get appearance => 'ظاہری شکل';

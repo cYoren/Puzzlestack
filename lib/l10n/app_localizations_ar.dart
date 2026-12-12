@@ -133,13 +133,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get keepScreenAwakeDescription => 'منع إيقاف تشغيل الشاشة أثناء اللعب';
 
   @override
-  String get showArchivedGames => 'إظهار الألغاز المؤرشفة';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'مهام مختبرية وتمارين محفوظة كمرجع.';
-
-  @override
   String get privacy => 'الخصوصية';
 
   @override
@@ -148,9 +141,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'إحصاءات مجهولة عن الألغاز التي تفتحها وتنهيها. لا اسمك ولا محتوى أي لغز.';
-
-  @override
-  String get archived => 'مؤرشف';
 
   @override
   String get appearance => 'المظهر';

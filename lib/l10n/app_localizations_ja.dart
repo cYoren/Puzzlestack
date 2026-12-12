@@ -132,12 +132,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get keepScreenAwakeDescription => 'プレイ中に画面が消灯するのを防ぎます';
 
   @override
-  String get showArchivedGames => 'アーカイブを表示';
-
-  @override
-  String get showArchivedGamesDescription => '参考用に残された認知課題と練習問題。';
-
-  @override
   String get privacy => 'プライバシー';
 
   @override
@@ -146,9 +140,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       '開いたパズルと解いたパズルの匿名の回数。名前やパズルの内容は送りません。';
-
-  @override
-  String get archived => 'アーカイブ';
 
   @override
   String get appearance => '外観';

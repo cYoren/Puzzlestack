@@ -134,13 +134,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'விளையாடும் போது திரை அணைக்கப்படுவதைத் தடுக்கவும்';
 
   @override
-  String get showArchivedGames => 'காப்பகப் புதிர்களைக் காட்டு';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'குறிப்புக்காக வைக்கப்பட்ட பயிற்சிகள்.';
-
-  @override
   String get privacy => 'தனியுரிமை';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'திறந்து முடித்த புதிர்களின் அநாமதேய எண்ணிக்கை. உங்கள் பெயரோ புதிரோ அல்ல.';
-
-  @override
-  String get archived => 'காப்பகம்';
 
   @override
   String get appearance => 'தோற்றம்';

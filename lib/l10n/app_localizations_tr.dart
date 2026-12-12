@@ -134,13 +134,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Oyun sırasında ekranın kapanmasını önleyin';
 
   @override
-  String get showArchivedGames => 'Arşivlenen bulmacaları göster';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Referans için saklanan bilişsel görevler ve alıştırmalar.';
-
-  @override
   String get privacy => 'Gizlilik';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Açılan ve çözülen bulmacaların anonim sayıları. Adınız ya da bulmacanın kendisi değil.';
-
-  @override
-  String get archived => 'ARŞİVLENDİ';
 
   @override
   String get appearance => 'Görünüm';

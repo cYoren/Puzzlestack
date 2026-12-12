@@ -132,12 +132,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get keepScreenAwakeDescription => '防止游戏过程中屏幕自动关闭';
 
   @override
-  String get showArchivedGames => '显示已归档谜题';
-
-  @override
-  String get showArchivedGamesDescription => '留作参考的认知实验与练习题。';
-
-  @override
   String get privacy => '隐私';
 
   @override
@@ -145,9 +139,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareUsageDataDescription => '匿名统计打开和完成的谜题。绝不包含你的姓名或谜题本身。';
-
-  @override
-  String get archived => '已归档';
 
   @override
   String get appearance => '外观';

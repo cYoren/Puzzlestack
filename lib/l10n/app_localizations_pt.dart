@@ -134,13 +134,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Evita que a tela desligue durante o jogo';
 
   @override
-  String get showArchivedGames => 'Mostrar desafios arquivados';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Tarefas de laboratório e exercícios mantidos para consulta.';
-
-  @override
   String get privacy => 'Privacidade';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Contagens anônimas de quebra-cabeças abertos e resolvidos. Nunca seu nome nem o quebra-cabeça.';
-
-  @override
-  String get archived => 'ARQUIVADO';
 
   @override
   String get appearance => 'Aparência';

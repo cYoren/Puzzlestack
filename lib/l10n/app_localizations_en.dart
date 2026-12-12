@@ -133,13 +133,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Prevent screen from turning off during gameplay';
 
   @override
-  String get showArchivedGames => 'Show archived puzzles';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Cognitive lab tasks and school worksheets, kept for reference. Real puzzles are never archived.';
-
-  @override
   String get privacy => 'Privacy';
 
   @override
@@ -148,9 +141,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Anonymous counts of puzzles opened and finished. Never your name or a puzzle itself.';
-
-  @override
-  String get archived => 'ARCHIVED';
 
   @override
   String get appearance => 'Appearance';
