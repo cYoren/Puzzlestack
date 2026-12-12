@@ -133,13 +133,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get keepScreenAwakeDescription => 'Ngăn màn hình tắt trong khi chơi';
 
   @override
-  String get showArchivedGames => 'Hiện câu đố lưu trữ';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Các bài tập nhận thức được giữ lại để tham khảo.';
-
-  @override
   String get privacy => 'Quyền riêng tư';
 
   @override
@@ -148,9 +141,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Số đếm ẩn danh các câu đố đã mở và đã giải. Không phải tên bạn hay câu đố.';
-
-  @override
-  String get archived => 'LƯU TRỮ';
 
   @override
   String get appearance => 'Giao diện';

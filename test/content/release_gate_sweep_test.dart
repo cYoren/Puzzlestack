@@ -98,7 +98,7 @@ void main() {
     expect(plusProductId, 'puzzlestack_plus');
 
     final String playLog =
-        File('fastlane/metadata/android/en-US/changelogs/16.txt')
+        File('fastlane/metadata/android/en-US/changelogs/18.txt')
             .readAsStringSync()
             .trim();
     final String iosNotes =

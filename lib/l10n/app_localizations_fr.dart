@@ -134,13 +134,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Empêche l\'écran de s\'éteindre pendant le jeu';
 
   @override
-  String get showArchivedGames => 'Afficher les puzzles archivés';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Tâches cognitives et exercices conservés pour référence.';
-
-  @override
   String get privacy => 'Confidentialité';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Des comptages anonymes des puzzles ouverts et résolus. Jamais votre nom ni un puzzle.';
-
-  @override
-  String get archived => 'ARCHIVÉ';
 
   @override
   String get appearance => 'Apparence';

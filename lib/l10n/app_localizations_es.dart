@@ -134,13 +134,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Evita que la pantalla se apague durante el juego';
 
   @override
-  String get showArchivedGames => 'Mostrar puzles archivados';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Tareas de laboratorio y ejercicios guardados como referencia.';
-
-  @override
   String get privacy => 'Privacidad';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Recuentos anónimos de puzles abiertos y resueltos. Nunca tu nombre ni un puzle.';
-
-  @override
-  String get archived => 'ARCHIVADO';
 
   @override
   String get appearance => 'Apariencia';

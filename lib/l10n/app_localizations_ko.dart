@@ -132,12 +132,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get keepScreenAwakeDescription => '게임 플레이 중 화면이 꺼지는 것을 방지합니다';
 
   @override
-  String get showArchivedGames => '보관된 퍼즐 보기';
-
-  @override
-  String get showArchivedGamesDescription => '참고용으로 보관된 인지 과제와 연습 문제입니다.';
-
-  @override
   String get privacy => '개인정보';
 
   @override
@@ -146,9 +140,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       '연 퍼즐과 푼 퍼즐의 익명 집계입니다. 이름이나 퍼즐 내용은 보내지 않습니다.';
-
-  @override
-  String get archived => '보관됨';
 
   @override
   String get appearance => '외형';

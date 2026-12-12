@@ -133,13 +133,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'गेमप्ले के दौरान स्क्रीन को बंद होने से रोकें';
 
   @override
-  String get showArchivedGames => 'संग्रहीत पहेलियाँ दिखाएँ';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'संदर्भ के लिए रखे गए अभ्यास और कार्य।';
-
-  @override
   String get privacy => 'गोपनीयता';
 
   @override
@@ -148,9 +141,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'खोले और पूरे किए गए पहेलियों की अनाम गिनती। न आपका नाम, न कोई पहेली।';
-
-  @override
-  String get archived => 'संग्रहीत';
 
   @override
   String get appearance => 'दिखावट';

@@ -134,13 +134,6 @@ class AppLocalizationsFa extends AppLocalizations {
       'جلوگیری از خاموش شدن صفحه در حین بازی';
 
   @override
-  String get showArchivedGames => 'نمایش معماهای بایگانی‌شده';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'تمرین‌های آزمایشگاهی که برای مرجع نگه داشته شده‌اند.';
-
-  @override
   String get privacy => 'حریم خصوصی';
 
   @override
@@ -149,9 +142,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'شمارش بی‌نام معماهایی که باز می‌کنید و تمام می‌کنید. نه نام شما و نه خود معما.';
-
-  @override
-  String get archived => 'بایگانی‌شده';
 
   @override
   String get appearance => 'ظاهر';

@@ -133,13 +133,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Предотвращает отключение экрана во время игры';
 
   @override
-  String get showArchivedGames => 'Показать архивные головоломки';
-
-  @override
-  String get showArchivedGamesDescription =>
-      'Лабораторные задачи и упражнения, сохранённые для справки.';
-
-  @override
   String get privacy => 'Конфиденциальность';
 
   @override
@@ -148,9 +141,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get shareUsageDataDescription =>
       'Анонимный подсчёт открытых и решённых головоломок. Без вашего имени и без самой головоломки.';
-
-  @override
-  String get archived => 'В АРХИВЕ';
 
   @override
   String get appearance => 'Внешний вид';

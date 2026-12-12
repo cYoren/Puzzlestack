@@ -2,11 +2,18 @@
 
 ## Review hold (2026-12-12)
 
-Apple rejected 1.1.1 (17) under 5.6. Read the entire Resolution Center
-exchange for submission `175acf6d-2093-466e-b005-20e2d1d82f83` before
-deciding whether to proceed. The available review summary did not identify a
-specific feature. Removing archived games from the runtime is a precaution,
-not confirmation that Apple considers the issue resolved.
+Apple rejected 1.1.1 (17) under 5.6 on December 1. In submission
+`175acf6d-2093-466e-b005-20e2d1d82f83` Apple wrote: “Specifically, the app
+contains features that appear to have been intentionally hidden during the
+review process.” The developer asked for a screen, steps, device and language
+that day. The December 11 transcript contains no further reply. Check for a
+new response before resubmitting. Apple never identified the archive by name.
+
+The prior review notes described an optional Settings switch that exposed
+retired games. That route, its labels and the retired implementations are absent
+from the candidate's release graph. Do not reuse the old notes. Use
+`fastlane/metadata/review_information/notes.txt` after confirming the steps on
+the exact candidate. The player's hidden list and past Daily Five sets remain.
 
 Check `dart run tool/check_boundaries.dart` and `dart run tool/check_dead_code.dart`.
 On the gated candidate, verify that a returning player keeps progress and Plus,
