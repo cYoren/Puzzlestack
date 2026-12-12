@@ -290,6 +290,8 @@ class _UserStatsCard extends ConsumerWidget {
             const SizedBox(width: DesignSystem.spaceMD),
             Expanded(
               child: _SmallStatCard(
+                // This saved lifetime counter includes archived games. It
+                // advances once per game per day on an unassisted solve.
                 label: l10n.statsSolved,
                 value: '${userData.totalSolved ?? 0}',
                 icon: Icons.extension_rounded,
@@ -692,7 +694,10 @@ class _PaceCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final stats = ref.watch(gameStatsProvider);
-    final entries = stats.entries.where((e) => e.value.solves > 0).toList()
+    final releaseIds = allGamesMetadata.map((game) => game.id).toSet();
+    final entries = stats.entries
+        .where((e) => e.value.solves > 0 && releaseIds.contains(e.key))
+        .toList()
       ..sort((a, b) => b.value.solves.compareTo(a.value.solves));
     if (entries.isEmpty) return const SizedBox.shrink();
 

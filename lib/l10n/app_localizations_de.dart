@@ -4936,7 +4936,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statsTotalXp => 'Gesamt-XP';
 
   @override
-  String get statsSolved => 'Gelöst';
+  String get statsSolved => 'Serien-Lösungen';
 
   @override
   String statsLevel(int level) {

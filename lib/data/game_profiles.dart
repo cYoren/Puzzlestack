@@ -420,9 +420,8 @@ Set<String> get visibleIds => {
 
 /// The ids the catalog archived: lab tasks, worksheets and twins.
 ///
-/// They stay in the app's registry so their code, tests and strings keep
-/// compiling, and a player can still look at them behind the "show archived"
-/// switch. Nothing deals them.
+/// They stay in the repository as source and catalog records, but are absent
+/// from the release registry and cannot be opened in the app.
 Set<String> get archivedIds => {
   for (final entry in gameProfiles.entries)
     if (entry.value.tier == GameTier.archive) entry.key,

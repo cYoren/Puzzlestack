@@ -92,7 +92,7 @@ void main() {
       'sudoku',
       'inertia',
       'word_ladder',
-      'n_back',
+      'simon_sequence',
       'quick_math',
     ]) {
       final GameMetadata game = allGamesMetadata.firstWhere((g) => g.id == id);

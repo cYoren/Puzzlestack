@@ -1,5 +1,19 @@
 # Releasing Puzzlestack
 
+## Review hold (2026-12-12)
+
+Apple rejected 1.1.1 (17) under 5.6. Read the entire Resolution Center
+exchange for submission `175acf6d-2093-466e-b005-20e2d1d82f83` before
+deciding whether to proceed. The available review summary did not identify a
+specific feature. Removing archived games from the runtime is a precaution,
+not confirmation that Apple considers the issue resolved.
+
+Check `dart run tool/check_boundaries.dart` and `dart run tool/check_dead_code.dart`.
+On the gated candidate, verify that a returning player keeps progress and Plus,
+that archived games cannot be launched, and that the Daily Five archive still
+works. Check purchase and restore on both stores. Record the exact build and
+device evidence before any review action.
+
 ## Identity
 
 | Field | Value |
@@ -55,10 +69,8 @@ to tick, checked line by line against `lib/core/posthog.dart`, the only code we
 wrote that talks to a server. Store billing is the platform's own network call,
 not ours.
 
-The form describes the app, not one build. The `1.1.1+17` binary reports itself
-at `kLiveStoreVersion`, so it sends nothing at all; the first build above that
-floor sends by default. Declare the analytics now, because the form is held
-against what the app can do, not against one binary.
+The reporting floor in `lib/core/posthog.dart` is `1.1.0+16`. Both `1.1.1+17`
+and `1.1.1+18` are above it. Declare analytics for these releases.
 
 | Play question | Answer to tick |
 | --- | --- |
@@ -121,7 +133,7 @@ crash reporter. The body is:
   capability ships. Sending is still gated on four conditions: the key is
   present, the build is not the web build, the installed version is above
   `kLiveStoreVersion`, and the player's switch is on. A release build therefore
-  starts reporting at the first version above `1.1.1+17`, not in this one.
+  can report on this version when those conditions hold.
 - **The IP the network sees:** the app does not send one. PostHog sees the
   connection address as any server does. Whether the PostHog project stores it
   is a project setting (GeoIP), not something the repo can prove, so turn that
@@ -159,7 +171,7 @@ and the Data Safety form together.
 | Type | Non-consumable (one-time purchase) |
 | Base price | US$4.99 (175 App Store territories / 174 Google Play regions) |
 | App Store Connect | Created (`6836154241`, `READY_TO_SUBMIT`, review screenshot attached) |
-| Google Play | Create and activate immediately after uploading the first `1.1.1+17` AAB (which adds `com.android.vending.BILLING`): `gplay onetimeproducts create --package com.medhub.puzzlestack --product-id puzzlestack_plus --json @tool/play_puzzlestack_plus.json --regions-version "2026/01"` followed by `gplay purchase-options batch-update-states --package com.medhub.puzzlestack --product-id puzzlestack_plus --json '{"requests":[{"activatePurchaseOptionRequest":{"packageName":"com.medhub.puzzlestack","productId":"puzzlestack_plus","purchaseOptionId":"default"}}]}'` |
+| Google Play | Already exists. The `default` purchase option was `ACTIVE` on 2026-12-12. Recheck with `gplay onetimeproducts list --package com.medhub.puzzlestack`. |
 
 ## Shorebird (OTA updates)
 

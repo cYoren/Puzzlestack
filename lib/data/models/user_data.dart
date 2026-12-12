@@ -21,21 +21,19 @@ abstract class UserData with _$UserData {
     @HiveField(6) bool? isTrialModeEnabled,
     @HiveField(7) List<String>? hiddenGameIds,
     @HiveField(8) bool? isKeepScreenAwakeEnabled,
-    @HiveField(9) bool? showArchivedGames,
   }) = _UserData;
 
   factory UserData.initial() => const UserData(
-        xp: 0,
-        level: 1,
-        superStreak: 0,
-        lastSuperStreakDate: null,
-        totalSolved: 0,
-        favoriteGameIds: [],
-        isTrialModeEnabled: false,
-        hiddenGameIds: [],
-        isKeepScreenAwakeEnabled: false,
-        showArchivedGames: false,
-      );
+    xp: 0,
+    level: 1,
+    superStreak: 0,
+    lastSuperStreakDate: null,
+    totalSolved: 0,
+    favoriteGameIds: [],
+    isTrialModeEnabled: false,
+    hiddenGameIds: [],
+    isKeepScreenAwakeEnabled: false,
+  );
 
   factory UserData.fromJson(Map<String, dynamic> json) =>
       _$UserDataFromJson(json);

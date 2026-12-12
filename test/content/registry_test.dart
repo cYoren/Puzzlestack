@@ -27,7 +27,9 @@ void main() {
   });
 
   test('every guide belongs to a game', () {
-    final orphans = gameGuides.keys.where((key) => !ids.contains(key)).toList();
+    final orphans = gameGuides.keys
+        .where((key) => !gameProfiles.containsKey(key))
+        .toList();
     expect(
       orphans,
       isEmpty,
@@ -62,12 +64,8 @@ void main() {
   });
 
   test('every store file says the number of games a player can open', () {
-    // The registry is not the number the player sees: the archive is hidden, and the store
-    // page, the web shell and the Pages site are about what a player can open.
-    // This used to require the registry total, which is how the copy ended up advertising
-    // 139 games the app no longer deals.
     final visible = visibleIds.length.toString();
-    final total = '${allGamesMetadata.length}';
+    final total = '${gameProfiles.length}';
     // The README describes the catalog without a count. The store and web
     // files that publish a count must use the visible total.
     const withCount = [

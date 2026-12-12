@@ -46,7 +46,7 @@ enforced both. The second is right. The first is the problem.
 1. **The Deck is opt-in.** A game is dealt in the feed only after it passes
    [the bar](PUZZLE-BAR.md). The Deck is an allowlist. Everything else is Library or gone.
 2. **Quality sets the number.** Twins are merged, lab tasks and worksheets are tagged and
-   archived (hidden from the app, kept in the repo as material to rebuild into real puzzles),
+   archived (removed from the release runtime, kept in the repo as material to rebuild into real puzzles),
    and the store copy counts only what a player can open. First pass: 313 becomes about 224
    visible, with about 139 Deck candidates. See [CATALOG.md](CATALOG.md).
 3. **A card is about a minute.** Every Deck game has a feed size that a first-timer solves in
@@ -130,4 +130,4 @@ Defaults are chosen; work proceeds on them. Say so to change one.
 | Decision | Default |
 | --- | --- |
 | Plus price and shape | US$4.99 once; 3 picks and 3 hints a day free |
-| Archived games | hidden and tagged, never deleted (Gus, 2026-11-14) |
+| Archived games | removed from release runtime, tagged and never deleted (Gus, 2026-12-11) |
