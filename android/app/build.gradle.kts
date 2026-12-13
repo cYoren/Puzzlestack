@@ -24,9 +24,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 
     dependenciesInfo {
         // Disables dependency metadata when building APKs.
@@ -76,6 +73,12 @@ android {
     packagingOptions {
         dex.useLegacyPackaging = true
         jniLibs.useLegacyPackaging = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
