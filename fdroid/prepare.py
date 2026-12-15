@@ -19,6 +19,11 @@ PLUGIN_DEPENDENCIES = (
     'shorebird_code_push',
 )
 
+STORE_ONLY_TESTS = (
+    'test/data/plus_gateway_test.dart',
+    'test/content/fdroid_build_path_test.dart',
+)
+
 STUBS = {
     'fdroid/lib/core/store_review.dart': 'lib/core/store_review.dart',
     'fdroid/lib/data/purchase/in_app_purchase_gateway.dart':
@@ -74,6 +79,15 @@ def main() -> None:
         body = (ROOT / target).read_text()
         if 'package:in_app_' in body:
             raise SystemExit(f'store plugin import still in {target}')
+
+    # Tests that import the removed plugins or assert the removed pubspec lines
+    # cannot compile in the F-Droid tree; F-Droid does not run them, delete them
+    # so a local `flutter test` in the prepared tree stays consistent.
+    for rel in STORE_ONLY_TESTS:
+        path = ROOT / rel
+        if not path.is_file():
+            raise SystemExit(f'missing store-only test: {rel}')
+        path.unlink()
 
 
 if __name__ == '__main__':
