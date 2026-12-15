@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/key_value_store.dart';
+import '../data/purchase/in_app_purchase_gateway.dart';
 import '../data/purchase/plus_controller.dart';
 import '../data/purchase/plus_gateway.dart';
 import '../data/purchase/plus_store.dart';

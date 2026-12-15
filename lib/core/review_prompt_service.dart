@@ -28,8 +28,9 @@ library;
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'store_review.dart';
 
 /// What a moment is worth toward [ReviewPromptService.requiredWeight].
 ///
@@ -73,7 +74,7 @@ class ReviewPromptService {
   static const minScorePercent = 70;
 
   /// Injection points for tests. Production leaves both null.
-  static InAppReview? reviewApiOverride;
+  static StoreReview? reviewApiOverride;
   static DateTime Function()? nowOverride;
 
   static DateTime get _now => (nowOverride ?? DateTime.now)();
@@ -136,7 +137,7 @@ class ReviewPromptService {
     }
 
     try {
-      final review = reviewApiOverride ?? InAppReview.instance;
+      final review = reviewApiOverride ?? StoreReview();
       if (!await review.isAvailable()) {
         await _write(state);
         return false;
