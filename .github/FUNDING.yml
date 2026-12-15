@@ -1,21 +1,8 @@
 # Sponsorship for Puzzlestack.
 #
-# Deliberately empty: this repo is a GPL-3.0 derivative of "Puzzle" by Sidhant
-# Khatkar, and the upstream author's Liberapay and Buy Me a Coffee accounts were
-# left in this file when the fork was made. A Sponsor button on our repo must not
-# pay somebody else, and we do not take donations for the app, so no platform is
-# listed. Attribution for the upstream work lives in NOTICE.
+# Puzzlestack is a GPL-3.0 derivative of "Puzzle" by Sidhant Khatkar;
+# attribution for the upstream work lives in NOTICE. Donations support this
+# fork, never the upstream author.
 
-github:
-patreon:
-open_collective:
-ko_fi:
-tidelift:
-community_bridge:
-liberapay:
-issuehunt:
-lfx_crowdfunding:
-polar:
-buy_me_a_coffee:
-thanks_dev:
-custom:
+github: cYoren
+ko_fi: gustvmar

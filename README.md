@@ -105,6 +105,17 @@ See [RELEASE.md](RELEASE.md) for build and signing, the Play Data Safety
 answers, and the store listing assets. [PRIVACY.md](PRIVACY.md) is the privacy
 policy; [SCREENSHOTS.md](SCREENSHOTS.md) covers regenerating store screenshots.
 
+## Support
+
+Puzzlestack is free software. If it is useful to you:
+
+- Ko-fi: https://ko-fi.com/gustvmar
+- GitHub Sponsors: https://github.com/sponsors/cYoren
+- PIX (Brazil): `6a68c216-64c3-48c8-99dd-e90b74281936`
+
+Donations support this fork, never the upstream author (see NOTICE). The Settings screen has
+both links under "Support us".
+
 ## License, name and paid builds
 
 GPL-3.0. See [LICENSE](LICENSE).
