@@ -1,0 +1,145 @@
+Categories:
+  - Games
+License: GPL-3.0-or-later
+AuthorName: Gustavo Marcelino
+AuthorWebSite: https://github.com/cYoren
+WebSite: https://cyoren.github.io/Puzzlestack/
+SourceCode: https://github.com/cYoren/Puzzlestack
+IssueTracker: https://github.com/cYoren/Puzzlestack/issues
+Changelog: https://github.com/cYoren/Puzzlestack/releases
+Donate: https://ko-fi.com/gustvmar
+AutoName: Puzzlestack
+
+RepoType: git
+Repo: https://github.com/cYoren/Puzzlestack.git
+
+# No published release tag exists yet (checked 2026-12-15). The commit is
+# origin/main at version 1.1.1+18; tag v1.1.1 before running checkupdates.
+Builds:
+  - versionName: '1.1.1'
+    versionCode: 181
+    commit: 5490968ced28d24e8be64b8c8c2d7f2f2fde53ba
+    output: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+    srclibs:
+      - flutter@3.50.3
+    sudo:
+      - mkdir -p /home/runner/work/Puzzlestack
+      - chown -R vagrant /home/runner/work
+    rm:
+      - ios
+      - linux
+      - macos
+      - web
+      - windows
+    prebuild:
+      - export repo=/home/runner/work/Puzzlestack/Puzzlestack
+      - cd ..
+      - mv com.medhub.puzzlestack $repo
+      - pushd $repo
+      - python3 -B fdroid/prepare.py
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+      - popd
+      - mv $repo com.medhub.puzzlestack
+    scandelete:
+      - .pub-cache
+    build:
+      - export repo=/home/runner/work/Puzzlestack/Puzzlestack
+      - cd ..
+      - mv com.medhub.puzzlestack $repo
+      - pushd $repo
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform="android-arm"
+      - popd
+      - mv $repo com.medhub.puzzlestack
+    ndk: r28c
+
+  - versionName: '1.1.1'
+    versionCode: 182
+    commit: 5490968ced28d24e8be64b8c8c2d7f2f2fde53ba
+    output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+    srclibs:
+      - flutter@3.50.3
+    sudo:
+      - mkdir -p /home/runner/work/Puzzlestack
+      - chown -R vagrant /home/runner/work
+    rm:
+      - ios
+      - linux
+      - macos
+      - web
+      - windows
+    prebuild:
+      - export repo=/home/runner/work/Puzzlestack/Puzzlestack
+      - cd ..
+      - mv com.medhub.puzzlestack $repo
+      - pushd $repo
+      - python3 -B fdroid/prepare.py
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+      - popd
+      - mv $repo com.medhub.puzzlestack
+    scandelete:
+      - .pub-cache
+    build:
+      - export repo=/home/runner/work/Puzzlestack/Puzzlestack
+      - cd ..
+      - mv com.medhub.puzzlestack $repo
+      - pushd $repo
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform="android-arm64"
+      - popd
+      - mv $repo com.medhub.puzzlestack
+    ndk: r28c
+
+  - versionName: '1.1.1'
+    versionCode: 183
+    commit: 5490968ced28d24e8be64b8c8c2d7f2f2fde53ba
+    output: build/app/outputs/flutter-apk/app-x86_64-release.apk
+    srclibs:
+      - flutter@3.50.3
+    sudo:
+      - mkdir -p /home/runner/work/Puzzlestack
+      - chown -R vagrant /home/runner/work
+    rm:
+      - ios
+      - linux
+      - macos
+      - web
+      - windows
+    prebuild:
+      - export repo=/home/runner/work/Puzzlestack/Puzzlestack
+      - cd ..
+      - mv com.medhub.puzzlestack $repo
+      - pushd $repo
+      - python3 -B fdroid/prepare.py
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+      - popd
+      - mv $repo com.medhub.puzzlestack
+    scandelete:
+      - .pub-cache
+    build:
+      - export repo=/home/runner/work/Puzzlestack/Puzzlestack
+      - cd ..
+      - mv com.medhub.puzzlestack $repo
+      - pushd $repo
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform="android-x64"
+      - popd
+      - mv $repo com.medhub.puzzlestack
+    ndk: r28c
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckIgnore: ^archive/
+VercodeOperation:
+  - '%c * 10 + 1'
+  - '%c * 10 + 2'
+  - '%c * 10 + 3'
+UpdateCheckData: pubspec.yaml|version:\s.+\\+(\d+)|.|version:\s(.+)\+
+CurrentVersion: '1.1.1'
+CurrentVersionCode: 183

@@ -6,6 +6,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 // type of `getPlatformAddition` comes from here, nothing the app ships.
 // ignore: depend_on_referenced_packages
 import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
+import 'package:puzzle/data/purchase/in_app_purchase_gateway.dart';
 import 'package:puzzle/data/purchase/plus_entitlement.dart';
 import 'package:puzzle/data/purchase/plus_gateway.dart';
 
