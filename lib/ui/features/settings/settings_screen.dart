@@ -168,6 +168,20 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                         _buildRow(
                           context,
+                          'Ko-fi',
+                          Icons.favorite_outline_rounded,
+                          () => _launchUrl('https://ko-fi.com/gustvmar'),
+                        ),
+                        _buildRow(
+                          context,
+                          'GitHub Sponsors',
+                          Icons.volunteer_activism_outlined,
+                          () => _launchUrl(
+                            'https://github.com/sponsors/cYoren',
+                          ),
+                        ),
+                        _buildRow(
+                          context,
                           l10n.leaveReview,
                           Icons.rate_review_outlined,
                           () => _launchUrl(
