@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/key_value_store.dart';
 import '../data/purchase/in_app_purchase_gateway.dart';
 import '../data/purchase/plus_controller.dart';
+import '../data/purchase/plus_entitlement.dart';
 import '../data/purchase/plus_gateway.dart';
 import '../data/purchase/plus_store.dart';
 
@@ -12,6 +13,23 @@ import '../data/purchase/plus_store.dart';
 final Provider<KeyValueStore> plusStoreProvider = Provider<KeyValueStore>(
   (ref) => MemoryKeyValueStore(),
 );
+
+/// True in a build whose store listing is itself the paid product.
+///
+/// The Microsoft Store build passes `--dart-define=PAID=false`: the player has
+/// already paid for the app, and in-app purchase has no Windows implementation,
+/// so Plus is part of the purchase. Every other build leaves the define unset
+/// and sells Plus as before.
+const bool kPlusIncluded = !bool.fromEnvironment('PAID', defaultValue: true);
+
+/// What [kPlusIncluded] builds report as owned, whatever the store row says.
+final PlusEntitlement _includedPlus = PlusEntitlement.owned(
+  since: DateTime.utc(2026),
+);
+
+PlusState _withIncludedPlus(PlusState state) => kPlusIncluded
+    ? state.copyWith(entitlement: _includedPlus, storeReachable: false)
+    : state;
 
 /// Selects the store SDK only on platforms where the plugin is registered.
 final Provider<PlusGateway Function()> plusGatewayProvider =
@@ -43,13 +61,13 @@ class PlusNotifier extends Notifier<PlusState> {
     );
     _controller.onChanged = (PlusState next) {
       if (_disposed) return;
-      state = next;
+      state = _withIncludedPlus(next);
     };
     ref.onDispose(() {
       _disposed = true;
       _controller.dispose();
     });
-    return _controller.state;
+    return _withIncludedPlus(_controller.state);
   }
 
   /// Re-checks a purchase the device already has, and picks up a purchase that

@@ -118,12 +118,21 @@ flutter:
           weight: 700
 
 msix_config:
-  display_name: Puzzlestack
-  publisher_display_name: Puzzlestack
-  identity_name: com.medhub.puzzlestack
-  logo_path: windows\runner\resources\app_icon.ico
-  executable_name: bin\puzzle.exe
-  install_certificate: false
+  # Microsoft Store package: the identity values are the Partner Center
+  # product identity; keep them equal to it. PAID=false: the Store listing is
+  # the paid product and in-app purchase has no Windows implementation, so the
+  # Windows build includes Plus (see kPlusIncluded).
+  display_name: "Puzzlestack: Offline Puzzles"
+  publisher_display_name: Medhub
+  identity_name: Medhub.PuzzlestackOfflinePuzzles
+  publisher: CN=40A67A59-1CA1-4580-B2FD-6432C3C48584
+  msix_version: 1.1.1.0
+  logo_path: assets/icon/puzzlestack_icon.png
+  executable_name: puzzle.exe
+  capabilities: internetClient
+  languages: en-us
+  store: true
+  windows_build_args: --dart-define=PAID=false
 
 # App icon generation (Puzzlestack logo).
 # 1. Save the 1024x1024 logo to assets/icon/puzzlestack_icon.png

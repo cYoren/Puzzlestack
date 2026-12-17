@@ -75,6 +75,10 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
   }
 
   String _body(PlusState state) {
+    if (kPlusIncluded) {
+      return 'Unlimited picks, unlimited hints, and every past Daily Five '
+          'come with this edition.';
+    }
     if (state.ownsPlus) {
       return 'Unlimited picks, unlimited hints, and every past Daily Five, '
           'on this store account, for good.';
@@ -411,35 +415,36 @@ class PlusSettingsRow extends ConsumerWidget {
                 ],
               ),
             ),
-            TextButton(
-              onPressed: state.busy
-                  ? null
-                  : () async {
-                      final PlusNotice notice =
-                          await ref.read(plusProvider.notifier).restore();
-                      if (!context.mounted) return;
-                      final String message =
-                          plusNoticeText(notice) ?? 'Plus is on this device.';
-                      ScaffoldMessenger.of(context)
-                        ..clearSnackBars()
-                        ..showSnackBar(
-                          SnackBar(
-                            behavior: SnackBarBehavior.floating,
-                            content: Text(message),
-                            duration: const Duration(seconds: 4),
-                          ),
-                        );
-                    },
-              child: Text(
-                state.ownsPlus ? 'VERIFY' : 'RESTORE',
-                style: TextStyle(
-                  fontFamily: 'Bebas Neue',
-                  fontSize: DesignSystem.fontSizeMD,
-                  letterSpacing: 1.1,
-                  color: DesignSystem.accent(context),
+            if (!kPlusIncluded)
+              TextButton(
+                onPressed: state.busy
+                    ? null
+                    : () async {
+                        final PlusNotice notice =
+                            await ref.read(plusProvider.notifier).restore();
+                        if (!context.mounted) return;
+                        final String message =
+                            plusNoticeText(notice) ?? 'Plus is on this device.';
+                        ScaffoldMessenger.of(context)
+                          ..clearSnackBars()
+                          ..showSnackBar(
+                            SnackBar(
+                              behavior: SnackBarBehavior.floating,
+                              content: Text(message),
+                              duration: const Duration(seconds: 4),
+                            ),
+                          );
+                      },
+                child: Text(
+                  state.ownsPlus ? 'VERIFY' : 'RESTORE',
+                  style: TextStyle(
+                    fontFamily: 'Bebas Neue',
+                    fontSize: DesignSystem.fontSizeMD,
+                    letterSpacing: 1.1,
+                    color: DesignSystem.accent(context),
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),

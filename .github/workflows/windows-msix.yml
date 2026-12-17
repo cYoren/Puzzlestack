@@ -1,0 +1,60 @@
+name: Windows Store MSIX
+
+# Builds the Microsoft Store package from the Flutter Windows target and uploads
+# it as a single unzipped .msix, so the download goes straight into Partner
+# Center. --store leaves the package unsigned; the Store signs it again.
+#
+# The Windows build is the paid Store listing with everything open: in-app
+# purchase has no Windows implementation, so msix_config passes PAID=false.
+# Keep the identity in pubspec.yaml (msix_config) equal to the Partner
+# Center product identity page.
+#
+# A Windows runner bills at twice the Linux rate, so this runs on dispatch or
+# when this file changes on the store branch, not on every push.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [chore/windows-store]
+    paths:
+      - .github/workflows/windows-msix.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: Puzzlestack-windows-msix
+  cancel-in-progress: false
+
+jobs:
+  msix:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4.4.0
+      # flutter-action unpacks the SDK with unzip, which the Git Bash on the
+      # current hosted Windows image no longer carries.
+      - name: unzip for flutter-action
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) { choco install unzip -y --no-progress }
+          Get-Command unzip
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter dependencies
+        run: flutter pub get
+      - name: Build the Store package
+        run: dart run msix:create --store
+      - name: Name the package
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem build/windows/x64/runner/Release -Filter *.msix | Select-Object -First 1
+          if (-not $f) { throw 'no msix was built' }
+          Copy-Item $f.FullName "$env:RUNNER_TEMP/Puzzlestack.msix"
+          Get-Item "$env:RUNNER_TEMP/Puzzlestack.msix" | Format-List Name, Length
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          path: ${{ runner.temp }}/Puzzlestack.msix
+          archive: false
