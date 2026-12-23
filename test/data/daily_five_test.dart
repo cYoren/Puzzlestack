@@ -150,6 +150,25 @@ void main() {
       expect(store.streakAt(DateTime(2026, 11, 19, 9)), 0);
     });
 
+    // Run with TZ=America/New_York to exercise the 23 and 25 hour days.
+    for (final transition in [DateTime(2026, 3, 8), DateTime(2026, 11, 1)]) {
+      test('counts $transition exactly once across the clock change', () {
+        final String key = transition.toIso8601String().substring(0, 10);
+        final days = {
+          key: DailyFiveProgress(
+            dayKey: key,
+            timesMs: {for (int i = 0; i < 5; i++) i: 1000},
+          ),
+        };
+        final next = DateTime(
+          transition.year,
+          transition.month,
+          transition.day + 1,
+        );
+        expect(DailyFiveStore.computeStreak(days, next), 1);
+      });
+    }
+
     test('formats plain-text share without links or dashes', () {
       final String shared = formatDailyFiveShare(
         dayKey: '2026-11-14',
@@ -202,7 +221,7 @@ void main() {
             pickStoreProvider.overrideWithValue(pickRows),
             plusStoreProvider.overrideWithValue(plusRows),
             dailyFiveClockProvider
-                .overrideWithValue(() => DateTime(2026, 11, 17, 10)),
+                .overrideWithValue(() => DateTime(2026, 3, 9, 10)),
             plusGatewayProvider.overrideWithValue(() => gateway),
           ],
           child: MaterialApp(
@@ -216,11 +235,11 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      // Today (17 NOV) is open and free.
-      expect(find.text('17 NOV'), findsOneWidget);
+      // Today (9 MAR) is open and free.
+      expect(find.text('9 MAR'), findsOneWidget);
       expect(find.text('1 / 5'), findsOneWidget);
 
-      // Open archive and tap yesterday (2026-11-16) as a free player.
+      // Open archive and tap yesterday (2026-03-08) as a free player.
       await tester.tap(
         find.byKey(const ValueKey<String>('daily_five_archive_button')),
       );
@@ -228,7 +247,7 @@ void main() {
       expect(find.text('PAST DAYS ARE PLUS'), findsOneWidget);
 
       await tester.tap(
-        find.byKey(const ValueKey<String>('daily_archive_2026-11-16')),
+        find.byKey(const ValueKey<String>('daily_archive_2026-03-08')),
       );
       await tester.pumpAndSettle();
 
@@ -238,27 +257,27 @@ void main() {
         findsOneWidget,
       );
 
-      // Cancel purchase -> stays on 17 NOV.
+      // Cancel purchase -> stays on 9 MAR.
       await tester.tap(find.text('GET PLUS'));
       await tester.pumpAndSettle();
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
-      expect(find.text('17 NOV'), findsOneWidget);
+      expect(find.text('9 MAR'), findsOneWidget);
 
-      // Now allow purchase -> tapping 2026-11-16 unlocks 16 NOV immediately!
+      // Now allow purchase -> tapping 2026-03-08 unlocks 8 MAR immediately!
       gateway.buyAnswer = PurchaseAnswer.purchased;
       await tester.tap(
         find.byKey(const ValueKey<String>('daily_five_archive_button')),
       );
       await tester.pumpAndSettle();
       await tester.tap(
-        find.byKey(const ValueKey<String>('daily_archive_2026-11-16')),
+        find.byKey(const ValueKey<String>('daily_archive_2026-03-08')),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.text('GET PLUS'));
       await tester.pumpAndSettle();
 
-      expect(find.text('16 NOV'), findsOneWidget);
+      expect(find.text('8 MAR'), findsOneWidget);
       expect(find.text('1 / 5'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());
