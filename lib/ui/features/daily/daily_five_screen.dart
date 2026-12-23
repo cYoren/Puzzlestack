@@ -236,10 +236,8 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
 
   Future<void> _openArchiveSheet() async {
     final DateTime now = ref.read(dailyFiveClockProvider)();
-    final DateTime todayFloor = DateTime(now.year, now.month, now.day);
     final List<String> recentDays = <String>[
-      for (int d = 0; d < 14; d++)
-        pickDayKey(todayFloor.subtract(Duration(days: d))),
+      for (int d = 0; d < 14; d++) dailyKeyDaysAgo(now, d),
     ];
 
     await showModalBottomSheet<void>(
@@ -315,8 +313,7 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
                             ),
                             itemBuilder: (BuildContext context, int index) {
                               final String key = recentDays[index];
-                              final bool isToday =
-                                  key == pickDayKey(todayFloor);
+                              final bool isToday = index == 0;
                               final DailyFiveProgress prog =
                                   summary.progressFor(key);
                               final bool selected = key == _dayKey;

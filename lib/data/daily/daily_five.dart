@@ -142,6 +142,11 @@ const List<String> _shortMonths = <String>[
   'Dec',
 ];
 
+/// Walk local calendar dates without assuming each day lasts 24 hours.
+/// Use the local date fields directly, without converting the instant to UTC.
+String dailyKeyDaysAgo(DateTime today, int days) =>
+    pickDayKey(DateTime.utc(today.year, today.month, today.day - days));
+
 /// Formats `2026-11-14` as `14 Nov`.
 String formatDailyDateLabel(String dayKey) {
   final DateTime? parsed = DateTime.tryParse(dayKey);
@@ -305,17 +310,10 @@ class DailyFiveStore {
     Map<String, DailyFiveProgress> all,
     DateTime today,
   ) {
-    DateTime cursor = DateTime(today.year, today.month, today.day);
-    final String todayKey = pickDayKey(cursor);
-    if (!(all[todayKey]?.isComplete ?? false)) {
-      cursor = cursor.subtract(const Duration(days: 1));
-    }
+    final int start = (all[pickDayKey(today)]?.isComplete ?? false) ? 0 : 1;
     int count = 0;
-    while (true) {
-      final String key = pickDayKey(cursor);
-      if (!(all[key]?.isComplete ?? false)) break;
+    while (all[dailyKeyDaysAgo(today, start + count)]?.isComplete ?? false) {
       count += 1;
-      cursor = cursor.subtract(const Duration(days: 1));
     }
     return count;
   }
