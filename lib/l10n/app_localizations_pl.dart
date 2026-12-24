@@ -353,6 +353,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Dotknij liter, aby rozszyfrować ukryte słowo!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Kliknij litery, aby rozszyfrować ukryte słowo!';
+
+  @override
   String get wordScrambleWin => 'Słowo rozszyfrowane!';
 
   @override
@@ -2002,6 +2006,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'PRZESUŃ W DOWOLNYM KIERUNKU, ABY POŁĄCZYĆ';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'UŻYJ STRZAŁEK LUB PRZECIĄGNIJ, ABY POŁĄCZYĆ';
 
   @override
   String get fibonacciMergeTitle => 'Łączenie Fibonacciego';

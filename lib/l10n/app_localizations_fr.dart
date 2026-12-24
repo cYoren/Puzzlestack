@@ -353,6 +353,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Appuyez sur les lettres pour déchiffrer le mot caché !';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Cliquez sur les lettres pour déchiffrer le mot caché !';
+
+  @override
   String get wordScrambleWin => 'Mot Déchiffré !';
 
   @override
@@ -2023,6 +2027,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'GLISSEZ POUR FUSIONNER';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'UTILISEZ LES FLÈCHES OU FAITES GLISSER POUR FUSIONNER';
 
   @override
   String get fibonacciMergeTitle => 'Fusion de Fibonacci';

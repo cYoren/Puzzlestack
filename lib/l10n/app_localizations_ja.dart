@@ -344,6 +344,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wordScrambleSubtitle => '文字をタップして単語を並べ替えましょう！';
 
   @override
+  String get wordScrambleSubtitleDesktop => '文字をクリックして単語を並べ替えましょう！';
+
+  @override
   String get wordScrambleWin => '単語が解けました！';
 
   @override
@@ -1923,6 +1926,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get game2048Instruction => '任意の方向にスワイプして合体';
+
+  @override
+  String get game2048InstructionDesktop => '矢印キーまたはドラッグで合体';
 
   @override
   String get fibonacciMergeTitle => 'フィボナッチ・マージ';

@@ -353,6 +353,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'దాగి ఉన్న పదాన్ని విప్పడానికి అక్షరాలను నొక్కండి!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'దాగి ఉన్న పదాన్ని విప్పడానికి అక్షరాలను క్లిక్ చేయండి!';
+
+  @override
   String get wordScrambleWin => 'పదం విప్పబడింది!';
 
   @override
@@ -2003,6 +2007,10 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get game2048Instruction =>
       'విలీనం చేయడానికి ఏ దిశలోనైనా స్వైప్ చేయండి';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'విలీనం చేయడానికి బాణం కీలను ఉపయోగించండి లేదా లాగండి';
 
   @override
   String get fibonacciMergeTitle => 'ఫైబోనాక్సీ విలీనం';

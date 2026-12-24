@@ -351,6 +351,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhấn vào các chữ cái để sắp xếp lại thành từ đúng!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Nhấp vào các chữ cái để sắp xếp lại thành từ đúng!';
+
+  @override
   String get wordScrambleWin => 'Đã giải mã từ!';
 
   @override
@@ -2004,6 +2008,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'VUỐT THEO BẤT KỲ HƯỚNG NÀO ĐỂ GỘP';
+
+  @override
+  String get game2048InstructionDesktop => 'DÙNG PHÍM MŨI TÊN HOẶC KÉO ĐỂ GỘP';
 
   @override
   String get fibonacciMergeTitle => 'Gộp Fibonacci';

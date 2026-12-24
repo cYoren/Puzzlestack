@@ -3,6 +3,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/utils/design_system.dart';
 import 'word_scramble_screen.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 final wordScrambleMetadata = GameMetadata(
   id: 'word_scramble',
@@ -15,5 +16,11 @@ final wordScrambleMetadata = GameMetadata(
   popularity: Popularity.low,
 );
 
-String _title(BuildContext context) => AppLocalizations.of(context)!.wordScrambleTitle;
-String _subtitle(BuildContext context) => AppLocalizations.of(context)!.wordScrambleSubtitle;
+String _title(BuildContext context) =>
+    AppLocalizations.of(context)!.wordScrambleTitle;
+String _subtitle(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+  return usesPointer(context)
+      ? l10n.wordScrambleSubtitleDesktop
+      : l10n.wordScrambleSubtitle;
+}

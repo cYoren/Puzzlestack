@@ -352,6 +352,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tippe auf die Buchstaben, um das versteckte Wort zu entwirren!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Klicke auf die Buchstaben, um das versteckte Wort zu entwirren!';
+
+  @override
   String get wordScrambleWin => 'Wort entwirrt!';
 
   @override
@@ -2013,6 +2017,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'WISCHEN ZUM VERSCHMELZEN';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'PFEILTASTEN ODER ZIEHEN ZUM VERSCHMELZEN';
 
   @override
   String get fibonacciMergeTitle => 'Fibonacci-Merge';

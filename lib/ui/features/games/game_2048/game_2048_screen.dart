@@ -1,5 +1,7 @@
 import "package:puzzle/l10n/app_localizations.dart";
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'game_2048_provider.dart';
 import 'game_2048_engine.dart';
@@ -19,6 +21,13 @@ class Game2048Screen extends ConsumerStatefulWidget {
 
 class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
   bool _hapticEnabled = true;
+  final FocusNode _keys = FocusNode(debugLabel: '2048 keys');
+
+  @override
+  void dispose() {
+    _keys.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +58,7 @@ class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
           child: Icon(Icons.refresh_rounded, size: 20, color: colorScheme.onSurface),
         ),
       ],
-      body: GestureDetector(
+      body: _arrowKeys(notifier, GestureDetector(
         behavior: HitTestBehavior.opaque,
         onPanEnd: (details) {
           final dx = details.velocity.pixelsPerSecond.dx;
@@ -89,7 +98,9 @@ class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG, vertical: DesignSystem.spaceSM),
                   child: Text(
-                    l10n.game2048Instruction,
+                    usesPointer(context)
+                        ? l10n.game2048InstructionDesktop
+                        : l10n.game2048Instruction,
                     style: TextStyle(
                       color: colorScheme.onSurface.withValues(alpha: 0.7),
                       letterSpacing: 1.2,
@@ -104,9 +115,47 @@ class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
             );
           },
         ),
+      )),
+    );
+  }
+
+  /// Arrow keys and WASD move the tiles too, so the game plays on a keyboard
+  /// where a swipe is a mouse drag. WASD is matched by key position, so it
+  /// sits under the left hand on AZERTY too, and a held key moves once.
+  Widget _arrowKeys(Game2048Notifier notifier, Widget child) {
+    KeyEventResult onKey(FocusNode node, KeyEvent event) {
+      final move = _keyMoves[event.physicalKey];
+      if (move == null) return KeyEventResult.ignored;
+      if (event is KeyDownEvent) {
+        if (_hapticEnabled) HapticFeedbackUtil.gameInteraction();
+        notifier.move(move.$1, move.$2);
+      }
+      return KeyEventResult.handled;
+    }
+
+    // Clicking or dragging on the board takes the keys back, for example
+    // after a top-bar button took focus.
+    return Listener(
+      onPointerDown: (_) => _keys.requestFocus(),
+      child: Focus(
+        focusNode: _keys,
+        autofocus: true,
+        onKeyEvent: onKey,
+        child: child,
       ),
     );
   }
+
+  static final _keyMoves = <PhysicalKeyboardKey, (int, int)>{
+    PhysicalKeyboardKey.arrowLeft: (-1, 0),
+    PhysicalKeyboardKey.keyA: (-1, 0),
+    PhysicalKeyboardKey.arrowRight: (1, 0),
+    PhysicalKeyboardKey.keyD: (1, 0),
+    PhysicalKeyboardKey.arrowUp: (0, -1),
+    PhysicalKeyboardKey.keyW: (0, -1),
+    PhysicalKeyboardKey.arrowDown: (0, 1),
+    PhysicalKeyboardKey.keyS: (0, 1),
+  };
 
   Widget _buildGameBoard(BuildContext context, Game2048State state, Game2048Notifier notifier, double maxHeight) {
     return Center(

@@ -351,6 +351,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gizli kelimeyi çözmek için harflere dokun!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Gizli kelimeyi çözmek için harflere tıkla!';
+
+  @override
   String get wordScrambleWin => 'Kelime Çözüldü!';
 
   @override
@@ -1985,6 +1989,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get game2048Instruction =>
       'BİRLEŞTİRMEK İÇİN HERHANGİ BİR YÖNE KAYDIR';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'BİRLEŞTİRMEK İÇİN OK TUŞLARINI KULLAN VEYA SÜRÜKLE';
 
   @override
   String get fibonacciMergeTitle => 'Fibonacci Birleştirme';

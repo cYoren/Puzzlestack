@@ -350,6 +350,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'แตะตัวอักษรเพื่อเรียงคำที่ซ่อนอยู่ให้ถูกต้อง!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'คลิกตัวอักษรเพื่อเรียงคำที่ซ่อนอยู่ให้ถูกต้อง!';
+
+  @override
   String get wordScrambleWin => 'ไขปริศนาคำศัพท์สำเร็จ!';
 
   @override
@@ -1965,6 +1969,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'ปัดในทิศทางใดก็ได้เพื่อรวม';
+
+  @override
+  String get game2048InstructionDesktop => 'ใช้ปุ่มลูกศรหรือลากเพื่อรวม';
 
   @override
   String get fibonacciMergeTitle => 'รวมฟีโบนัชชี';

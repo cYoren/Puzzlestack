@@ -344,6 +344,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wordScrambleSubtitle => '글자를 탭하여 숨겨진 단어를 완성하세요!';
 
   @override
+  String get wordScrambleSubtitleDesktop => '글자를 클릭하여 숨겨진 단어를 완성하세요!';
+
+  @override
   String get wordScrambleWin => '단어 완성!';
 
   @override
@@ -1923,6 +1926,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get game2048Instruction => '아무 방향으로나 밀어서 합치세요';
+
+  @override
+  String get game2048InstructionDesktop => '화살표 키나 드래그로 합치세요';
 
   @override
   String get fibonacciMergeTitle => '피보나치 머지';

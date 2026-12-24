@@ -353,6 +353,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'روی حروف بزنید تا کلمه مخفی را مرتب کنید!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'روی حروف کلیک کنید تا کلمه مخفی را مرتب کنید!';
+
+  @override
   String get wordScrambleWin => 'کلمه رمزگشایی شد!';
 
   @override
@@ -1989,6 +1993,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'برای ادغام به هر جهتی بکشید';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'برای ادغام از کلیدهای جهت‌نما استفاده کنید یا بکشید';
 
   @override
   String get fibonacciMergeTitle => 'ادغام فیبوناچی';
