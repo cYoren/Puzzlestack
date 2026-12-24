@@ -6217,4 +6217,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position / $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return '所有游戏全天开放。Plus，$price 一次买断。';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return '今日还剩 $remaining / $total 次选择';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return '今日还剩 $remaining / $total 次提示';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return '你今天已用完 $total 次选择';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return '你今天已用完 $total 次提示';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    return '你的 $days 天连续记录需要今天的五题。';
+  }
+
+  @override
+  String get playTodaysFive => '玩今天的五题';
 }

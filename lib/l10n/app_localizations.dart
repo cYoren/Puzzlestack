@@ -11548,6 +11548,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{position} of {total}'**
   String deckProgress(String position, String total);
+
+  /// No description provided for @plusAskPride.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep every game open all day. Plus, {price} once.'**
+  String plusAskPride(String price);
+
+  /// No description provided for @picksLeftToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {total} picks left today'**
+  String picksLeftToday(int remaining, int total);
+
+  /// No description provided for @hintsLeftToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {total} hints left today'**
+  String hintsLeftToday(int remaining, int total);
+
+  /// No description provided for @plusUsedPicks.
+  ///
+  /// In en, this message translates to:
+  /// **'You used today\'s {total} picks'**
+  String plusUsedPicks(int total);
+
+  /// No description provided for @plusUsedHints.
+  ///
+  /// In en, this message translates to:
+  /// **'You used today\'s {total} hints'**
+  String plusUsedHints(int total);
+
+  /// No description provided for @plusStreakNeedsFive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {days}-day streak needs today\'s Five.'**
+  String plusStreakNeedsFive(int days);
+
+  /// No description provided for @playTodaysFive.
+  ///
+  /// In en, this message translates to:
+  /// **'Play today\'s Five'**
+  String get playTodaysFive;
 }
 
 class _AppLocalizationsDelegate

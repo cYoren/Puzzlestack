@@ -1900,5 +1900,12 @@
   "rooms": "सहा दालने",
   "puzzles": "कोडी",
   "shuffleCategory": "या दालनातून खेळा",
-  "deckProgress": "{total} पैकी {position}"
+  "deckProgress": "{total} पैकी {position}",
+  "plusAskPride": "प्रत्येक खेल दिवसभर खुले. Plus, {price} एकदाच.",
+  "picksLeftToday": "आज {total} पैकी {remaining} निवडी शिल्लक",
+  "hintsLeftToday": "आज {total} पैकी {remaining} संकेत शिल्लक",
+  "plusUsedPicks": "तुम्ही आजच्या {total} निवडी वापरल्या",
+  "plusUsedHints": "तुम्ही आजचे {total} संकेत वापरले",
+  "plusStreakNeedsFive": "तुमच्या {days} दिवसांच्या मालिकेला आजचे पाच हवे.",
+  "playTodaysFive": "आजचे पाच खेळा"
 }

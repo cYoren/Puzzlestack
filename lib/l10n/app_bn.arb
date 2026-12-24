@@ -1900,5 +1900,12 @@
   "rooms": "ছয়টি ঘর",
   "puzzles": "ধাঁধা",
   "shuffleCategory": "এই ঘর থেকে ডিল করুন",
-  "deckProgress": "{total}-এর মধ্যে {position}"
+  "deckProgress": "{total}-এর মধ্যে {position}",
+  "plusAskPride": "সব খেলা সারাদিন খোলা থাকুক। Plus, {price} একবার।",
+  "picksLeftToday": "আজ {total}টির মধ্যে {remaining}টি বাছাই বাকি",
+  "hintsLeftToday": "আজ {total}টির মধ্যে {remaining}টি ইঙ্গিত বাকি",
+  "plusUsedPicks": "আপনি আজকের {total}টি বাছাই ব্যবহার করেছেন",
+  "plusUsedHints": "আপনি আজকের {total}টি ইঙ্গিত ব্যবহার করেছেন",
+  "plusStreakNeedsFive": "আপনার {days} দিনের ধারা আজকের পাঁচটি চায়।",
+  "playTodaysFive": "আজকের পাঁচটি খেলুন"
 }

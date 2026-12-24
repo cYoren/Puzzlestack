@@ -1900,5 +1900,12 @@
   "rooms": "ஆறு அறைகள்",
   "puzzles": "புதிர்கள்",
   "shuffleCategory": "இந்த அறையை வழங்கு",
-  "deckProgress": "{total}-இல் {position}"
+  "deckProgress": "{total}-இல் {position}",
+  "plusAskPride": "எல்லா விளையாட்டுகளும் நாள் முழுவதும் திறந்திருக்கும். Plus, {price} ஒருமுறை.",
+  "picksLeftToday": "இன்று {total} இல் {remaining} தேர்வுகள் மீதம்",
+  "hintsLeftToday": "இன்று {total} இல் {remaining} குறிப்புகள் மீதம்",
+  "plusUsedPicks": "இன்றைய {total} தேர்வுகளைப் பயன்படுத்தியுள்ளீர்கள்",
+  "plusUsedHints": "இன்றைய {total} குறிப்புகளைப் பயன்படுத்தியுள்ளீர்கள்",
+  "plusStreakNeedsFive": "உங்கள் {days} நாள் தொடருக்கு இன்றைய ஐந்து தேவை.",
+  "playTodaysFive": "இன்றைய ஐந்தை விளையாடுங்கள்"
 }

@@ -6553,4 +6553,37 @@ class AppLocalizationsVi extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position / $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'Mọi trò chơi mở cả ngày. Plus, $price một lần.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'Hôm nay còn $remaining trên $total lượt chọn';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'Hôm nay còn $remaining trên $total gợi ý';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'Bạn đã dùng $total lượt chọn hôm nay';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'Bạn đã dùng $total gợi ý hôm nay';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    return 'Chuỗi $days ngày của bạn cần Năm của hôm nay.';
+  }
+
+  @override
+  String get playTodaysFive => 'Chơi Năm của hôm nay';
 }

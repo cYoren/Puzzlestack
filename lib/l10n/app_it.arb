@@ -1900,5 +1900,12 @@
   "rooms": "Sei stanze",
   "puzzles": "rompicapi",
   "shuffleCategory": "Dai carte da questa stanza",
-  "deckProgress": "{position} di {total}"
+  "deckProgress": "{position} di {total}",
+  "plusAskPride": "Tutti i giochi aperti tutto il giorno. Plus, {price} una volta.",
+  "picksLeftToday": "{remaining} di {total} scelte rimaste oggi",
+  "hintsLeftToday": "{remaining} di {total} suggerimenti rimasti oggi",
+  "plusUsedPicks": "Hai usato le {total} scelte di oggi",
+  "plusUsedHints": "Hai usato i {total} suggerimenti di oggi",
+  "plusStreakNeedsFive": "La tua serie di {days} giorni ha bisogno del Cinque di oggi.",
+  "playTodaysFive": "Gioca il Cinque di oggi"
 }

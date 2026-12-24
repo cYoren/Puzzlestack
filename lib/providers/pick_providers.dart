@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/daily/daily_solves.dart';
 import '../data/key_value_store.dart';
 import '../data/picks/hint_gate.dart';
 import '../data/picks/hint_ledger.dart';
@@ -32,3 +35,74 @@ final Provider<HintGate> hintGateProvider = Provider<HintGate>(
     hasPlus: () => ref.read(plusProvider).ownsPlus,
   ),
 );
+
+/// Today's free picks and hints left, for the Stack header.
+///
+/// Called `.refresh()` after a pick or hint is spent, on a day rollover and
+/// when the app resumes. It reads the same ledgers the gates do, so the number
+/// on screen is always the number the gate will use.
+class FreeAllowanceState {
+  const FreeAllowanceState({
+    required this.picksRemaining,
+    required this.hintsRemaining,
+  });
+
+  final int picksRemaining;
+  final int hintsRemaining;
+
+  @override
+  bool operator ==(Object other) =>
+      other is FreeAllowanceState &&
+      other.picksRemaining == picksRemaining &&
+      other.hintsRemaining == hintsRemaining;
+
+  @override
+  int get hashCode => Object.hash(picksRemaining, hintsRemaining);
+}
+
+class FreeAllowanceNotifier extends Notifier<FreeAllowanceState> {
+  @override
+  FreeAllowanceState build() => _read(ref.watch(pickStoreProvider));
+
+  FreeAllowanceState _read(KeyValueStore store) {
+    final DateTime now = DateTime.now();
+    return FreeAllowanceState(
+      picksRemaining: PickLedger(store, now: () => now).remainingToday(),
+      hintsRemaining: HintLedger(store, now: () => now).remainingToday(),
+    );
+  }
+
+  void refresh() {
+    state = _read(ref.read(pickStoreProvider));
+  }
+}
+
+final NotifierProvider<FreeAllowanceNotifier, FreeAllowanceState>
+freeAllowanceProvider =
+    NotifierProvider<FreeAllowanceNotifier, FreeAllowanceState>(
+      FreeAllowanceNotifier.new,
+    );
+
+/// Where today's real solves are counted.
+final Provider<DailySolveLedger> dailySolveLedgerProvider =
+    Provider<DailySolveLedger>(
+      (ref) => DailySolveLedger(ref.watch(pickStoreProvider)),
+    );
+
+/// The number of puzzles finished today, updated by the one completion path.
+class DailySolveNotifier extends Notifier<int> {
+  @override
+  int build() => ref.watch(dailySolveLedgerProvider).todayCount();
+
+  /// Records one real solve today and returns the new count.
+  int record() {
+    final DailySolveLedger ledger = ref.read(dailySolveLedgerProvider);
+    final int next = ledger.todayCount() + 1;
+    state = next;
+    unawaited(ledger.writeCount(next));
+    return next;
+  }
+}
+
+final NotifierProvider<DailySolveNotifier, int> dailySolveProvider =
+    NotifierProvider<DailySolveNotifier, int>(DailySolveNotifier.new);

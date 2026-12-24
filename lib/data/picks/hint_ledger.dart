@@ -45,7 +45,7 @@ class HintDay {
 /// opens no extra Hive box before the first frame.
 class HintLedger {
   HintLedger(this._store, {DateTime Function()? now})
-      : _now = now ?? DateTime.now;
+    : _now = now ?? DateTime.now;
 
   static const String dayKey = 'hints_day';
 
@@ -65,5 +65,13 @@ class HintLedger {
     final HintDay spent = (await today()).spend();
     await _store.write(dayKey, spent.toJson());
     return spent;
+  }
+
+  /// Today's remaining free hints without writing a rollover.
+  int remainingToday() {
+    final String key = pickDayKey(_now());
+    final HintDay? stored = HintDay.fromJson(_store.read(dayKey));
+    if (stored == null || stored.day != key) return freeHintsPerDay;
+    return stored.remaining;
   }
 }

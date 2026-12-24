@@ -12,6 +12,7 @@ import '../utils/game_clock.dart';
 import '../utils/game_assist_state.dart';
 import 'game_stats_provider.dart';
 import 'game_tier_provider.dart';
+import 'pick_providers.dart';
 
 part 'user_providers.g.dart';
 
@@ -221,6 +222,10 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     GameClock.start(gameId);
 
     if (assisted) return true;
+
+    // Every real solve counts toward today's total, including a second solve
+    // of the same game, which is still a finished board.
+    ref.read(dailySolveProvider.notifier).record();
 
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);

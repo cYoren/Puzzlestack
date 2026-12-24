@@ -1900,5 +1900,12 @@
   "rooms": "Enam ruang",
   "puzzles": "teka-teki",
   "shuffleCategory": "Bagikan ruang ini",
-  "deckProgress": "{position} dari {total}"
+  "deckProgress": "{position} dari {total}",
+  "plusAskPride": "Semua game terbuka sepanjang hari. Plus, {price} sekali.",
+  "picksLeftToday": "{remaining} dari {total} pilihan tersisa hari ini",
+  "hintsLeftToday": "{remaining} dari {total} petunjuk tersisa hari ini",
+  "plusUsedPicks": "Anda memakai {total} pilihan hari ini",
+  "plusUsedHints": "Anda memakai {total} petunjuk hari ini",
+  "plusStreakNeedsFive": "Rangkaian {days} hari Anda butuh Lima hari ini.",
+  "playTodaysFive": "Mainkan Lima hari ini"
 }

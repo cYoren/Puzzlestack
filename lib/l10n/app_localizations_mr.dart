@@ -6531,4 +6531,37 @@ class AppLocalizationsMr extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$total पैकी $position';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'प्रत्येक खेल दिवसभर खुले. Plus, $price एकदाच.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'आज $total पैकी $remaining निवडी शिल्लक';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'आज $total पैकी $remaining संकेत शिल्लक';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'तुम्ही आजच्या $total निवडी वापरल्या';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'तुम्ही आजचे $total संकेत वापरले';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    return 'तुमच्या $days दिवसांच्या मालिकेला आजचे पाच हवे.';
+  }
+
+  @override
+  String get playTodaysFive => 'आजचे पाच खेळा';
 }

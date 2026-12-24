@@ -6453,4 +6453,37 @@ class AppLocalizationsTh extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position จาก $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'เปิดทุกเกมได้ทั้งวัน Plus, $price จ่ายครั้งเดียว';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'วันนี้เหลือ $remaining จาก $total ตัวเลือก';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'วันนี้เหลือ $remaining จาก $total คำใบ้';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'คุณใช้ตัวเลือกวันนี้ครบ $total แล้ว';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'คุณใช้คำใบ้วันนี้ครบ $total แล้ว';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    return 'สตรีค $days วันของคุณต้องการห้าของวันนี้';
+  }
+
+  @override
+  String get playTodaysFive => 'เล่นห้าของวันนี้';
 }
