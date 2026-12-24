@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/utils/design_system.dart';
+import 'find_word_engine.dart';
 import 'find_word_screen.dart';
 
 final findWordMetadata = GameMetadata(
@@ -16,4 +17,6 @@ final findWordMetadata = GameMetadata(
 );
 
 String _title(BuildContext context) => AppLocalizations.of(context)!.findWordTitle;
-String _subtitle(BuildContext context) => AppLocalizations.of(context)!.findWordSubtitle(5, 5);
+// The card states the same limits the board enforces (six rows, five letters).
+String _subtitle(BuildContext context) => AppLocalizations.of(context)!
+    .findWordSubtitle(FindWordEngine.maxTries, FindWordEngine.wordLength);
