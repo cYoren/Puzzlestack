@@ -51,7 +51,16 @@ Future<void> launchGame(
     // flow below, so a ladder game still offers its size choice and every game
     // starts with a fresh clock.
     final Route<void> backdrop = _open(context, ref, game);
-    final bool bought = await showPlusSheet(context);
+    final bool bought = await showPlusSheet(
+      context,
+      usedToday: decision.usedToday,
+      freePerDay: decision.freePerDay,
+      onBeforePlayFive: () {
+        if (backdrop.isActive) {
+          Navigator.of(context).removeRoute(backdrop);
+        }
+      },
+    );
     if (!context.mounted) return;
     if (!bought) {
       if (backdrop.isCurrent) {
@@ -96,7 +105,8 @@ Future<void> launchGame(
       context,
       ladder: ladder,
       gameTitle: game.titleGetter(context),
-      currentTierId: ref.read(gameTierStoreProvider).startFor(game.id) ??
+      currentTierId:
+          ref.read(gameTierStoreProvider).startFor(game.id) ??
           ladder.defaultTier,
     );
     // Closing the sheet opens nothing: the board is chosen before it exists.
@@ -115,6 +125,7 @@ Future<void> launchGame(
 
   // The opening is happening: now the pick, or the first play, is written down.
   await gate.commit(game.id, decision);
+  ref.read(freeAllowanceProvider.notifier).refresh();
   if (!context.mounted) return;
 
   _open(context, ref, game);

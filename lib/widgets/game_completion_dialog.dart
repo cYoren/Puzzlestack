@@ -3,10 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../data/daily/daily_five.dart';
 import '../data/game_metadata.dart';
 import '../data/game_registry.dart';
+import '../data/game_tiers.dart';
+import '../data/models/game_streak.dart';
+import '../providers/daily_five_providers.dart';
+import '../providers/game_tier_provider.dart';
+import '../providers/pick_providers.dart';
+import '../providers/plus_providers.dart';
 import '../ui/features/feed/feed_session.dart';
+import '../ui/features/plus/plus_sheet.dart';
 import '../utils/design_system.dart';
 import '../utils/game_clock.dart';
 import '../providers/game_stats_provider.dart';
@@ -77,10 +85,73 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
         : (widget.isVictory ? 'SOLVED' : 'DONE');
   }
 
+  /// A real pride moment worth one quiet Plus line: the third or later solve
+  /// today, a hard-tier win outside the feed, a streak extended, or today's
+  /// Daily Five finished. Every condition is data the app already holds.
+  bool _hasPrideSignal({
+    required int solvesToday,
+    required Map<String, GameStreak> streaks,
+    required DailyFiveSummaryState dailyFive,
+  }) {
+    if (solvesToday >= 3) return true;
+    final String? gameId = GameClock.lastGameId;
+    if (gameId == null) return false;
+    if (FeedSession.current == null) {
+      final GameLadder? ladder = gameLadders[gameId];
+      if (ladder != null &&
+          ladder.tiers.isNotEmpty &&
+          ladder.tiers.last.id == 'hard' &&
+          ref.read(gameTierStoreProvider).startFor(gameId) == 'hard') {
+        return true;
+      }
+    }
+    final GameStreak? streak = streaks[gameId];
+    if (streak != null && streak.solvedToday && streak.currentStreak >= 2) {
+      return true;
+    }
+    if (FeedSession.current?.fixedFeedSize == true &&
+        dailyFive.today.isComplete &&
+        dailyFive.streak >= 1) {
+      return true;
+    }
+    return false;
+  }
+
+  Widget _plusAskLine(BuildContext context, String text, {Key? key}) {
+    return TextButton(
+      key: key,
+      onPressed: () {
+        HapticFeedbackUtil.selectionClick();
+        showPlusSheet(context, reason: PlusReason.picks);
+      },
+      style: TextButton.styleFrom(
+        foregroundColor: DesignSystem.muted(context),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        minimumSize: const Size(0, 36),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        textStyle: const TextStyle(
+          fontFamily: 'Geist',
+          fontSize: DesignSystem.fontSizeXS,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+
   /// The feed's win state: one compact result bar along the bottom edge so the
   /// solved board remains visible above it (`docs/FEED.md` `card-result`).
   Widget _feedSheet(
-      BuildContext context, AppLocalizations l10n, FeedSession feed) {
+    BuildContext context,
+    AppLocalizations l10n,
+    FeedSession feed,
+    String? askLine,
+  ) {
     final ColorScheme colors = Theme.of(context).colorScheme;
     final Color accent = DesignSystem.accent(context);
     final Color muted = DesignSystem.muted(context);
@@ -116,80 +187,94 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   horizontal: 14,
                   vertical: 10,
                 ),
-                child: Row(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      widget.isVictory
-                          ? Icons.check_rounded
-                          : Icons.remove_rounded,
-                      size: 18,
-                      color: widget.isVictory
-                          ? (Theme.of(context).brightness == Brightness.dark
-                              ? DesignSystem.solvedDark
-                              : DesignSystem.solved)
-                          : muted,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        _feedResultLine(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Bebas Neue',
-                          fontSize: DesignSystem.fontSizeXL,
-                          letterSpacing: 1.0,
-                          height: 1,
-                          color: colors.onSurface,
+                    Row(
+                      children: [
+                        Icon(
+                          widget.isVictory
+                              ? Icons.check_rounded
+                              : Icons.remove_rounded,
+                          size: 18,
+                          color: widget.isVictory
+                              ? (Theme.of(context).brightness == Brightness.dark
+                                    ? DesignSystem.solvedDark
+                                    : DesignSystem.solved)
+                              : muted,
                         ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    _roundAction(
-                      context,
-                      icon: Icons.refresh_rounded,
-                      tooltip: l10n.playAgain,
-                      onTap: replay,
-                    ),
-                    const SizedBox(width: 8),
-                    Semantics(
-                      button: true,
-                      label: l10n.nextPuzzle,
-                      child: GestureDetector(
-                        onTap: deal,
-                        behavior: HitTestBehavior.opaque,
-                        child: Container(
-                          height: 44,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: accent,
-                            borderRadius:
-                                BorderRadius.circular(DesignSystem.radiusFull),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _feedResultLine(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Bebas Neue',
+                              fontSize: DesignSystem.fontSizeXL,
+                              letterSpacing: 1.0,
+                              height: 1,
+                              color: colors.onSurface,
+                            ),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                l10n.nextPuzzle.toUpperCase(),
-                                style: TextStyle(
-                                  fontFamily: 'Bebas Neue',
-                                  fontSize: DesignSystem.fontSizeMD,
-                                  letterSpacing: 1.1,
-                                  height: 1,
-                                  color: DesignSystem.onAccent(context),
+                        ),
+                        const SizedBox(width: 8),
+                        _roundAction(
+                          context,
+                          icon: Icons.refresh_rounded,
+                          tooltip: l10n.playAgain,
+                          onTap: replay,
+                        ),
+                        const SizedBox(width: 8),
+                        Semantics(
+                          button: true,
+                          label: l10n.nextPuzzle,
+                          child: GestureDetector(
+                            onTap: deal,
+                            behavior: HitTestBehavior.opaque,
+                            child: Container(
+                              height: 44,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: BorderRadius.circular(
+                                  DesignSystem.radiusFull,
                                 ),
                               ),
-                              const SizedBox(width: 4),
-                              Icon(
-                                Icons.arrow_downward_rounded,
-                                size: 16,
-                                color: DesignSystem.onAccent(context),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    l10n.nextPuzzle.toUpperCase(),
+                                    style: TextStyle(
+                                      fontFamily: 'Bebas Neue',
+                                      fontSize: DesignSystem.fontSizeMD,
+                                      letterSpacing: 1.1,
+                                      height: 1,
+                                      color: DesignSystem.onAccent(context),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Icon(
+                                    Icons.arrow_downward_rounded,
+                                    size: 16,
+                                    color: DesignSystem.onAccent(context),
+                                  ),
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
+                    if (askLine != null)
+                      _plusAskLine(
+                        context,
+                        askLine,
+                        key: const ValueKey<String>('feed_plus_ask'),
+                      ),
                   ],
                 ),
               ),
@@ -253,10 +338,27 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
     final l10n = AppLocalizations.of(context);
     if (l10n == null) return const SizedBox.shrink();
 
+    final plus = ref.watch(plusProvider);
+    final int solvesToday = ref.watch(dailySolveProvider);
+    final Map<String, GameStreak> streakMap = ref.watch(gameStreakProvider);
+    final DailyFiveSummaryState dailyFive = ref.watch(dailyFiveProvider);
+    final String? price = plus.price;
+    final String? askLine =
+        widget.isVictory &&
+            !plus.ownsPlus &&
+            price != null &&
+            _hasPrideSignal(
+              solvesToday: solvesToday,
+              streaks: streakMap,
+              dailyFive: dailyFive,
+            )
+        ? l10n.plusAskPride(price)
+        : null;
+
     // Inside the feed the puzzle is a card, not a page: solving it should deal
     // the next card, not offer a tour of the app.
     final FeedSession? feed = FeedSession.current;
-    if (feed != null) return _feedSheet(context, l10n, feed);
+    if (feed != null) return _feedSheet(context, l10n, feed, askLine);
 
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -266,11 +368,13 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
       for (final game in allGamesMetadata)
         game.id: L10nGameHelpers.getGameTitle(context, game.id),
     };
-    final gameList = ref.read(filteredGamesProvider(
-      searchQuery: session.searchQuery,
-      selectedCategory: session.selectedCategory,
-      localizedTitles: localizedTitles,
-    ));
+    final gameList = ref.read(
+      filteredGamesProvider(
+        searchQuery: session.searchQuery,
+        selectedCategory: session.selectedCategory,
+        localizedTitles: localizedTitles,
+      ),
+    );
     final streaks = ref.read(gameStreakProvider);
 
     GameMetadata? nextGame;
@@ -282,8 +386,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
           : -1;
 
       // 1. Search forward from currentIndex + 1 for an unsolved game (not solved today)
-      int searchStart =
-          currentIndex != -1 ? (currentIndex + 1) % gameList.length : 0;
+      int searchStart = currentIndex != -1
+          ? (currentIndex + 1) % gameList.length
+          : 0;
       for (int i = 0; i < gameList.length; i++) {
         final idx = (searchStart + i) % gameList.length;
         if (idx == currentIndex) continue;
@@ -313,8 +418,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding:
-          const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG),
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: DesignSystem.spaceLG,
+      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 380),
         child: TangibleContainer(
@@ -330,12 +436,16 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   children: [
                     InkWell(
                       onTap: () => _launchUrl(
-                          'https://play.google.com/store/apps/details?id=com.medhub.puzzlestack'),
-                      borderRadius:
-                          BorderRadius.circular(DesignSystem.radiusXS),
+                        'https://play.google.com/store/apps/details?id=com.medhub.puzzlestack',
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        DesignSystem.radiusXS,
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 8),
+                          horizontal: 8,
+                          vertical: 8,
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -350,8 +460,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,
-                                color: colorScheme.onSurface
-                                    .withValues(alpha: 0.6),
+                                color: colorScheme.onSurface.withValues(
+                                  alpha: 0.6,
+                                ),
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -366,12 +477,16 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                     ),
                     InkWell(
                       onTap: () => _launchUrl(
-                          'https://github.com/cYoren/Puzzlestack/issues'),
-                      borderRadius:
-                          BorderRadius.circular(DesignSystem.radiusXS),
+                        'https://github.com/cYoren/Puzzlestack/issues',
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        DesignSystem.radiusXS,
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 8),
+                          horizontal: 8,
+                          vertical: 8,
+                        ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -386,8 +501,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w800,
-                                color: colorScheme.onSurface
-                                    .withValues(alpha: 0.6),
+                                color: colorScheme.onSurface.withValues(
+                                  alpha: 0.6,
+                                ),
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -429,6 +545,10 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   ),
                 ),
               ],
+              if (askLine != null) ...[
+                const SizedBox(height: DesignSystem.spaceSM),
+                _plusAskLine(context, askLine),
+              ],
               const SizedBox(height: DesignSystem.spaceLG),
               if (next != null && !isSameGame)
                 Row(
@@ -466,7 +586,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                         },
                         color: DesignSystem.primary,
                         padding: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 16),
+                          vertical: 10,
+                          horizontal: 16,
+                        ),
                         child: Center(
                           child: Text(
                             l10n.playNext.toUpperCase(),
@@ -487,8 +609,10 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                 TangibleButton(
                   onTap: widget.onPlayAgain,
                   color: DesignSystem.primary,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 10,
+                    horizontal: 16,
+                  ),
                   child: Center(
                     child: Text(
                       l10n.playAgain.toUpperCase(),
@@ -510,7 +634,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                       onTap: widget.onHome,
                       color: colorScheme.surface,
                       padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 12),
+                        vertical: 10,
+                        horizontal: 12,
+                      ),
                       child: Center(
                         child: Text(
                           l10n.home.toUpperCase(),
@@ -534,8 +660,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                           PageRouteBuilder(
                             opaque: false,
                             barrierColor: Colors.black.withValues(alpha: 0.05),
-                            transitionDuration:
-                                const Duration(milliseconds: 200),
+                            transitionDuration: const Duration(
+                              milliseconds: 200,
+                            ),
                             pageBuilder: (reviewCtx, _, __) {
                               return Consumer(
                                 builder: (reviewCtx, ref, _) {
@@ -565,7 +692,8 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                                                   width: double.infinity,
                                                   constraints:
                                                       const BoxConstraints(
-                                                          maxWidth: 380),
+                                                        maxWidth: 380,
+                                                      ),
                                                   child: Row(
                                                     children: [
                                                       Expanded(
@@ -573,20 +701,21 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                                                           onTap: () {
                                                             final nav =
                                                                 Navigator.of(
-                                                                    reviewCtx);
+                                                                  reviewCtx,
+                                                                );
                                                             nav.popUntil(
-                                                                (route) => route
-                                                                    .isFirst);
+                                                              (route) =>
+                                                                  route.isFirst,
+                                                            );
                                                           },
                                                           color:
                                                               reviewColorScheme
                                                                   .surface,
                                                           padding:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  vertical: 14,
-                                                                  horizontal:
-                                                                      16),
+                                                              const EdgeInsets.symmetric(
+                                                                vertical: 14,
+                                                                horizontal: 16,
+                                                              ),
                                                           child: Center(
                                                             child: Text(
                                                               reviewL10n.home
@@ -595,37 +724,42 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                                                                   .textTheme
                                                                   .labelMedium
                                                                   ?.copyWith(
-                                                                color: reviewColorScheme
-                                                                    .onSurface
-                                                                    .withValues(
-                                                                        alpha:
-                                                                            0.7),
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w700,
-                                                                fontSize:
-                                                                    DesignSystem
-                                                                        .fontSizeMD,
-                                                                letterSpacing:
-                                                                    0.5,
-                                                              ),
+                                                                    color: reviewColorScheme
+                                                                        .onSurface
+                                                                        .withValues(
+                                                                          alpha:
+                                                                              0.7,
+                                                                        ),
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w700,
+                                                                    fontSize:
+                                                                        DesignSystem
+                                                                            .fontSizeMD,
+                                                                    letterSpacing:
+                                                                        0.5,
+                                                                  ),
                                                             ),
                                                           ),
                                                         ),
                                                       ),
                                                       const SizedBox(
-                                                          width: DesignSystem
-                                                              .spaceMD),
+                                                        width: DesignSystem
+                                                            .spaceMD,
+                                                      ),
                                                       Expanded(
                                                         child: TangibleButton(
                                                           onTap: () {
                                                             final nav =
                                                                 Navigator.of(
-                                                                    reviewCtx);
+                                                                  reviewCtx,
+                                                                );
                                                             if (next != null) {
                                                               ref
-                                                                  .read(gameSessionProvider
-                                                                      .notifier)
+                                                                  .read(
+                                                                    gameSessionProvider
+                                                                        .notifier,
+                                                                  )
                                                                   .setSession(
                                                                     gameId:
                                                                         next.id,
@@ -637,37 +771,38 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                                                                   );
                                                               nav.pushAndRemoveUntil(
                                                                 CustomPageRoute(
-                                                                    page: next
-                                                                        .builder(
-                                                                            nav.context)),
+                                                                  page: next
+                                                                      .builder(
+                                                                        nav.context,
+                                                                      ),
+                                                                ),
                                                                 (route) => route
                                                                     .isFirst,
                                                               );
                                                             } else {
                                                               nav.popUntil(
-                                                                  (route) => route
-                                                                      .isFirst);
+                                                                (route) => route
+                                                                    .isFirst,
+                                                              );
                                                             }
                                                           },
                                                           color: DesignSystem
                                                               .primary,
                                                           padding:
-                                                              const EdgeInsets
-                                                                  .symmetric(
-                                                                  vertical: 14,
-                                                                  horizontal:
-                                                                      16),
+                                                              const EdgeInsets.symmetric(
+                                                                vertical: 14,
+                                                                horizontal: 16,
+                                                              ),
                                                           child: Center(
                                                             child: Text(
                                                               (next != null &&
                                                                           !isSameGame
                                                                       ? reviewL10n
-                                                                          .playNext
+                                                                            .playNext
                                                                       : reviewL10n
-                                                                          .playAgain)
+                                                                            .playAgain)
                                                                   .toUpperCase(),
-                                                              style:
-                                                                  const TextStyle(
+                                                              style: const TextStyle(
                                                                 fontFamily:
                                                                     'Geist',
                                                                 color: Colors
@@ -703,15 +838,18 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                       },
                       color: colorScheme.surface,
                       padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 12),
+                        vertical: 10,
+                        horizontal: 12,
+                      ),
                       child: Center(
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
                             l10n.seeCompleted.toUpperCase(),
                             style: theme.textTheme.labelMedium?.copyWith(
-                              color:
-                                  colorScheme.onSurface.withValues(alpha: 0.6),
+                              color: colorScheme.onSurface.withValues(
+                                alpha: 0.6,
+                              ),
                               fontWeight: FontWeight.w700,
                               fontSize: DesignSystem.fontSizeSM,
                               letterSpacing: 0.5,
