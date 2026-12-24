@@ -112,20 +112,23 @@ class LightsOutScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const Spacer(),
-          Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: PuzzleBoardView<LightsOutState>(
-                board: LightsOutBoard(state: state),
-                onMove: notifier.applyMove,
-                onSolved: () => _onSolved(context, ref, notifier),
+          // The board takes the height that is left and stays whole: the
+          // board's AspectRatio, loosely constrained, fits width and height.
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(DesignSystem.spaceLG),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: PuzzleBoardView<LightsOutState>(
+                    board: LightsOutBoard(state: state),
+                    onMove: notifier.applyMove,
+                    onSolved: () => _onSolved(context, ref, notifier),
+                  ),
+                ),
               ),
             ),
           ),
-          const Spacer(),
         ],
       ),
     );

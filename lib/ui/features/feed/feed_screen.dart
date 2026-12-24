@@ -25,6 +25,7 @@ import '../daily/daily_five_screen.dart';
 import 'deal_order.dart';
 import 'feed_deck.dart';
 import 'feed_session.dart';
+import 'short_card_fit.dart';
 
 /// The deal: Puzzlestack's front door.
 ///
@@ -822,9 +823,17 @@ class _FeedCardState extends ConsumerState<_FeedCard>
                               padding: EdgeInsets.symmetric(
                                 horizontal: narrow ? 0 : DesignSystem.spaceSM,
                               ),
-                              child: GameScope(
-                                gameId: widget.game.id,
-                                child: widget.game.builder(context),
+                              // A card that is not the live one (the next card
+                              // showing during a drag) must not take keyboard
+                              // focus, or its game would answer the arrow keys.
+                              child: ExcludeFocus(
+                                excluding: !widget.live,
+                                child: ShortCardFit(
+                                  child: GameScope(
+                                    gameId: widget.game.id,
+                                    child: widget.game.builder(context),
+                                  ),
+                                ),
                               ),
                             ),
                             builder: (context, child) {
@@ -923,7 +932,7 @@ class _FeedCardState extends ConsumerState<_FeedCard>
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '${kind.name.toUpperCase()} \u00b7 ${cat.label.toUpperCase()}',
+                  feedCardLabel(kind.name, cat.label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -1253,3 +1262,12 @@ class _TopBar extends StatelessWidget {
 
 /// Every game the registry knows, for the home screen's counter.
 int deckTotal() => allGamesMetadata.length;
+
+/// The card's kicker: its kind and its room, as in "THINK · LOGIC". A word card
+/// in the Word room says "WORD" once, not "WORD · WORD".
+@visibleForTesting
+String feedCardLabel(String kind, String room) {
+  final String k = kind.toUpperCase();
+  final String r = room.toUpperCase();
+  return k == r ? r : '$k \u00b7 $r';
+}
