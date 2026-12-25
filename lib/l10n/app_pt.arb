@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Resolvido em {time}. Sua vez.",
   "shareSolvedNoTime": "Resolvido. Sua vez.",
   "shareSolvedCopied": "Copiado para a área de transferência.",
-  "plusSecondLookBody": "Escolhas e dicas ilimitadas, e todo Daily Five anterior. Uma compra."
+  "plusSecondLookBody": "Escolhas e dicas ilimitadas, e todo Daily Five anterior. Uma compra.",
+  "plusSecondLookHeadline": "Escolha qualquer jogo, a qualquer hora.",
+  "plusGetPlus": "Obter Plus",
+  "plusSecondLookDismiss": "Dispensar",
+  "shareSolvedDurationSeconds": "{seconds}s",
+  "shareSolvedDurationMinutes": "{minutes}min {seconds}s"
 }

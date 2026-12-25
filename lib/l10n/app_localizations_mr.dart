@@ -6588,4 +6588,23 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'अमर्यादित निवडी आणि संकेत, आणि प्रत्येक मागील पाच. एक खरेदी.';
+
+  @override
+  String get plusSecondLookHeadline => 'कोणताही खेल, कधीही निवडा.';
+
+  @override
+  String get plusGetPlus => 'Plus मिळवा';
+
+  @override
+  String get plusSecondLookDismiss => 'बंद करा';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds से';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes मिनिट $seconds से';
+  }
 }

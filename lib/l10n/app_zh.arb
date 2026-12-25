@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "在 {time} 内解出。轮到你了。",
   "shareSolvedNoTime": "已解出。轮到你了。",
   "shareSolvedCopied": "已复制到剪贴板。",
-  "plusSecondLookBody": "无限选择和提示，以及每个过往五题。一次购买。"
+  "plusSecondLookBody": "无限选择和提示，以及每个过往五题。一次购买。",
+  "plusSecondLookHeadline": "随时任选游戏。",
+  "plusGetPlus": "获取 Plus",
+  "plusSecondLookDismiss": "关闭",
+  "shareSolvedDurationSeconds": "{seconds} 秒",
+  "shareSolvedDurationMinutes": "{minutes} 分 {seconds} 秒"
 }

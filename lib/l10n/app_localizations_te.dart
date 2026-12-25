@@ -6642,4 +6642,23 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'అపరిమిత ఎంపికలు మరియు సూచనలు, మరియు ప్రతి గత ఐదు. ఒక కొనుగోలు.';
+
+  @override
+  String get plusSecondLookHeadline => 'ఏ ఆటనైనా ఎప్పుడైనా ఎంచుకోండి.';
+
+  @override
+  String get plusGetPlus => 'Plus పొందండి';
+
+  @override
+  String get plusSecondLookDismiss => 'మూసివేయండి';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds సె';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes నిమి $seconds సె';
+  }
 }

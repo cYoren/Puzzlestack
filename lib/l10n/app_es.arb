@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Resuelto en {time}. Tu turno.",
   "shareSolvedNoTime": "Resuelto. Tu turno.",
   "shareSolvedCopied": "Copiado al portapapeles.",
-  "plusSecondLookBody": "Elecciones y pistas ilimitadas, y todos los Cinco anteriores. Una compra."
+  "plusSecondLookBody": "Elecciones y pistas ilimitadas, y todos los Cinco anteriores. Una compra.",
+  "plusSecondLookHeadline": "Elige cualquier juego, cuando quieras.",
+  "plusGetPlus": "Obtener Plus",
+  "plusSecondLookDismiss": "Descartar",
+  "shareSolvedDurationSeconds": "{seconds}s",
+  "shareSolvedDurationMinutes": "{minutes}min {seconds}s"
 }

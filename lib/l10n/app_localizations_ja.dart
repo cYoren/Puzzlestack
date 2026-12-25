@@ -6297,4 +6297,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get plusSecondLookBody => '選択とヒントが無制限、過去のファイブもすべて。一回払い。';
+
+  @override
+  String get plusSecondLookHeadline => '好きなゲームをいつでも。';
+
+  @override
+  String get plusGetPlus => 'Plus を入手';
+
+  @override
+  String get plusSecondLookDismiss => '閉じる';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes分$seconds秒';
+  }
 }

@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "In {time} gelöst. Du bist dran.",
   "shareSolvedNoTime": "Gelöst. Du bist dran.",
   "shareSolvedCopied": "In die Zwischenablage kopiert.",
-  "plusSecondLookBody": "Unbegrenzte Auswahlen und Hinweise und jedes frühere Fünf. Ein Kauf."
+  "plusSecondLookBody": "Unbegrenzte Auswahlen und Hinweise und jedes frühere Fünf. Ein Kauf.",
+  "plusSecondLookHeadline": "Wähle jedes Spiel, jederzeit.",
+  "plusGetPlus": "Plus holen",
+  "plusSecondLookDismiss": "Schließen",
+  "shareSolvedDurationSeconds": "{seconds} s",
+  "shareSolvedDurationMinutes": "{minutes} Min. {seconds} s"
 }

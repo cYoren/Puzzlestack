@@ -6599,4 +6599,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'Unlimited picks and hints, and every past Daily Five. One purchase.';
+
+  @override
+  String get plusSecondLookHeadline => 'Choose any game, any time.';
+
+  @override
+  String get plusGetPlus => 'Get Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Dismiss';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '${minutes}m ${seconds}s';
+  }
 }

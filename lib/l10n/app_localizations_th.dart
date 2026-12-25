@@ -6510,4 +6510,23 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'เลือกและคำใบ้ไม่จำกัด และห้าทุกวันก่อนหน้า ซื้อครั้งเดียว';
+
+  @override
+  String get plusSecondLookHeadline => 'เลือกเกมใดก็ได้ทุกเมื่อ';
+
+  @override
+  String get plusGetPlus => 'รับ Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'ปิด';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds วิ';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes นาที $seconds วิ';
+  }
 }

@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "{time} で完成。あなたの番です。",
   "shareSolvedNoTime": "完成。あなたの番です。",
   "shareSolvedCopied": "クリップボードにコピーしました。",
-  "plusSecondLookBody": "選択とヒントが無制限、過去のファイブもすべて。一回払い。"
+  "plusSecondLookBody": "選択とヒントが無制限、過去のファイブもすべて。一回払い。",
+  "plusSecondLookHeadline": "好きなゲームをいつでも。",
+  "plusGetPlus": "Plus を入手",
+  "plusSecondLookDismiss": "閉じる",
+  "shareSolvedDurationSeconds": "{seconds}秒",
+  "shareSolvedDurationMinutes": "{minutes}分{seconds}秒"
 }

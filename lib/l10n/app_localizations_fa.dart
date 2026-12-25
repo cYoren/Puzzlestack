@@ -6584,4 +6584,23 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'انتخاب‌ها و راهنماهای نامحدود، و هر پنجِ گذشته. یک خرید.';
+
+  @override
+  String get plusSecondLookHeadline => 'هر بازی را در هر زمان انتخاب کن.';
+
+  @override
+  String get plusGetPlus => 'دریافت Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'بستن';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds ثانیه';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes دقیقه $seconds ثانیه';
+  }
 }

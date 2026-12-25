@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Risolto in {time}. Tocca a te.",
   "shareSolvedNoTime": "Risolto. Tocca a te.",
   "shareSolvedCopied": "Copiato negli appunti.",
-  "plusSecondLookBody": "Scelte e suggerimenti illimitati, e ogni Cinque precedente. Un acquisto."
+  "plusSecondLookBody": "Scelte e suggerimenti illimitati, e ogni Cinque precedente. Un acquisto.",
+  "plusSecondLookHeadline": "Scegli qualsiasi gioco, quando vuoi.",
+  "plusGetPlus": "Ottieni Plus",
+  "plusSecondLookDismiss": "Chiudi",
+  "shareSolvedDurationSeconds": "{seconds} s",
+  "shareSolvedDurationMinutes": "{minutes} min {seconds} s"
 }

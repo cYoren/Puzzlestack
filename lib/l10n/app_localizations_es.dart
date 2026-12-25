@@ -6670,4 +6670,23 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'Elecciones y pistas ilimitadas, y todos los Cinco anteriores. Una compra.';
+
+  @override
+  String get plusSecondLookHeadline => 'Elige cualquier juego, cuando quieras.';
+
+  @override
+  String get plusGetPlus => 'Obtener Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Descartar';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '${minutes}min ${seconds}s';
+  }
 }

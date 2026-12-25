@@ -104,8 +104,10 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     switch (widget.reason) {
       case PlusReason.picks:
       case PlusReason.pride:
-      case PlusReason.secondLook:
         return 'Choose any game, any time.';
+      case PlusReason.secondLook:
+        return AppLocalizations.of(context)?.plusSecondLookHeadline ??
+            'Choose any game, any time.';
       case PlusReason.hints:
         return 'Unlimited hints, whenever you want one.';
       case PlusReason.dailyArchive:
@@ -419,7 +421,8 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                 child: CircularProgressIndicator(strokeWidth: 2, color: ink),
               )
             : Text(
-                'GET PLUS',
+                (AppLocalizations.of(context)?.plusGetPlus ?? 'Get Plus')
+                    .toUpperCase(),
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: DesignSystem.fontSizeLG,

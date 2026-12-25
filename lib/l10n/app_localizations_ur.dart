@@ -6611,4 +6611,23 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'لامحدود انتخاب اور اشارے، اور ہر پچھلا پانچ۔ ایک خریداری۔';
+
+  @override
+  String get plusSecondLookHeadline => 'کوئی بھی کھیل، کسی بھی وقت چنیں۔';
+
+  @override
+  String get plusGetPlus => 'Plus حاصل کریں';
+
+  @override
+  String get plusSecondLookDismiss => 'بند کریں';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds سیکنڈ';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes منٹ $seconds سیکنڈ';
+  }
 }

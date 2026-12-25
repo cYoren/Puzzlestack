@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Selesai dalam {time}. Giliranmu.",
   "shareSolvedNoTime": "Selesai. Giliranmu.",
   "shareSolvedCopied": "Disalin ke papan klip.",
-  "plusSecondLookBody": "Pilihan dan petunjuk tanpa batas, dan semua Lima sebelumnya. Sekali beli."
+  "plusSecondLookBody": "Pilihan dan petunjuk tanpa batas, dan semua Lima sebelumnya. Sekali beli.",
+  "plusSecondLookHeadline": "Pilih game apa pun, kapan pun.",
+  "plusGetPlus": "Dapatkan Plus",
+  "plusSecondLookDismiss": "Tutup",
+  "shareSolvedDurationSeconds": "{seconds} dtk",
+  "shareSolvedDurationMinutes": "{minutes} mnt {seconds} dtk"
 }

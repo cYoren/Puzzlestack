@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "แก้เสร็จใน {time} ตาของคุณแล้ว",
   "shareSolvedNoTime": "แก้เสร็จแล้ว ตาของคุณแล้ว",
   "shareSolvedCopied": "คัดลอกไปยังคลิปบอร์ดแล้ว",
-  "plusSecondLookBody": "เลือกและคำใบ้ไม่จำกัด และห้าทุกวันก่อนหน้า ซื้อครั้งเดียว"
+  "plusSecondLookBody": "เลือกและคำใบ้ไม่จำกัด และห้าทุกวันก่อนหน้า ซื้อครั้งเดียว",
+  "plusSecondLookHeadline": "เลือกเกมใดก็ได้ทุกเมื่อ",
+  "plusGetPlus": "รับ Plus",
+  "plusSecondLookDismiss": "ปิด",
+  "shareSolvedDurationSeconds": "{seconds} วิ",
+  "shareSolvedDurationMinutes": "{minutes} นาที {seconds} วิ"
 }

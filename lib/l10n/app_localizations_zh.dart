@@ -6273,4 +6273,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get plusSecondLookBody => '无限选择和提示，以及每个过往五题。一次购买。';
+
+  @override
+  String get plusSecondLookHeadline => '随时任选游戏。';
+
+  @override
+  String get plusGetPlus => '获取 Plus';
+
+  @override
+  String get plusSecondLookDismiss => '关闭';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes 分 $seconds 秒';
+  }
 }

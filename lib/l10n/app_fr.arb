@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Résolu en {time}. À toi de jouer.",
   "shareSolvedNoTime": "Résolu. À toi de jouer.",
   "shareSolvedCopied": "Copié dans le presse-papiers.",
-  "plusSecondLookBody": "Choix et indices illimités, et tous les Cinq précédents. Un seul achat."
+  "plusSecondLookBody": "Choix et indices illimités, et tous les Cinq précédents. Un seul achat.",
+  "plusSecondLookHeadline": "Choisis n'importe quel jeu, quand tu veux.",
+  "plusGetPlus": "Obtenir Plus",
+  "plusSecondLookDismiss": "Fermer",
+  "shareSolvedDurationSeconds": "{seconds} s",
+  "shareSolvedDurationMinutes": "{minutes} min {seconds} s"
 }

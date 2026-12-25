@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "{time} లో పరిష్కరించారు. మీ వంతు.",
   "shareSolvedNoTime": "పరిష్కరించారు. మీ వంతు.",
   "shareSolvedCopied": "క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.",
-  "plusSecondLookBody": "అపరిమిత ఎంపికలు మరియు సూచనలు, మరియు ప్రతి గత ఐదు. ఒక కొనుగోలు."
+  "plusSecondLookBody": "అపరిమిత ఎంపికలు మరియు సూచనలు, మరియు ప్రతి గత ఐదు. ఒక కొనుగోలు.",
+  "plusSecondLookHeadline": "ఏ ఆటనైనా ఎప్పుడైనా ఎంచుకోండి.",
+  "plusGetPlus": "Plus పొందండి",
+  "plusSecondLookDismiss": "మూసివేయండి",
+  "shareSolvedDurationSeconds": "{seconds} సె",
+  "shareSolvedDurationMinutes": "{minutes} నిమి {seconds} సె"
 }

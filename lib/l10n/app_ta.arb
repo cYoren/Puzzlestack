@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "{time} இல் தீர்ந்தது. உங்கள் முறை.",
   "shareSolvedNoTime": "தீர்ந்தது. உங்கள் முறை.",
   "shareSolvedCopied": "கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.",
-  "plusSecondLookBody": "வரம்பற்ற தேர்வுகளும் குறிப்புகளும், மற்றும் ஒவ்வொரு முந்தைய ஐந்தும். ஒரு கொள்முதல்."
+  "plusSecondLookBody": "வரம்பற்ற தேர்வுகளும் குறிப்புகளும், மற்றும் ஒவ்வொரு முந்தைய ஐந்தும். ஒரு கொள்முதல்.",
+  "plusSecondLookHeadline": "எந்த விளையாட்டையும் எப்போது வேண்டுமானாலும் தேர்வு செய்யுங்கள்.",
+  "plusGetPlus": "Plus பெறுக",
+  "plusSecondLookDismiss": "மூடு",
+  "shareSolvedDurationSeconds": "{seconds} வி",
+  "shareSolvedDurationMinutes": "{minutes} நிமி {seconds} வி"
 }

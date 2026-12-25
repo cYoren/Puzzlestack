@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "{time} içinde çözüldü. Sıra sende.",
   "shareSolvedNoTime": "Çözüldü. Sıra sende.",
   "shareSolvedCopied": "Panoya kopyalandı.",
-  "plusSecondLookBody": "Sınırsız seçim ve ipucu, ve geçmişteki her Beş. Tek seferlik."
+  "plusSecondLookBody": "Sınırsız seçim ve ipucu, ve geçmişteki her Beş. Tek seferlik.",
+  "plusSecondLookHeadline": "İstediğin oyunu istediğin zaman seç.",
+  "plusGetPlus": "Plus al",
+  "plusSecondLookDismiss": "Kapat",
+  "shareSolvedDurationSeconds": "{seconds} sn",
+  "shareSolvedDurationMinutes": "{minutes} dk {seconds} sn"
 }

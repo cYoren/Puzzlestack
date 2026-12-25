@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Решено за {time}. Твой ход.",
   "shareSolvedNoTime": "Решено. Твой ход.",
   "shareSolvedCopied": "Скопировано в буфер обмена.",
-  "plusSecondLookBody": "Неограниченные выборы и подсказки и каждая прошлая Пятёрка. Одна покупка."
+  "plusSecondLookBody": "Неограниченные выборы и подсказки и каждая прошлая Пятёрка. Одна покупка.",
+  "plusSecondLookHeadline": "Выбирай любую игру в любое время.",
+  "plusGetPlus": "Получить Plus",
+  "plusSecondLookDismiss": "Закрыть",
+  "shareSolvedDurationSeconds": "{seconds} с",
+  "shareSolvedDurationMinutes": "{minutes} мин {seconds} с"
 }

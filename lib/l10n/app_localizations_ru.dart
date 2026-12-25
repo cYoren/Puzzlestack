@@ -6612,4 +6612,23 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'Неограниченные выборы и подсказки и каждая прошлая Пятёрка. Одна покупка.';
+
+  @override
+  String get plusSecondLookHeadline => 'Выбирай любую игру в любое время.';
+
+  @override
+  String get plusGetPlus => 'Получить Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Закрыть';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds с';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes мин $seconds с';
+  }
 }

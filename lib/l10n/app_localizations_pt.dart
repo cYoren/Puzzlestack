@@ -6634,4 +6634,24 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'Escolhas e dicas ilimitadas, e todo Daily Five anterior. Uma compra.';
+
+  @override
+  String get plusSecondLookHeadline =>
+      'Escolha qualquer jogo, a qualquer hora.';
+
+  @override
+  String get plusGetPlus => 'Obter Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Dispensar';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '${minutes}min ${seconds}s';
+  }
 }

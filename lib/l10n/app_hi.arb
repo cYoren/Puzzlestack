@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "{time} में हल हुआ। अब आपकी बारी।",
   "shareSolvedNoTime": "हल हुआ। अब आपकी बारी।",
   "shareSolvedCopied": "क्लिपबोर्ड पर कॉपी किया गया।",
-  "plusSecondLookBody": "असीमित चयन और संकेत, और हर पिछला पांच। एक खरीद।"
+  "plusSecondLookBody": "असीमित चयन और संकेत, और हर पिछला पांच। एक खरीद।",
+  "plusSecondLookHeadline": "कोई भी खेल, कभी भी चुनें।",
+  "plusGetPlus": "Plus पाएं",
+  "plusSecondLookDismiss": "बंद करें",
+  "shareSolvedDurationSeconds": "{seconds} सेकंड",
+  "shareSolvedDurationMinutes": "{minutes} मिनट {seconds} सेकंड"
 }

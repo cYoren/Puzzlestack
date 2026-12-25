@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "در {time} حل شد. نوبت توست.",
   "shareSolvedNoTime": "حل شد. نوبت توست.",
   "shareSolvedCopied": "در کلیپ‌بورد کپی شد.",
-  "plusSecondLookBody": "انتخاب‌ها و راهنماهای نامحدود، و هر پنجِ گذشته. یک خرید."
+  "plusSecondLookBody": "انتخاب‌ها و راهنماهای نامحدود، و هر پنجِ گذشته. یک خرید.",
+  "plusSecondLookHeadline": "هر بازی را در هر زمان انتخاب کن.",
+  "plusGetPlus": "دریافت Plus",
+  "plusSecondLookDismiss": "بستن",
+  "shareSolvedDurationSeconds": "{seconds} ثانیه",
+  "shareSolvedDurationMinutes": "{minutes} دقیقه {seconds} ثانیه"
 }

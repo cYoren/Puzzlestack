@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/key_value_store.dart';
+import '../data/picks/pick_ledger.dart';
 import '../data/purchase/in_app_purchase_gateway.dart';
 import '../data/purchase/plus_controller.dart';
 import '../data/purchase/plus_gateway.dart';
@@ -73,37 +74,53 @@ final NotifierProvider<PlusNotifier, PlusState> plusProvider =
 /// Does this player have Plus? One line, one answer, read from the one row.
 bool isPlus(Ref ref) => ref.watch(plusProvider).ownsPlus;
 
+/// Clock used by the second look, overridable in tests.
+final Provider<DateTime Function()> secondLookClockProvider =
+    Provider<DateTime Function()>((ref) => DateTime.now);
+
 /// The state of the one compact second look after a dismissed wall.
 ///
 /// It is armed only when the fourth-pick or fourth-hint sheet is closed
-/// without buying. The next solve of a Deal card uses it once, and then the
-/// session is done asking: closing the second look does not arm another one.
+/// without buying, and only for that local day. The next solve of a Deal card
+/// uses it once, and then the session is done asking: closing the second look
+/// does not arm another one. A stale arm from yesterday never carries over.
 @immutable
 class SecondLookState {
-  const SecondLookState({this.armed = false, this.shown = false});
+  const SecondLookState({this.day, this.armed = false, this.shown = false});
 
+  final String? day;
   final bool armed;
   final bool shown;
 
-  bool get available => armed && !shown;
+  bool availableOn(String dayKey) => armed && !shown && day == dayKey;
 }
 
 class SecondLookNotifier extends Notifier<SecondLookState> {
-  @override
-  SecondLookState build() => const SecondLookState();
+  String _todayKey() => pickDayKey(ref.read(secondLookClockProvider)());
 
-  /// Remembers a dismissed wall. A second look already spent this session is
-  /// not re-armed, so the player is never asked twice.
-  void arm() {
-    if (state.shown) return;
-    if (state.armed) return;
-    state = const SecondLookState(armed: true);
+  void _syncDay() {
+    final String today = _todayKey();
+    if (state.day != today) state = SecondLookState(day: today);
   }
 
-  /// Takes the one second look, if it is still owed. Returns whether it ran.
+  @override
+  SecondLookState build() => SecondLookState(day: _todayKey());
+
+  /// Remembers a dismissed wall for today. A second look already spent today
+  /// is not re-armed, so the player is never asked twice.
+  void arm() {
+    _syncDay();
+    if (state.shown) return;
+    if (state.armed) return;
+    state = SecondLookState(day: _todayKey(), armed: true);
+  }
+
+  /// Takes the one second look, if it is still owed today. Returns whether it
+  /// ran.
   bool consume() {
-    if (!state.available) return false;
-    state = const SecondLookState(armed: false, shown: true);
+    _syncDay();
+    if (!state.armed || state.shown) return false;
+    state = SecondLookState(day: _todayKey(), shown: true);
     return true;
   }
 }

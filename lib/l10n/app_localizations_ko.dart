@@ -6296,4 +6296,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get plusSecondLookBody => '선택과 힌트 무제한, 지난 파이브 모두. 한 번 결제.';
+
+  @override
+  String get plusSecondLookHeadline => '아무 게임이나 언제든 선택하세요.';
+
+  @override
+  String get plusGetPlus => 'Plus 받기';
+
+  @override
+  String get plusSecondLookDismiss => '닫기';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds초';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes분 $seconds초';
+  }
 }

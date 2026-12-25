@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Đã giải trong {time}. Đến lượt bạn.",
   "shareSolvedNoTime": "Đã giải. Đến lượt bạn.",
   "shareSolvedCopied": "Đã sao chép vào bảng nhớ tạm.",
-  "plusSecondLookBody": "Chọn và gợi ý không giới hạn, và mọi Năm trước đó. Mua một lần."
+  "plusSecondLookBody": "Chọn và gợi ý không giới hạn, và mọi Năm trước đó. Mua một lần.",
+  "plusSecondLookHeadline": "Chọn bất kỳ trò chơi nào, bất cứ lúc nào.",
+  "plusGetPlus": "Nhận Plus",
+  "plusSecondLookDismiss": "Đóng",
+  "shareSolvedDurationSeconds": "{seconds} giây",
+  "shareSolvedDurationMinutes": "{minutes} phút {seconds} giây"
 }

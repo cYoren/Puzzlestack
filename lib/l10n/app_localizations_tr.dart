@@ -6606,4 +6606,23 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'Sınırsız seçim ve ipucu, ve geçmişteki her Beş. Tek seferlik.';
+
+  @override
+  String get plusSecondLookHeadline => 'İstediğin oyunu istediğin zaman seç.';
+
+  @override
+  String get plusGetPlus => 'Plus al';
+
+  @override
+  String get plusSecondLookDismiss => 'Kapat';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds sn';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes dk $seconds sn';
+  }
 }

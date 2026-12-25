@@ -6610,4 +6610,24 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'Chọn và gợi ý không giới hạn, và mọi Năm trước đó. Mua một lần.';
+
+  @override
+  String get plusSecondLookHeadline =>
+      'Chọn bất kỳ trò chơi nào, bất cứ lúc nào.';
+
+  @override
+  String get plusGetPlus => 'Nhận Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Đóng';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds giây';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes phút $seconds giây';
+  }
 }

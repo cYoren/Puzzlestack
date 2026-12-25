@@ -6636,4 +6636,23 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get plusSecondLookBody =>
       'Pilihan dan petunjuk tanpa batas, dan semua Lima sebelumnya. Sekali beli.';
+
+  @override
+  String get plusSecondLookHeadline => 'Pilih game apa pun, kapan pun.';
+
+  @override
+  String get plusGetPlus => 'Dapatkan Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Tutup';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds dtk';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes mnt $seconds dtk';
+  }
 }

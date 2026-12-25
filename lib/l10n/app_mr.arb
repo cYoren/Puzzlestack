@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "{time} मध्ये सोडवले. तुमची पाळी.",
   "shareSolvedNoTime": "सोडवले. तुमची पाळी.",
   "shareSolvedCopied": "क्लिपबोर्डवर कॉपी केले.",
-  "plusSecondLookBody": "अमर्यादित निवडी आणि संकेत, आणि प्रत्येक मागील पाच. एक खरेदी."
+  "plusSecondLookBody": "अमर्यादित निवडी आणि संकेत, आणि प्रत्येक मागील पाच. एक खरेदी.",
+  "plusSecondLookHeadline": "कोणताही खेल, कधीही निवडा.",
+  "plusGetPlus": "Plus मिळवा",
+  "plusSecondLookDismiss": "बंद करा",
+  "shareSolvedDurationSeconds": "{seconds} से",
+  "shareSolvedDurationMinutes": "{minutes} मिनिट {seconds} से"
 }

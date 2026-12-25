@@ -16,12 +16,3 @@ String solvedShareLink({String? gameId}) {
   if (gameId == null || gameId.isEmpty) return shareAppUrl;
   return '$shareAppUrl?game=${slugFor(gameId)}';
 }
-
-/// A solve time in the share's own words: `41s`, or `1:23` past a minute.
-String formatSolvedShareTime(Duration duration) {
-  final int totalSeconds = duration.inSeconds < 1 ? 1 : duration.inSeconds;
-  if (totalSeconds < 60) return '${totalSeconds}s';
-  final int minutes = totalSeconds ~/ 60;
-  final int seconds = totalSeconds % 60;
-  return '$minutes:${seconds.toString().padLeft(2, '0')}';
-}

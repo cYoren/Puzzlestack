@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "{time} میں حل ہوا۔ اب آپ کی باری۔",
   "shareSolvedNoTime": "حل ہوا۔ اب آپ کی باری۔",
   "shareSolvedCopied": "کلپ بورڈ پر کاپی ہو گیا۔",
-  "plusSecondLookBody": "لامحدود انتخاب اور اشارے، اور ہر پچھلا پانچ۔ ایک خریداری۔"
+  "plusSecondLookBody": "لامحدود انتخاب اور اشارے، اور ہر پچھلا پانچ۔ ایک خریداری۔",
+  "plusSecondLookHeadline": "کوئی بھی کھیل، کسی بھی وقت چنیں۔",
+  "plusGetPlus": "Plus حاصل کریں",
+  "plusSecondLookDismiss": "بند کریں",
+  "shareSolvedDurationSeconds": "{seconds} سیکنڈ",
+  "shareSolvedDurationMinutes": "{minutes} منٹ {seconds} سیکنڈ"
 }

@@ -1912,5 +1912,10 @@
   "shareSolvedMessage": "Rozwiązano w {time}. Twoja kolej.",
   "shareSolvedNoTime": "Rozwiązano. Twoja kolej.",
   "shareSolvedCopied": "Skopiowano do schowka.",
-  "plusSecondLookBody": "Nielimitowane wybory i podpowiedzi oraz każda poprzednia Piątka. Jeden zakup."
+  "plusSecondLookBody": "Nielimitowane wybory i podpowiedzi oraz każda poprzednia Piątka. Jeden zakup.",
+  "plusSecondLookHeadline": "Wybierz dowolną grę, o dowolnej porze.",
+  "plusGetPlus": "Kup Plus",
+  "plusSecondLookDismiss": "Zamknij",
+  "shareSolvedDurationSeconds": "{seconds} s",
+  "shareSolvedDurationMinutes": "{minutes} min {seconds} s"
 }
