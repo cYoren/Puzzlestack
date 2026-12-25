@@ -6570,4 +6570,22 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'आजचे पाच खेळा';
+
+  @override
+  String get shareSolved => 'शेअर करा';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time मध्ये सोडवले. तुमची पाळी.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'सोडवले. तुमची पाळी.';
+
+  @override
+  String get shareSolvedCopied => 'क्लिपबोर्डवर कॉपी केले.';
+
+  @override
+  String get plusSecondLookBody =>
+      'अमर्यादित निवडी आणि संकेत, आणि प्रत्येक मागील पाच. एक खरेदी.';
 }

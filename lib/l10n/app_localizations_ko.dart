@@ -6279,4 +6279,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get playTodaysFive => '오늘의 파이브 플레이';
+
+  @override
+  String get shareSolved => '공유';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time 만에 해결. 당신 차례입니다.';
+  }
+
+  @override
+  String get shareSolvedNoTime => '해결. 당신 차례입니다.';
+
+  @override
+  String get shareSolvedCopied => '클립보드에 복사했습니다.';
+
+  @override
+  String get plusSecondLookBody => '선택과 힌트 무제한, 지난 파이브 모두. 한 번 결제.';
 }

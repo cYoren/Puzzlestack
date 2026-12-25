@@ -3330,5 +3330,17 @@
       }
     }
   },
-  "playTodaysFive": "Play today's Five"
+  "playTodaysFive": "Play today's Five",
+  "shareSolved": "Share",
+  "shareSolvedMessage": "Solved in {time}. Your turn.",
+  "@shareSolvedMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSolvedNoTime": "Solved. Your turn.",
+  "shareSolvedCopied": "Copied to clipboard.",
+  "plusSecondLookBody": "Unlimited picks and hints, and every past Daily Five. One purchase."
 }

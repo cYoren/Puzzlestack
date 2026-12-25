@@ -6280,4 +6280,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get playTodaysFive => '今日のファイブをプレイ';
+
+  @override
+  String get shareSolved => '共有';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time で完成。あなたの番です。';
+  }
+
+  @override
+  String get shareSolvedNoTime => '完成。あなたの番です。';
+
+  @override
+  String get shareSolvedCopied => 'クリップボードにコピーしました。';
+
+  @override
+  String get plusSecondLookBody => '選択とヒントが無制限、過去のファイブもすべて。一回払い。';
 }

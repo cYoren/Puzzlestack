@@ -6566,4 +6566,22 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'پنج امروز را بازی کنید';
+
+  @override
+  String get shareSolved => 'اشتراک‌گذاری';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'در $time حل شد. نوبت توست.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'حل شد. نوبت توست.';
+
+  @override
+  String get shareSolvedCopied => 'در کلیپ‌بورد کپی شد.';
+
+  @override
+  String get plusSecondLookBody =>
+      'انتخاب‌ها و راهنماهای نامحدود، و هر پنجِ گذشته. یک خرید.';
 }

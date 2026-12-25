@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "你今天已用完 {total} 次选择",
   "plusUsedHints": "你今天已用完 {total} 次提示",
   "plusStreakNeedsFive": "{days, plural, =1{你的 1 天连续记录需要今天的五题。} other{你的 {days} 天连续记录需要今天的五题。}}",
-  "playTodaysFive": "玩今天的五题"
+  "playTodaysFive": "玩今天的五题",
+  "shareSolved": "分享",
+  "shareSolvedMessage": "在 {time} 内解出。轮到你了。",
+  "shareSolvedNoTime": "已解出。轮到你了。",
+  "shareSolvedCopied": "已复制到剪贴板。",
+  "plusSecondLookBody": "无限选择和提示，以及每个过往五题。一次购买。"
 }

@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "Du hast die {total} Auswahlen von heute verbraucht",
   "plusUsedHints": "Du hast die {total} Hinweise von heute verbraucht",
   "plusStreakNeedsFive": "{days, plural, =1{Deine 1-Tag-Serie braucht das heutige Fünf.} other{Deine {days}-Tage-Serie braucht das heutige Fünf.}}",
-  "playTodaysFive": "Das heutige Fünf spielen"
+  "playTodaysFive": "Das heutige Fünf spielen",
+  "shareSolved": "Teilen",
+  "shareSolvedMessage": "In {time} gelöst. Du bist dran.",
+  "shareSolvedNoTime": "Gelöst. Du bist dran.",
+  "shareSolvedCopied": "In die Zwischenablage kopiert.",
+  "plusSecondLookBody": "Unbegrenzte Auswahlen und Hinweise und jedes frühere Fünf. Ein Kauf."
 }

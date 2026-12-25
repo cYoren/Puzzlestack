@@ -72,3 +72,43 @@ final NotifierProvider<PlusNotifier, PlusState> plusProvider =
 
 /// Does this player have Plus? One line, one answer, read from the one row.
 bool isPlus(Ref ref) => ref.watch(plusProvider).ownsPlus;
+
+/// The state of the one compact second look after a dismissed wall.
+///
+/// It is armed only when the fourth-pick or fourth-hint sheet is closed
+/// without buying. The next solve of a Deal card uses it once, and then the
+/// session is done asking: closing the second look does not arm another one.
+@immutable
+class SecondLookState {
+  const SecondLookState({this.armed = false, this.shown = false});
+
+  final bool armed;
+  final bool shown;
+
+  bool get available => armed && !shown;
+}
+
+class SecondLookNotifier extends Notifier<SecondLookState> {
+  @override
+  SecondLookState build() => const SecondLookState();
+
+  /// Remembers a dismissed wall. A second look already spent this session is
+  /// not re-armed, so the player is never asked twice.
+  void arm() {
+    if (state.shown) return;
+    if (state.armed) return;
+    state = const SecondLookState(armed: true);
+  }
+
+  /// Takes the one second look, if it is still owed. Returns whether it ran.
+  bool consume() {
+    if (!state.available) return false;
+    state = const SecondLookState(armed: false, shown: true);
+    return true;
+  }
+}
+
+final NotifierProvider<SecondLookNotifier, SecondLookState> secondLookProvider =
+    NotifierProvider<SecondLookNotifier, SecondLookState>(
+      SecondLookNotifier.new,
+    );

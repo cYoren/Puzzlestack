@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "Wykorzystano dzisiaj {total} wyborów",
   "plusUsedHints": "Wykorzystano dzisiaj {total} podpowiedzi",
   "plusStreakNeedsFive": "{days, plural, =1{Twoja 1-dniowa seria potrzebuje dzisiejszej Piątki.} other{Twoja seria {days} dni potrzebuje dzisiejszej Piątki.}}",
-  "playTodaysFive": "Zagraj dzisiejszą Piątkę"
+  "playTodaysFive": "Zagraj dzisiejszą Piątkę",
+  "shareSolved": "Udostępnij",
+  "shareSolvedMessage": "Rozwiązano w {time}. Twoja kolej.",
+  "shareSolvedNoTime": "Rozwiązano. Twoja kolej.",
+  "shareSolvedCopied": "Skopiowano do schowka.",
+  "plusSecondLookBody": "Nielimitowane wybory i podpowiedzi oraz każda poprzednia Piątka. Jeden zakup."
 }

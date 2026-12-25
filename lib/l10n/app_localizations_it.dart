@@ -6642,4 +6642,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'Gioca il Cinque di oggi';
+
+  @override
+  String get shareSolved => 'Condividi';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'Risolto in $time. Tocca a te.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'Risolto. Tocca a te.';
+
+  @override
+  String get shareSolvedCopied => 'Copiato negli appunti.';
+
+  @override
+  String get plusSecondLookBody =>
+      'Scelte e suggerimenti illimitati, e ogni Cinque precedente. Un acquisto.';
 }

@@ -6492,4 +6492,22 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'เล่นห้าของวันนี้';
+
+  @override
+  String get shareSolved => 'แชร์';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'แก้เสร็จใน $time ตาของคุณแล้ว';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'แก้เสร็จแล้ว ตาของคุณแล้ว';
+
+  @override
+  String get shareSolvedCopied => 'คัดลอกไปยังคลิปบอร์ดแล้ว';
+
+  @override
+  String get plusSecondLookBody =>
+      'เลือกและคำใบ้ไม่จำกัด และห้าทุกวันก่อนหน้า ซื้อครั้งเดียว';
 }

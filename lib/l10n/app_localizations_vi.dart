@@ -6592,4 +6592,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'Chơi Năm của hôm nay';
+
+  @override
+  String get shareSolved => 'Chia sẻ';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'Đã giải trong $time. Đến lượt bạn.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'Đã giải. Đến lượt bạn.';
+
+  @override
+  String get shareSolvedCopied => 'Đã sao chép vào bảng nhớ tạm.';
+
+  @override
+  String get plusSecondLookBody =>
+      'Chọn và gợi ý không giới hạn, và mọi Năm trước đó. Mua một lần.';
 }

@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "آپ نے آج کے {total} انتخاب استعمال کیے",
   "plusUsedHints": "آپ نے آج کے {total} اشارے استعمال کیے",
   "plusStreakNeedsFive": "{days, plural, =1{آپ کی 1 دن کی لڑی کو آج کے پانچ کی ضرورت ہے۔} other{آپ کی {days} دن کی لڑی کو آج کے پانچ کی ضرورت ہے۔}}",
-  "playTodaysFive": "آج کے پانچ کھیلیں"
+  "playTodaysFive": "آج کے پانچ کھیلیں",
+  "shareSolved": "شیئر کریں",
+  "shareSolvedMessage": "{time} میں حل ہوا۔ اب آپ کی باری۔",
+  "shareSolvedNoTime": "حل ہوا۔ اب آپ کی باری۔",
+  "shareSolvedCopied": "کلپ بورڈ پر کاپی ہو گیا۔",
+  "plusSecondLookBody": "لامحدود انتخاب اور اشارے، اور ہر پچھلا پانچ۔ ایک خریداری۔"
 }

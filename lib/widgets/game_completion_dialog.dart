@@ -50,6 +50,8 @@ class GameCompletionDialog extends ConsumerStatefulWidget {
 
 class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
   bool _askImpressionCaptured = false;
+  bool _secondLookScheduled = false;
+  bool _secondLookSuppressedPride = false;
 
   @override
   void initState() {
@@ -353,11 +355,37 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
     final int solvesToday = ref.watch(dailySolveProvider);
     final StreakHit? streakHit = ref.watch(lastStreakHitProvider);
     final DailyFiveSummaryState dailyFive = ref.watch(dailyFiveProvider);
+    final SecondLookState secondLook = ref.watch(secondLookProvider);
     final String? price = plus.price;
+
+    // Inside the feed the puzzle is a card, not a page: solving it should deal
+    // the next card, not offer a tour of the app.
+    final FeedSession? feed = FeedSession.current;
+    final bool canSecondLook =
+        widget.isVictory &&
+        feed != null &&
+        !feed.fixedFeedSize &&
+        !plus.ownsPlus &&
+        secondLook.available;
+    if (canSecondLook && !_secondLookScheduled) {
+      _secondLookScheduled = true;
+      _secondLookSuppressedPride = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        if (!ref.read(secondLookProvider.notifier).consume()) return;
+        await showPlusSheet(
+          context,
+          reason: PlusReason.secondLook,
+          compact: true,
+        );
+      });
+    }
+
     final String? askLine =
         widget.isVictory &&
             !plus.ownsPlus &&
             price != null &&
+            !_secondLookSuppressedPride &&
             _hasPrideSignal(
               solvesToday: solvesToday,
               streakHit: streakHit,
@@ -370,9 +398,6 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
       postHog.capture('plus_ask_viewed', {'placement': 'completion'});
     }
 
-    // Inside the feed the puzzle is a card, not a page: solving it should deal
-    // the next card, not offer a tour of the app.
-    final FeedSession? feed = FeedSession.current;
     if (feed != null) return _feedSheet(context, l10n, feed, askLine);
 
     final theme = Theme.of(context);

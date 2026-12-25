@@ -11590,6 +11590,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play today\'s Five'**
   String get playTodaysFive;
+
+  /// No description provided for @shareSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareSolved;
+
+  /// No description provided for @shareSolvedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved in {time}. Your turn.'**
+  String shareSolvedMessage(String time);
+
+  /// No description provided for @shareSolvedNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved. Your turn.'**
+  String get shareSolvedNoTime;
+
+  /// No description provided for @shareSolvedCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard.'**
+  String get shareSolvedCopied;
+
+  /// No description provided for @plusSecondLookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited picks and hints, and every past Daily Five. One purchase.'**
+  String get plusSecondLookBody;
 }
 
 class _AppLocalizationsDelegate

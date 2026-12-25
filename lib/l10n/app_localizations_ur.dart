@@ -6593,4 +6593,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'آج کے پانچ کھیلیں';
+
+  @override
+  String get shareSolved => 'شیئر کریں';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time میں حل ہوا۔ اب آپ کی باری۔';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'حل ہوا۔ اب آپ کی باری۔';
+
+  @override
+  String get shareSolvedCopied => 'کلپ بورڈ پر کاپی ہو گیا۔';
+
+  @override
+  String get plusSecondLookBody =>
+      'لامحدود انتخاب اور اشارے، اور ہر پچھلا پانچ۔ ایک خریداری۔';
 }

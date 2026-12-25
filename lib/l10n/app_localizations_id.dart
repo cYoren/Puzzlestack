@@ -6618,4 +6618,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'Mainkan Lima hari ini';
+
+  @override
+  String get shareSolved => 'Bagikan';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'Selesai dalam $time. Giliranmu.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'Selesai. Giliranmu.';
+
+  @override
+  String get shareSolvedCopied => 'Disalin ke papan klip.';
+
+  @override
+  String get plusSecondLookBody =>
+      'Pilihan dan petunjuk tanpa batas, dan semua Lima sebelumnya. Sekali beli.';
 }

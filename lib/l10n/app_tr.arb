@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "Bugünkü {total} seçimi kullandınız",
   "plusUsedHints": "Bugünkü {total} ipucunu kullandınız",
   "plusStreakNeedsFive": "{days, plural, =1{1 günlük seriniz bugünkü Beşi istiyor.} other{{days} günlük seriniz bugünkü Beşi istiyor.}}",
-  "playTodaysFive": "Bugünkü Beşi oyna"
+  "playTodaysFive": "Bugünkü Beşi oyna",
+  "shareSolved": "Paylaş",
+  "shareSolvedMessage": "{time} içinde çözüldü. Sıra sende.",
+  "shareSolvedNoTime": "Çözüldü. Sıra sende.",
+  "shareSolvedCopied": "Panoya kopyalandı.",
+  "plusSecondLookBody": "Sınırsız seçim ve ipucu, ve geçmişteki her Beş. Tek seferlik."
 }

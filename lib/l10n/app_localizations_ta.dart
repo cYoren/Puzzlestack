@@ -6672,4 +6672,22 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'இன்றைய ஐந்தை விளையாடுங்கள்';
+
+  @override
+  String get shareSolved => 'பகிர்';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time இல் தீர்ந்தது. உங்கள் முறை.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'தீர்ந்தது. உங்கள் முறை.';
+
+  @override
+  String get shareSolvedCopied => 'கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது.';
+
+  @override
+  String get plusSecondLookBody =>
+      'வரம்பற்ற தேர்வுகளும் குறிப்புகளும், மற்றும் ஒவ்வொரு முந்தைய ஐந்தும். ஒரு கொள்முதல்.';
 }

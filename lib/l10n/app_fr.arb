@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "Vous avez utilisé les {total} choix du jour",
   "plusUsedHints": "Vous avez utilisé les {total} indices du jour",
   "plusStreakNeedsFive": "{days, plural, =1{Votre série de 1 jour a besoin du Cinq du jour.} other{Votre série de {days} jours a besoin du Cinq du jour.}}",
-  "playTodaysFive": "Jouer le Cinq du jour"
+  "playTodaysFive": "Jouer le Cinq du jour",
+  "shareSolved": "Partager",
+  "shareSolvedMessage": "Résolu en {time}. À toi de jouer.",
+  "shareSolvedNoTime": "Résolu. À toi de jouer.",
+  "shareSolvedCopied": "Copié dans le presse-papiers.",
+  "plusSecondLookBody": "Choix et indices illimités, et tous les Cinq précédents. Un seul achat."
 }

@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "今日の {total} 件の選択を使いました",
   "plusUsedHints": "今日の {total} 件のヒントを使いました",
   "plusStreakNeedsFive": "{days, plural, =1{1 日の連続記録には今日のファイブが必要です。} other{{days} 日の連続記録には今日のファイブが必要です。}}",
-  "playTodaysFive": "今日のファイブをプレイ"
+  "playTodaysFive": "今日のファイブをプレイ",
+  "shareSolved": "共有",
+  "shareSolvedMessage": "{time} で完成。あなたの番です。",
+  "shareSolvedNoTime": "完成。あなたの番です。",
+  "shareSolvedCopied": "クリップボードにコピーしました。",
+  "plusSecondLookBody": "選択とヒントが無制限、過去のファイブもすべて。一回払い。"
 }

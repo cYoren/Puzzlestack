@@ -6595,4 +6595,22 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'আজকের পাঁচটি খেলুন';
+
+  @override
+  String get shareSolved => 'শেয়ার';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time-এ সমাধান। এবার আপনার পালা।';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'সমাধান হয়েছে। এবার আপনার পালা।';
+
+  @override
+  String get shareSolvedCopied => 'ক্লিপবোর্ডে কপি করা হয়েছে।';
+
+  @override
+  String get plusSecondLookBody =>
+      'আনলিমিটেড বাছাই ও ইঙ্গিত, এবং প্রতিটি আগের পাঁচটি। একবার কেনা।';
 }

@@ -6588,4 +6588,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'Bugünkü Beşi oyna';
+
+  @override
+  String get shareSolved => 'Paylaş';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time içinde çözüldü. Sıra sende.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'Çözüldü. Sıra sende.';
+
+  @override
+  String get shareSolvedCopied => 'Panoya kopyalandı.';
+
+  @override
+  String get plusSecondLookBody =>
+      'Sınırsız seçim ve ipucu, ve geçmişteki her Beş. Tek seferlik.';
 }

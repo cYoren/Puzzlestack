@@ -1907,5 +1907,10 @@
   "plusUsedPicks": "คุณใช้ตัวเลือกวันนี้ครบ {total} แล้ว",
   "plusUsedHints": "คุณใช้คำใบ้วันนี้ครบ {total} แล้ว",
   "plusStreakNeedsFive": "{days, plural, =1{สตรีค 1 วันของคุณต้องการห้าของวันนี้} other{สตรีค {days} วันของคุณต้องการห้าของวันนี้}}",
-  "playTodaysFive": "เล่นห้าของวันนี้"
+  "playTodaysFive": "เล่นห้าของวันนี้",
+  "shareSolved": "แชร์",
+  "shareSolvedMessage": "แก้เสร็จใน {time} ตาของคุณแล้ว",
+  "shareSolvedNoTime": "แก้เสร็จแล้ว ตาของคุณแล้ว",
+  "shareSolvedCopied": "คัดลอกไปยังคลิปบอร์ดแล้ว",
+  "plusSecondLookBody": "เลือกและคำใบ้ไม่จำกัด และห้าทุกวันก่อนหน้า ซื้อครั้งเดียว"
 }
