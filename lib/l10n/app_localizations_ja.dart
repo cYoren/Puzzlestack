@@ -6316,4 +6316,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes分$seconds秒';
   }
+
+  @override
+  String get plusPriceAtCheckout => '購入手続きで表示';
+
+  @override
+  String get plusRestore => '購入を復元';
 }

@@ -1917,5 +1917,7 @@
   "plusGetPlus": "احصل على Plus",
   "plusSecondLookDismiss": "إغلاق",
   "shareSolvedDurationSeconds": "{seconds} ث",
-  "shareSolvedDurationMinutes": "{minutes} د {seconds} ث"
+  "shareSolvedDurationMinutes": "{minutes} د {seconds} ث",
+  "plusPriceAtCheckout": "السعر عند الدفع",
+  "plusRestore": "استعادة الشراء"
 }

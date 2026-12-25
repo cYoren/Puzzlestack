@@ -6661,4 +6661,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes నిమి $seconds సె';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'చెక్అవుట్ వద్ద ధర';
+
+  @override
+  String get plusRestore => 'కొనుగోలును పునరుద్ధరించండి';
 }

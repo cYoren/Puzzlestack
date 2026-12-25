@@ -6655,4 +6655,10 @@ class AppLocalizationsId extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes mnt $seconds dtk';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'Harga saat checkout';
+
+  @override
+  String get plusRestore => 'Pulihkan pembelian';
 }

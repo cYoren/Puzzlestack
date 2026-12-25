@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,11 +30,13 @@ import 'package:share_plus/share_plus.dart';
 import 'package:share_plus_platform_interface/share_plus_platform_interface.dart';
 
 class _ScriptedPlusGateway implements PlusGateway {
+  String? priceText = 'US\$4.99';
+
   @override
   Stream<PurchaseEvent> get events => const Stream<PurchaseEvent>.empty();
 
   @override
-  Future<String?> price() async => 'US\$4.99';
+  Future<String?> price() async => priceText;
 
   @override
   Future<PurchaseAnswer> buy() async => PurchaseAnswer.cancelled;
@@ -155,6 +158,12 @@ Future<void> _openSheet(
   );
   await tester.tap(find.text('OPEN'));
   await tester.pumpAndSettle();
+}
+
+Size _paintedSize(WidgetTester tester, Finder finder) {
+  final RenderBox box = tester.renderObject<RenderBox>(finder);
+  final Matrix4 transform = box.getTransformTo(null);
+  return MatrixUtils.transformRect(transform, Offset.zero & box.size).size;
 }
 
 /// Lets the victory haptic timer finish before the test tears the tree down.
@@ -742,8 +751,17 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('NÄCHSTES RÄTSEL'), findsOneWidget);
+        expect(
+          _paintedSize(tester, find.text('NÄCHSTES RÄTSEL')).height,
+          greaterThanOrEqualTo(12),
+        );
         expect(find.text('Wähle jedes Spiel, jederzeit.'), findsOneWidget);
         expect(find.text('PLUS HOLEN'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('feed_second_look_restore')),
+          findsOneWidget,
+        );
+        expect(find.text('Kauf wiederherstellen'), findsOneWidget);
 
         await tester.tap(find.text('NÄCHSTES RÄTSEL'));
         await tester.pumpAndSettle();
@@ -761,5 +779,58 @@ void main() {
         await _flushTimers(tester);
       },
     );
+
+    testWidgets('unloaded price uses the localized checkout fallback', (
+      tester,
+    ) async {
+      GameClock.start('nonogram');
+      final _ScriptedPlusGateway gateway = _ScriptedPlusGateway()
+        ..priceText = null;
+      final ProviderContainer container = ProviderContainer(
+        overrides: [
+          userRepositoryProvider.overrideWithValue(_FakeUserRepository()),
+          pickStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+          plusStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+          plusGatewayProvider.overrideWithValue(() => gateway),
+          gameStatsProvider.overrideWith(
+            () => _SeededGameStatsNotifier(const <String, GameStat>{
+              'nonogram': GameStat(solves: 1, times: <int>[41000]),
+            }),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.read(secondLookProvider.notifier).arm();
+      FeedSession.activate(
+        FeedSession(next: () {}, restart: () {}, close: () {}, isRoute: false),
+      );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            locale: const Locale('de'),
+            theme: DesignSystem.lightTheme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: Center(
+                child: GameCompletionDialog(
+                  onHome: () {},
+                  onPlayAgain: () {},
+                  title: 'Solved',
+                  message: 'Done.',
+                  isVictory: true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Preis beim Kauf'), findsOneWidget);
+      await _flushTimers(tester);
+    });
   });
 }

@@ -1917,5 +1917,7 @@
   "plusGetPlus": "دریافت Plus",
   "plusSecondLookDismiss": "بستن",
   "shareSolvedDurationSeconds": "{seconds} ثانیه",
-  "shareSolvedDurationMinutes": "{minutes} دقیقه {seconds} ثانیه"
+  "shareSolvedDurationMinutes": "{minutes} دقیقه {seconds} ثانیه",
+  "plusPriceAtCheckout": "قیمت هنگام پرداخت",
+  "plusRestore": "بازیابی خرید"
 }

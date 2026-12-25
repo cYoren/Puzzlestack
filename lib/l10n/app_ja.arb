@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Plus を入手",
   "plusSecondLookDismiss": "閉じる",
   "shareSolvedDurationSeconds": "{seconds}秒",
-  "shareSolvedDurationMinutes": "{minutes}分{seconds}秒"
+  "shareSolvedDurationMinutes": "{minutes}分{seconds}秒",
+  "plusPriceAtCheckout": "購入手続きで表示",
+  "plusRestore": "購入を復元"
 }

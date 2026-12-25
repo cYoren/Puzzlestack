@@ -6315,4 +6315,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes분 $seconds초';
   }
+
+  @override
+  String get plusPriceAtCheckout => '결제 시 가격';
+
+  @override
+  String get plusRestore => '구매 복원';
 }

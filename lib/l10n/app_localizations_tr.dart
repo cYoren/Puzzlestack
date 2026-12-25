@@ -6625,4 +6625,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes dk $seconds sn';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'Ödeme sırasında fiyat';
+
+  @override
+  String get plusRestore => 'Satın alımı geri yükle';
 }

@@ -3364,5 +3364,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "plusPriceAtCheckout": "Price at checkout",
+  "plusRestore": "Restore purchase"
 }

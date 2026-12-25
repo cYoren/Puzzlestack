@@ -6292,4 +6292,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes 分 $seconds 秒';
   }
+
+  @override
+  String get plusPriceAtCheckout => '结账时显示价格';
+
+  @override
+  String get plusRestore => '恢复购买';
 }

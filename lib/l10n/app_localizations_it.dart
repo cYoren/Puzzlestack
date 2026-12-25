@@ -6679,4 +6679,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes min $seconds s';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'Prezzo al pagamento';
+
+  @override
+  String get plusRestore => 'Ripristina acquisto';
 }

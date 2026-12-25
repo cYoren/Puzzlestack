@@ -11650,6 +11650,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes}m {seconds}s'**
   String shareSolvedDurationMinutes(int minutes, int seconds);
+
+  /// No description provided for @plusPriceAtCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Price at checkout'**
+  String get plusPriceAtCheckout;
+
+  /// No description provided for @plusRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get plusRestore;
 }
 
 class _AppLocalizationsDelegate

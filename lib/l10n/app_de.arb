@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Plus holen",
   "plusSecondLookDismiss": "Schließen",
   "shareSolvedDurationSeconds": "{seconds} s",
-  "shareSolvedDurationMinutes": "{minutes} Min. {seconds} s"
+  "shareSolvedDurationMinutes": "{minutes} Min. {seconds} s",
+  "plusPriceAtCheckout": "Preis beim Kauf",
+  "plusRestore": "Kauf wiederherstellen"
 }

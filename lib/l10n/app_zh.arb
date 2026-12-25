@@ -1917,5 +1917,7 @@
   "plusGetPlus": "获取 Plus",
   "plusSecondLookDismiss": "关闭",
   "shareSolvedDurationSeconds": "{seconds} 秒",
-  "shareSolvedDurationMinutes": "{minutes} 分 {seconds} 秒"
+  "shareSolvedDurationMinutes": "{minutes} 分 {seconds} 秒",
+  "plusPriceAtCheckout": "结账时显示价格",
+  "plusRestore": "恢复购买"
 }

@@ -6603,4 +6603,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes دقیقه $seconds ثانیه';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'قیمت هنگام پرداخت';
+
+  @override
+  String get plusRestore => 'بازیابی خرید';
 }

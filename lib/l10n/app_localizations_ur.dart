@@ -6630,4 +6630,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes منٹ $seconds سیکنڈ';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'چیک آؤٹ پر قیمت';
+
+  @override
+  String get plusRestore => 'خریداری بحال کریں';
 }

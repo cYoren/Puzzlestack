@@ -6630,4 +6630,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes phút $seconds giây';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'Giá khi thanh toán';
+
+  @override
+  String get plusRestore => 'Khôi phục giao dịch mua';
 }

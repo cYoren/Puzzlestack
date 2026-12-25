@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Dapatkan Plus",
   "plusSecondLookDismiss": "Tutup",
   "shareSolvedDurationSeconds": "{seconds} dtk",
-  "shareSolvedDurationMinutes": "{minutes} mnt {seconds} dtk"
+  "shareSolvedDurationMinutes": "{minutes} mnt {seconds} dtk",
+  "plusPriceAtCheckout": "Harga saat checkout",
+  "plusRestore": "Pulihkan pembelian"
 }

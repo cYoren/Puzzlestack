@@ -210,76 +210,80 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      children: [
-                        Icon(
-                          widget.isVictory
-                              ? Icons.check_rounded
-                              : Icons.remove_rounded,
-                          size: 18,
-                          color: widget.isVictory
-                              ? (Theme.of(context).brightness == Brightness.dark
-                                    ? DesignSystem.solvedDark
-                                    : DesignSystem.solved)
-                              : muted,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            _feedResultLine(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Bebas Neue',
-                              fontSize: DesignSystem.fontSizeXL,
-                              letterSpacing: 1.0,
-                              height: 1,
-                              color: colors.onSurface,
+                    LayoutBuilder(
+                      builder: (BuildContext context, BoxConstraints limits) {
+                        final Widget resultLine = Row(
+                          children: [
+                            Icon(
+                              widget.isVictory
+                                  ? Icons.check_rounded
+                                  : Icons.remove_rounded,
+                              size: 18,
+                              color: widget.isVictory
+                                  ? (Theme.of(context).brightness ==
+                                            Brightness.dark
+                                        ? DesignSystem.solvedDark
+                                        : DesignSystem.solved)
+                                  : muted,
                             ),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        if (widget.isVictory) ...[
-                          Builder(
-                            builder: (BuildContext buttonContext) =>
-                                _roundAction(
-                                  context,
-                                  key: const ValueKey<String>('feed_share'),
-                                  icon: Icons.ios_share_rounded,
-                                  tooltip: l10n.shareSolved,
-                                  onTap: () => _shareSolved(
-                                    buttonContext,
-                                    placement: 'feed_completion',
-                                  ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                _feedResultLine(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Bebas Neue',
+                                  fontSize: DesignSystem.fontSizeXL,
+                                  letterSpacing: 1.0,
+                                  height: 1,
+                                  color: colors.onSurface,
                                 ),
-                          ),
-                          const SizedBox(width: 4),
-                        ],
-                        _roundAction(
+                              ),
+                            ),
+                          ],
+                        );
+                        final Widget shareAction = widget.isVictory
+                            ? Builder(
+                                builder: (BuildContext buttonContext) =>
+                                    _roundAction(
+                                      context,
+                                      key: const ValueKey<String>('feed_share'),
+                                      icon: Icons.ios_share_rounded,
+                                      tooltip: l10n.shareSolved,
+                                      onTap: () => _shareSolved(
+                                        buttonContext,
+                                        placement: 'feed_completion',
+                                      ),
+                                    ),
+                              )
+                            : const SizedBox.shrink();
+                        final Widget refreshAction = _roundAction(
                           context,
                           icon: Icons.refresh_rounded,
                           tooltip: l10n.playAgain,
                           onTap: replay,
-                        ),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Semantics(
-                            button: true,
-                            label: l10n.nextPuzzle,
-                            child: GestureDetector(
-                              onTap: deal,
-                              behavior: HitTestBehavior.opaque,
-                              child: Container(
-                                height: 44,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
+                        );
+                        final Widget nextButton = Semantics(
+                          button: true,
+                          label: l10n.nextPuzzle,
+                          child: GestureDetector(
+                            onTap: deal,
+                            behavior: HitTestBehavior.opaque,
+                            child: Container(
+                              height: 44,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: BorderRadius.circular(
+                                  DesignSystem.radiusFull,
                                 ),
-                                decoration: BoxDecoration(
-                                  color: accent,
-                                  borderRadius: BorderRadius.circular(
-                                    DesignSystem.radiusFull,
-                                  ),
-                                ),
+                              ),
+                              child: Center(
+                                widthFactor: 1,
+                                heightFactor: 1,
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Row(
@@ -307,8 +311,47 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        );
+
+                        if (limits.maxWidth < 400) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(child: resultLine),
+                                  if (widget.isVictory) ...[
+                                    shareAction,
+                                    const SizedBox(width: 4),
+                                  ],
+                                  refreshAction,
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              SizedBox(
+                                width: double.infinity,
+                                child: nextButton,
+                              ),
+                            ],
+                          );
+                        }
+                        return Row(
+                          children: [
+                            Expanded(child: resultLine),
+                            const SizedBox(width: 4),
+                            if (widget.isVictory) ...[
+                              shareAction,
+                              const SizedBox(width: 4),
+                            ],
+                            refreshAction,
+                            const SizedBox(width: 4),
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 220),
+                              child: nextButton,
+                            ),
+                          ],
+                        );
+                      },
                     ),
                     if (showSecondLook) _secondLookInline(context, l10n),
                     if (askLine != null)
@@ -397,7 +440,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    price ?? 'Price at checkout',
+                    price ?? l10n.plusPriceAtCheckout,
                     style: TextStyle(
                       fontFamily: 'Bebas Neue',
                       fontSize: DesignSystem.fontSizeXL,
@@ -451,6 +494,30 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                 ),
               ),
             ],
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              key: const ValueKey<String>('feed_second_look_restore'),
+              onPressed: plus.busy
+                  ? null
+                  : () async {
+                      HapticFeedbackUtil.selectionClick();
+                      await ref.read(plusProvider.notifier).restore();
+                    },
+              style: TextButton.styleFrom(
+                foregroundColor: muted,
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                minimumSize: const Size(0, 36),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                textStyle: const TextStyle(
+                  fontFamily: 'Geist',
+                  fontSize: DesignSystem.fontSizeXS,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              child: Text(l10n.plusRestore),
+            ),
           ),
           if (notice != null && !plus.ownsPlus) ...[
             const SizedBox(height: 4),

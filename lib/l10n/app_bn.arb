@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Plus নিন",
   "plusSecondLookDismiss": "বন্ধ করুন",
   "shareSolvedDurationSeconds": "{seconds} সেকেন্ড",
-  "shareSolvedDurationMinutes": "{minutes} মিনিট {seconds} সেকেন্ড"
+  "shareSolvedDurationMinutes": "{minutes} মিনিট {seconds} সেকেন্ড",
+  "plusPriceAtCheckout": "চেকআউটে দাম",
+  "plusRestore": "কেনাকাটা পুনরুদ্ধার করুন"
 }

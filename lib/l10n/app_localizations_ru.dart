@@ -6631,4 +6631,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes мин $seconds с';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'Цена при оплате';
+
+  @override
+  String get plusRestore => 'Восстановить покупку';
 }

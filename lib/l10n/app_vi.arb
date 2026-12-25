@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Nhận Plus",
   "plusSecondLookDismiss": "Đóng",
   "shareSolvedDurationSeconds": "{seconds} giây",
-  "shareSolvedDurationMinutes": "{minutes} phút {seconds} giây"
+  "shareSolvedDurationMinutes": "{minutes} phút {seconds} giây",
+  "plusPriceAtCheckout": "Giá khi thanh toán",
+  "plusRestore": "Khôi phục giao dịch mua"
 }

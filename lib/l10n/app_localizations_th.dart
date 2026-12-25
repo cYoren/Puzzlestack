@@ -6529,4 +6529,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes นาที $seconds วิ';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'ราคาตอนชำระ';
+
+  @override
+  String get plusRestore => 'กู้คืนการซื้อ';
 }

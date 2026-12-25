@@ -353,6 +353,9 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
 
   Widget _price(BuildContext context, PlusState state, Color muted) {
     final String? price = state.price;
+    final String priceAtCheckout =
+        AppLocalizations.of(context)?.plusPriceAtCheckout ??
+        'Price at checkout';
     return Row(
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
@@ -362,7 +365,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
-              price ?? 'Price at checkout',
+              price ?? priceAtCheckout,
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
                 fontSize: price == null
@@ -487,7 +490,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                 }
               },
         child: Text(
-          'Restore purchase',
+          AppLocalizations.of(context)?.plusRestore ?? 'Restore purchase',
           style: TextStyle(
             fontSize: DesignSystem.fontSizeXS,
             fontWeight: FontWeight.w600,

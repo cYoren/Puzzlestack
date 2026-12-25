@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Plus பெறுக",
   "plusSecondLookDismiss": "மூடு",
   "shareSolvedDurationSeconds": "{seconds} வி",
-  "shareSolvedDurationMinutes": "{minutes} நிமி {seconds} வி"
+  "shareSolvedDurationMinutes": "{minutes} நிமி {seconds} வி",
+  "plusPriceAtCheckout": "பணம் செலுத்தும்போது விலை",
+  "plusRestore": "கொள்முதலை மீட்டமை"
 }

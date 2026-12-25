@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Получить Plus",
   "plusSecondLookDismiss": "Закрыть",
   "shareSolvedDurationSeconds": "{seconds} с",
-  "shareSolvedDurationMinutes": "{minutes} мин {seconds} с"
+  "shareSolvedDurationMinutes": "{minutes} мин {seconds} с",
+  "plusPriceAtCheckout": "Цена при оплате",
+  "plusRestore": "Восстановить покупку"
 }

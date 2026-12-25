@@ -6639,4 +6639,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes मिनट $seconds सेकंड';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'चेकआउट पर मूल्य';
+
+  @override
+  String get plusRestore => 'खरीदारी पुनर्स्थापित करें';
 }

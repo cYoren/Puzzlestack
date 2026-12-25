@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Plus al",
   "plusSecondLookDismiss": "Kapat",
   "shareSolvedDurationSeconds": "{seconds} sn",
-  "shareSolvedDurationMinutes": "{minutes} dk {seconds} sn"
+  "shareSolvedDurationMinutes": "{minutes} dk {seconds} sn",
+  "plusPriceAtCheckout": "Ödeme sırasında fiyat",
+  "plusRestore": "Satın alımı geri yükle"
 }

@@ -1917,5 +1917,7 @@
   "plusGetPlus": "รับ Plus",
   "plusSecondLookDismiss": "ปิด",
   "shareSolvedDurationSeconds": "{seconds} วิ",
-  "shareSolvedDurationMinutes": "{minutes} นาที {seconds} วิ"
+  "shareSolvedDurationMinutes": "{minutes} นาที {seconds} วิ",
+  "plusPriceAtCheckout": "ราคาตอนชำระ",
+  "plusRestore": "กู้คืนการซื้อ"
 }

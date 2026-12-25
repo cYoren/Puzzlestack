@@ -1917,5 +1917,7 @@
   "plusGetPlus": "Plus मिळवा",
   "plusSecondLookDismiss": "बंद करा",
   "shareSolvedDurationSeconds": "{seconds} से",
-  "shareSolvedDurationMinutes": "{minutes} मिनिट {seconds} से"
+  "shareSolvedDurationMinutes": "{minutes} मिनिट {seconds} से",
+  "plusPriceAtCheckout": "चेकआउटवर किंमत",
+  "plusRestore": "खरेदी पुनर्स्थापित करा"
 }

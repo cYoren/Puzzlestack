@@ -6710,4 +6710,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes நிமி $seconds வி';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'பணம் செலுத்தும்போது விலை';
+
+  @override
+  String get plusRestore => 'கொள்முதலை மீட்டமை';
 }

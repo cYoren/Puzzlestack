@@ -6632,4 +6632,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String shareSolvedDurationMinutes(int minutes, int seconds) {
     return '$minutes মিনিট $seconds সেকেন্ড';
   }
+
+  @override
+  String get plusPriceAtCheckout => 'চেকআউটে দাম';
+
+  @override
+  String get plusRestore => 'কেনাকাটা পুনরুদ্ধার করুন';
 }
