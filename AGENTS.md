@@ -5,6 +5,9 @@ next card dealt better, not to make the catalog bigger.
 
 ## Read in this order
 
+Docs index: [docs/README.md](docs/README.md) lists every Markdown file, its owner,
+and what is historical or generated. Start there when a doc is not named below.
+
 1. [docs/PRODUCT.md](docs/PRODUCT.md): what the app is, who it is for, the business model.
 2. [docs/PUZZLE-BAR.md](docs/PUZZLE-BAR.md): the ten checks a game passes to be dealt.
 3. [ROADMAP.md](ROADMAP.md): the release gate and the ordered jobs. Take the first job whose
@@ -57,3 +60,49 @@ your PR.
 - The Dart package is `puzzle`; the product is Puzzlestack.
 - PR body: the job id, what a player sees differently, before and after (screenshots for
   anything visible, timings for a feed size), and what you did not do.
+
+## Docs write rules
+
+`docs/README.md` is the only docs entry point: it lists every Markdown file,
+its owner, and what is historical or generated. Entry points point at that
+index, never at a dated audit, plan snapshot, or handoff.
+
+Precedence: code and live systems (stores, `pubspec.yaml`, the registry) over
+current guidance over historical records. Within guidance, PRODUCT.md wins,
+then PUZZLE-BAR.md, then ROADMAP.md. A doc with no status line and no index
+row is unverified: check it against code before citing it, and fix or flag a
+wrong doc in the PR that found it.
+
+Canonical owner per fact, other copies are pointers:
+- Direction: `docs/PRODUCT.md`. The gate: `docs/PUZZLE-BAR.md`. Tier verdict
+  per game: `docs/CATALOG.md`; which ids exist: the registry code. Never copy
+  a game count into another doc, point at CATALOG.md instead.
+- Jobs and release gate: `ROADMAP.md`, rewritten or archived at each release
+  review, not appended to forever. Release mechanics and store answers:
+  `RELEASE.md`. Version: `pubspec.yaml`.
+- Look of surfaces: `DESIGN.md`. Look of boards: `PUZZLE_STYLE.md`. Feed
+  behaviour: `docs/FEED.md`. Wiring: `docs/GAME_DEV_GUIDE.md`
+  (`docs/ARCHITECTURE.md` is historical).
+- Privacy policy: `PRIVACY.md`, changed together with `docs/privacy.html` in
+  the same PR. Screenshot procedure: `SCREENSHOTS.md`, provenance:
+  `screenshots/README.md`.
+
+Writing a doc:
+- New doc needs an index row in `docs/README.md` and a status header
+  (current or historical, date, owner, supersedes or expiry line) in the
+  same PR. No new top-level doc when a canonical doc already owns the topic.
+- Audits, plans, handoffs and status reports are born historical with a date
+  in the header. When superseded or closed, move them to `docs/archive/`
+  with a banner and a pointer stub at the old path. Work lists that agents
+  still take jobs from (CONTENT-AUDIT) stay in place, bannered historical,
+  until the list closes.
+- Generated files are never hand-edited: `docs/TRIAGE-*.md` come from
+  `tool/triage_room.py`, the site HTML in `docs/` (games, rooms, deck,
+  index, sitemap) comes from `tool/gen_site.py`, and
+  `docs/content-audit-tasks.jsonl` is the machine-readable job list paired
+  with CONTENT-AUDIT.md. Fix the generator or its inputs, then regenerate.
+- Not docs, never add status headers: issue templates in `.github/`,
+  `AI-DECLARATION.md` (machine-readable frontmatter), `CODE_OF_CONDUCT.md`,
+  the Flutter template `ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md`,
+  and store metadata text under `fastlane/metadata/`. `PRIVACY.md` is
+  user-facing: HTML-comment header only.

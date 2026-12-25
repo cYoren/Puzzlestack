@@ -1,5 +1,7 @@
 # The Puzzlestack house style
 
+Status: current, classified 2026-12-24. Owner: house style for boards. The game count in the opening line is a dated snapshot: counts live in docs/CATALOG.md and the registry code. Index: docs/README.md.
+
 One app, not 184 games that happen to share a font. This is the gate every port and every
 rebuild passes, and the look a card is held to before it is dealt.
 

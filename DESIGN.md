@@ -1,5 +1,7 @@
 # The Puzzlestack look
 
+Status: current, classified 2026-12-24. Owner: look and motion of surfaces. The surface and board counts in the opening line are a dated snapshot, not a live count: tiers and counts live in docs/CATALOG.md. Index: docs/README.md.
+
 Puzzlestack is **a deck of paper puzzle cards**. Everything on screen is either paper, ink, a
 hairline, or the one live colour. This file is what keeps thirteen surfaces and 313 boards
 from drifting into a different app.

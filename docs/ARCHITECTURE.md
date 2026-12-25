@@ -1,5 +1,7 @@
 # Architecture
 
+Status: historical, classified 2026-12-24. This describes an earlier shape of the app (it still calls the product PUZZLE and counts 205 games). Current wiring guidance: GAME_DEV_GUIDE.md and the code. Kept in place because AGENTS.md points here; rewrite or archive it when the wiring guide next changes. Index: README.md in this folder.
+
 ## Overview
 
 PUZZLE is a Flutter application following a layered architecture with clear separation of concerns.

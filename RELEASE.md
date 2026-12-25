@@ -1,5 +1,7 @@
 # Releasing Puzzlestack
 
+Status: current, classified 2026-12-24. Owner: release mechanics, store answers and listing assets. The review hold section is dated 2026-12-12 and the version claims predate pubspec.yaml 1.1.1+18: verify live store state before acting. Index: docs/README.md.
+
 ## Review hold (2026-12-12)
 
 Apple rejected 1.1.1 (17) under 5.6 on December 1. In submission

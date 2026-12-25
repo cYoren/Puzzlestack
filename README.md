@@ -1,5 +1,7 @@
 # Puzzlestack
 
+Status: current, classified 2026-12-24. Owner: product overview and build recipe. Game counts and tiers live in docs/CATALOG.md and the registry code, version in pubspec.yaml (1.1.1+18 at classification). Index: docs/README.md.
+
 A cross-platform deck of **playable brain puzzles**, built with Flutter. Logic, math, memory, spatial, attention and word games, all in one clean, authoritative app, on Android, iOS, web, Windows, macOS and Linux.
 
 Two ideas sit at the heart of Puzzlestack:

@@ -1,5 +1,7 @@
 # Static guardrails
 
+Status: current, classified 2026-12-24, unverified: this says CI runs the checks while AGENTS.md says there is no CI, and .github/workflows exists. Verify which checks actually run before citing either. Index: README.md in this folder.
+
 CI runs two dependency checks and a small property suite before the full Flutter
 test run.
 

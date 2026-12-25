@@ -1,5 +1,7 @@
 # Security Policy
 
+Status: current, classified 2026-12-24, with a stale table: supported versions still list 1.0.x while pubspec.yaml is 1.1.1+18. Verify the supported line before citing it. Index: docs/README.md.
+
 ## Supported Versions
 
 The following versions of Puzzlestack are currently being supported with security updates:

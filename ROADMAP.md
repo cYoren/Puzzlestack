@@ -1,5 +1,7 @@
 # Puzzlestack roadmap
 
+Status: current plan, classified 2026-12-24. Owner: release gate and ordered jobs. The current priority section is dated 2026-11-27 and starts from 1.1.1 build 17, while pubspec.yaml is 1.1.1+18: re-verify job state against merged PRs, and rewrite or archive this plan at the next release review. Index: docs/README.md.
+
 ## Current priority (2026-11-27)
 
 The release work starts from 1.1.1 build 17. Close the proof gates in this order. New puzzles

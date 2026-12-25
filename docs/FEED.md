@@ -1,5 +1,7 @@
 # The feed
 
+Status: current, classified 2026-12-24. Owner: feed behaviour and deal order. Direction: PRODUCT.md, gate: PUZZLE-BAR.md. Index: README.md in this folder.
+
 How the Deal behaves. The look and the motion are in `DESIGN.md` (PR #40); this file is what
 happens and in what order. Direction: [PRODUCT.md](PRODUCT.md). What may be dealt:
 [PUZZLE-BAR.md](PUZZLE-BAR.md).

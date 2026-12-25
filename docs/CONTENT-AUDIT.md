@@ -1,5 +1,7 @@
 # Content audit — what is broken, thin, or missing
 
+Status: historical work list, classified 2026-12-24. Measured 2026-11-13 against main e7c2475; every count here is that day's snapshot and jobs may already be done. Verify a job against code before starting it. Machine-readable jobs: content-audit-tasks.jsonl. Archive this file with a banner when the job list closes. Index: README.md in this folder.
+
 Measured against `main` at `e7c2475`, 2026-11-13: 313 games at the time, 315 in the catalog
 today — 323 in the catalog. The rules below are live; the counts are a snapshot of that tree. Every number here came from a script run on that
 tree, and the rule that produced it is stated with it. Re-run the rule, get the number; if you get

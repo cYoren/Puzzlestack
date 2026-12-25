@@ -1,5 +1,7 @@
 # Automated store screenshots
 
+Status: current, classified 2026-12-24. Owner: store screenshot capture and framing. Capture provenance lives in screenshots/README.md. Index: docs/README.md.
+
 Puzzlestack captures store screenshots with a Flutter `integration_test` and
 frames them into store-sized images with a small Python script. Nothing is
 hand-cropped.

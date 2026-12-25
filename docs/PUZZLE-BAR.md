@@ -1,5 +1,7 @@
 # The bar
 
+Status: current, classified 2026-12-24. Owner: the ten checks a game passes to be dealt. Direction: PRODUCT.md, verdicts: CATALOG.md. Index: README.md in this folder.
+
 What a game must be to be dealt in the feed. This is the gate for the Deck, the brief for any
 agent fixing or adding a game, and the checklist for review. Direction: [PRODUCT.md](PRODUCT.md).
 

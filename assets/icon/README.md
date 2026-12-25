@@ -1,5 +1,7 @@
 # App icon
 
+Status: current, classified 2026-12-24. Owner: app icon provenance. Index: docs/README.md.
+
 `puzzlestack_icon.png` is the Puzzlestack mark: three cascading rounded cards
 (indigo → indigo → amber) on the brand's near-black background, referencing
 both the "stack" in the name and the app's Shuffle feed.

@@ -1,5 +1,7 @@
 # Puzzlestack: the product
 
+Status: current, classified 2026-12-24. Owner: direction, audience and business model. When another doc disagrees with this one, this one wins and the other doc is stale. Index: README.md in this folder.
+
 This file is the direction. When another doc disagrees with it, this one wins and the other
 doc is stale. Read it before [PUZZLE-BAR.md](PUZZLE-BAR.md), [FEED.md](FEED.md),
 [CATALOG.md](CATALOG.md) and [ROADMAP.md](../ROADMAP.md).

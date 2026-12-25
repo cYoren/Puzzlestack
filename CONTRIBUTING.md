@@ -1,5 +1,7 @@
 # Contributing to Puzzlestack
 
+Status: current, classified 2026-12-24. Owner: contribution terms and process. Agent rules live in AGENTS.md, docs rules in docs/README.md.
+
 First off, thank you for considering contributing to Puzzlestack! It's people like you that make Puzzlestack such a great tool.
 
 Following these guidelines helps to communicate that you respect the time of the developers managing and developing this open source project. In return, they should reciprocate that respect in addressing your issue, assessing changes, and helping you finalize your pull requests.

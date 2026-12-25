@@ -1,5 +1,7 @@
 # F-Droid build variant
 
+Status: current, classified 2026-12-24. Owner: F-Droid build variant differences. Store release mechanics: RELEASE.md. Index: docs/README.md.
+
 The Play Store build is unchanged. The F-Droid build drops the three
 store-only plugins:
 
