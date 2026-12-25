@@ -67,7 +67,7 @@ class _MainShellState extends ConsumerState<MainShell>
       ref.read(gameStreakProvider.notifier).refreshStatus();
       ref.read(dailyFiveProvider.notifier).refresh();
       ref.read(freeAllowanceProvider.notifier).refresh();
-      ref.read(dailySolveProvider.notifier).refresh();
+      unawaited(ref.read(dailySolveProvider.notifier).refresh());
     }
   }
 
@@ -84,7 +84,7 @@ class _MainShellState extends ConsumerState<MainShell>
       ref.read(gameStreakProvider.notifier).refreshStatus();
       ref.read(dailyFiveProvider.notifier).refresh();
       ref.read(freeAllowanceProvider.notifier).refresh();
-      ref.read(dailySolveProvider.notifier).refresh();
+      unawaited(ref.read(dailySolveProvider.notifier).refresh());
     }
   }
 

@@ -80,6 +80,27 @@ class _SeededStreakHit extends LastStreakHitNotifier {
   StreakHit? build() => _hit;
 }
 
+class _DelayedStore implements KeyValueStore {
+  Object? _row;
+  final Completer<void> _gate = Completer<void>();
+
+  @override
+  Object? read(String key) => _row;
+
+  @override
+  Future<void> write(String key, Object? value) async {
+    await _gate.future;
+    _row = value;
+  }
+
+  @override
+  Future<void> delete(String key) async => _row = null;
+
+  void release() {
+    if (!_gate.isCompleted) _gate.complete();
+  }
+}
+
 class _FlakyStore implements KeyValueStore {
   Object? _row;
   bool failNext = true;
@@ -135,7 +156,7 @@ void main() {
 
       now = DateTime(2026, 11, 18, 10);
       expect(container.read(dailySolveProvider), 2);
-      notifier.refresh();
+      await notifier.refresh();
       expect(container.read(dailySolveProvider), 0);
       await notifier.record();
       expect(container.read(dailySolveProvider), 1);
@@ -166,6 +187,35 @@ void main() {
       expect(row['day'], '2026-11-18');
       expect(row['count'], 1);
     });
+
+    test(
+      'refresh waits for a pending write and keeps the optimistic count',
+      () async {
+        final _DelayedStore store = _DelayedStore();
+        final DailySolveLedger ledger = DailySolveLedger(
+          store,
+          now: () => DateTime(2026, 11, 17, 10),
+        );
+        final ProviderContainer container = ProviderContainer(
+          overrides: [dailySolveLedgerProvider.overrideWithValue(ledger)],
+        );
+        addTearDown(container.dispose);
+        final DailySolveNotifier notifier = container.read(
+          dailySolveProvider.notifier,
+        );
+
+        final Future<void> writing = notifier.record();
+        expect(container.read(dailySolveProvider), 1);
+        final Future<void> refreshing = notifier.refresh();
+        store.release();
+        await refreshing;
+        await writing;
+        expect(container.read(dailySolveProvider), 1);
+
+        await notifier.record();
+        expect(container.read(dailySolveProvider), 2);
+      },
+    );
 
     test('a failed write does not poison later solves', () async {
       final _FlakyStore store = _FlakyStore();

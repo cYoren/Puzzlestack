@@ -102,9 +102,14 @@ class DailySolveNotifier extends Notifier<int> {
 
   /// Re-reads today's row after a day change or resume, so a stale yesterday
   /// count can never trigger today's Plus ask.
-  void refresh() {
+  ///
+  /// Waits for in-flight writes first, and never moves the same day's count
+  /// backwards, so a resume right after a solve cannot drop that solve.
+  Future<void> refresh() async {
+    await _writes;
     final DailySolveLedger ledger = ref.read(dailySolveLedgerProvider);
     final DailySolveCount today = ledger.readToday();
+    if (_dayKey == today.day && state > today.count) return;
     _dayKey = today.day;
     state = today.count;
   }
