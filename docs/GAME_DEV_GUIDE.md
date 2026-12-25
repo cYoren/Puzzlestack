@@ -1,5 +1,7 @@
 # Adding a New Game
 
+Status: current, classified 2026-12-24. Owner: how a game is wired in. Architecture overview in ARCHITECTURE.md is historical. Index: README.md in this folder.
+
 This guide explains how to add a new puzzle game to Puzzlestack.
 
 ## Step 1: Create Game Directory

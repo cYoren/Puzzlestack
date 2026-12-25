@@ -1,5 +1,7 @@
 # The catalog: a verdict for every game
 
+Status: current, classified 2026-12-24. Owner: tier verdict for every registry id. The registry code is the truth for which ids exist; this file owns the verdict per id. Counts elsewhere are snapshots and point here. Index: README.md in this folder.
+
 All 323 registry ids, each in exactly one list. Tiers and the checks behind them:
 [PUZZLE-BAR.md](PUZZLE-BAR.md).
 

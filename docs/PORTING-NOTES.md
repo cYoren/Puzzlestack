@@ -1,5 +1,7 @@
 # Porting notes
 
+Status: current, classified 2026-12-24. Owner: per-game porting blockers and next steps. Entries stay after landing and say so. Index: README.md in this folder.
+
 A game that resists gets one entry here instead of a silent downgrade: what was tried, why it
 stopped, and the next step. Nothing is deleted from the list when it lands; the entry says so.
 

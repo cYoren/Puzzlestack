@@ -1,5 +1,7 @@
 # Playability audit — 2026-11-11
 
+Status: historical, classified 2026-12-24. Play pass of 2026-11-11, kept in the player's words; checked items are done, the closing notes list what was deliberately not fixed. Current gate: PUZZLE-BAR.md. Index: README.md in this folder.
+
 Gus played through the deck and wrote down what made it unfun. This is the work list.
 Every line is a real complaint, kept in his words so the intent survives; the note under it
 is what "fixed" means, and what actually landed on `fix/playability-audit` and its follow-up

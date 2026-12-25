@@ -1,5 +1,7 @@
 # Reference material
 
+Status: current, classified 2026-12-24. Owner: reference sources, licences and pinned commits for porting. Pinned commits and local paths were not re-verified at classification. Index: docs/README.md.
+
 The work in the roadmap is porting. Porting needs a source to read and a source to test
 against. Both are **outside this repository** on purpose: they are reference material, not
 the product, and keeping them out of the tree keeps the repo about the app.

@@ -1,3 +1,5 @@
+<!-- Status: current user-facing policy, classified 2026-12-24. Owner: privacy policy text. Published page is docs/privacy.html: change both together. Index: docs/README.md. -->
+
 # Privacy Policy for Puzzlestack
 
 **Last updated: 23 November 2026**

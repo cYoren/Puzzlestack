@@ -1,5 +1,7 @@
 # Sources: where good puzzles come from
 
+Status: current, classified 2026-12-24. Owner: where puzzle ideas, generators and word lists come from. Licence and pinned-commit detail: REFERENCE.md. Index: README.md in this folder.
+
 We do not invent puzzle types. The good ones exist, are decades old, and many have open
 implementations with generators and solvers that already prove one answer. Port those.
 The bar a port must pass is [PUZZLE-BAR.md](PUZZLE-BAR.md); pinned commits and attributions go

@@ -1,5 +1,7 @@
 # Puzzlestack store screenshots
 
+Status: current, classified 2026-12-24. Owner: screenshot capture provenance and what is canonical. Capture procedure: SCREENSHOTS.md. Index: docs/README.md.
+
 ## What is canonical
 
 Nothing under `screenshots/` is tracked: it is all output of `tool/screenshots.sh` and is

@@ -1,5 +1,7 @@
 # Papercuts
 
+Status: current, classified 2026-12-24. Owner: codebase and machine traps. Entries are dated friction notes: verify a trap still exists before working around it. Index: docs/README.md.
+
 Small things that cost real time and are not worth a PR each. Written down so the next agent
 does not pay for them again. Nothing here is a bug in the product; it is all friction in the
 work.
