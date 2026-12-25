@@ -1,6 +1,5 @@
 import "package:puzzle/l10n/app_localizations.dart";
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:puzzle/utils/pointer_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'game_2048_provider.dart';
@@ -9,6 +8,7 @@ import '../../../../widgets/game_completion_dialog.dart';
 import '../../../../../providers/user_providers.dart';
 import '../../../../../utils/design_system.dart';
 import '../../../../../utils/haptic_feedback.dart';
+import '../../../../widgets/arrow_keys.dart';
 import '../../../../widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
 
@@ -21,13 +21,6 @@ class Game2048Screen extends ConsumerStatefulWidget {
 
 class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
   bool _hapticEnabled = true;
-  final FocusNode _keys = FocusNode(debugLabel: '2048 keys');
-
-  @override
-  void dispose() {
-    _keys.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -120,42 +113,16 @@ class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
   }
 
   /// Arrow keys and WASD move the tiles too, so the game plays on a keyboard
-  /// where a swipe is a mouse drag. WASD is matched by key position, so it
-  /// sits under the left hand on AZERTY too, and a held key moves once.
+  /// where a swipe is a mouse drag.
   Widget _arrowKeys(Game2048Notifier notifier, Widget child) {
-    KeyEventResult onKey(FocusNode node, KeyEvent event) {
-      final move = _keyMoves[event.physicalKey];
-      if (move == null) return KeyEventResult.ignored;
-      if (event is KeyDownEvent) {
+    return ArrowKeys(
+      onMove: (dx, dy) {
         if (_hapticEnabled) HapticFeedbackUtil.gameInteraction();
-        notifier.move(move.$1, move.$2);
-      }
-      return KeyEventResult.handled;
-    }
-
-    // Clicking or dragging on the board takes the keys back, for example
-    // after a top-bar button took focus.
-    return Listener(
-      onPointerDown: (_) => _keys.requestFocus(),
-      child: Focus(
-        focusNode: _keys,
-        autofocus: true,
-        onKeyEvent: onKey,
-        child: child,
-      ),
+        notifier.move(dx, dy);
+      },
+      child: child,
     );
   }
-
-  static final _keyMoves = <PhysicalKeyboardKey, (int, int)>{
-    PhysicalKeyboardKey.arrowLeft: (-1, 0),
-    PhysicalKeyboardKey.keyA: (-1, 0),
-    PhysicalKeyboardKey.arrowRight: (1, 0),
-    PhysicalKeyboardKey.keyD: (1, 0),
-    PhysicalKeyboardKey.arrowUp: (0, -1),
-    PhysicalKeyboardKey.keyW: (0, -1),
-    PhysicalKeyboardKey.arrowDown: (0, 1),
-    PhysicalKeyboardKey.keyS: (0, 1),
-  };
 
   Widget _buildGameBoard(BuildContext context, Game2048State state, Game2048Notifier notifier, double maxHeight) {
     return Center(

@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../utils/design_system.dart';
 import '../../../../utils/haptic_feedback.dart';
 import '../../../../widgets/game_completion_dialog.dart';
+import '../../../../widgets/arrow_keys.dart';
 import '../../../../widgets/tangible.dart';
+import '../../../../utils/pointer_platform.dart';
 import '../../../../providers/user_providers.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'fibonacci_merge_provider.dart';
@@ -78,7 +80,13 @@ class _FibonacciMergeScreenState extends ConsumerState<FibonacciMergeScreen> {
           child: Icon(Icons.refresh_rounded, size: 20, color: colorScheme.onSurface),
         ),
       ],
-      body: LayoutBuilder(
+      // Arrow keys and WASD merge too, as in 2048.
+      body: ArrowKeys(
+        onMove: (dx, dy) {
+          HapticFeedbackUtil.gameInteraction();
+          notifier.move(dx, dy);
+        },
+        child: LayoutBuilder(
         builder: (context, constraints) {
           if (state.isLoading) {
             return const Center(child: CircularProgressIndicator());
@@ -102,7 +110,10 @@ class _FibonacciMergeScreenState extends ConsumerState<FibonacciMergeScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG, vertical: DesignSystem.spaceSM),
                 child: Text(
-                  l10n.game2048Instruction.toUpperCase(),
+                  (usesPointer(context)
+                          ? l10n.game2048InstructionDesktop
+                          : l10n.game2048Instruction)
+                      .toUpperCase(),
                   style: TextStyle(
                     color: colorScheme.onSurface.withValues(alpha: 0.7),
                     letterSpacing: 1.2,
@@ -116,6 +127,7 @@ class _FibonacciMergeScreenState extends ConsumerState<FibonacciMergeScreen> {
             ],
           );
         },
+      ),
       ),
     );
   }
