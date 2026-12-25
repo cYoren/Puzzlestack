@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "आपने आज के {total} चयन इस्तेमाल किए",
   "plusUsedHints": "आपने आज के {total} संकेत इस्तेमाल किए",
   "plusStreakNeedsFive": "{days, plural, =1{आपकी 1 दिन की श्रृंखला को आज का पांच चाहिए।} other{आपकी {days} दिन की श्रृंखला को आज का पांच चाहिए।}}",
-  "playTodaysFive": "आज का पांच खेलें"
+  "playTodaysFive": "आज का पांच खेलें",
+  "shareSolved": "शेयर करें",
+  "shareSolvedMessage": "{time} में हल हुआ। अब आपकी बारी।",
+  "shareSolvedNoTime": "हल हुआ। अब आपकी बारी।",
+  "shareSolvedCopied": "क्लिपबोर्ड पर कॉपी किया गया।",
+  "plusSecondLookBody": "असीमित चयन और संकेत, और हर पिछला पांच। एक खरीद।",
+  "plusSecondLookHeadline": "कोई भी खेल, कभी भी चुनें।",
+  "plusGetPlus": "Plus पाएं",
+  "plusSecondLookDismiss": "बंद करें",
+  "shareSolvedDurationSeconds": "{seconds} सेकंड",
+  "shareSolvedDurationMinutes": "{minutes} मिनट {seconds} सेकंड",
+  "plusPriceAtCheckout": "चेकआउट पर मूल्य",
+  "plusRestore": "खरीदारी पुनर्स्थापित करें"
 }

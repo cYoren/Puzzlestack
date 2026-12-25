@@ -6624,4 +6624,47 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'ఈరోజు ఐదు ఆడండి';
+
+  @override
+  String get shareSolved => 'షేర్ చేయండి';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time లో పరిష్కరించారు. మీ వంతు.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'పరిష్కరించారు. మీ వంతు.';
+
+  @override
+  String get shareSolvedCopied => 'క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.';
+
+  @override
+  String get plusSecondLookBody =>
+      'అపరిమిత ఎంపికలు మరియు సూచనలు, మరియు ప్రతి గత ఐదు. ఒక కొనుగోలు.';
+
+  @override
+  String get plusSecondLookHeadline => 'ఏ ఆటనైనా ఎప్పుడైనా ఎంచుకోండి.';
+
+  @override
+  String get plusGetPlus => 'Plus పొందండి';
+
+  @override
+  String get plusSecondLookDismiss => 'మూసివేయండి';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds సె';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes నిమి $seconds సె';
+  }
+
+  @override
+  String get plusPriceAtCheckout => 'చెక్అవుట్ వద్ద ధర';
+
+  @override
+  String get plusRestore => 'కొనుగోలును పునరుద్ధరించండి';
 }

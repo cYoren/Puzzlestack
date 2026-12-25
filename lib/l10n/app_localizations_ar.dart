@@ -6495,4 +6495,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'العب خمسة اليوم';
+
+  @override
+  String get shareSolved => 'مشاركة';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'تم الحل في $time. دورك.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'تم الحل. دورك.';
+
+  @override
+  String get shareSolvedCopied => 'تم النسخ إلى الحافظة.';
+
+  @override
+  String get plusSecondLookBody =>
+      'اختيارات وتلميحات غير محدودة، وكل خمسة سابقة. شراء واحد.';
+
+  @override
+  String get plusSecondLookHeadline => 'اختر أي لعبة، في أي وقت.';
+
+  @override
+  String get plusGetPlus => 'احصل على Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'إغلاق';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds ث';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes د $seconds ث';
+  }
+
+  @override
+  String get plusPriceAtCheckout => 'السعر عند الدفع';
+
+  @override
+  String get plusRestore => 'استعادة الشراء';
 }

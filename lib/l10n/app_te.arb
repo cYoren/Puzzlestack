@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "మీరు ఈరోజు {total} ఎంపికలు వాడారు",
   "plusUsedHints": "మీరు ఈరోజు {total} సూచనలు వాడారు",
   "plusStreakNeedsFive": "{days, plural, =1{మీ 1 రోజు వరుసకు ఈరోజు ఐదు కావాలి.} other{మీ {days} రోజుల వరుసకు ఈరోజు ఐదు కావాలి.}}",
-  "playTodaysFive": "ఈరోజు ఐదు ఆడండి"
+  "playTodaysFive": "ఈరోజు ఐదు ఆడండి",
+  "shareSolved": "షేర్ చేయండి",
+  "shareSolvedMessage": "{time} లో పరిష్కరించారు. మీ వంతు.",
+  "shareSolvedNoTime": "పరిష్కరించారు. మీ వంతు.",
+  "shareSolvedCopied": "క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.",
+  "plusSecondLookBody": "అపరిమిత ఎంపికలు మరియు సూచనలు, మరియు ప్రతి గత ఐదు. ఒక కొనుగోలు.",
+  "plusSecondLookHeadline": "ఏ ఆటనైనా ఎప్పుడైనా ఎంచుకోండి.",
+  "plusGetPlus": "Plus పొందండి",
+  "plusSecondLookDismiss": "మూసివేయండి",
+  "shareSolvedDurationSeconds": "{seconds} సె",
+  "shareSolvedDurationMinutes": "{minutes} నిమి {seconds} సె",
+  "plusPriceAtCheckout": "చెక్అవుట్ వద్ద ధర",
+  "plusRestore": "కొనుగోలును పునరుద్ధరించండి"
 }

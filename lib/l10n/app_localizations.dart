@@ -11590,6 +11590,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play today\'s Five'**
   String get playTodaysFive;
+
+  /// No description provided for @shareSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareSolved;
+
+  /// No description provided for @shareSolvedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved in {time}. Your turn.'**
+  String shareSolvedMessage(String time);
+
+  /// No description provided for @shareSolvedNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved. Your turn.'**
+  String get shareSolvedNoTime;
+
+  /// No description provided for @shareSolvedCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard.'**
+  String get shareSolvedCopied;
+
+  /// No description provided for @plusSecondLookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited picks and hints, and every past Daily Five. One purchase.'**
+  String get plusSecondLookBody;
+
+  /// No description provided for @plusSecondLookHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose any game, any time.'**
+  String get plusSecondLookHeadline;
+
+  /// No description provided for @plusGetPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Plus'**
+  String get plusGetPlus;
+
+  /// No description provided for @plusSecondLookDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get plusSecondLookDismiss;
+
+  /// No description provided for @shareSolvedDurationSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String shareSolvedDurationSeconds(int seconds);
+
+  /// No description provided for @shareSolvedDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m {seconds}s'**
+  String shareSolvedDurationMinutes(int minutes, int seconds);
+
+  /// No description provided for @plusPriceAtCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Price at checkout'**
+  String get plusPriceAtCheckout;
+
+  /// No description provided for @plusRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get plusRestore;
 }
 
 class _AppLocalizationsDelegate

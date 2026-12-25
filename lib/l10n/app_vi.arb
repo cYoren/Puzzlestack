@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "Bạn đã dùng {total} lượt chọn hôm nay",
   "plusUsedHints": "Bạn đã dùng {total} gợi ý hôm nay",
   "plusStreakNeedsFive": "{days, plural, =1{Chuỗi 1 ngày của bạn cần Năm của hôm nay.} other{Chuỗi {days} ngày của bạn cần Năm của hôm nay.}}",
-  "playTodaysFive": "Chơi Năm của hôm nay"
+  "playTodaysFive": "Chơi Năm của hôm nay",
+  "shareSolved": "Chia sẻ",
+  "shareSolvedMessage": "Đã giải trong {time}. Đến lượt bạn.",
+  "shareSolvedNoTime": "Đã giải. Đến lượt bạn.",
+  "shareSolvedCopied": "Đã sao chép vào bảng nhớ tạm.",
+  "plusSecondLookBody": "Chọn và gợi ý không giới hạn, và mọi Năm trước đó. Mua một lần.",
+  "plusSecondLookHeadline": "Chọn bất kỳ trò chơi nào, bất cứ lúc nào.",
+  "plusGetPlus": "Nhận Plus",
+  "plusSecondLookDismiss": "Đóng",
+  "shareSolvedDurationSeconds": "{seconds} giây",
+  "shareSolvedDurationMinutes": "{minutes} phút {seconds} giây",
+  "plusPriceAtCheckout": "Giá khi thanh toán",
+  "plusRestore": "Khôi phục giao dịch mua"
 }

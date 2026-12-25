@@ -15,7 +15,7 @@ import '../daily/daily_five_screen.dart';
 /// Why the sheet is open. It changes the headline and nothing else, so there is
 /// exactly one paywall in the app and it always says the same thing about what
 /// Plus is.
-enum PlusReason { picks, hints, dailyArchive, pride }
+enum PlusReason { picks, hints, dailyArchive, pride, secondLook }
 
 /// The one paywall.
 ///
@@ -36,6 +36,7 @@ Future<bool> showPlusSheet(
   PlusReason reason = PlusReason.picks,
   int? usedToday,
   int? freePerDay,
+  bool compact = false,
   VoidCallback? onBeforePlayFive,
 }) async {
   postHog.capture('paywall_viewed', <String, Object?>{'reason': reason.name});
@@ -47,15 +48,24 @@ Future<bool> showPlusSheet(
       reason: reason,
       usedToday: usedToday,
       freePerDay: freePerDay,
+      compact: compact,
       onBeforePlayFive: onBeforePlayFive,
     ),
   );
-  if (owned != null) return owned;
-  if (!context.mounted) return false;
-  return ProviderScope.containerOf(
+  if (!context.mounted) return owned ?? false;
+  final ProviderContainer container = ProviderScope.containerOf(
     context,
     listen: false,
-  ).read(plusProvider).ownsPlus;
+  );
+  final bool hasPlus = container.read(plusProvider).ownsPlus;
+  final bool bought = owned ?? hasPlus;
+  final bool dismissedWall =
+      !bought && (reason == PlusReason.picks || reason == PlusReason.hints);
+  if (dismissedWall) {
+    container.read(secondLookProvider.notifier).arm();
+  }
+  if (owned != null) return owned;
+  return hasPlus;
 }
 
 class _PlusSheet extends ConsumerStatefulWidget {
@@ -63,12 +73,14 @@ class _PlusSheet extends ConsumerStatefulWidget {
     required this.reason,
     this.usedToday,
     this.freePerDay,
+    this.compact = false,
     this.onBeforePlayFive,
   });
 
   final PlusReason reason;
   final int? usedToday;
   final int? freePerDay;
+  final bool compact;
   final VoidCallback? onBeforePlayFive;
 
   @override
@@ -93,6 +105,9 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
       case PlusReason.picks:
       case PlusReason.pride:
         return 'Choose any game, any time.';
+      case PlusReason.secondLook:
+        return AppLocalizations.of(context)?.plusSecondLookHeadline ??
+            'Choose any game, any time.';
       case PlusReason.hints:
         return 'Unlimited hints, whenever you want one.';
       case PlusReason.dailyArchive:
@@ -108,6 +123,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     switch (widget.reason) {
       case PlusReason.picks:
       case PlusReason.pride:
+      case PlusReason.secondLook:
         return 'Three picks and three hints a day are free, along with '
             'today\'s Daily Five. Plus makes picks and hints unlimited and '
             'opens every past Daily Five. One purchase, no subscription.';
@@ -132,6 +148,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     final Color accent = DesignSystem.accent(context);
 
     final bool showUsed =
+        !widget.compact &&
         widget.reason != PlusReason.dailyArchive &&
         widget.usedToday != null &&
         widget.freePerDay != null &&
@@ -169,12 +186,17 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
           DesignSystem.spaceMD,
         ),
         child: DeckCard(
-          padding: const EdgeInsets.fromLTRB(
-            DesignSystem.spaceLG,
-            DesignSystem.spaceLG,
-            DesignSystem.spaceLG,
-            DesignSystem.spaceLG,
+          key: ValueKey<String>(
+            widget.compact ? 'plus_sheet_compact' : 'plus_sheet',
           ),
+          padding: widget.compact
+              ? const EdgeInsets.all(DesignSystem.spaceMD)
+              : const EdgeInsets.fromLTRB(
+                  DesignSystem.spaceLG,
+                  DesignSystem.spaceLG,
+                  DesignSystem.spaceLG,
+                  DesignSystem.spaceLG,
+                ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,39 +223,68 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: DesignSystem.spaceMD),
-              if (usedLine != null) ...[
+              SizedBox(
+                height: widget.compact
+                    ? DesignSystem.spaceSM
+                    : DesignSystem.spaceMD,
+              ),
+              if (widget.compact) ...[
                 Text(
-                  usedLine,
-                  key: const ValueKey<String>('plus_used_line'),
+                  _headline(state),
                   style: TextStyle(
-                    fontSize: DesignSystem.fontSizeXS,
-                    fontWeight: FontWeight.w600,
-                    height: 1.3,
+                    fontFamily: 'Bebas Neue',
+                    fontSize: DesignSystem.fontSize2XL,
+                    height: 1,
+                    letterSpacing: 0.4,
                     color: colors.onSurface,
                   ),
                 ),
                 const SizedBox(height: DesignSystem.spaceXS),
+                Text(
+                  l10n?.plusSecondLookBody ??
+                      'Unlimited picks and hints, and every past Daily Five. '
+                          'One purchase.',
+                  key: const ValueKey<String>('plus_second_look_body'),
+                  style: TextStyle(
+                    fontSize: DesignSystem.fontSizeSM,
+                    height: 1.4,
+                    color: muted,
+                  ),
+                ),
+              ] else ...[
+                if (usedLine != null) ...[
+                  Text(
+                    usedLine,
+                    key: const ValueKey<String>('plus_used_line'),
+                    style: TextStyle(
+                      fontSize: DesignSystem.fontSizeXS,
+                      fontWeight: FontWeight.w600,
+                      height: 1.3,
+                      color: colors.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: DesignSystem.spaceXS),
+                ],
+                Text(
+                  _headline(state),
+                  style: TextStyle(
+                    fontFamily: 'Bebas Neue',
+                    fontSize: DesignSystem.fontSize3XL,
+                    height: 1,
+                    letterSpacing: 0.4,
+                    color: colors.onSurface,
+                  ),
+                ),
+                const SizedBox(height: DesignSystem.spaceSM),
+                Text(
+                  _body(state),
+                  style: TextStyle(
+                    fontSize: DesignSystem.fontSizeSM,
+                    height: 1.45,
+                    color: muted,
+                  ),
+                ),
               ],
-              Text(
-                _headline(state),
-                style: TextStyle(
-                  fontFamily: 'Bebas Neue',
-                  fontSize: DesignSystem.fontSize3XL,
-                  height: 1,
-                  letterSpacing: 0.4,
-                  color: colors.onSurface,
-                ),
-              ),
-              const SizedBox(height: DesignSystem.spaceSM),
-              Text(
-                _body(state),
-                style: TextStyle(
-                  fontSize: DesignSystem.fontSizeSM,
-                  height: 1.45,
-                  color: muted,
-                ),
-              ),
               if (streakLine != null) ...[
                 const SizedBox(height: DesignSystem.spaceSM),
                 Text(
@@ -302,6 +353,9 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
 
   Widget _price(BuildContext context, PlusState state, Color muted) {
     final String? price = state.price;
+    final String priceAtCheckout =
+        AppLocalizations.of(context)?.plusPriceAtCheckout ??
+        'Price at checkout';
     return Row(
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
@@ -311,7 +365,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
-              price ?? 'Price at checkout',
+              price ?? priceAtCheckout,
               style: TextStyle(
                 fontFamily: 'Bebas Neue',
                 fontSize: price == null
@@ -370,7 +424,8 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                 child: CircularProgressIndicator(strokeWidth: 2, color: ink),
               )
             : Text(
-                'GET PLUS',
+                (AppLocalizations.of(context)?.plusGetPlus ?? 'Get Plus')
+                    .toUpperCase(),
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: DesignSystem.fontSizeLG,
@@ -435,7 +490,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                 }
               },
         child: Text(
-          'Restore purchase',
+          AppLocalizations.of(context)?.plusRestore ?? 'Restore purchase',
           style: TextStyle(
             fontSize: DesignSystem.fontSizeXS,
             fontWeight: FontWeight.w600,

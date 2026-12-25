@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "আপনি আজকের {total}টি বাছাই ব্যবহার করেছেন",
   "plusUsedHints": "আপনি আজকের {total}টি ইঙ্গিত ব্যবহার করেছেন",
   "plusStreakNeedsFive": "{days, plural, =1{আপনার 1 দিনের ধারা আজকের পাঁচটি চায়।} other{আপনার {days} দিনের ধারা আজকের পাঁচটি চায়।}}",
-  "playTodaysFive": "আজকের পাঁচটি খেলুন"
+  "playTodaysFive": "আজকের পাঁচটি খেলুন",
+  "shareSolved": "শেয়ার",
+  "shareSolvedMessage": "{time}-এ সমাধান। এবার আপনার পালা।",
+  "shareSolvedNoTime": "সমাধান হয়েছে। এবার আপনার পালা।",
+  "shareSolvedCopied": "ক্লিপবোর্ডে কপি করা হয়েছে।",
+  "plusSecondLookBody": "আনলিমিটেড বাছাই ও ইঙ্গিত, এবং প্রতিটি আগের পাঁচটি। একবার কেনা।",
+  "plusSecondLookHeadline": "যেকোনো খেলা, যেকোনো সময় বেছে নিন।",
+  "plusGetPlus": "Plus নিন",
+  "plusSecondLookDismiss": "বন্ধ করুন",
+  "shareSolvedDurationSeconds": "{seconds} সেকেন্ড",
+  "shareSolvedDurationMinutes": "{minutes} মিনিট {seconds} সেকেন্ড",
+  "plusPriceAtCheckout": "চেকআউটে দাম",
+  "plusRestore": "কেনাকাটা পুনরুদ্ধার করুন"
 }

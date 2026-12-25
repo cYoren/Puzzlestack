@@ -3330,5 +3330,41 @@
       }
     }
   },
-  "playTodaysFive": "Play today's Five"
+  "playTodaysFive": "Play today's Five",
+  "shareSolved": "Share",
+  "shareSolvedMessage": "Solved in {time}. Your turn.",
+  "@shareSolvedMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSolvedNoTime": "Solved. Your turn.",
+  "shareSolvedCopied": "Copied to clipboard.",
+  "plusSecondLookBody": "Unlimited picks and hints, and every past Daily Five. One purchase.",
+  "plusSecondLookHeadline": "Choose any game, any time.",
+  "plusGetPlus": "Get Plus",
+  "plusSecondLookDismiss": "Dismiss",
+  "shareSolvedDurationSeconds": "{seconds}s",
+  "@shareSolvedDurationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "shareSolvedDurationMinutes": "{minutes}m {seconds}s",
+  "@shareSolvedDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "plusPriceAtCheckout": "Price at checkout",
+  "plusRestore": "Restore purchase"
 }

@@ -6280,4 +6280,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get playTodaysFive => '今日のファイブをプレイ';
+
+  @override
+  String get shareSolved => '共有';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time で完成。あなたの番です。';
+  }
+
+  @override
+  String get shareSolvedNoTime => '完成。あなたの番です。';
+
+  @override
+  String get shareSolvedCopied => 'クリップボードにコピーしました。';
+
+  @override
+  String get plusSecondLookBody => '選択とヒントが無制限、過去のファイブもすべて。一回払い。';
+
+  @override
+  String get plusSecondLookHeadline => '好きなゲームをいつでも。';
+
+  @override
+  String get plusGetPlus => 'Plus を入手';
+
+  @override
+  String get plusSecondLookDismiss => '閉じる';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds秒';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes分$seconds秒';
+  }
+
+  @override
+  String get plusPriceAtCheckout => '購入手続きで表示';
+
+  @override
+  String get plusRestore => '購入を復元';
 }

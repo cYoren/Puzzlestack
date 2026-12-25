@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "Вы использовали {total} выбора сегодня",
   "plusUsedHints": "Вы использовали {total} подсказки сегодня",
   "plusStreakNeedsFive": "{days, plural, =1{Вашей серии из 1 дня нужна сегодняшняя Пятёрка.} other{Вашей серии из {days} дней нужна сегодняшняя Пятёрка.}}",
-  "playTodaysFive": "Играть сегодняшнюю Пятёрку"
+  "playTodaysFive": "Играть сегодняшнюю Пятёрку",
+  "shareSolved": "Поделиться",
+  "shareSolvedMessage": "Решено за {time}. Твой ход.",
+  "shareSolvedNoTime": "Решено. Твой ход.",
+  "shareSolvedCopied": "Скопировано в буфер обмена.",
+  "plusSecondLookBody": "Неограниченные выборы и подсказки и каждая прошлая Пятёрка. Одна покупка.",
+  "plusSecondLookHeadline": "Выбирай любую игру в любое время.",
+  "plusGetPlus": "Получить Plus",
+  "plusSecondLookDismiss": "Закрыть",
+  "shareSolvedDurationSeconds": "{seconds} с",
+  "shareSolvedDurationMinutes": "{minutes} мин {seconds} с",
+  "plusPriceAtCheckout": "Цена при оплате",
+  "plusRestore": "Восстановить покупку"
 }

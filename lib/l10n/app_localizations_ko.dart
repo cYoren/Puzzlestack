@@ -6279,4 +6279,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get playTodaysFive => '오늘의 파이브 플레이';
+
+  @override
+  String get shareSolved => '공유';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time 만에 해결. 당신 차례입니다.';
+  }
+
+  @override
+  String get shareSolvedNoTime => '해결. 당신 차례입니다.';
+
+  @override
+  String get shareSolvedCopied => '클립보드에 복사했습니다.';
+
+  @override
+  String get plusSecondLookBody => '선택과 힌트 무제한, 지난 파이브 모두. 한 번 결제.';
+
+  @override
+  String get plusSecondLookHeadline => '아무 게임이나 언제든 선택하세요.';
+
+  @override
+  String get plusGetPlus => 'Plus 받기';
+
+  @override
+  String get plusSecondLookDismiss => '닫기';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds초';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes분 $seconds초';
+  }
+
+  @override
+  String get plusPriceAtCheckout => '결제 시 가격';
+
+  @override
+  String get plusRestore => '구매 복원';
 }

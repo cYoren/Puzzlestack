@@ -6594,4 +6594,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'Играть сегодняшнюю Пятёрку';
+
+  @override
+  String get shareSolved => 'Поделиться';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'Решено за $time. Твой ход.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'Решено. Твой ход.';
+
+  @override
+  String get shareSolvedCopied => 'Скопировано в буфер обмена.';
+
+  @override
+  String get plusSecondLookBody =>
+      'Неограниченные выборы и подсказки и каждая прошлая Пятёрка. Одна покупка.';
+
+  @override
+  String get plusSecondLookHeadline => 'Выбирай любую игру в любое время.';
+
+  @override
+  String get plusGetPlus => 'Получить Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Закрыть';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds с';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes мин $seconds с';
+  }
+
+  @override
+  String get plusPriceAtCheckout => 'Цена при оплате';
+
+  @override
+  String get plusRestore => 'Восстановить покупку';
 }

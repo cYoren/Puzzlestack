@@ -6642,4 +6642,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'Gioca il Cinque di oggi';
+
+  @override
+  String get shareSolved => 'Condividi';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'Risolto in $time. Tocca a te.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'Risolto. Tocca a te.';
+
+  @override
+  String get shareSolvedCopied => 'Copiato negli appunti.';
+
+  @override
+  String get plusSecondLookBody =>
+      'Scelte e suggerimenti illimitati, e ogni Cinque precedente. Un acquisto.';
+
+  @override
+  String get plusSecondLookHeadline => 'Scegli qualsiasi gioco, quando vuoi.';
+
+  @override
+  String get plusGetPlus => 'Ottieni Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Chiudi';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String get plusPriceAtCheckout => 'Prezzo al pagamento';
+
+  @override
+  String get plusRestore => 'Ripristina acquisto';
 }

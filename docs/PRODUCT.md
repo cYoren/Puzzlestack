@@ -109,9 +109,15 @@ Look and motion for all three: `DESIGN.md` (lands with PR #40). Behaviour: [FEED
   picks" before the offer. When a real streak is live and today's Daily Five is unsolved, the
   fourth-pick sheet adds "Your 12-day streak needs today's Five." with playing the Five free as
   the primary action and Plus secondary. No streak is ever invented.
-- **Planned test: one second look.** After the fourth-pick sheet is dismissed without a
-  purchase, the same sheet may return once after one more solve, at full price, and must not
-  block the solve or the feed. No modal, no timer, no confirmshaming. This is not shipped yet.
+- **Second look after dismissal.** After the fourth-pick or fourth-hint sheet is dismissed
+  without a purchase, the same offer returns once inline in the completion result card
+  after the next Deal solve in the same session, at full price, dismissible, and without
+  blocking NEXT PUZZLE. It never arms after a dismissal from the post-solve pride ask,
+  never shows when Plus is owned, and never appears twice. No modal, no timer, no
+  confirmshaming.
+- **Share a solved card.** Every solved completion sheet offers Share: "Solved in 41s.
+  Your turn." plus the app link for that puzzle, through the system share sheet (clipboard
+  when the share sheet is unavailable). No personal data and no invented stats.
 - **The free product never degrades**, the restore button is always present, and the price is
   the same on Play and the App Store.
 - **No ads, ever.** No ad or tracking SDK. One anonymous usage module (plain HTTPS to

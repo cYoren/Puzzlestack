@@ -6256,4 +6256,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get playTodaysFive => '玩今天的五题';
+
+  @override
+  String get shareSolved => '分享';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '在 $time 内解出。轮到你了。';
+  }
+
+  @override
+  String get shareSolvedNoTime => '已解出。轮到你了。';
+
+  @override
+  String get shareSolvedCopied => '已复制到剪贴板。';
+
+  @override
+  String get plusSecondLookBody => '无限选择和提示，以及每个过往五题。一次购买。';
+
+  @override
+  String get plusSecondLookHeadline => '随时任选游戏。';
+
+  @override
+  String get plusGetPlus => '获取 Plus';
+
+  @override
+  String get plusSecondLookDismiss => '关闭';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes 分 $seconds 秒';
+  }
+
+  @override
+  String get plusPriceAtCheckout => '结账时显示价格';
+
+  @override
+  String get plusRestore => '恢复购买';
 }

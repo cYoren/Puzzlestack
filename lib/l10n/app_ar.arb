@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "استخدمت {total} اختيارات اليوم",
   "plusUsedHints": "استخدمت {total} تلميحات اليوم",
   "plusStreakNeedsFive": "{days, plural, =1{سلسلة يوم واحد تحتاج خمسة اليوم.} other{سلسلة {days} يومًا تحتاج خمسة اليوم.}}",
-  "playTodaysFive": "العب خمسة اليوم"
+  "playTodaysFive": "العب خمسة اليوم",
+  "shareSolved": "مشاركة",
+  "shareSolvedMessage": "تم الحل في {time}. دورك.",
+  "shareSolvedNoTime": "تم الحل. دورك.",
+  "shareSolvedCopied": "تم النسخ إلى الحافظة.",
+  "plusSecondLookBody": "اختيارات وتلميحات غير محدودة، وكل خمسة سابقة. شراء واحد.",
+  "plusSecondLookHeadline": "اختر أي لعبة، في أي وقت.",
+  "plusGetPlus": "احصل على Plus",
+  "plusSecondLookDismiss": "إغلاق",
+  "shareSolvedDurationSeconds": "{seconds} ث",
+  "shareSolvedDurationMinutes": "{minutes} د {seconds} ث",
+  "plusPriceAtCheckout": "السعر عند الدفع",
+  "plusRestore": "استعادة الشراء"
 }

@@ -6581,4 +6581,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'Play today\'s Five';
+
+  @override
+  String get shareSolved => 'Share';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return 'Solved in $time. Your turn.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'Solved. Your turn.';
+
+  @override
+  String get shareSolvedCopied => 'Copied to clipboard.';
+
+  @override
+  String get plusSecondLookBody =>
+      'Unlimited picks and hints, and every past Daily Five. One purchase.';
+
+  @override
+  String get plusSecondLookHeadline => 'Choose any game, any time.';
+
+  @override
+  String get plusGetPlus => 'Get Plus';
+
+  @override
+  String get plusSecondLookDismiss => 'Dismiss';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '${minutes}m ${seconds}s';
+  }
+
+  @override
+  String get plusPriceAtCheckout => 'Price at checkout';
+
+  @override
+  String get plusRestore => 'Restore purchase';
 }

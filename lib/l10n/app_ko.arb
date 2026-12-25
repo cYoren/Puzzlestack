@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "오늘의 선택 {total}개를 사용했습니다",
   "plusUsedHints": "오늘의 힌트 {total}개를 사용했습니다",
   "plusStreakNeedsFive": "{days, plural, =1{1일 연속 기록에는 오늘의 파이브가 필요합니다.} other{{days}일 연속 기록에는 오늘의 파이브가 필요합니다.}}",
-  "playTodaysFive": "오늘의 파이브 플레이"
+  "playTodaysFive": "오늘의 파이브 플레이",
+  "shareSolved": "공유",
+  "shareSolvedMessage": "{time} 만에 해결. 당신 차례입니다.",
+  "shareSolvedNoTime": "해결. 당신 차례입니다.",
+  "shareSolvedCopied": "클립보드에 복사했습니다.",
+  "plusSecondLookBody": "선택과 힌트 무제한, 지난 파이브 모두. 한 번 결제.",
+  "plusSecondLookHeadline": "아무 게임이나 언제든 선택하세요.",
+  "plusGetPlus": "Plus 받기",
+  "plusSecondLookDismiss": "닫기",
+  "shareSolvedDurationSeconds": "{seconds}초",
+  "shareSolvedDurationMinutes": "{minutes}분 {seconds}초",
+  "plusPriceAtCheckout": "결제 시 가격",
+  "plusRestore": "구매 복원"
 }

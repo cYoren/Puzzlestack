@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "Anda memakai {total} pilihan hari ini",
   "plusUsedHints": "Anda memakai {total} petunjuk hari ini",
   "plusStreakNeedsFive": "{days, plural, =1{Rangkaian 1 hari Anda butuh Lima hari ini.} other{Rangkaian {days} hari Anda butuh Lima hari ini.}}",
-  "playTodaysFive": "Mainkan Lima hari ini"
+  "playTodaysFive": "Mainkan Lima hari ini",
+  "shareSolved": "Bagikan",
+  "shareSolvedMessage": "Selesai dalam {time}. Giliranmu.",
+  "shareSolvedNoTime": "Selesai. Giliranmu.",
+  "shareSolvedCopied": "Disalin ke papan klip.",
+  "plusSecondLookBody": "Pilihan dan petunjuk tanpa batas, dan semua Lima sebelumnya. Sekali beli.",
+  "plusSecondLookHeadline": "Pilih game apa pun, kapan pun.",
+  "plusGetPlus": "Dapatkan Plus",
+  "plusSecondLookDismiss": "Tutup",
+  "shareSolvedDurationSeconds": "{seconds} dtk",
+  "shareSolvedDurationMinutes": "{minutes} mnt {seconds} dtk",
+  "plusPriceAtCheckout": "Harga saat checkout",
+  "plusRestore": "Pulihkan pembelian"
 }

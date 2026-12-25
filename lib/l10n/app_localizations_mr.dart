@@ -6570,4 +6570,47 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get playTodaysFive => 'आजचे पाच खेळा';
+
+  @override
+  String get shareSolved => 'शेअर करा';
+
+  @override
+  String shareSolvedMessage(String time) {
+    return '$time मध्ये सोडवले. तुमची पाळी.';
+  }
+
+  @override
+  String get shareSolvedNoTime => 'सोडवले. तुमची पाळी.';
+
+  @override
+  String get shareSolvedCopied => 'क्लिपबोर्डवर कॉपी केले.';
+
+  @override
+  String get plusSecondLookBody =>
+      'अमर्यादित निवडी आणि संकेत, आणि प्रत्येक मागील पाच. एक खरेदी.';
+
+  @override
+  String get plusSecondLookHeadline => 'कोणताही खेल, कधीही निवडा.';
+
+  @override
+  String get plusGetPlus => 'Plus मिळवा';
+
+  @override
+  String get plusSecondLookDismiss => 'बंद करा';
+
+  @override
+  String shareSolvedDurationSeconds(int seconds) {
+    return '$seconds से';
+  }
+
+  @override
+  String shareSolvedDurationMinutes(int minutes, int seconds) {
+    return '$minutes मिनिट $seconds से';
+  }
+
+  @override
+  String get plusPriceAtCheckout => 'चेकआउटवर किंमत';
+
+  @override
+  String get plusRestore => 'खरेदी पुनर्स्थापित करा';
 }

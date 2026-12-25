@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "Usaste las {total} elecciones de hoy",
   "plusUsedHints": "Usaste las {total} pistas de hoy",
   "plusStreakNeedsFive": "{days, plural, =1{Tu racha de 1 día necesita el Cinco de hoy.} other{Tu racha de {days} días necesita el Cinco de hoy.}}",
-  "playTodaysFive": "Jugar el Cinco de hoy"
+  "playTodaysFive": "Jugar el Cinco de hoy",
+  "shareSolved": "Compartir",
+  "shareSolvedMessage": "Resuelto en {time}. Tu turno.",
+  "shareSolvedNoTime": "Resuelto. Tu turno.",
+  "shareSolvedCopied": "Copiado al portapapeles.",
+  "plusSecondLookBody": "Elecciones y pistas ilimitadas, y todos los Cinco anteriores. Una compra.",
+  "plusSecondLookHeadline": "Elige cualquier juego, cuando quieras.",
+  "plusGetPlus": "Obtener Plus",
+  "plusSecondLookDismiss": "Descartar",
+  "shareSolvedDurationSeconds": "{seconds}s",
+  "shareSolvedDurationMinutes": "{minutes}min {seconds}s",
+  "plusPriceAtCheckout": "Precio al finalizar la compra",
+  "plusRestore": "Restaurar compra"
 }

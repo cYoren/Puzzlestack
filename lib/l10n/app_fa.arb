@@ -1907,5 +1907,17 @@
   "plusUsedPicks": "شما {total} انتخاب امروز را استفاده کردید",
   "plusUsedHints": "شما {total} راهنمای امروز را استفاده کردید",
   "plusStreakNeedsFive": "{days, plural, =1{زنجیره ۱ روزه شما به پنج امروز نیاز دارد.} other{زنجیره {days} روزه شما به پنج امروز نیاز دارد.}}",
-  "playTodaysFive": "پنج امروز را بازی کنید"
+  "playTodaysFive": "پنج امروز را بازی کنید",
+  "shareSolved": "اشتراک‌گذاری",
+  "shareSolvedMessage": "در {time} حل شد. نوبت توست.",
+  "shareSolvedNoTime": "حل شد. نوبت توست.",
+  "shareSolvedCopied": "در کلیپ‌بورد کپی شد.",
+  "plusSecondLookBody": "انتخاب‌ها و راهنماهای نامحدود، و هر پنجِ گذشته. یک خرید.",
+  "plusSecondLookHeadline": "هر بازی را در هر زمان انتخاب کن.",
+  "plusGetPlus": "دریافت Plus",
+  "plusSecondLookDismiss": "بستن",
+  "shareSolvedDurationSeconds": "{seconds} ثانیه",
+  "shareSolvedDurationMinutes": "{minutes} دقیقه {seconds} ثانیه",
+  "plusPriceAtCheckout": "قیمت هنگام پرداخت",
+  "plusRestore": "بازیابی خرید"
 }
