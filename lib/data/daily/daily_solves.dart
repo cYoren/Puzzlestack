@@ -44,19 +44,25 @@ class DailySolveLedger {
   final KeyValueStore _store;
   final DateTime Function() _now;
 
-  /// Today's count, without writing the rollover. Zero on a new day or a
-  /// missing or corrupt row.
-  int todayCount() {
+  /// Today's row, without writing the rollover. Zero on a new day or a
+  /// missing or corrupt row. The returned row carries the day key the caller
+  /// must reuse when it writes, so a write cannot cross midnight under a new
+  /// day by accident.
+  DailySolveCount readToday() {
     final String key = pickDayKey(_now());
     final DailySolveCount? stored = DailySolveCount.fromJson(
       _store.read(rowKey),
     );
-    if (stored == null || stored.day != key) return 0;
-    return stored.count;
+    if (stored == null || stored.day != key) return DailySolveCount(day: key);
+    return stored;
   }
 
-  Future<void> writeCount(int count) {
-    final String key = pickDayKey(_now());
+  /// Today's count, without writing the rollover. Zero on a new day or a
+  /// missing or corrupt row.
+  int todayCount() => readToday().count;
+
+  Future<void> writeCount(int count, {String? dayKey}) {
+    final String key = dayKey ?? pickDayKey(_now());
     return _store.write(
       rowKey,
       DailySolveCount(day: key, count: count).toJson(),

@@ -80,6 +80,26 @@ class _SeededStreakHit extends LastStreakHitNotifier {
   StreakHit? build() => _hit;
 }
 
+class _FlakyStore implements KeyValueStore {
+  Object? _row;
+  bool failNext = true;
+
+  @override
+  Object? read(String key) => _row;
+
+  @override
+  Future<void> write(String key, Object? value) async {
+    if (failNext) {
+      failNext = false;
+      throw StateError('disk full');
+    }
+    _row = value;
+  }
+
+  @override
+  Future<void> delete(String key) async => _row = null;
+}
+
 Widget _app(Widget home) => MaterialApp(
   theme: DesignSystem.lightTheme,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -120,6 +140,52 @@ void main() {
       await notifier.record();
       expect(container.read(dailySolveProvider), 1);
       expect(ledger.todayCount(), 1);
+    });
+
+    test('a solve after midnight resets and stamps the new day', () async {
+      DateTime now = DateTime(2026, 11, 17, 23, 59);
+      final MemoryKeyValueStore rows = MemoryKeyValueStore();
+      final DailySolveLedger ledger = DailySolveLedger(rows, now: () => now);
+      final ProviderContainer container = ProviderContainer(
+        overrides: [dailySolveLedgerProvider.overrideWithValue(ledger)],
+      );
+      addTearDown(container.dispose);
+      final DailySolveNotifier notifier = container.read(
+        dailySolveProvider.notifier,
+      );
+      await notifier.record();
+      await notifier.record();
+      expect(container.read(dailySolveProvider), 2);
+
+      now = DateTime(2026, 11, 18, 0, 1);
+      await notifier.record();
+      expect(container.read(dailySolveProvider), 1);
+      expect(ledger.todayCount(), 1);
+      final Map<Object?, Object?> row =
+          rows.read(DailySolveLedger.rowKey) as Map<Object?, Object?>;
+      expect(row['day'], '2026-11-18');
+      expect(row['count'], 1);
+    });
+
+    test('a failed write does not poison later solves', () async {
+      final _FlakyStore store = _FlakyStore();
+      final DailySolveLedger ledger = DailySolveLedger(
+        store,
+        now: () => DateTime(2026, 11, 17, 10),
+      );
+      final ProviderContainer container = ProviderContainer(
+        overrides: [dailySolveLedgerProvider.overrideWithValue(ledger)],
+      );
+      addTearDown(container.dispose);
+      final DailySolveNotifier notifier = container.read(
+        dailySolveProvider.notifier,
+      );
+
+      await notifier.record();
+      expect(container.read(dailySolveProvider), 1);
+      await notifier.record();
+      expect(container.read(dailySolveProvider), 2);
+      expect(ledger.todayCount(), 2);
     });
 
     test('counts today, rolls over, and ignores corrupt rows', () async {

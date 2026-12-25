@@ -90,26 +90,43 @@ final Provider<DailySolveLedger> dailySolveLedgerProvider =
 /// The number of puzzles finished today, updated by the one completion path.
 class DailySolveNotifier extends Notifier<int> {
   Future<void> _writes = Future<void>.value();
+  String? _dayKey;
 
   @override
-  int build() => ref.watch(dailySolveLedgerProvider).todayCount();
+  int build() {
+    final DailySolveLedger ledger = ref.watch(dailySolveLedgerProvider);
+    final DailySolveCount today = ledger.readToday();
+    _dayKey = today.day;
+    return today.count;
+  }
 
   /// Re-reads today's row after a day change or resume, so a stale yesterday
   /// count can never trigger today's Plus ask.
   void refresh() {
-    state = ref.read(dailySolveLedgerProvider).todayCount();
+    final DailySolveLedger ledger = ref.read(dailySolveLedgerProvider);
+    final DailySolveCount today = ledger.readToday();
+    _dayKey = today.day;
+    state = today.count;
   }
 
   /// Records one real solve today and returns the new count.
   ///
-  /// The state updates before the write, so the completion sheet sees the new
-  /// count immediately. Writes are chained so two fast solves cannot overwrite
-  /// each other's row.
+  /// Re-reads today's row first, so a solve just after midnight resets the
+  /// count instead of carrying yesterday's total. The write is stamped with
+  /// that same day, and writes are chained so two fast solves cannot overwrite
+  /// each other. A failed write is swallowed so later solves still record.
   Future<void> record() {
-    final int next = state + 1;
-    state = next;
     final DailySolveLedger ledger = ref.read(dailySolveLedgerProvider);
-    _writes = _writes.then((_) => ledger.writeCount(next));
+    final DailySolveCount today = ledger.readToday();
+    final int sameDay = _dayKey == today.day
+        ? (state > today.count ? state : today.count)
+        : today.count;
+    final int next = sameDay + 1;
+    _dayKey = today.day;
+    state = next;
+    _writes = _writes
+        .then((_) => ledger.writeCount(next, dayKey: today.day))
+        .catchError((Object _) {});
     return _writes;
   }
 }
