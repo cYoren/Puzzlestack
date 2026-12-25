@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/daily/daily_five.dart';
@@ -21,6 +23,7 @@ import '../utils/game_clock.dart';
 import '../providers/game_stats_provider.dart';
 import '../utils/haptic_feedback.dart';
 import '../utils/navigation_utils.dart';
+import '../utils/solved_share.dart';
 import '../providers/game_providers.dart';
 import '../providers/game_session_provider.dart';
 import '../providers/user_providers.dart';
@@ -231,14 +234,27 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 6),
+                        if (widget.isVictory) ...[
+                          _roundAction(
+                            context,
+                            key: const ValueKey<String>('feed_share'),
+                            icon: Icons.ios_share_rounded,
+                            tooltip: l10n.shareSolved,
+                            onTap: () => _shareSolved(
+                              context,
+                              placement: 'feed_completion',
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
                         _roundAction(
                           context,
                           icon: Icons.refresh_rounded,
                           tooltip: l10n.playAgain,
                           onTap: replay,
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 6),
                         Semantics(
                           button: true,
                           label: l10n.nextPuzzle,
@@ -303,15 +319,17 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
     required IconData icon,
     required String tooltip,
     required VoidCallback onTap,
+    Key? key,
   }) {
     return Tooltip(
       message: tooltip,
       child: InkResponse(
+        key: key,
         onTap: onTap,
-        radius: 26,
+        radius: 24,
         child: SizedBox(
-          width: 48,
-          height: 48,
+          width: 44,
+          height: 44,
           child: DecoratedBox(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
@@ -322,6 +340,54 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
         ),
       ),
     );
+  }
+
+  /// The solve duration a share should state, read from the same record the
+  /// result line shows. Null only when no timed solve was recorded.
+  Duration? _solvedDuration() {
+    final String? gameId = GameClock.lastGameId;
+    if (gameId == null) return null;
+    final stat = ref.read(gameStatsProvider)[gameId];
+    if (stat != null && stat.times.isNotEmpty) {
+      return Duration(milliseconds: stat.times.last);
+    }
+    final Duration? live = GameClock.completedElapsed(gameId);
+    if (live != null && live.inMilliseconds > 0) return live;
+    return null;
+  }
+
+  String _solvedShareText(AppLocalizations l10n) {
+    final Duration? duration = _solvedDuration();
+    final String body = duration == null
+        ? l10n.shareSolvedNoTime
+        : l10n.shareSolvedMessage(formatSolvedShareTime(duration));
+    return '$body\n${solvedShareLink(gameId: GameClock.lastGameId)}';
+  }
+
+  Future<void> _shareSolved(
+    BuildContext context, {
+    required String placement,
+  }) async {
+    final AppLocalizations? l10n = AppLocalizations.of(context);
+    if (l10n == null) return;
+    HapticFeedbackUtil.selectionClick();
+    final String text = _solvedShareText(l10n);
+    postHog.capture('solved_shared', {'placement': placement});
+    try {
+      await SharePlus.instance.share(ShareParams(text: text));
+    } catch (_) {
+      await Clipboard.setData(ClipboardData(text: text));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(l10n.shareSolvedCopied),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+    }
   }
 
   Future<void> _launchUrl(String url) async {
@@ -551,6 +617,51 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                         ),
                       ),
                     ),
+                    if (widget.isVictory) ...[
+                      Container(
+                        width: 1,
+                        height: 12,
+                        color: colorScheme.outline.withValues(alpha: 0.5),
+                      ),
+                      InkWell(
+                        key: const ValueKey<String>('completion_share'),
+                        onTap: () =>
+                            _shareSolved(context, placement: 'completion'),
+                        borderRadius: BorderRadius.circular(
+                          DesignSystem.radiusXS,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 8,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.ios_share_rounded,
+                                size: 14,
+                                color: colorScheme.onSurface.withValues(
+                                  alpha: 0.6,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                l10n.shareSolved.toUpperCase(),
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  color: colorScheme.onSurface.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
