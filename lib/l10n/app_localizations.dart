@@ -2411,6 +2411,12 @@ abstract class AppLocalizations {
   /// **'Tap tiles to flip neighbours until all lights go out.'**
   String get lightsOutSubtitle;
 
+  /// No description provided for @lightsOutSubtitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click tiles to flip neighbours until all lights go out.'**
+  String get lightsOutSubtitleDesktop;
+
   /// No description provided for @lightsOutWinTitle.
   ///
   /// In en, this message translates to:
@@ -2884,6 +2890,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swipe LEFT for PRIME | Swipe RIGHT for COMPOSITE'**
   String get primeHunterSubtitle;
+
+  /// No description provided for @primeHunterSubtitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'← or drag LEFT for PRIME | → or drag RIGHT for COMPOSITE'**
+  String get primeHunterSubtitleDesktop;
 
   /// No description provided for @tracePathTitle.
   ///
@@ -3683,6 +3695,12 @@ abstract class AppLocalizations {
   /// **'A sentence will appear in the center of the screen. Decide if it is grammatically correct or if it contains an error. Tap \'CORRECT\' if it\'s fine, or \'INCORRECT\' if you spot a mistake. Don\'t lose all your lives!'**
   String get grammarPoliceHowToPlay;
 
+  /// No description provided for @grammarPoliceHowToPlayDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'A sentence will appear in the center of the screen. Decide if it is grammatically correct or if it contains an error. Click \'CORRECT\' if it\'s fine, or \'INCORRECT\' if you spot a mistake. Don\'t lose all your lives!'**
+  String get grammarPoliceHowToPlayDesktop;
+
   /// No description provided for @reverseStroopTitle.
   ///
   /// In en, this message translates to:
@@ -3748,6 +3766,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap all single-digit divisors (2-9) for the given number.'**
   String get divisibilityDashSubtitle;
+
+  /// No description provided for @divisibilityDashSubtitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click all single-digit divisors (2-9) for the given number.'**
+  String get divisibilityDashSubtitleDesktop;
 
   /// No description provided for @percentagePeakTitle.
   ///
@@ -3940,6 +3964,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'1. Drag your finger across the 3D viewport to rotate the block stack.\n\n2. Count all the blocks in the stack.\n\n3. Remember: a block in the air must have structural support blocks underneath it (hidden blocks!).\n\n4. Type your answer in the input field and tap \"SUBMIT GUESS\" to check.'**
   String get blockCount3DHowToPlayDescription;
+
+  /// No description provided for @blockCount3DHowToPlayDescriptionDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Drag across the 3D viewport with the mouse to rotate the block stack.\n\n2. Count all the blocks in the stack.\n\n3. Remember: a block in the air must have structural support blocks underneath it (hidden blocks!).\n\n4. Type your answer in the input field and click \"SUBMIT GUESS\" to check.'**
+  String get blockCount3DHowToPlayDescriptionDesktop;
 
   /// No description provided for @alphabetSudokuTitle.
   ///
@@ -4163,6 +4193,12 @@ abstract class AppLocalizations {
   /// **'Incorrect fold logic! Tap Reset or change your choice.'**
   String get cubeNetFoldIncorrect;
 
+  /// No description provided for @cubeNetFoldIncorrectDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect fold logic! Click Reset or change your choice.'**
+  String get cubeNetFoldIncorrectDesktop;
+
   /// No description provided for @cubeNetFoldSubmitChoice.
   ///
   /// In en, this message translates to:
@@ -4174,6 +4210,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FAILED (TAP RESET)'**
   String get cubeNetFoldFailed;
+
+  /// No description provided for @cubeNetFoldFailedDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'FAILED (CLICK RESET)'**
+  String get cubeNetFoldFailedDesktop;
 
   /// No description provided for @faceTraitAssociationMemorize.
   ///
@@ -6341,6 +6383,12 @@ abstract class AppLocalizations {
   /// **'Tap every factor of the target number.'**
   String get factorFinderSubtitle;
 
+  /// No description provided for @factorFinderSubtitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click every factor of the target number.'**
+  String get factorFinderSubtitleDesktop;
+
   /// No description provided for @collatzTitle.
   ///
   /// In en, this message translates to:
@@ -6707,6 +6755,12 @@ abstract class AppLocalizations {
   /// **'Watch the pattern and tap it back in order.'**
   String get simonSequenceSubtitle;
 
+  /// No description provided for @simonSequenceSubtitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the pattern and click it back in order.'**
+  String get simonSequenceSubtitleDesktop;
+
   /// No description provided for @slidePuzzleSubtitle.
   ///
   /// In en, this message translates to:
@@ -6724,6 +6778,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap the numbers in order from 1 to 25.'**
   String get schulteTableSubtitle;
+
+  /// No description provided for @schulteTableSubtitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the numbers in order from 1 to 25.'**
+  String get schulteTableSubtitleDesktop;
 
   /// No description provided for @simonCommandTitle.
   ///
@@ -9749,6 +9809,12 @@ abstract class AppLocalizations {
   /// **'Tap the cup with the ball!'**
   String get phaseTapCupWithBall;
 
+  /// No description provided for @phaseTapCupWithBallDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the cup with the ball!'**
+  String get phaseTapCupWithBallDesktop;
+
   /// No description provided for @phaseTrackTheBall.
   ///
   /// In en, this message translates to:
@@ -10613,6 +10679,12 @@ abstract class AppLocalizations {
   /// **'Tap a cell to blacken it, tap again to mark it white.'**
   String get kurodokoTapHint;
 
+  /// No description provided for @kurodokoTapHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a cell to blacken it, click again to mark it white.'**
+  String get kurodokoTapHintDesktop;
+
   /// No description provided for @subitizingRushTitle.
   ///
   /// In en, this message translates to:
@@ -11381,11 +11453,23 @@ abstract class AppLocalizations {
   /// **'Tap a dot, then tap the cells that belong to it'**
   String get galaxiesPickDot;
 
+  /// No description provided for @galaxiesPickDotDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a dot, then click the cells that belong to it'**
+  String get galaxiesPickDotDesktop;
+
   /// No description provided for @galaxiesPaintCells.
   ///
   /// In en, this message translates to:
   /// **'Tap cells to paint them, tap a painted cell to clear it'**
   String get galaxiesPaintCells;
+
+  /// No description provided for @galaxiesPaintCellsDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click cells to paint them, click a painted cell to clear it'**
+  String get galaxiesPaintCellsDesktop;
 
   /// No description provided for @twiddleTitle.
   ///

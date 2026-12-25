@@ -1291,6 +1291,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Ketukan pada ubin akan mengubah ubin tersebut dan ubin yang berdekatan. Matikan semua lampu untuk memecahkannya.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'Mengeklik ubin akan mengubah ubin tersebut dan ubin yang berdekatan. Matikan semua lampu untuk memecahkannya.';
+
+  @override
   String get lightsOutWinTitle => 'TEKA-TEKI TERPECAHKAN!';
 
   @override
@@ -1555,6 +1559,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'Geser KIRI untuk PRIMA | Geser KANAN untuk KOMPOSIT';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← atau seret ke KIRI untuk PRIMA | → atau ke KANAN untuk KOMPOSIT';
 
   @override
   String get tracePathTitle => 'Jiplak Jalur';
@@ -1999,6 +2007,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Sebuah kalimat akan muncul di tengah layar. Tentukan apakah kalimat tersebut benar secara tata bahasa atau mengandung kesalahan. Ketuk \'BENAR\' jika baik-baik saja, atau \'SALAH\' jika Anda menemukan kesalahan. Jangan sampai kehilangan semua nyawa Anda!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'Sebuah kalimat akan muncul di tengah layar. Tentukan apakah kalimat tersebut benar secara tata bahasa atau mengandung kesalahan. Klik \'BENAR\' jika baik-baik saja, atau \'SALAH\' jika Anda menemukan kesalahan. Jangan sampai kehilangan semua nyawa Anda!';
+
+  @override
   String get reverseStroopTitle => 'Reverse Stroop';
 
   @override
@@ -2037,6 +2049,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'Ketuk semua pembagi satu digit (2-9) untuk angka yang diberikan.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'Klik semua pembagi satu digit (2-9) untuk angka yang diberikan.';
 
   @override
   String get percentagePeakTitle => 'Persentase Puncak';
@@ -2145,6 +2161,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. Seret jari Anda melintasi viewport 3D untuk merotasi tumpukan balok.\n\n2. Hitung semua balok dalam tumpukan.\n\n3. Ingat: sebuah balok yang menggantung di udara harus memiliki balok penopang struktural di bawahnya (balok tersembunyi!).\n\n4. Ketik jawaban Anda di kolom input dan ketuk \"KIRIM TEBAKAN\" untuk memeriksa.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. Seret mouse melintasi viewport 3D untuk merotasi tumpukan balok.\n\n2. Hitung semua balok dalam tumpukan.\n\n3. Ingat: sebuah balok yang menggantung di udara harus memiliki balok penopang struktural di bawahnya (balok tersembunyi!).\n\n4. Ketik jawaban Anda di kolom input dan klik \"KIRIM TEBAKAN\" untuk memeriksa.';
 
   @override
   String get alphabetSudokuTitle => 'SUDOKU ABJAD';
@@ -2269,10 +2289,17 @@ class AppLocalizationsId extends AppLocalizations {
       'Logika pelipatan salah! Ketuk Reset atau ubah pilihan Anda.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'Logika pelipatan salah! Klik Reset atau ubah pilihan Anda.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'KIRIM PILIHAN';
 
   @override
   String get cubeNetFoldFailed => 'GAGAL (KETUK RESET)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'GAGAL (KLIK RESET)';
 
   @override
   String get faceTraitAssociationMemorize => 'HAFALKAN KE-4 ORANG INI';
@@ -3643,6 +3670,10 @@ class AppLocalizationsId extends AppLocalizations {
       'IDENTIFIKASI SEMUA FAKTOR DARI ANGKA TARGET.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'IDENTIFIKASI SEMUA FAKTOR DARI ANGKA TARGET.';
+
+  @override
   String get collatzTitle => 'Jalur Collatz';
 
   @override
@@ -3855,6 +3886,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get simonSequenceSubtitle => 'ULANGI URUTAN BENTUK DARI MEMORI.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'ULANGI URUTAN BENTUK DARI MEMORI.';
+
+  @override
   String get slidePuzzleSubtitle => 'SUSUN ULANG UBIN GRID GESER PERSEGI.';
 
   @override
@@ -3863,6 +3898,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get schulteTableSubtitle =>
       'KETUK ANGKA DARI SATU SAMPAI DUA PULUH LIMA.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'KLIK ANGKA DARI SATU SAMPAI DUA PULUH LIMA.';
 
   @override
   String get simonCommandTitle => 'Simon Command';
@@ -5575,6 +5614,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6050,6 +6092,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Ketuk sel untuk menghitamkannya. Ketuk lagi untuk menandainya putih.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'Klik sel untuk menghitamkannya. Klik lagi untuk menandainya putih.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6494,8 +6540,16 @@ class AppLocalizationsId extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'Twiddle';

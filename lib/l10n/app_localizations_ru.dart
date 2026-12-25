@@ -1283,6 +1283,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нажатие на плитку переключает её и соседей. Выключите весь свет.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'Щелчок по плитке переключает её и соседей. Выключите весь свет.';
+
+  @override
   String get lightsOutWinTitle => 'РЕШЕНО!';
 
   @override
@@ -1533,6 +1537,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get primeHunterSubtitle => 'Влево — ПРОСТОЕ | Вправо — СОСТАВНОЕ';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← или влево — ПРОСТОЕ | → или вправо — СОСТАВНОЕ';
 
   @override
   String get tracePathTitle => 'След пути';
@@ -1965,6 +1973,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'В центре экрана появится предложение. Решите, является ли оно грамматически правильным или содержит ошибку. Нажмите «ВЕРНО», если все в порядке, или «НЕВЕРНО», если вы заметили ошибку. Не потеряйте все свои жизни!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'В центре экрана появится предложение. Решите, является ли оно грамматически правильным или содержит ошибку. Нажмите «ВЕРНО», если все в порядке, или «НЕВЕРНО», если вы заметили ошибку. Не потеряйте все свои жизни!';
+
+  @override
   String get reverseStroopTitle => 'Обратный Струп';
 
   @override
@@ -2000,6 +2012,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get divisibilityDashSubtitle =>
+      'Нажмите все однозначные делители (2-9) для данного числа.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
       'Нажмите все однозначные делители (2-9) для данного числа.';
 
   @override
@@ -2109,6 +2125,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. Проведите пальцем по 3D-области просмотра, чтобы повернуть стопку блоков.\n\n2. Посчитайте все блоки в стопке.\n\n3. Помните: блок в воздухе должен иметь под собой опорные блоки (скрытые блоки!).\n\n4. Введите свой ответ в поле ввода и нажмите \"ОТПРАВИТЬ ОТВЕТ\", чтобы проверить.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. Проведите мышью по 3D-области просмотра, чтобы повернуть стопку блоков.\n\n2. Посчитайте все блоки в стопке.\n\n3. Помните: блок в воздухе должен иметь под собой опорные блоки (скрытые блоки!).\n\n4. Введите свой ответ в поле ввода и нажмите \"ОТПРАВИТЬ ОТВЕТ\", чтобы проверить.';
 
   @override
   String get alphabetSudokuTitle => 'АЛФАВИТНОЕ СУДОКУ';
@@ -2232,10 +2252,17 @@ class AppLocalizationsRu extends AppLocalizations {
       'Неверная логика складывания! Нажмите «Сброс» или измените свой выбор.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'Неверная логика складывания! Нажмите «Сброс» или измените свой выбор.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'ОТПРАВИТЬ ВЫБОР';
 
   @override
   String get cubeNetFoldFailed => 'ОШИБКА (НАЖМИТЕ СБРОС)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'ОШИБКА (НАЖМИТЕ СБРОС)';
 
   @override
   String get faceTraitAssociationMemorize => 'ЗАПОМНИТЕ ВСЕХ 4 ЧЕЛОВЕК';
@@ -3604,6 +3631,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get factorFinderSubtitle => 'ОПРЕДЕЛИТЕ ВСЕ МНОЖИТЕЛИ ЦЕЛЕВЫХ ЧИСЕЛ.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'ОПРЕДЕЛИТЕ ВСЕ МНОЖИТЕЛИ ЦЕЛЕВЫХ ЧИСЕЛ.';
+
+  @override
   String get collatzTitle => 'Путь Коллатца';
 
   @override
@@ -3821,6 +3852,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'ПОВТОРЯЙТЕ ПОСЛЕДОВАТЕЛЬНОСТИ ФИГУР ПО ПАМЯТИ.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'ПОВТОРЯЙТЕ ПОСЛЕДОВАТЕЛЬНОСТИ ФИГУР ПО ПАМЯТИ.';
+
+  @override
   String get slidePuzzleSubtitle =>
       'ПЕРЕСТАВЛЯЙТЕ КВАДРАТНЫЕ ПЛИТКИ СКОЛЬЗЯЩЕЙ СЕТКИ.';
 
@@ -3830,6 +3865,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get schulteTableSubtitle =>
       'НАЖИМАЙТЕ НА ЧИСЛА ОТ ОДНОГО ДО ДВАДЦАТИ ПЯТИ.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'ЩЁЛКАЙТЕ ПО ЧИСЛАМ ОТ ОДНОГО ДО ДВАДЦАТИ ПЯТИ.';
 
   @override
   String get simonCommandTitle => 'Команда Саймона';
@@ -5550,6 +5589,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6025,6 +6067,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Коснитесь клетки, чтобы закрасить её. Коснитесь снова, чтобы отметить белой.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'Щёлкните по клетке, чтобы закрасить её. Щёлкните снова, чтобы отметить белой.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6469,8 +6515,16 @@ class AppLocalizationsRu extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'Твиддл';

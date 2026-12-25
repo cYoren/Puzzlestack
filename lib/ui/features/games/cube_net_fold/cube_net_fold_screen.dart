@@ -8,6 +8,7 @@ import '../../../../widgets/tangible.dart';
 import '../../../../widgets/game_completion_dialog.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class CubeNetFoldScreen extends ConsumerStatefulWidget {
   const CubeNetFoldScreen({super.key});
@@ -267,7 +268,7 @@ class _CubeNetFoldScreenState extends ConsumerState<CubeNetFoldScreen> {
                                 HapticFeedbackUtil.error();
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: Text(l10n.cubeNetFoldIncorrect),
+                                    content: Text((usesPointer(context) ? l10n.cubeNetFoldIncorrectDesktop : l10n.cubeNetFoldIncorrect)),
                                     duration: const Duration(seconds: 2),
                                   ),
                                 );
@@ -281,7 +282,7 @@ class _CubeNetFoldScreenState extends ConsumerState<CubeNetFoldScreen> {
                           : (state.isFailed ? theme.colorScheme.error : const Color(0xFF047857)),
                       child: Center(
                         child: Text(
-                          state.isFailed ? l10n.cubeNetFoldFailed : l10n.cubeNetFoldSubmitChoice,
+                          state.isFailed ? (usesPointer(context) ? l10n.cubeNetFoldFailedDesktop : l10n.cubeNetFoldFailed) : l10n.cubeNetFoldSubmitChoice,
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w900,

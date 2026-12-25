@@ -8,6 +8,7 @@ import 'package:puzzle/widgets/game_completion_dialog.dart';
 import 'package:puzzle/widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'heyawake_engine.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class HeyawakeScreen extends ConsumerStatefulWidget {
   const HeyawakeScreen({super.key});
@@ -139,9 +140,9 @@ class _HeyawakeScreenState extends ConsumerState<HeyawakeScreen> {
       children: [
         _buildLegendItem(colorScheme.surface, "EMPTY", colorScheme.onSurface.withValues(alpha: 0.5), true),
         const SizedBox(width: 16),
-        _buildLegendItem(colorScheme.onSurface, "BLACK (TAP 1)", colorScheme.surface, false),
+        _buildLegendItem(colorScheme.onSurface, pointerText(context, "BLACK (TAP 1)"), colorScheme.surface, false),
         const SizedBox(width: 16),
-        _buildLegendItem(DesignSystem.accentEmerald.withValues(alpha: 0.2), "WHITE (TAP 2)", DesignSystem.accentEmerald, false),
+        _buildLegendItem(DesignSystem.accentEmerald.withValues(alpha: 0.2), pointerText(context, "WHITE (TAP 2)"), DesignSystem.accentEmerald, false),
       ],
     ),
     );

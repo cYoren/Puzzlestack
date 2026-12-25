@@ -8,6 +8,7 @@ import 'package:puzzle/utils/haptic_feedback.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 import 'package:puzzle/widgets/game_completion_dialog.dart';
 import '../../../core/juice/game_scaffold.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class TangramPiece {
   final int id;
@@ -337,7 +338,7 @@ class _TangramScreenState extends ConsumerState<TangramScreen> {
             child: Column(
               children: [
                 Text(
-                  'PIECES DOCK (Tap to select, then tap grid to place, double-tap to rotate)',
+                  pointerText(context, 'PIECES DOCK (Tap to select, then tap grid to place, double-tap to rotate)'),
                   style: Theme.of(context).textTheme.labelSmall,
                 ),
                 const SizedBox(height: 12),

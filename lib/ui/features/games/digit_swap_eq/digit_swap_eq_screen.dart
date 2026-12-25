@@ -8,6 +8,7 @@ import 'package:puzzle/utils/haptic_feedback.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 import 'package:puzzle/widgets/game_completion_dialog.dart';
 import '../../../core/juice/game_scaffold.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class DigitSwapEqScreen extends ConsumerStatefulWidget {
   const DigitSwapEqScreen({super.key});
@@ -218,7 +219,7 @@ class _DigitSwapEqScreenState extends ConsumerState<DigitSwapEqScreen> {
                 _buildEquationCard(2, _digits2, _selectedIdx2, isDark),
                 const SizedBox(height: 40),
                 Text(
-                  'Tap one digit from each equation to swap them.',
+                  pointerText(context, 'Tap one digit from each equation to swap them.'),
                   style: TextStyle(
                       fontSize: 14,
                       color: Colors.grey[600],

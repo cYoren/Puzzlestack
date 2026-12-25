@@ -13,6 +13,10 @@ class GameGuide {
   final List<String> walkthrough;
   final List<String> strategies;
 
+  /// Controls on mouse and keyboard platforms, where they are more than
+  /// [controls] in click-and-drag words (a game played with the arrow keys).
+  final String? desktopControls;
+
   const GameGuide({
     required this.title,
     required this.category,
@@ -20,6 +24,7 @@ class GameGuide {
     required this.controls,
     required this.walkthrough,
     required this.strategies,
+    this.desktopControls,
   });
 }
 
@@ -1181,6 +1186,8 @@ const Map<String, GameGuide> gameGuides = {
         "Navigate from the starting position to the goal through a complex maze.",
     controls:
         "Swipe in the direction you want to move the character, or use directional buttons.",
+    desktopControls:
+        "Press the arrow keys, or click the arrow pad, to move the marble.",
     walkthrough: [
       "Step 1: Locate your starting point and the end goal.",
       "Step 2: Swipe up, down, left, or right to move.",
@@ -2073,6 +2080,8 @@ const Map<String, GameGuide> gameGuides = {
         "Slide tiles on a grid to merge consecutive Fibonacci numbers and reach the highest possible number.",
     controls:
         "Swipe up, down, left, or right to move all tiles in that direction.",
+    desktopControls:
+        "Press an arrow key (or the WASD keys) to move all tiles that way. Dragging across the board works too.",
     walkthrough: [
       "Step 1: Swipe the grid to move all tiles in the chosen direction.",
       "Step 2: When two consecutive Fibonacci numbers (e.g., 2 and 3, or 5 and 8) collide, they merge into the next Fibonacci number (e.g., 5, 13).",
@@ -2257,6 +2266,8 @@ const Map<String, GameGuide> gameGuides = {
     objective: "Combine tiles with the same numbers to reach the 2048 tile.",
     controls:
         "Swipe up, down, left, or right anywhere on the screen to slide all tiles in that direction.",
+    desktopControls:
+        "Press an arrow key (or the WASD keys) to slide all tiles that way. Dragging across the board works too.",
     walkthrough: [
       "Step 1: Swipe to move all tiles in a single direction.",
       "Step 2: When two tiles with the same number touch, they merge into one tile with double the value.",
@@ -3846,18 +3857,21 @@ const Map<String, GameGuide> gameGuides = {
     title: "Prime Hunter",
     category: "MATH",
     objective:
-        "Identify and select all the prime numbers from a grid before the timer runs out.",
-    controls: "Tap the numbers you believe are prime to collect them.",
+        "Sort each number as prime or composite. Ten right answers win; one wrong answer ends the run.",
+    controls:
+        "Swipe the card left if the number is prime, right if it is composite.",
+    desktopControls:
+        "Press ← if the number is prime, → if it is composite (the WASD keys work too). Dragging the card left or right works too.",
     walkthrough: [
-      "Step 1: Scan the grid of numbers presented.",
-      "Step 2: Identify numbers that are only divisible by 1 and themselves.",
-      "Step 3: Tap them quickly to score points.",
-      "Step 4: Avoid tapping composite numbers, which will result in a penalty.",
+      "Step 1: Read the number on the card.",
+      "Step 2: Decide whether it is prime (divisible only by 1 and itself) or composite.",
+      "Step 3: Swipe left for prime, right for composite.",
+      "Step 4: Each right answer deals a new card, and the numbers grow as your score rises. Reach 10 to win.",
     ],
     strategies: [
-      "Memorize the prime numbers up to 100 for speed.",
-      "Quickly eliminate even numbers (except 2) and numbers ending in 5.",
-      "Check divisibility by 3 (sum of digits) to quickly rule out composites.",
+      "Memorize the primes up to 100; later cards go up to about 200.",
+      "Quickly rule out even numbers (except 2) and numbers ending in 5.",
+      "Check divisibility by 3 (sum of digits) and by 7 for numbers that look prime, like 91 = 7 × 13.",
     ],
   ),
   "quick_math": GameGuide(

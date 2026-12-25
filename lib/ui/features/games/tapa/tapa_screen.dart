@@ -8,6 +8,7 @@ import 'package:puzzle/widgets/game_completion_dialog.dart';
 import 'package:puzzle/widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'tapa_engine.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class TapaScreen extends ConsumerStatefulWidget {
   const TapaScreen({super.key});
@@ -141,8 +142,8 @@ class _TapaScreenState extends ConsumerState<TapaScreen> {
       runSpacing: 8,
       children: [
         _buildLegendItem(colorScheme.surface, "EMPTY", colorScheme.onSurface.withValues(alpha: 0.5), true),
-        _buildLegendItem(colorScheme.onSurface, "WALL (TAP 1)", colorScheme.surface, false),
-        _buildLegendItem(DesignSystem.gameRed.withValues(alpha: 0.2), "DOT (TAP 2)", DesignSystem.gameRed, false),
+        _buildLegendItem(colorScheme.onSurface, pointerText(context, "WALL (TAP 1)"), colorScheme.surface, false),
+        _buildLegendItem(DesignSystem.gameRed.withValues(alpha: 0.2), pointerText(context, "DOT (TAP 2)"), DesignSystem.gameRed, false),
       ],
     );
   }

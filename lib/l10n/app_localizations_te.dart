@@ -1290,6 +1290,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఒక టైల్‌ను నొక్కితే అది మరియు దాని పక్కన ఉన్నవి మారుతాయి. పరిష్కరించడానికి అన్ని లైట్లను ఆపివేయండి.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'ఒక టైల్‌పై క్లిక్ చేస్తే అది మరియు దాని పక్కన ఉన్నవి మారుతాయి. పరిష్కరించడానికి అన్ని లైట్లను ఆపివేయండి.';
+
+  @override
   String get lightsOutWinTitle => 'పజిల్ పరిష్కరించబడింది!';
 
   @override
@@ -1553,6 +1557,10 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'ప్రధాన సంఖ్య కోసం ఎడమవైపు స్వైప్ చేయండి | సంయుక్త సంఖ్య కోసం కుడివైపు స్వైప్ చేయండి';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      'ప్రధాన సంఖ్య కోసం ← లేదా ఎడమవైపు లాగండి | సంయుక్త సంఖ్య కోసం → లేదా కుడివైపు లాగండి';
 
   @override
   String get tracePathTitle => 'ట్రేస్ పాత్';
@@ -1994,6 +2002,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'స్క్రీన్ మధ్యలో ఒక వాక్యం కనిపిస్తుంది. అది వ్యాకరణపరంగా సరైనదా లేదా అందులో లోపం ఉందా అని నిర్ణయించండి. అది బాగుంటే \'సరైనది\' అని, లేదా మీరు తప్పును గుర్తిస్తే \'తప్పు\' అని ట్యాప్ చేయండి. మీ ప్రాణాలన్నింటినీ కోల్పోకండి!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'స్క్రీన్ మధ్యలో ఒక వాక్యం కనిపిస్తుంది. అది వ్యాకరణపరంగా సరైనదా లేదా అందులో లోపం ఉందా అని నిర్ణయించండి. అది బాగుంటే \'సరైనది\' అని, లేదా మీరు తప్పును గుర్తిస్తే \'తప్పు\' అని క్లిక్ చేయండి. మీ ప్రాణాలన్నింటినీ కోల్పోకండి!';
+
+  @override
   String get reverseStroopTitle => 'రివర్స్ స్ట్రూప్';
 
   @override
@@ -2032,6 +2044,10 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'ఇచ్చిన సంఖ్యకు ఒక అంకె గల భాజకాలను (2-9) నొక్కండి.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'ఇచ్చిన సంఖ్యకు ఒక అంకె గల భాజకాలపై (2-9) క్లిక్ చేయండి.';
 
   @override
   String get percentagePeakTitle => 'పర్సెంటేజ్ పీక్';
@@ -2140,6 +2156,10 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. బ్లాక్ స్టాక్ తిప్పడానికి 3D వ్యూపోర్ట్ పై మీ వేలిని డ్రాగ్ చేయండి.\n\n2. స్టాక్ లో ఉన్న అన్ని బ్లాకులను లెక్కించండి.\n\n3. గుర్తుంచుకోండి: గాలిలో ఉన్న బ్లాక్ కింద కచ్చితంగా సపోర్ట్ బ్లాకులు ఉండాలి (దాగి ఉన్న బ్లాకులు!).\n\n4. ఇన్‌పుట్ ఫీల్డ్ లో మీ సమాధానాన్ని టైప్ చేసి, తనిఖీ చేయడానికి \"ఊహను సమర్పించండి\" నొక్కండి.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. బ్లాక్ స్టాక్ తిప్పడానికి 3D వ్యూపోర్ట్ పై మౌస్‌తో డ్రాగ్ చేయండి.\n\n2. స్టాక్ లో ఉన్న అన్ని బ్లాకులను లెక్కించండి.\n\n3. గుర్తుంచుకోండి: గాలిలో ఉన్న బ్లాక్ కింద కచ్చితంగా సపోర్ట్ బ్లాకులు ఉండాలి (దాగి ఉన్న బ్లాకులు!).\n\n4. ఇన్‌పుట్ ఫీల్డ్ లో మీ సమాధానాన్ని టైప్ చేసి, తనిఖీ చేయడానికి \"ఊహను సమర్పించండి\" క్లిక్ చేయండి.';
 
   @override
   String get alphabetSudokuTitle => 'ఆల్ఫాబెట్ సుడోకు';
@@ -2264,10 +2284,17 @@ class AppLocalizationsTe extends AppLocalizations {
       'తప్పుడు ఫోల్డింగ్ లాజిక్! రీసెట్ నొక్కండి లేదా మీ ఎంపికను మార్చండి.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'తప్పుడు ఫోల్డింగ్ లాజిక్! రీసెట్‌పై క్లిక్ చేయండి లేదా మీ ఎంపికను మార్చండి.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'ఎంపికను సమర్పించండి';
 
   @override
   String get cubeNetFoldFailed => 'విఫలమైంది (రీసెట్ నొక్కండి)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'విఫలమైంది (రీసెట్‌పై క్లిక్ చేయండి)';
 
   @override
   String get faceTraitAssociationMemorize => 'నలుగురినీ గుర్తుంచుకోండి';
@@ -3635,6 +3662,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'లక్ష్య సంఖ్యల అన్ని కారణాంకాలను గుర్తించండి.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'లక్ష్య సంఖ్యల అన్ని కారణాంకాలను గుర్తించండి.';
+
+  @override
   String get collatzTitle => 'కొలాట్జ్ మార్గం';
 
   @override
@@ -3852,6 +3883,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'మెమరీ నుండి ఆకృతుల క్రమాన్ని పునరావృతం చేయండి.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'మెమరీ నుండి ఆకృతుల క్రమాన్ని పునరావృతం చేయండి.';
+
+  @override
   String get slidePuzzleSubtitle =>
       'చదరపు స్లైడింగ్ గ్రిడ్ టైల్స్‌ను మళ్ళీ అమర్చండి.';
 
@@ -3861,6 +3896,10 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get schulteTableSubtitle =>
       'ఒకటి నుండి ఇరవై ఐదు వరకు సంఖ్యలను ట్యాప్ చేయండి.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'ఒకటి నుండి ఇరవై ఐదు వరకు సంఖ్యలపై క్లిక్ చేయండి.';
 
   @override
   String get simonCommandTitle => 'సైమన్ కమాండ్';
@@ -5581,6 +5620,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6056,6 +6098,10 @@ class AppLocalizationsTe extends AppLocalizations {
       'గడిని నల్లగా చేయడానికి తట్టండి. తెల్లగా గుర్తించడానికి మళ్లీ తట్టండి.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'గడిని నల్లగా చేయడానికి క్లిక్ చేయండి. తెల్లగా గుర్తించడానికి మళ్లీ క్లిక్ చేయండి.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6500,8 +6546,16 @@ class AppLocalizationsTe extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'ట్విడిల్';

@@ -3,6 +3,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/utils/design_system.dart';
 import 'lights_out_screen.dart';
+import 'package:puzzle/utils/l10n_game_helpers.dart';
 
 final lightsOutMetadata = GameMetadata(
   id: 'lights_out',
@@ -16,4 +17,5 @@ final lightsOutMetadata = GameMetadata(
 );
 
 String _title(BuildContext context) => AppLocalizations.of(context)!.lightsOutTitle;
-String _subtitle(BuildContext context) => AppLocalizations.of(context)!.lightsOutSubtitle;
+String _subtitle(BuildContext context) =>
+    L10nGameHelpers.getGameSubtitle(context, 'lights_out');

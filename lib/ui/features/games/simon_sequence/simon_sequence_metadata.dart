@@ -3,6 +3,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/utils/design_system.dart';
 import 'simon_sequence_screen.dart';
+import 'package:puzzle/utils/l10n_game_helpers.dart';
 
 final simonSequenceMetadata = GameMetadata(
   id: 'simon_sequence',
@@ -16,4 +17,5 @@ final simonSequenceMetadata = GameMetadata(
 );
 
 String _title(BuildContext context) => AppLocalizations.of(context)!.simonSequenceTitle;
-String _subtitle(BuildContext context) => AppLocalizations.of(context)!.simonSequenceSubtitle;
+String _subtitle(BuildContext context) =>
+    L10nGameHelpers.getGameSubtitle(context, 'simon_sequence');

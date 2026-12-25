@@ -1292,6 +1292,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nhấn vào một ô sẽ đảo ngược trạng thái của nó và các ô lân cận. Tắt tất cả đèn để giải câu đố.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'Nhấp vào một ô sẽ đảo ngược trạng thái của nó và các ô lân cận. Tắt tất cả đèn để giải câu đố.';
+
+  @override
   String get lightsOutWinTitle => 'CÂU ĐỐ ĐÃ ĐƯỢC GIẢI!';
 
   @override
@@ -1555,6 +1559,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'Vuốt TRÁI cho SỐ NGUYÊN TỐ | Vuốt PHẢI cho HỢP SỐ';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← hoặc kéo sang TRÁI cho SỐ NGUYÊN TỐ | → hoặc kéo sang PHẢI cho HỢP SỐ';
 
   @override
   String get tracePathTitle => 'Vẽ theo đường dẫn';
@@ -1996,6 +2004,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Một câu sẽ xuất hiện ở giữa màn hình. Hãy quyết định xem nó có đúng ngữ pháp hay có lỗi hay không. Nhấn \'ĐÚNG\' nếu nó ổn hoặc \'SAI\' nếu bạn phát hiện ra lỗi. Đừng để mất hết mạng sống!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'Một câu sẽ xuất hiện ở giữa màn hình. Hãy quyết định xem nó có đúng ngữ pháp hay có lỗi hay không. Nhấp \'ĐÚNG\' nếu nó ổn hoặc \'SAI\' nếu bạn phát hiện ra lỗi. Đừng để mất hết mạng sống!';
+
+  @override
   String get reverseStroopTitle => 'Stroop ngược';
 
   @override
@@ -2032,6 +2044,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'Nhấn vào tất cả các ước số có một chữ số (2-9) cho số đã cho.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'Nhấp vào tất cả các ước số có một chữ số (2-9) cho số đã cho.';
 
   @override
   String get percentagePeakTitle => 'Đỉnh cao phần trăm';
@@ -2139,6 +2155,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. Kéo ngón tay của bạn qua khung nhìn 3D để xoay chồng khối.\n\n2. Đếm tất cả các khối trong chồng.\n\n3. Lưu ý: một khối ở trên cao phải có các khối đỡ bên dưới (các khối bị ẩn!).\n\n4. Nhập câu trả lời của bạn vào ô trống và nhấn \"GỬI KẾT QUẢ\" để kiểm tra.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. Kéo chuột qua khung nhìn 3D để xoay chồng khối.\n\n2. Đếm tất cả các khối trong chồng.\n\n3. Lưu ý: một khối ở trên cao phải có các khối đỡ bên dưới (các khối bị ẩn!).\n\n4. Nhập câu trả lời của bạn vào ô trống và nhấp \"GỬI KẾT QUẢ\" để kiểm tra.';
 
   @override
   String get alphabetSudokuTitle => 'SUDOKU CHỮ CÁI';
@@ -2263,10 +2283,17 @@ class AppLocalizationsVi extends AppLocalizations {
       'Logic gấp hình chưa đúng! Nhấn Đặt lại hoặc thay đổi lựa chọn của bạn.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'Logic gấp hình chưa đúng! Nhấp Đặt lại hoặc thay đổi lựa chọn của bạn.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'GỬI LỰA CHỌN';
 
   @override
   String get cubeNetFoldFailed => 'THẤT BẠI (NHẤN ĐẶT LẠI)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'THẤT BẠI (NHẤP ĐẶT LẠI)';
 
   @override
   String get faceTraitAssociationMemorize => 'GHI NHỚ TẤT CẢ 4 NGƯỜI';
@@ -3617,6 +3644,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'XÁC ĐỊNH TẤT CẢ CÁC ƯỚC SỐ CỦA CÁC SỐ MỤC TIÊU.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'XÁC ĐỊNH TẤT CẢ CÁC ƯỚC SỐ CỦA CÁC SỐ MỤC TIÊU.';
+
+  @override
   String get collatzTitle => 'Đường dẫn Collatz';
 
   @override
@@ -3825,6 +3856,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'LẶP LẠI CÁC TRÌNH TỰ HÌNH DẠNG TỪ BỘ NHỚ.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'LẶP LẠI CÁC TRÌNH TỰ HÌNH DẠNG TỪ BỘ NHỚ.';
+
+  @override
   String get slidePuzzleSubtitle => 'SẮP XẾP LẠI CÁC Ô LƯỚI TRƯỢT HÌNH VUÔNG.';
 
   @override
@@ -3832,6 +3867,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => 'CHẠM VÀO CÁC SỐ TỪ MỘT ĐẾN HAI MƯƠI LĂM.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'NHẤP VÀO CÁC SỐ TỪ MỘT ĐẾN HAI MƯƠI LĂM.';
 
   @override
   String get simonCommandTitle => 'Lệnh Simon';
@@ -5547,6 +5586,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6022,6 +6064,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chạm vào ô để tô đen. Chạm lần nữa để đánh dấu trắng.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'Nhấp vào ô để tô đen. Nhấp lần nữa để đánh dấu trắng.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6466,8 +6512,16 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'Twiddle';

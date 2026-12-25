@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class L10nGameHelpers {
   static final Map<String, String Function(AppLocalizations)> _titleMap = {
@@ -622,9 +623,22 @@ class L10nGameHelpers {
     return factory != null ? factory(l10n) : gameId;
   }
 
+  /// Subtitles that name a touch gesture, in their mouse-and-keyboard wording.
+  static final Map<String, String Function(AppLocalizations)> _desktopSubtitleMap = {
+    'lights_out': (l) => l.lightsOutSubtitleDesktop,
+    'prime_hunter': (l) => l.primeHunterSubtitleDesktop,
+    'divisibility_dash': (l) => l.divisibilityDashSubtitleDesktop,
+    'factor_finder': (l) => l.factorFinderSubtitleDesktop,
+    'simon_sequence': (l) => l.simonSequenceSubtitleDesktop,
+    'schulte_table': (l) => l.schulteTableSubtitleDesktop,
+    'word_scramble': (l) => l.wordScrambleSubtitleDesktop,
+  };
+
   static String getGameSubtitle(BuildContext context, String gameId) {
     final l10n = AppLocalizations.of(context)!;
-    final factory = _subtitleMap[gameId];
+    // Mouse and keyboard platforms get "click" where phones get "tap".
+    final factory = (usesPointer(context) ? _desktopSubtitleMap[gameId] : null) ??
+        _subtitleMap[gameId];
     return factory != null ? factory(l10n) : 'CHALLENGE AND TRAIN YOUR COGNITIVE SKILLS.';
   }
 }

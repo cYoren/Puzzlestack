@@ -9,6 +9,7 @@ import '../../../../utils/haptic_feedback.dart';
 import '../../../../providers/user_providers.dart';
 import '../../../core/board/puzzle_board_view.dart';
 import '../../../core/juice/game_scaffold.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class SlitherlinkScreen extends ConsumerWidget {
   const SlitherlinkScreen({super.key});
@@ -65,7 +66,7 @@ class SlitherlinkScreen extends ConsumerWidget {
 
     return GameScaffold(
       title: 'Slitherlink',
-      subtitle: 'Tap edges to form a single continuous loop matching cell numbers.',
+      subtitle: pointerText(context, 'Tap edges to form a single continuous loop matching cell numbers.'),
       actions: [
         TangibleButton(
           color: Theme.of(context).colorScheme.surface,

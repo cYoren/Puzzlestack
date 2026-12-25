@@ -10,6 +10,7 @@ import 'package:puzzle/utils/l10n_game_helpers.dart';
 import 'package:puzzle/widgets/game_completion_dialog.dart';
 import '../../../core/juice/game_scaffold.dart';
 import '../../../../widgets/game_hud.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class ShellGameScreen extends ConsumerStatefulWidget {
   const ShellGameScreen({super.key});
@@ -79,7 +80,10 @@ class _ShellGameScreenState extends ConsumerState<ShellGameScreen> {
         timer.cancel();
         setState(() {
           _isShuffling = false;
-          _statusText = AppLocalizations.of(context)!.phaseTapCupWithBall;
+          final l10n = AppLocalizations.of(context)!;
+          _statusText = usesPointer(context)
+              ? l10n.phaseTapCupWithBallDesktop
+              : l10n.phaseTapCupWithBall;
         });
       }
     });

@@ -8,6 +8,7 @@ import '../../../../widgets/tangible.dart';
 import '../../../../providers/user_providers.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'divisibility_dash_provider.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class DivisibilityDashScreen extends ConsumerStatefulWidget {
   const DivisibilityDashScreen({super.key});
@@ -64,7 +65,9 @@ class _DivisibilityDashScreenState extends ConsumerState<DivisibilityDashScreen>
 
     return GameScaffold(
       title: l10n.divisibilityDashTitle.toUpperCase(),
-      subtitle: l10n.divisibilityDashSubtitle,
+      subtitle: usesPointer(context)
+          ? l10n.divisibilityDashSubtitleDesktop
+          : l10n.divisibilityDashSubtitle,
       body: LayoutBuilder(
         builder: (context, constraints) {
           if (state.isLoading) {

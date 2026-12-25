@@ -13,6 +13,7 @@ import '../../../core/juice/game_scaffold.dart';
 import 'lights_out_board.dart';
 import 'lights_out_engine.dart';
 import 'lights_out_provider.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class LightsOutScreen extends ConsumerWidget {
   const LightsOutScreen({super.key});
@@ -53,7 +54,9 @@ class LightsOutScreen extends ConsumerWidget {
 
     return GameScaffold(
       title: l10n.lightsOutTitle,
-      subtitle: l10n.lightsOutSubtitle,
+      subtitle: usesPointer(context)
+          ? l10n.lightsOutSubtitleDesktop
+          : l10n.lightsOutSubtitle,
       actions: [
         TangibleButton(
           color: Theme.of(context).colorScheme.surface,

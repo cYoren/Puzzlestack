@@ -7,6 +7,7 @@ import '../../../../../providers/user_providers.dart';
 import '../../../../../utils/haptic_feedback.dart';
 import '../../../core/juice/game_scaffold.dart';
 import '../../../../widgets/game_completion_dialog.dart';
+import '../../../../widgets/arrow_keys.dart';
 import '../../../../widgets/tangible.dart';
 import '../../../../utils/design_system.dart';
 import 'prime_hunter_provider.dart';
@@ -108,7 +109,11 @@ class _PrimeHunterScreenState extends ConsumerState<PrimeHunterScreen> {
           Expanded(
             child: state.isGameOver 
               ? const SizedBox.shrink() 
-              : Dismissible(
+              // ← and → (or A and D) answer too, so the game plays on a keyboard.
+              : ArrowKeys(
+                  horizontalOnly: true,
+                  onMove: (dx, _) => notifier.onSwipe(dx < 0),
+                  child: Dismissible(
                   key: ValueKey(state.roundId),
                   onDismissed: (direction) {
                     // endToStart is LEFT swipe (Prime)
@@ -133,6 +138,7 @@ class _PrimeHunterScreenState extends ConsumerState<PrimeHunterScreen> {
                       ),
                     ),
                   ),
+                ),
                 ),
           ),
           Padding(

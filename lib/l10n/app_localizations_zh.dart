@@ -1237,6 +1237,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lightsOutSubtitle => '点击一个方块会切换它及其相邻方块的状态。关掉所有的灯即可解决。';
 
   @override
+  String get lightsOutSubtitleDesktop => '点击一个方块会切换它及其相邻方块的状态。关掉所有的灯即可解决。';
+
+  @override
   String get lightsOutWinTitle => '拼图已解决！';
 
   @override
@@ -1478,6 +1481,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get primeHunterSubtitle => '向左滑动表示质数 | 向右滑动表示合数';
+
+  @override
+  String get primeHunterSubtitleDesktop => '质数按 ← 或向左拖动 | 合数按 → 或向右拖动';
 
   @override
   String get tracePathTitle => '路径追踪';
@@ -1903,6 +1909,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '屏幕中央会出现一个句子。判断其语法是否正确或包含错误。如果没问题，点击“正确”；如果发现错误，点击“错误”。不要失去所有的生命！';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      '屏幕中央会出现一个句子。判断其语法是否正确或包含错误。如果没问题，点击“正确”；如果发现错误，点击“错误”。不要失去所有的生命！';
+
+  @override
   String get reverseStroopTitle => '逆向斯特鲁普';
 
   @override
@@ -1935,6 +1945,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get divisibilityDashSubtitle => '点击给定数字的所有个位数因数 (2-9)。';
+
+  @override
+  String get divisibilityDashSubtitleDesktop => '点击给定数字的所有个位数因数 (2-9)。';
 
   @override
   String get percentagePeakTitle => '百分比巅峰';
@@ -2034,6 +2047,10 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. 在 3D 视图中拖动手指以旋转方块堆叠。\n\n2. 数出堆叠中的所有方块。\n\n3. 请记住：悬空的方块下方必须有支撑方块（隐藏方块！）。\n\n4. 在输入框中输入你的答案，然后点击“提交答案”进行检查。';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. 在 3D 视图中用鼠标拖动以旋转方块堆叠。\n\n2. 数出堆叠中的所有方块。\n\n3. 请记住：悬空的方块下方必须有支撑方块（隐藏方块！）。\n\n4. 在输入框中输入你的答案，然后点击“提交答案”进行检查。';
 
   @override
   String get alphabetSudokuTitle => '字母数独';
@@ -2152,10 +2169,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cubeNetFoldIncorrect => '折叠逻辑错误！点击重置或更改选择。';
 
   @override
+  String get cubeNetFoldIncorrectDesktop => '折叠逻辑错误！点击重置或更改选择。';
+
+  @override
   String get cubeNetFoldSubmitChoice => '提交选择';
 
   @override
   String get cubeNetFoldFailed => '失败（点击重置）';
+
+  @override
+  String get cubeNetFoldFailedDesktop => '失败（点击重置）';
 
   @override
   String get faceTraitAssociationMemorize => '记住这 4 个人';
@@ -3451,6 +3474,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get factorFinderSubtitle => '识别目标数字的所有因数。';
 
   @override
+  String get factorFinderSubtitleDesktop => '识别目标数字的所有因数。';
+
+  @override
   String get collatzTitle => '考拉兹路径';
 
   @override
@@ -3634,6 +3660,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get simonSequenceSubtitle => '从记忆中重复形状序列。';
 
   @override
+  String get simonSequenceSubtitleDesktop => '从记忆中重复形状序列。';
+
+  @override
   String get slidePuzzleSubtitle => '重新排列正方形滑动网格磁贴。';
 
   @override
@@ -3641,6 +3670,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => '按顺序点击数字 1 到 25。';
+
+  @override
+  String get schulteTableSubtitleDesktop => '按顺序点击数字 1 到 25。';
 
   @override
   String get simonCommandTitle => '西蒙命令';
@@ -5214,6 +5246,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -5687,6 +5722,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kurodokoTapHint => '轻点格子涂黑，再轻点一次标记为白色。';
 
   @override
+  String get kurodokoTapHintDesktop => '点击格子涂黑，再点击一次标记为白色。';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6130,8 +6168,16 @@ class AppLocalizationsZh extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => '旋转方块';

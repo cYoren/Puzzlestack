@@ -8,6 +8,7 @@ import 'package:puzzle/widgets/game_completion_dialog.dart';
 import 'package:puzzle/widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'yajilin_engine.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class YajilinScreen extends ConsumerStatefulWidget {
   const YajilinScreen({super.key});
@@ -179,9 +180,9 @@ class _YajilinScreenState extends ConsumerState<YajilinScreen> {
       fit: BoxFit.scaleDown,
       child: Row(    mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildLegendItem(colorScheme.primary, "TAP: DRAW LOOP", Colors.white),
+        _buildLegendItem(colorScheme.primary, pointerText(context, "TAP: DRAW LOOP"), Colors.white),
         const SizedBox(width: 16),
-        _buildLegendItem(colorScheme.onSurface, "DBL-TAP: BLACK", colorScheme.surface),
+        _buildLegendItem(colorScheme.onSurface, pointerText(context, "DBL-TAP: BLACK"), colorScheme.surface),
       ],
     ),
     );

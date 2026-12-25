@@ -1266,6 +1266,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'การแตะที่แผ่นจะสลับสถานะของตัวมันเองและแผ่นที่อยู่ติดกัน ปิดไฟทั้งหมดเพื่อแก้ปริศนา';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'การคลิกที่แผ่นจะสลับสถานะของตัวมันเองและแผ่นที่อยู่ติดกัน ปิดไฟทั้งหมดเพื่อแก้ปริศนา';
+
+  @override
   String get lightsOutWinTitle => 'แก้ปริศนาสำเร็จ!';
 
   @override
@@ -1520,6 +1524,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'ปัดซ้ายสำหรับจำนวนเฉพาะ | ปัดขวาสำหรับจำนวนประกอบ';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← หรือลากซ้ายสำหรับจำนวนเฉพาะ | → หรือลากขวาสำหรับจำนวนประกอบ';
 
   @override
   String get tracePathTitle => 'ลากเส้นตามทาง';
@@ -1958,6 +1966,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'ประโยคจะปรากฏขึ้นตรงกลางหน้าจอ ตัดสินใจว่าถูกต้องตามหลักไวยากรณ์หรือมีข้อผิดพลาด แตะ \'ถูกต้อง\' หากไม่มีปัญหา หรือ \'ไม่ถูกต้อง\' หากคุณพบข้อผิดพลาด อย่าเสียชีวิตทั้งหมดของคุณ!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'ประโยคจะปรากฏขึ้นตรงกลางหน้าจอ ตัดสินใจว่าถูกต้องตามหลักไวยากรณ์หรือมีข้อผิดพลาด คลิก \'ถูกต้อง\' หากไม่มีปัญหา หรือ \'ไม่ถูกต้อง\' หากคุณพบข้อผิดพลาด อย่าเสียชีวิตทั้งหมดของคุณ!';
+
+  @override
   String get reverseStroopTitle => 'สตรูปย้อนกลับ';
 
   @override
@@ -1992,6 +2004,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'แตะตัวหารเลขหลักเดียว (2-9) ทั้งหมดของตัวเลขที่กำหนด';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'คลิกตัวหารเลขหลักเดียว (2-9) ทั้งหมดของตัวเลขที่กำหนด';
 
   @override
   String get percentagePeakTitle => 'ยอดเขาเปอร์เซ็นต์';
@@ -2095,6 +2111,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. ลากนิ้วบนหน้าจอ 3 มิติเพื่อหมุนกองบล็อก\n\n2. นับบล็อกทั้งหมดในกอง\n\n3. จำไว้ว่า: บล็อกที่ลอยอยู่ในอากาศต้องมีบล็อกรองรับอยู่ข้างล่าง (บล็อกที่ซ่อนอยู่!)\n\n4. พิมพ์คำตอบในช่องใส่ข้อมูลแล้วแตะ \"ส่งคำตอบ\" เพื่อตรวจสอบ';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. ลากเมาส์บนหน้าจอ 3 มิติเพื่อหมุนกองบล็อก\n\n2. นับบล็อกทั้งหมดในกอง\n\n3. จำไว้ว่า: บล็อกที่ลอยอยู่ในอากาศต้องมีบล็อกรองรับอยู่ข้างล่าง (บล็อกที่ซ่อนอยู่!)\n\n4. พิมพ์คำตอบในช่องใส่ข้อมูลแล้วคลิก \"ส่งคำตอบ\" เพื่อตรวจสอบ';
 
   @override
   String get alphabetSudokuTitle => 'ซูโดกุตัวอักษร';
@@ -2219,10 +2239,17 @@ class AppLocalizationsTh extends AppLocalizations {
       'ตรรกะการพับไม่ถูกต้อง! แตะรีเซ็ตหรือเปลี่ยนตัวเลือกของคุณ';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'ตรรกะการพับไม่ถูกต้อง! คลิกรีเซ็ตหรือเปลี่ยนตัวเลือกของคุณ';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'ส่งคำตอบ';
 
   @override
   String get cubeNetFoldFailed => 'พลาดแล้ว (แตะรีเซ็ต)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'พลาดแล้ว (คลิกรีเซ็ต)';
 
   @override
   String get faceTraitAssociationMemorize => 'จดจำทั้ง 4 คนนี้';
@@ -3556,6 +3583,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get factorFinderSubtitle => 'หาตัวประกอบทั้งหมดของตัวเลขเป้าหมาย';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'หาตัวประกอบทั้งหมดของตัวเลขเป้าหมาย';
+
+  @override
   String get collatzTitle => 'เส้นทางคอลลาตซ์';
 
   @override
@@ -3751,6 +3782,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get simonSequenceSubtitle => 'ทำซ้ำลำดับรูปทรงจากความจำ';
 
   @override
+  String get simonSequenceSubtitleDesktop => 'ทำซ้ำลำดับรูปทรงจากความจำ';
+
+  @override
   String get slidePuzzleSubtitle => 'จัดเรียงแผ่นตารางเลื่อนสี่เหลี่ยมใหม่';
 
   @override
@@ -3758,6 +3792,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => 'แตะตัวเลขตั้งแต่หนึ่งถึงยี่สิบห้า';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'คลิกตัวเลขตั้งแต่หนึ่งถึงยี่สิบห้า';
 
   @override
   String get simonCommandTitle => 'ไซมอนสั่ง';
@@ -5449,6 +5487,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -5923,6 +5964,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'แตะช่องเพื่อทำให้เป็นสีดำ แตะอีกครั้งเพื่อทำเครื่องหมายว่าขาว';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'คลิกช่องเพื่อทำให้เป็นสีดำ คลิกอีกครั้งเพื่อทำเครื่องหมายว่าขาว';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6367,8 +6412,16 @@ class AppLocalizationsTh extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'หมุนบล็อก';
