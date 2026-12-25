@@ -6698,7 +6698,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get plusPriceAtCheckout => 'Preis beim Kauf';
+  String get plusPriceAtCheckout => 'Preis beim Bezahlen';
 
   @override
   String get plusRestore => 'Kauf wiederherstellen';

@@ -31,12 +31,14 @@ import 'package:share_plus_platform_interface/share_plus_platform_interface.dart
 
 class _ScriptedPlusGateway implements PlusGateway {
   String? priceText = 'US\$4.99';
+  Completer<String?>? pendingPrice;
 
   @override
   Stream<PurchaseEvent> get events => const Stream<PurchaseEvent>.empty();
 
   @override
-  Future<String?> price() async => priceText;
+  Future<String?> price() =>
+      pendingPrice?.future ?? Future<String?>.value(priceText);
 
   @override
   Future<PurchaseAnswer> buy() async => PurchaseAnswer.cancelled;
@@ -112,13 +114,16 @@ Widget _app(Widget home) => MaterialApp(
 ProviderContainer _container({
   MemoryKeyValueStore? pickRows,
   MemoryKeyValueStore? plusRows,
+  _ScriptedPlusGateway? gateway,
 }) {
   final ProviderContainer container = ProviderContainer(
     overrides: [
       userRepositoryProvider.overrideWithValue(_FakeUserRepository()),
       pickStoreProvider.overrideWithValue(pickRows ?? MemoryKeyValueStore()),
       plusStoreProvider.overrideWithValue(plusRows ?? MemoryKeyValueStore()),
-      plusGatewayProvider.overrideWithValue(_ScriptedPlusGateway.new),
+      plusGatewayProvider.overrideWithValue(
+        gateway == null ? _ScriptedPlusGateway.new : () => gateway,
+      ),
     ],
   );
   return container;
@@ -829,8 +834,22 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Preis beim Kauf'), findsOneWidget);
+      expect(find.text('Preis beim Bezahlen'), findsOneWidget);
       await _flushTimers(tester);
+    });
+
+    testWidgets('the Plus sheet checkout fallback is localized in English', (
+      tester,
+    ) async {
+      final _ScriptedPlusGateway gateway = _ScriptedPlusGateway()
+        ..pendingPrice = Completer<String?>();
+      final ProviderContainer container = _container(gateway: gateway);
+      addTearDown(container.dispose);
+
+      await _openSheet(tester, container);
+
+      expect(find.text('Price at checkout'), findsOneWidget);
+      expect(find.text('GET PLUS'), findsOneWidget);
     });
   });
 }
