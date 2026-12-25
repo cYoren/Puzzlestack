@@ -6268,7 +6268,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return '$days일 연속 기록에는 오늘의 파이브가 필요합니다.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일 연속 기록에는 오늘의 파이브가 필요합니다.',
+      one: '1일 연속 기록에는 오늘의 파이브가 필요합니다.',
+    );
+    return '$_temp0';
   }
 
   @override

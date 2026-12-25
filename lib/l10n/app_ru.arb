@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "Сегодня осталось {remaining} из {total} подсказок",
   "plusUsedPicks": "Вы использовали {total} выбора сегодня",
   "plusUsedHints": "Вы использовали {total} подсказки сегодня",
-  "plusStreakNeedsFive": "Вашей серии из {days} дней нужна сегодняшняя Пятёрка.",
+  "plusStreakNeedsFive": "{days, plural, =1{Вашей серии из 1 дня нужна сегодняшняя Пятёрка.} other{Вашей серии из {days} дней нужна сегодняшняя Пятёрка.}}",
   "playTodaysFive": "Играть сегодняшнюю Пятёрку"
 }

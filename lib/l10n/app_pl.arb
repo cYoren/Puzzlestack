@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "Dziś zostało {remaining} z {total} podpowiedzi",
   "plusUsedPicks": "Wykorzystano dzisiaj {total} wyborów",
   "plusUsedHints": "Wykorzystano dzisiaj {total} podpowiedzi",
-  "plusStreakNeedsFive": "Twoja seria {days} dni potrzebuje dzisiejszej Piątki.",
+  "plusStreakNeedsFive": "{days, plural, =1{Twoja 1-dniowa seria potrzebuje dzisiejszej Piątki.} other{Twoja seria {days} dni potrzebuje dzisiejszej Piątki.}}",
   "playTodaysFive": "Zagraj dzisiejszą Piątkę"
 }

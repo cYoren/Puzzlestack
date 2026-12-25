@@ -8,7 +8,8 @@ import '../data/daily/daily_five.dart';
 import '../data/game_metadata.dart';
 import '../data/game_registry.dart';
 import '../data/game_tiers.dart';
-import '../data/models/game_streak.dart';
+import '../data/picks/pick_ledger.dart';
+import '../core/posthog.dart';
 import '../providers/daily_five_providers.dart';
 import '../providers/game_tier_provider.dart';
 import '../providers/pick_providers.dart';
@@ -48,6 +49,8 @@ class GameCompletionDialog extends ConsumerStatefulWidget {
 }
 
 class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
+  bool _askImpressionCaptured = false;
+
   @override
   void initState() {
     super.initState();
@@ -90,7 +93,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
   /// Daily Five finished. Every condition is data the app already holds.
   bool _hasPrideSignal({
     required int solvesToday,
-    required Map<String, GameStreak> streaks,
+    required StreakHit? streakHit,
     required DailyFiveSummaryState dailyFive,
   }) {
     if (solvesToday >= 3) return true;
@@ -105,8 +108,10 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
         return true;
       }
     }
-    final GameStreak? streak = streaks[gameId];
-    if (streak != null && streak.solvedToday && streak.currentStreak >= 2) {
+    if (streakHit != null &&
+        streakHit.extended &&
+        streakHit.gameId == gameId &&
+        streakHit.dayKey == pickDayKey(DateTime.now())) {
       return true;
     }
     if (FeedSession.current?.fixedFeedSize == true &&
@@ -122,12 +127,18 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
       key: key,
       onPressed: () {
         HapticFeedbackUtil.selectionClick();
-        showPlusSheet(context, reason: PlusReason.picks);
+        showPlusSheet(
+          context,
+          reason: PlusReason.pride,
+          onBeforePlayFive: () {
+            Navigator.of(context, rootNavigator: true).maybePop();
+          },
+        );
       },
       style: TextButton.styleFrom(
         foregroundColor: DesignSystem.muted(context),
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+        minimumSize: const Size(0, 44),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         textStyle: const TextStyle(
           fontFamily: 'Geist',
@@ -340,7 +351,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
 
     final plus = ref.watch(plusProvider);
     final int solvesToday = ref.watch(dailySolveProvider);
-    final Map<String, GameStreak> streakMap = ref.watch(gameStreakProvider);
+    final StreakHit? streakHit = ref.watch(lastStreakHitProvider);
     final DailyFiveSummaryState dailyFive = ref.watch(dailyFiveProvider);
     final String? price = plus.price;
     final String? askLine =
@@ -349,11 +360,15 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
             price != null &&
             _hasPrideSignal(
               solvesToday: solvesToday,
-              streaks: streakMap,
+              streakHit: streakHit,
               dailyFive: dailyFive,
             )
         ? l10n.plusAskPride(price)
         : null;
+    if (askLine != null && !_askImpressionCaptured) {
+      _askImpressionCaptured = true;
+      postHog.capture('plus_ask_viewed', {'placement': 'completion'});
+    }
 
     // Inside the feed the puzzle is a card, not a page: solving it should deal
     // the next card, not offer a tour of the app.

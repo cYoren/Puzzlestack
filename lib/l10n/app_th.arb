@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "วันนี้เหลือ {remaining} จาก {total} คำใบ้",
   "plusUsedPicks": "คุณใช้ตัวเลือกวันนี้ครบ {total} แล้ว",
   "plusUsedHints": "คุณใช้คำใบ้วันนี้ครบ {total} แล้ว",
-  "plusStreakNeedsFive": "สตรีค {days} วันของคุณต้องการห้าของวันนี้",
+  "plusStreakNeedsFive": "{days, plural, =1{สตรีค 1 วันของคุณต้องการห้าของวันนี้} other{สตรีค {days} วันของคุณต้องการห้าของวันนี้}}",
   "playTodaysFive": "เล่นห้าของวันนี้"
 }

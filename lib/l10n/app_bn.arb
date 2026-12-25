@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "আজ {total}টির মধ্যে {remaining}টি ইঙ্গিত বাকি",
   "plusUsedPicks": "আপনি আজকের {total}টি বাছাই ব্যবহার করেছেন",
   "plusUsedHints": "আপনি আজকের {total}টি ইঙ্গিত ব্যবহার করেছেন",
-  "plusStreakNeedsFive": "আপনার {days} দিনের ধারা আজকের পাঁচটি চায়।",
+  "plusStreakNeedsFive": "{days, plural, =1{আপনার 1 দিনের ধারা আজকের পাঁচটি চায়।} other{আপনার {days} দিনের ধারা আজকের পাঁচটি চায়।}}",
   "playTodaysFive": "আজকের পাঁচটি খেলুন"
 }

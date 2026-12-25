@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "오늘 {total}개 중 {remaining}개 힌트 남음",
   "plusUsedPicks": "오늘의 선택 {total}개를 사용했습니다",
   "plusUsedHints": "오늘의 힌트 {total}개를 사용했습니다",
-  "plusStreakNeedsFive": "{days}일 연속 기록에는 오늘의 파이브가 필요합니다.",
+  "plusStreakNeedsFive": "{days, plural, =1{1일 연속 기록에는 오늘의 파이브가 필요합니다.} other{{days}일 연속 기록에는 오늘의 파이브가 필요합니다.}}",
   "playTodaysFive": "오늘의 파이브 플레이"
 }

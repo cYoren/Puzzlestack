@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "आज {total} पैकी {remaining} संकेत शिल्लक",
   "plusUsedPicks": "तुम्ही आजच्या {total} निवडी वापरल्या",
   "plusUsedHints": "तुम्ही आजचे {total} संकेत वापरले",
-  "plusStreakNeedsFive": "तुमच्या {days} दिवसांच्या मालिकेला आजचे पाच हवे.",
+  "plusStreakNeedsFive": "{days, plural, =1{तुमच्या 1 दिवसाच्या मालिकेला आजचे पाच हवे.} other{तुमच्या {days} दिवसांच्या मालिकेला आजचे पाच हवे.}}",
   "playTodaysFive": "आजचे पाच खेळा"
 }

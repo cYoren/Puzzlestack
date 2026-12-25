@@ -6583,7 +6583,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return 'Вашей серии из $days дней нужна сегодняшняя Пятёрка.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Вашей серии из $days дней нужна сегодняшняя Пятёрка.',
+      one: 'Вашей серии из 1 дня нужна сегодняшняя Пятёрка.',
+    );
+    return '$_temp0';
   }
 
   @override

@@ -6584,7 +6584,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return 'আপনার $days দিনের ধারা আজকের পাঁচটি চায়।';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'আপনার $days দিনের ধারা আজকের পাঁচটি চায়।',
+      one: 'আপনার 1 দিনের ধারা আজকের পাঁচটি চায়।',
+    );
+    return '$_temp0';
   }
 
   @override

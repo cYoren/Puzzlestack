@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/daily/daily_solves.dart';
@@ -91,16 +89,28 @@ final Provider<DailySolveLedger> dailySolveLedgerProvider =
 
 /// The number of puzzles finished today, updated by the one completion path.
 class DailySolveNotifier extends Notifier<int> {
+  Future<void> _writes = Future<void>.value();
+
   @override
   int build() => ref.watch(dailySolveLedgerProvider).todayCount();
 
+  /// Re-reads today's row after a day change or resume, so a stale yesterday
+  /// count can never trigger today's Plus ask.
+  void refresh() {
+    state = ref.read(dailySolveLedgerProvider).todayCount();
+  }
+
   /// Records one real solve today and returns the new count.
-  int record() {
-    final DailySolveLedger ledger = ref.read(dailySolveLedgerProvider);
-    final int next = ledger.todayCount() + 1;
+  ///
+  /// The state updates before the write, so the completion sheet sees the new
+  /// count immediately. Writes are chained so two fast solves cannot overwrite
+  /// each other's row.
+  Future<void> record() {
+    final int next = state + 1;
     state = next;
-    unawaited(ledger.writeCount(next));
-    return next;
+    final DailySolveLedger ledger = ref.read(dailySolveLedgerProvider);
+    _writes = _writes.then((_) => ledger.writeCount(next));
+    return _writes;
   }
 }
 

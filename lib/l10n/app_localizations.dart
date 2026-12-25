@@ -11582,7 +11582,7 @@ abstract class AppLocalizations {
   /// No description provided for @plusStreakNeedsFive.
   ///
   /// In en, this message translates to:
-  /// **'Your {days}-day streak needs today\'s Five.'**
+  /// **'{days, plural, =1{Your 1-day streak needs today\'s Five.} other{Your {days}-day streak needs today\'s Five.}}'**
   String plusStreakNeedsFive(int days);
 
   /// No description provided for @playTodaysFive.

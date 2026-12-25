@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "आज {total} में से {remaining} संकेत बाकी",
   "plusUsedPicks": "आपने आज के {total} चयन इस्तेमाल किए",
   "plusUsedHints": "आपने आज के {total} संकेत इस्तेमाल किए",
-  "plusStreakNeedsFive": "आपकी {days} दिन की श्रृंखला को आज का पांच चाहिए।",
+  "plusStreakNeedsFive": "{days, plural, =1{आपकी 1 दिन की श्रृंखला को आज का पांच चाहिए।} other{आपकी {days} दिन की श्रृंखला को आज का पांच चाहिए।}}",
   "playTodaysFive": "आज का पांच खेलें"
 }

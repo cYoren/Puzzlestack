@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "{remaining} von {total} Hinweise heute übrig",
   "plusUsedPicks": "Du hast die {total} Auswahlen von heute verbraucht",
   "plusUsedHints": "Du hast die {total} Hinweise von heute verbraucht",
-  "plusStreakNeedsFive": "Deine {days}-Tage-Serie braucht das heutige Fünf.",
+  "plusStreakNeedsFive": "{days, plural, =1{Deine 1-Tag-Serie braucht das heutige Fünf.} other{Deine {days}-Tage-Serie braucht das heutige Fünf.}}",
   "playTodaysFive": "Das heutige Fünf spielen"
 }

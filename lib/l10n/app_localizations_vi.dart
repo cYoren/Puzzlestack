@@ -6581,7 +6581,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return 'Chuỗi $days ngày của bạn cần Năm của hôm nay.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Chuỗi $days ngày của bạn cần Năm của hôm nay.',
+      one: 'Chuỗi 1 ngày của bạn cần Năm của hôm nay.',
+    );
+    return '$_temp0';
   }
 
   @override

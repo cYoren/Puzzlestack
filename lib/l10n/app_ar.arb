@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "تبقى {remaining} من {total} تلميحات اليوم",
   "plusUsedPicks": "استخدمت {total} اختيارات اليوم",
   "plusUsedHints": "استخدمت {total} تلميحات اليوم",
-  "plusStreakNeedsFive": "سلسلة {days} يومًا تحتاج خمسة اليوم.",
+  "plusStreakNeedsFive": "{days, plural, =1{سلسلة يوم واحد تحتاج خمسة اليوم.} other{سلسلة {days} يومًا تحتاج خمسة اليوم.}}",
   "playTodaysFive": "العب خمسة اليوم"
 }

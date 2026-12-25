@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "{remaining} sur {total} indices restants aujourd'hui",
   "plusUsedPicks": "Vous avez utilisé les {total} choix du jour",
   "plusUsedHints": "Vous avez utilisé les {total} indices du jour",
-  "plusStreakNeedsFive": "Votre série de {days} jours a besoin du Cinq du jour.",
+  "plusStreakNeedsFive": "{days, plural, =1{Votre série de 1 jour a besoin du Cinq du jour.} other{Votre série de {days} jours a besoin du Cinq du jour.}}",
   "playTodaysFive": "Jouer le Cinq du jour"
 }

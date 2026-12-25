@@ -107,9 +107,9 @@ Look and motion for all three: `DESIGN.md` (lands with PR #40). Behaviour: [FEED
   picks" before the offer. When a real streak is live and today's Daily Five is unsolved, the
   fourth-pick sheet adds "Your 12-day streak needs today's Five." with playing the Five free as
   the primary action and Plus secondary. No streak is ever invented.
-- **One second look is allowed as a test.** After the fourth-pick sheet is dismissed without a
+- **Planned test: one second look.** After the fourth-pick sheet is dismissed without a
   purchase, the same sheet may return once after one more solve, at full price, and must not
-  block the solve or the feed. No modal, no timer, no confirmshaming.
+  block the solve or the feed. No modal, no timer, no confirmshaming. This is not shipped yet.
 - **The free product never degrades**, the restore button is always present, and the price is
   the same on Play and the App Store.
 - **No ads, ever.** No ad or tracking SDK. One anonymous usage module (plain HTTPS to

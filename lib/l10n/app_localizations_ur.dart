@@ -6582,7 +6582,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return 'آپ کی $days دن کی لڑی کو آج کے پانچ کی ضرورت ہے۔';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'آپ کی $days دن کی لڑی کو آج کے پانچ کی ضرورت ہے۔',
+      one: 'آپ کی 1 دن کی لڑی کو آج کے پانچ کی ضرورت ہے۔',
+    );
+    return '$_temp0';
   }
 
   @override

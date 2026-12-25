@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "Hôm nay còn {remaining} trên {total} gợi ý",
   "plusUsedPicks": "Bạn đã dùng {total} lượt chọn hôm nay",
   "plusUsedHints": "Bạn đã dùng {total} gợi ý hôm nay",
-  "plusStreakNeedsFive": "Chuỗi {days} ngày của bạn cần Năm của hôm nay.",
+  "plusStreakNeedsFive": "{days, plural, =1{Chuỗi 1 ngày của bạn cần Năm của hôm nay.} other{Chuỗi {days} ngày của bạn cần Năm của hôm nay.}}",
   "playTodaysFive": "Chơi Năm của hôm nay"
 }

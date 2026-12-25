@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "{remaining} dari {total} petunjuk tersisa hari ini",
   "plusUsedPicks": "Anda memakai {total} pilihan hari ini",
   "plusUsedHints": "Anda memakai {total} petunjuk hari ini",
-  "plusStreakNeedsFive": "Rangkaian {days} hari Anda butuh Lima hari ini.",
+  "plusStreakNeedsFive": "{days, plural, =1{Rangkaian 1 hari Anda butuh Lima hari ini.} other{Rangkaian {days} hari Anda butuh Lima hari ini.}}",
   "playTodaysFive": "Mainkan Lima hari ini"
 }

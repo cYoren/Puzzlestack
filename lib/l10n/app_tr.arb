@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "Bugün {total} ipucundan {remaining} tanesi kaldı",
   "plusUsedPicks": "Bugünkü {total} seçimi kullandınız",
   "plusUsedHints": "Bugünkü {total} ipucunu kullandınız",
-  "plusStreakNeedsFive": "{days} günlük seriniz bugünkü Beşi istiyor.",
+  "plusStreakNeedsFive": "{days, plural, =1{1 günlük seriniz bugünkü Beşi istiyor.} other{{days} günlük seriniz bugünkü Beşi istiyor.}}",
   "playTodaysFive": "Bugünkü Beşi oyna"
 }

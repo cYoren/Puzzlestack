@@ -6631,7 +6631,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return 'La tua serie di $days giorni ha bisogno del Cinque di oggi.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'La tua serie di $days giorni ha bisogno del Cinque di oggi.',
+      one: 'La tua serie di 1 giorno ha bisogno del Cinque di oggi.',
+    );
+    return '$_temp0';
   }
 
   @override

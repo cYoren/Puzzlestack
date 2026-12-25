@@ -6245,7 +6245,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return '你的 $days 天连续记录需要今天的五题。';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '你的 $days 天连续记录需要今天的五题。',
+      one: '你的 1 天连续记录需要今天的五题。',
+    );
+    return '$_temp0';
   }
 
   @override

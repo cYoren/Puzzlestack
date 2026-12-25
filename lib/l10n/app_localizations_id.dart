@@ -6607,7 +6607,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return 'Rangkaian $days hari Anda butuh Lima hari ini.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Rangkaian $days hari Anda butuh Lima hari ini.',
+      one: 'Rangkaian 1 hari Anda butuh Lima hari ini.',
+    );
+    return '$_temp0';
   }
 
   @override

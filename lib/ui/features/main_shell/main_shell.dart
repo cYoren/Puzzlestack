@@ -67,6 +67,7 @@ class _MainShellState extends ConsumerState<MainShell>
       ref.read(gameStreakProvider.notifier).refreshStatus();
       ref.read(dailyFiveProvider.notifier).refresh();
       ref.read(freeAllowanceProvider.notifier).refresh();
+      ref.read(dailySolveProvider.notifier).refresh();
     }
   }
 
@@ -83,6 +84,7 @@ class _MainShellState extends ConsumerState<MainShell>
       ref.read(gameStreakProvider.notifier).refreshStatus();
       ref.read(dailyFiveProvider.notifier).refresh();
       ref.read(freeAllowanceProvider.notifier).refresh();
+      ref.read(dailySolveProvider.notifier).refresh();
     }
   }
 
@@ -296,6 +298,7 @@ class _SideRail extends StatelessWidget {
 
 /// Settings, for the two places that need an entry point.
 void openSettings(BuildContext context) {
-  Navigator.of(context)
-      .push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+  Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
 }

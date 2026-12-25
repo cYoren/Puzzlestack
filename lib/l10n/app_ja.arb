@@ -1906,6 +1906,6 @@
   "hintsLeftToday": "今日は {total} 件中 {remaining} 件のヒントが残っています",
   "plusUsedPicks": "今日の {total} 件の選択を使いました",
   "plusUsedHints": "今日の {total} 件のヒントを使いました",
-  "plusStreakNeedsFive": "{days} 日の連続記録には今日のファイブが必要です。",
+  "plusStreakNeedsFive": "{days, plural, =1{1 日の連続記録には今日のファイブが必要です。} other{{days} 日の連続記録には今日のファイブが必要です。}}",
   "playTodaysFive": "今日のファイブをプレイ"
 }

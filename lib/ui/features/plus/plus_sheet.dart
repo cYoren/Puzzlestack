@@ -15,7 +15,7 @@ import '../daily/daily_five_screen.dart';
 /// Why the sheet is open. It changes the headline and nothing else, so there is
 /// exactly one paywall in the app and it always says the same thing about what
 /// Plus is.
-enum PlusReason { picks, hints, dailyArchive }
+enum PlusReason { picks, hints, dailyArchive, pride }
 
 /// The one paywall.
 ///
@@ -91,6 +91,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     if (state.ownsPlus) return 'Plus is yours.';
     switch (widget.reason) {
       case PlusReason.picks:
+      case PlusReason.pride:
         return 'Choose any game, any time.';
       case PlusReason.hints:
         return 'Unlimited hints, whenever you want one.';
@@ -106,6 +107,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     }
     switch (widget.reason) {
       case PlusReason.picks:
+      case PlusReason.pride:
         return 'Three picks and three hints a day are free, along with '
             'today\'s Daily Five. Plus makes picks and hints unlimited and '
             'opens every past Daily Five. One purchase, no subscription.';
@@ -142,14 +144,19 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                     "You used today's ${widget.freePerDay} picks"))
         : null;
 
+    // Only the fourth-pick refusal frame may use the streak line. The
+    // post-solve ask and hint refusals keep Plus as the primary action.
+    final bool isPickRefusal = showUsed && widget.reason == PlusReason.picks;
     final bool showStreakLoss =
-        widget.reason == PlusReason.picks &&
+        isPickRefusal &&
         !state.ownsPlus &&
         dailyFive.streak > 0 &&
         !dailyFive.today.isComplete;
+    final String streakFallback = dailyFive.streak == 1
+        ? "Your 1-day streak needs today's Five."
+        : "Your ${dailyFive.streak}-day streak needs today's Five.";
     final String? streakLine = showStreakLoss
-        ? (l10n?.plusStreakNeedsFive(dailyFive.streak) ??
-              "Your ${dailyFive.streak}-day streak needs today's Five.")
+        ? (l10n?.plusStreakNeedsFive(dailyFive.streak) ?? streakFallback)
         : null;
 
     return SafeArea(

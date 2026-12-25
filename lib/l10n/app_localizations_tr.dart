@@ -6577,7 +6577,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return '$days günlük seriniz bugünkü Beşi istiyor.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days günlük seriniz bugünkü Beşi istiyor.',
+      one: '1 günlük seriniz bugünkü Beşi istiyor.',
+    );
+    return '$_temp0';
   }
 
   @override

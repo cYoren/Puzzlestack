@@ -6555,7 +6555,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return 'زنجیره $days روزه شما به پنج امروز نیاز دارد.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'زنجیره $days روزه شما به پنج امروز نیاز دارد.',
+      one: 'زنجیره ۱ روزه شما به پنج امروز نیاز دارد.',
+    );
+    return '$_temp0';
   }
 
   @override

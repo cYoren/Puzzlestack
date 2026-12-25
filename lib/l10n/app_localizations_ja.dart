@@ -6269,7 +6269,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String plusStreakNeedsFive(int days) {
-    return '$days 日の連続記録には今日のファイブが必要です。';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 日の連続記録には今日のファイブが必要です。',
+      one: '1 日の連続記録には今日のファイブが必要です。',
+    );
+    return '$_temp0';
   }
 
   @override
