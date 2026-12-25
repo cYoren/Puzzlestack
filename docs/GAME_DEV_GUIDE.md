@@ -279,6 +279,28 @@ Add entries to `lib/l10n/app_en.arb`:
 }
 ```
 
+### Desktop wording and keys
+
+The app also ships on Windows, macOS and Linux, where `usesPointer(context)`
+(`lib/utils/pointer_platform.dart`) is true. Say click and drag there, not tap
+and swipe:
+
+- **A localized string that names a gesture** gets a `<key>Desktop` twin in all
+  23 ARB files ("Tap tiles…" / "Click tiles…"). Pick it with
+  `usesPointer(context) ? l10n.<key>Desktop : l10n.<key>`. A game subtitle goes
+  in `_desktopSubtitleMap` in `lib/utils/l10n_game_helpers.dart`, and the
+  metadata's `subtitleGetter` returns `L10nGameHelpers.getGameSubtitle`.
+- **English-only copy** (guides in `lib/data/game_guides.dart`, legends,
+  hardcoded hints) goes through `pointerText(context, text)`, which rewrites
+  tap, swipe, long press and "your finger" on desktop. A guide whose desktop
+  controls are more than a rewording (arrow keys) sets `desktopControls`.
+- **A swipe game** wraps its board in `ArrowKeys` (`lib/widgets/arrow_keys.dart`)
+  so the arrow keys and WASD play it, one move per press.
+
+`test/ui/desktop_tap_wording_test.dart` reads every `Desktop` key in
+`app_en.arb` and checks that each exists in every language, is translated
+wherever its touch string is, and is shown somewhere in `lib`.
+
 ## Step 9: Add Tests
 
 Two files, and the second is the one that catches a wrong game.

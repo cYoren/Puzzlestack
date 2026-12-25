@@ -12,6 +12,7 @@ import '../../../../widgets/tangible.dart';
 import '../../../../widgets/game_completion_dialog.dart';
 import '../../../core/juice/game_scaffold.dart';
 import '../../../../providers/user_providers.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class ShadowPivotScreen extends ConsumerStatefulWidget {
   const ShadowPivotScreen({super.key});
@@ -49,10 +50,13 @@ class _ShadowPivotScreenState extends ConsumerState<ShadowPivotScreen> {
               ),
               const SizedBox(height: DesignSystem.spaceMD),
               Text(
-                '1. Drag on the 3D viewport to rotate the block figure.\n\n'
-                '2. Observe the target light source direction (FRONT, SIDE, or TOP).\n\n'
-                '3. Choose the correct 2D shadow (silhouette) that the light would cast.\n\n'
-                '4. Select your answer and tap "CHECK RESPONSE".',
+                pointerText(
+                  context,
+                  '1. Drag on the 3D viewport to rotate the block figure.\n\n'
+                  '2. Observe the target light source direction (FRONT, SIDE, or TOP).\n\n'
+                  '3. Choose the correct 2D shadow (silhouette) that the light would cast.\n\n'
+                  '4. Select your answer and tap "CHECK RESPONSE".',
+                ),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,

@@ -1279,6 +1279,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'زدن روی یک کاشی، آن و همسایگان مجاورش را تغییر می‌دهد. برای حل، همه چراغ‌ها را خاموش کنید.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'کلیک روی یک کاشی، آن و همسایگان مجاورش را تغییر می‌دهد. برای حل، همه چراغ‌ها را خاموش کنید.';
+
+  @override
   String get lightsOutWinTitle => 'پازل حل شد!';
 
   @override
@@ -1541,6 +1545,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get primeHunterSubtitle => 'چپ برای اول | راست برای مرکب';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← یا کشیدن به چپ برای اول | → یا کشیدن به راست برای مرکب';
 
   @override
   String get tracePathTitle => 'ترسیم مسیر';
@@ -1981,6 +1989,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'یک جمله در وسط صفحه ظاهر می‌شود. تصمیم بگیرید که آیا از نظر دستوری صحیح است یا دارای خطا است. اگر درست است روی «درست» و اگر اشتباهی مشاهده کردید روی «نادرست» ضربه بزنید. تمام جان‌های خود را از دست ندهید!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'یک جمله در وسط صفحه ظاهر می‌شود. تصمیم بگیرید که آیا از نظر دستوری صحیح است یا دارای خطا است. اگر درست است روی «درست» و اگر اشتباهی مشاهده کردید روی «نادرست» کلیک کنید. تمام جان‌های خود را از دست ندهید!';
+
+  @override
   String get reverseStroopTitle => 'استروپ معکوس';
 
   @override
@@ -2017,6 +2029,10 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'همه مقسوم‌علیه‌های تک‌رقمی (۲-۹) را برای عدد داده شده لمس کنید.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'روی همه مقسوم‌علیه‌های تک‌رقمی (۲-۹) عدد داده شده کلیک کنید.';
 
   @override
   String get percentagePeakTitle => 'اوج درصد';
@@ -2123,6 +2139,10 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '۱. انگشت خود را روی نمای سه‌بعدی بکشید تا دسته بلوک‌ها بچرخد.\n\n۲. همه بلوک‌های موجود در دسته را بشمارید.\n\n۳. به یاد داشته باشید: بلوکی که در هواست باید بلوک‌های تکیه‌گاه در زیر خود داشته باشد (بلوک‌های مخفی!).\n\n۴. پاسخ خود را در کادر ورودی تایپ کرده و برای بررسی روی \"ارسال حدس\" بزنید.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '۱. با ماوس روی نمای سه‌بعدی بکشید تا دسته بلوک‌ها بچرخد.\n\n۲. همه بلوک‌های موجود در دسته را بشمارید.\n\n۳. به یاد داشته باشید: بلوکی که در هواست باید بلوک‌های تکیه‌گاه در زیر خود داشته باشد (بلوک‌های مخفی!).\n\n۴. پاسخ خود را در کادر ورودی تایپ کرده و برای بررسی روی \"ارسال حدس\" کلیک کنید.';
 
   @override
   String get alphabetSudokuTitle => 'سودوکوی الفبا';
@@ -2245,10 +2265,17 @@ class AppLocalizationsFa extends AppLocalizations {
       'منطق تاشوی اشتباه! ریست را بزنید یا انتخاب خود را تغییر دهید.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'منطق تاشوی اشتباه! روی ریست کلیک کنید یا انتخاب خود را تغییر دهید.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'ارسال انتخاب';
 
   @override
   String get cubeNetFoldFailed => 'شکست خورد (ریست را بزنید)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'شکست خورد (روی ریست کلیک کنید)';
 
   @override
   String get faceTraitAssociationMemorize => 'هر ۴ نفر را حفظ کنید';
@@ -3595,6 +3622,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get factorFinderSubtitle => 'همه عوامل اعداد هدف را شناسایی کنید.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'همه عوامل اعداد هدف را شناسایی کنید.';
+
+  @override
   String get collatzTitle => 'مسیر کلاتز';
 
   @override
@@ -3803,6 +3834,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get simonSequenceSubtitle => 'دنباله‌های شکل را از حافظه تکرار کنید.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'دنباله‌های شکل را از حافظه تکرار کنید.';
+
+  @override
   String get slidePuzzleSubtitle =>
       'کاشی‌های شبکه کشویی مربعی را دوباره مرتب کنید.';
 
@@ -3811,6 +3846,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => 'اعداد یک تا بیست و پنج را لمس کنید.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'روی اعداد یک تا بیست و پنج کلیک کنید.';
 
   @override
   String get simonCommandTitle => 'فرمان سایمون';
@@ -5524,6 +5563,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -5998,6 +6040,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'برای سیاه کردن یک خانه ضربه بزنید. برای سفید کردن دوباره ضربه بزنید.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'برای سیاه کردن روی یک خانه کلیک کنید. برای سفید کردن دوباره کلیک کنید.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6442,8 +6488,16 @@ class AppLocalizationsFa extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'چرخش';

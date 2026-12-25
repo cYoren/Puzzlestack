@@ -1294,6 +1294,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Toccando una tessera si commuta essa stessa e i suoi vicini adiacenti. Spegni tutte le luci per risolvere.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'Facendo clic su una tessera si commuta essa stessa e i suoi vicini adiacenti. Spegni tutte le luci per risolvere.';
+
+  @override
   String get lightsOutWinTitle => 'PUZZLE RISOLTO!';
 
   @override
@@ -1558,6 +1562,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'Scorri a SINISTRA per PRIMO | Scorri a DESTRA per COMPOSTO';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← o trascina a SINISTRA per PRIMO | → o a DESTRA per COMPOSTO';
 
   @override
   String get tracePathTitle => 'Traccia Percorso';
@@ -2002,6 +2010,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una frase apparirà al centro dello schermo. Decidi se è grammaticalmente corretta o se contiene un errore. Tocca \'CORRETTO\' se va bene, o \'ERRATO\' se noti un errore. Non perdere tutte le tue vite!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'Una frase apparirà al centro dello schermo. Decidi se è grammaticalmente corretta o se contiene un errore. Fai clic su \'CORRETTO\' se va bene, o \'ERRATO\' se noti un errore. Non perdere tutte le tue vite!';
+
+  @override
   String get reverseStroopTitle => 'Stroop Inverso';
 
   @override
@@ -2038,6 +2050,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'Tocca tutti i divisori a cifra singola (2-9) per il numero dato.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'Fai clic su tutti i divisori a cifra singola (2-9) per il numero dato.';
 
   @override
   String get percentagePeakTitle => 'Vetta della Percentuale';
@@ -2146,6 +2162,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. Trascina il dito sulla visuale 3D per ruotare la pila di blocchi.\n\n2. Conta tutti i blocchi nella pila.\n\n3. Ricorda: un blocco in aria deve avere blocchi di supporto strutturale sotto di esso (blocchi nascosti!).\n\n4. Digita la tua risposta e tocca \"INVIA RISPOSTA\" per controllare.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. Trascina con il mouse sulla visuale 3D per ruotare la pila di blocchi.\n\n2. Conta tutti i blocchi nella pila.\n\n3. Ricorda: un blocco in aria deve avere blocchi di supporto strutturale sotto di esso (blocchi nascosti!).\n\n4. Digita la tua risposta e fai clic su \"INVIA RISPOSTA\" per controllare.';
 
   @override
   String get alphabetSudokuTitle => 'SUDOKU ALFABETICO';
@@ -2272,10 +2292,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Logica di piegatura errata! Tocca Reset o cambia scelta.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'Logica di piegatura errata! Fai clic su Reset o cambia scelta.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'INVIA SCELTA';
 
   @override
   String get cubeNetFoldFailed => 'FALLITO (TOCCA RESET)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'FALLITO (FAI CLIC SU RESET)';
 
   @override
   String get faceTraitAssociationMemorize => 'MEMORIZZA TUTTE E 4 LE PERSONE';
@@ -3652,6 +3679,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'IDENTIFICA TUTTI I FATTORI DEI NUMERI TARGET.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'IDENTIFICA TUTTI I FATTORI DEI NUMERI TARGET.';
+
+  @override
   String get collatzTitle => 'Percorso di Collatz';
 
   @override
@@ -3871,6 +3902,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'RIPETI LE SEQUENZE DI FORME DALLA MEMORIA.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'RIPETI LE SEQUENZE DI FORME DALLA MEMORIA.';
+
+  @override
   String get slidePuzzleSubtitle =>
       'RIORDINA LE TESSERE DELLA GRIGLIA SCORREVOLE QUADRATA.';
 
@@ -3879,6 +3914,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => 'TOCCA I NUMERI DA UNO A VENTICINQUE.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'FAI CLIC SUI NUMERI DA UNO A VENTICINQUE.';
 
   @override
   String get simonCommandTitle => 'Comando di Simon';
@@ -5598,6 +5637,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6072,6 +6114,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tocca una casella per annerirla. Tocca di nuovo per segnarla bianca.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'Fai clic su una casella per annerirla. Fai clic di nuovo per segnarla come bianca.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6516,8 +6562,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'Twiddle';

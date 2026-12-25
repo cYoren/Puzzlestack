@@ -3,6 +3,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/utils/design_system.dart';
 import 'divisibility_dash_screen.dart';
+import 'package:puzzle/utils/l10n_game_helpers.dart';
 
 final divisibilityDashMetadata = GameMetadata(
   id: 'divisibility_dash',
@@ -16,4 +17,5 @@ final divisibilityDashMetadata = GameMetadata(
 );
 
 String _title(BuildContext context) => AppLocalizations.of(context)!.divisibilityDashTitle;
-String _subtitle(BuildContext context) => AppLocalizations.of(context)!.divisibilityDashSubtitle;
+String _subtitle(BuildContext context) =>
+    L10nGameHelpers.getGameSubtitle(context, 'divisibility_dash');

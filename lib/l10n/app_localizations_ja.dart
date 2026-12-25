@@ -1244,6 +1244,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'タイルをタップすると、そのタイルと隣接するタイルが反転します。すべてのライトを消せばクリアです。';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'タイルをクリックすると、そのタイルと隣接するタイルが反転します。すべてのライトを消せばクリアです。';
+
+  @override
   String get lightsOutWinTitle => 'パズルクリア！';
 
   @override
@@ -1487,6 +1491,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get primeHunterSubtitle => '素数なら左にスワイプ | 合成数なら右にスワイプ';
+
+  @override
+  String get primeHunterSubtitleDesktop => '素数なら ← か左へドラッグ | 合成数なら → か右へドラッグ';
 
   @override
   String get tracePathTitle => 'トレースパス';
@@ -1915,6 +1922,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '画面の中央に文章が表示されます。それが文法的に正しいか、誤りがあるかを判断してください。問題なければ「正解」を、間違いを見つけたら「不正解」をタップしてください。すべてのライフを失わないように！';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      '画面の中央に文章が表示されます。それが文法的に正しいか、誤りがあるかを判断してください。問題なければ「正解」を、間違いを見つけたら「不正解」をクリックしてください。すべてのライフを失わないように！';
+
+  @override
   String get reverseStroopTitle => '逆ストループ';
 
   @override
@@ -1948,6 +1959,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get divisibilityDashSubtitle => '表示された数字の1桁の約数（2-9）をすべてタップしてください。';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      '表示された数字の1桁の約数（2-9）をすべてクリックしてください。';
 
   @override
   String get percentagePeakTitle => 'パーセンテージ・ピーク';
@@ -2047,6 +2062,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. 3Dビューポート上で指をドラッグして、ブロックの山を回転させます。\n\n2. 山の中にあるすべてのブロックを数えます。\n\n3. 覚えておいてください：空中に浮いているブロックの下には、必ず支えとなるブロックがあります（隠れたブロック！）。\n\n4. 入力欄に答えを入力し、「回答を送信」をタップして確認してください。';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. 3Dビューポート上でマウスでドラッグして、ブロックの山を回転させます。\n\n2. 山の中にあるすべてのブロックを数えます。\n\n3. 覚えておいてください：空中に浮いているブロックの下には、必ず支えとなるブロックがあります（隠れたブロック！）。\n\n4. 入力欄に答えを入力し、「回答を送信」をクリックして確認してください。';
 
   @override
   String get alphabetSudokuTitle => 'アルファベット数独';
@@ -2165,10 +2184,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cubeNetFoldIncorrect => '折り畳み論理が間違っています！リセットするか選択し直してください。';
 
   @override
+  String get cubeNetFoldIncorrectDesktop => '折り畳み論理が間違っています！リセットするか選択し直してください。';
+
+  @override
   String get cubeNetFoldSubmitChoice => '選択を送信';
 
   @override
   String get cubeNetFoldFailed => '失敗（リセットをタップ）';
+
+  @override
+  String get cubeNetFoldFailedDesktop => '失敗（リセットをクリック）';
 
   @override
   String get faceTraitAssociationMemorize => '4人全員を覚える';
@@ -3465,6 +3490,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get factorFinderSubtitle => 'ターゲット数字のすべての因数を特定します。';
 
   @override
+  String get factorFinderSubtitleDesktop => 'ターゲット数字のすべての因数を特定します。';
+
+  @override
   String get collatzTitle => 'コラッツの道';
 
   @override
@@ -3648,6 +3676,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get simonSequenceSubtitle => '記憶から図形の順序を繰り返します。';
 
   @override
+  String get simonSequenceSubtitleDesktop => '記憶から図形の順序を繰り返します。';
+
+  @override
   String get slidePuzzleSubtitle => '正方形のスライディンググリッドタイルを並べ替えます。';
 
   @override
@@ -3655,6 +3686,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => '1から25までの数字をタップします。';
+
+  @override
+  String get schulteTableSubtitleDesktop => '1から25までの数字をクリックします。';
 
   @override
   String get simonCommandTitle => 'サイモンコマンド';
@@ -5238,6 +5272,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -5711,6 +5748,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get kurodokoTapHint => 'マスをタップすると黒く塗ります。もう一度タップすると白で印をつけます。';
 
   @override
+  String get kurodokoTapHintDesktop => 'マスをクリックすると黒く塗ります。もう一度クリックすると白で印をつけます。';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6154,8 +6194,16 @@ class AppLocalizationsJa extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'ツイドル';

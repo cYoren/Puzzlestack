@@ -8,6 +8,7 @@ import '../../../../utils/haptic_feedback.dart';
 import '../../../../widgets/game_completion_dialog.dart';
 import '../../../../widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class GrammarPoliceScreen extends ConsumerStatefulWidget {
   const GrammarPoliceScreen({super.key});
@@ -28,7 +29,7 @@ class _GrammarPoliceScreenState extends ConsumerState<GrammarPoliceScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.howToPlay),
-        content: Text(l10n.grammarPoliceHowToPlay),
+        content: Text((usesPointer(context) ? l10n.grammarPoliceHowToPlayDesktop : l10n.grammarPoliceHowToPlay)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),

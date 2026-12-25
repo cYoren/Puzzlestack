@@ -1295,6 +1295,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Tippen auf eine Kachel schaltet sie und ihre Nachbarn um. Schalte alle Lichter aus.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'Ein Klick auf eine Kachel schaltet sie und ihre Nachbarn um. Schalte alle Lichter aus.';
+
+  @override
   String get lightsOutWinTitle => 'RÄTSEL GELÖST!';
 
   @override
@@ -1561,6 +1565,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'Wische LINKS für PRIMZAHL | RECHTS für ZUSAMMENGESETZT';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← oder ziehe nach LINKS für PRIMZAHL | → oder nach RECHTS für ZUSAMMENGESETZT';
 
   @override
   String get tracePathTitle => 'Pfad nachfahren';
@@ -2005,6 +2013,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Satz erscheint in der Mitte des Bildschirms. Entscheiden Sie, ob er grammatikalisch korrekt ist oder einen Fehler enthält. Tippen Sie auf \'RICHTIG\', wenn er in Ordnung ist, oder auf \'FALSCH\', wenn Sie einen Fehler entdecken. Verlieren Sie nicht alle Ihre Leben!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'Ein Satz erscheint in der Mitte des Bildschirms. Entscheiden Sie, ob er grammatikalisch korrekt ist oder einen Fehler enthält. Klicken Sie auf \'RICHTIG\', wenn er in Ordnung ist, oder auf \'FALSCH\', wenn Sie einen Fehler entdecken. Verlieren Sie nicht alle Ihre Leben!';
+
+  @override
   String get reverseStroopTitle => 'Reverse Stroop';
 
   @override
@@ -2042,6 +2054,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'Tippe alle einstelligen Teiler (2-9) der gegebenen Zahl an.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'Klicke alle einstelligen Teiler (2-9) der gegebenen Zahl an.';
 
   @override
   String get percentagePeakTitle => 'Prozent-Gipfel';
@@ -2150,6 +2166,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. Ziehe deinen Finger über das 3D-Sichtfeld, um den Blockstapel zu drehen.\n\n2. Zähle alle Blöcke im Stapel.\n\n3. Denke daran: Ein Block in der Luft muss strukturelle Stützblöcke darunter haben (versteckte Blöcke!).\n\n4. Gib deine Antwort ein und tippe auf „ANTWORT ABSENDEN“.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. Ziehe mit der Maus über das 3D-Sichtfeld, um den Blockstapel zu drehen.\n\n2. Zähle alle Blöcke im Stapel.\n\n3. Denke daran: Ein Block in der Luft muss strukturelle Stützblöcke darunter haben (versteckte Blöcke!).\n\n4. Gib deine Antwort ein und klicke auf „ANTWORT ABSENDEN“.';
 
   @override
   String get alphabetSudokuTitle => 'ALPHABET-SUDOKU';
@@ -2274,10 +2294,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Falsche Faltlogik! Tippe auf Reset oder ändere deine Wahl.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'Falsche Faltlogik! Klicke auf Reset oder ändere deine Wahl.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'WAHL ABSENDEN';
 
   @override
   String get cubeNetFoldFailed => 'FEHLGESCHLAGEN (TIPP RESET)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'FEHLGESCHLAGEN (KLICK AUF RESET)';
 
   @override
   String get faceTraitAssociationMemorize => 'MERKE DIR ALLE 4 PERSONEN';
@@ -3655,6 +3682,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'IDENTIFIZIERE ALLE FAKTOREN VON ZIELZAHLEN.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'IDENTIFIZIERE ALLE FAKTOREN VON ZIELZAHLEN.';
+
+  @override
   String get collatzTitle => 'Collatz-Pfad';
 
   @override
@@ -3866,6 +3897,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'WIEDERHOLE FORMFOLGEN AUS DEM GEDÄCHTNIS.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'WIEDERHOLE FORMFOLGEN AUS DEM GEDÄCHTNIS.';
+
+  @override
   String get slidePuzzleSubtitle => 'ORDNE SCHIEBEPUZZLE-KACHELN NEU AN.';
 
   @override
@@ -3874,6 +3909,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get schulteTableSubtitle =>
       'TIPPE ZAHLEN VON EINS BIS FÜNFUNDZWANZIG AN.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'KLICKE ZAHLEN VON EINS BIS FÜNFUNDZWANZIG AN.';
 
   @override
   String get simonCommandTitle => 'Simon-Befehl';
@@ -5610,6 +5649,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tippe auf den Becher mit dem Ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop =>
+      'Klicke auf den Becher mit dem Ball!';
+
+  @override
   String get phaseTrackTheBall => 'Verfolge den Ball';
 
   @override
@@ -6092,6 +6135,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tippe ein Feld zum Schwärzen, erneut für Weiß.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'Klicke auf ein Feld, um es zu schwärzen, erneut für Weiß.';
+
+  @override
   String get subitizingRushTitle => 'Mengen-Blitz';
 
   @override
@@ -6535,8 +6582,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Tippe zuerst einen Punkt und dann seine Felder.';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Klicke zuerst einen Punkt und dann seine Felder an.';
+
+  @override
   String get galaxiesPaintCells =>
       'Tippe Felder zum Färben, tippe erneut zum Löschen.';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Klicke Felder an, um sie zu färben, klicke erneut zum Löschen.';
 
   @override
   String get twiddleTitle => 'Twiddle';

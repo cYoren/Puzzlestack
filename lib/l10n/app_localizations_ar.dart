@@ -1267,6 +1267,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'الضغط على مربع يبدله هو وجيرانه المجاورين. أطفئ كل الأنوار للحل.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'النقر على مربع يبدله هو وجيرانه المجاورين. أطفئ كل الأنوار للحل.';
+
+  @override
   String get lightsOutWinTitle => 'تم حل اللغز!';
 
   @override
@@ -1520,6 +1524,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get primeHunterSubtitle => 'اسحب يساراً للأولي | اسحب يميناً للمركب';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← أو اسحب يساراً للأولي | → أو اسحب يميناً للمركب';
 
   @override
   String get tracePathTitle => 'تتبع المسار';
@@ -1957,6 +1965,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'ستظهر جملة في منتصف الشاشة. قرر ما إذا كانت صحيحة لغوياً أم تحتوي على خطأ. اضغط على \'صحيح\' إذا كانت جيدة، أو \'غير صحيح\' إذا لاحظت خطأً. لا تفقد كل أرواحك!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'ستظهر جملة في منتصف الشاشة. قرر ما إذا كانت صحيحة لغوياً أم تحتوي على خطأ. انقر على \'صحيح\' إذا كانت جيدة، أو \'غير صحيح\' إذا لاحظت خطأً. لا تفقد كل أرواحك!';
+
+  @override
   String get reverseStroopTitle => 'ستروب المعكوس';
 
   @override
@@ -1993,6 +2005,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'اضغط على جميع القواسم المكونة من رقم واحد (2-9) للرقم المعطى.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'انقر على جميع القواسم المكونة من رقم واحد (2-9) للرقم المعطى.';
 
   @override
   String get percentagePeakTitle => 'قمة النسبة المئوية';
@@ -2097,6 +2113,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. اسحب إصبعك عبر شاشة العرض ثلاثية الأبعاد لتدوير كومة المكعبات.\n\n2. عد جميع المكعبات في الكومة.\n\n3. تذكر: يجب أن يحتوي المكعب الموجود في الهواء على مكعبات دعم هيكلي تحته (مكعبات مخفية!).\n\n4. اكتب إجابتك واضغط على \"إرسال التخمين\" للتحقق.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. اسحب بالفأرة عبر شاشة العرض ثلاثية الأبعاد لتدوير كومة المكعبات.\n\n2. عد جميع المكعبات في الكومة.\n\n3. تذكر: يجب أن يحتوي المكعب الموجود في الهواء على مكعبات دعم هيكلي تحته (مكعبات مخفية!).\n\n4. اكتب إجابتك وانقر على \"إرسال التخمين\" للتحقق.';
 
   @override
   String get alphabetSudokuTitle => 'سودوكو الأبجدية';
@@ -2218,10 +2238,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'منطق طي غير صحيح! اضغط على إعادة التعيين أو غير اختيارك.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'منطق طي غير صحيح! انقر على إعادة التعيين أو غير اختيارك.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'إرسال الاختيار';
 
   @override
   String get cubeNetFoldFailed => 'فشل (اضغط على إعادة التعيين)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'فشل (انقر على إعادة التعيين)';
 
   @override
   String get faceTraitAssociationMemorize => 'احفظ جميع الأشخاص الأربعة';
@@ -3546,6 +3573,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get factorFinderSubtitle => 'حدد جميع عوامل الأرقام المستهدفة.';
 
   @override
+  String get factorFinderSubtitleDesktop => 'حدد جميع عوامل الأرقام المستهدفة.';
+
+  @override
   String get collatzTitle => 'مسار كولاتز';
 
   @override
@@ -3744,6 +3774,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get simonSequenceSubtitle => 'كرر تسلسلات الأشكال من الذاكرة.';
 
   @override
+  String get simonSequenceSubtitleDesktop => 'كرر تسلسلات الأشكال من الذاكرة.';
+
+  @override
   String get slidePuzzleSubtitle => 'أعد ترتيب مربعات شبكة الانزلاق.';
 
   @override
@@ -3752,6 +3785,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get schulteTableSubtitle =>
       'اضغط على الأرقام من واحد إلى خمسة وعشرين.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'انقر على الأرقام من واحد إلى خمسة وعشرين.';
 
   @override
   String get simonCommandTitle => 'أمر سايمون';
@@ -5453,6 +5490,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -5927,6 +5967,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'اضغط على خلية لتسويدها. اضغط مرة أخرى لتعليمها بيضاء.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'انقر على خلية لتسويدها. انقر مرة أخرى لتعليمها بيضاء.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6370,8 +6414,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'تدوير';

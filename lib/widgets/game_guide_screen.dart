@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:puzzle/data/game_guides.dart';
 import 'package:puzzle/utils/design_system.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 import 'package:puzzle/widgets/tangible.dart';
 
 class GameGuideScreen extends StatelessWidget {
@@ -22,6 +23,8 @@ class GameGuideScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final guide = gameGuides[gameId];
+    // The guides are written for touch; on a desktop they say click and drag.
+    String say(String text) => pointerText(context, text);
 
     if (guide == null) {
       return Scaffold(
@@ -58,7 +61,10 @@ class GameGuideScreen extends StatelessWidget {
                       children: [
                         // Category Badge
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
                           decoration: BoxDecoration(
                             color: gameColor.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(6.0),
@@ -91,7 +97,9 @@ class GameGuideScreen extends StatelessWidget {
                         Text(
                           'SOLVING GUIDE & IMPORTANT TIPS',
                           style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.5,
+                            ),
                             letterSpacing: 1.2,
                             fontWeight: FontWeight.bold,
                           ),
@@ -100,22 +108,35 @@ class GameGuideScreen extends StatelessWidget {
 
                         // Section: Objective
                         _buildSectionHeader(context, 'Objective & Rules'),
-                        _buildTextCard(context, guide.objective),
+                        _buildTextCard(context, say(guide.objective)),
                         const SizedBox(height: DesignSystem.spaceXL),
 
                         // Section: Controls
                         _buildSectionHeader(context, 'Controls & Interaction'),
-                        _buildBulletList(context, [guide.controls]),
+                        _buildBulletList(context, [
+                          usesPointer(context)
+                              ? guide.desktopControls ?? say(guide.controls)
+                              : guide.controls,
+                        ]),
                         const SizedBox(height: DesignSystem.spaceXL),
 
                         // Section: Step-by-Step Walkthrough
                         _buildSectionHeader(context, 'Step-by-Step Gameplay'),
-                        _buildNumberedList(context, guide.walkthrough),
+                        _buildNumberedList(
+                          context,
+                          guide.walkthrough.map(say).toList(),
+                        ),
                         const SizedBox(height: DesignSystem.spaceXL),
 
                         // Section: Strategies & Tips
-                        _buildSectionHeader(context, 'Solving Strategies & Tips'),
-                        _buildBulletList(context, guide.strategies),
+                        _buildSectionHeader(
+                          context,
+                          'Solving Strategies & Tips',
+                        ),
+                        _buildBulletList(
+                          context,
+                          guide.strategies.map(say).toList(),
+                        ),
                         if (withPlayButton) ...[
                           const SizedBox(height: DesignSystem.spaceLG),
                           TangibleButton(
@@ -181,9 +202,7 @@ class GameGuideScreen extends StatelessWidget {
       padding: const EdgeInsets.all(DesignSystem.spaceMD),
       child: Text(
         text,
-        style: theme.textTheme.bodyMedium?.copyWith(
-          height: 1.5,
-        ),
+        style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
       ),
     );
   }
@@ -211,9 +230,7 @@ class GameGuideScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   item,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    height: 1.5,
-                  ),
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
                 ),
               ),
             ],
@@ -248,9 +265,7 @@ class GameGuideScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   item,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    height: 1.5,
-                  ),
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
                 ),
               ),
             ],

@@ -1280,6 +1280,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir karoya dokunmak onu ve komşularını değiştirir. Çözmek için tüm ışıkları kapat.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'Bir karoya tıklamak onu ve komşularını değiştirir. Çözmek için tüm ışıkları kapat.';
+
+  @override
   String get lightsOutWinTitle => 'BULMACA ÇÖZÜLDÜ!';
 
   @override
@@ -1536,6 +1540,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'ASAL için SOLA kaydır | BİLEŞİK için SAĞA kaydır';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      'ASAL için ← veya SOLA sürükle | BİLEŞİK için → veya SAĞA sürükle';
 
   @override
   String get tracePathTitle => 'Yolu Takip Et';
@@ -1976,6 +1984,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ekranın ortasında bir cümle belirecektir. Dilbilgisi açısından doğru mu yoksa hata mı içerdiğine karar verin. Sorun yoksa \'DOĞRU\'ya, hata fark ederseniz \'YANLIŞ\'a dokunun. Tüm canlarınızı kaybetmeyin!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'Ekranın ortasında bir cümle belirecektir. Dilbilgisi açısından doğru mu yoksa hata mı içerdiğine karar verin. Sorun yoksa \'DOĞRU\'ya, hata fark ederseniz \'YANLIŞ\'a tıklayın. Tüm canlarınızı kaybetmeyin!';
+
+  @override
   String get reverseStroopTitle => 'Ters Stroop';
 
   @override
@@ -2014,6 +2026,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'Verilen sayı için tüm tek basamaklı bölenlere (2-9) dokun.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'Verilen sayı için tüm tek basamaklı bölenlere (2-9) tıkla.';
 
   @override
   String get percentagePeakTitle => 'Yüzde Zirvesi';
@@ -2122,6 +2138,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. Blok yığınını döndürmek için parmağını 3D görünüm üzerinde sürükle.\n\n2. Yığındaki tüm blokları say.\n\n3. Unutma: Havada duran bir bloğun altında destek blokları olmalıdır (gizli bloklar!).\n\n4. Cevabını giriş alanına yaz ve kontrol etmek için \"TAHMİNİ GÖNDER\"e dokun.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. Blok yığınını döndürmek için fareyle 3D görünüm üzerinde sürükle.\n\n2. Yığındaki tüm blokları say.\n\n3. Unutma: Havada duran bir bloğun altında destek blokları olmalıdır (gizli bloklar!).\n\n4. Cevabını giriş alanına yaz ve kontrol etmek için \"TAHMİNİ GÖNDER\"e tıkla.';
 
   @override
   String get alphabetSudokuTitle => 'ALFABE SUDOKU';
@@ -2245,10 +2265,17 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yanlış katlama mantığı! Sıfırla\'ya dokun veya seçimini değiştir.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'Yanlış katlama mantığı! Sıfırla\'ya tıkla veya seçimini değiştir.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'SEÇİMİ GÖNDER';
 
   @override
   String get cubeNetFoldFailed => 'BAŞARISIZ (SIFIRLA\'YA DOKUN)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'BAŞARISIZ (SIFIRLA\'YA TIKLA)';
 
   @override
   String get faceTraitAssociationMemorize => '4 KİŞİYİ DE EZBERLE';
@@ -3608,6 +3635,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'HEDEF SAYILARIN TÜM ÇARPANLARINI BELİRLEYİN.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'HEDEF SAYILARIN TÜM ÇARPANLARINI BELİRLEYİN.';
+
+  @override
   String get collatzTitle => 'Collatz Yolu';
 
   @override
@@ -3819,6 +3850,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get simonSequenceSubtitle => 'ŞEKİL DİZİLERİNİ BELLEKTEN TEKRARLAYIN.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'ŞEKİL DİZİLERİNİ BELLEKTEN TEKRARLAYIN.';
+
+  @override
   String get slidePuzzleSubtitle =>
       'KARE KAYDIRMA IZGARA KAROLARINI YENİDEN DÜZENLEYİN.';
 
@@ -3828,6 +3863,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get schulteTableSubtitle =>
       'BİRDEN YİRMİ BEŞE KADAR SAYILARA DOKUNUN.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'BİRDEN YİRMİ BEŞE KADAR SAYILARA TIKLAYIN.';
 
   @override
   String get simonCommandTitle => 'Simon Komutu';
@@ -5546,6 +5585,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6020,6 +6062,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir hücreyi karartmak için dokunun. Beyaz işaretlemek için tekrar dokunun.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'Bir hücreyi karartmak için tıklayın. Beyaz işaretlemek için tekrar tıklayın.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6464,8 +6510,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'Twiddle';

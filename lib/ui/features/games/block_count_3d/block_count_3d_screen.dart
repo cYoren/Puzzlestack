@@ -8,6 +8,7 @@ import '../../../../widgets/tangible.dart';
 import '../../../../widgets/game_completion_dialog.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class BlockCount3DScreen extends ConsumerStatefulWidget {
   const BlockCount3DScreen({super.key});
@@ -83,7 +84,7 @@ class _BlockCount3DScreenState extends ConsumerState<BlockCount3DScreen> {
               ),
               const SizedBox(height: DesignSystem.spaceMD),
               Text(
-                l10n.blockCount3DHowToPlayDescription,
+                (usesPointer(context) ? l10n.blockCount3DHowToPlayDescriptionDesktop : l10n.blockCount3DHowToPlayDescription),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,

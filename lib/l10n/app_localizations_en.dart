@@ -1284,6 +1284,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap tiles to flip neighbours until all lights go out.';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'Click tiles to flip neighbours until all lights go out.';
+
+  @override
   String get lightsOutWinTitle => 'PUZZLE SOLVED!';
 
   @override
@@ -1542,6 +1546,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'Swipe LEFT for PRIME | Swipe RIGHT for COMPOSITE';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      '← or drag LEFT for PRIME | → or drag RIGHT for COMPOSITE';
 
   @override
   String get tracePathTitle => 'Trace Path';
@@ -1984,6 +1992,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A sentence will appear in the center of the screen. Decide if it is grammatically correct or if it contains an error. Tap \'CORRECT\' if it\'s fine, or \'INCORRECT\' if you spot a mistake. Don\'t lose all your lives!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'A sentence will appear in the center of the screen. Decide if it is grammatically correct or if it contains an error. Click \'CORRECT\' if it\'s fine, or \'INCORRECT\' if you spot a mistake. Don\'t lose all your lives!';
+
+  @override
   String get reverseStroopTitle => 'Reverse Stroop';
 
   @override
@@ -2021,6 +2033,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'Tap all single-digit divisors (2-9) for the given number.';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'Click all single-digit divisors (2-9) for the given number.';
 
   @override
   String get percentagePeakTitle => 'Percentage Peak';
@@ -2127,6 +2143,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '1. Drag your finger across the 3D viewport to rotate the block stack.\n\n2. Count all the blocks in the stack.\n\n3. Remember: a block in the air must have structural support blocks underneath it (hidden blocks!).\n\n4. Type your answer in the input field and tap \"SUBMIT GUESS\" to check.';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '1. Drag across the 3D viewport with the mouse to rotate the block stack.\n\n2. Count all the blocks in the stack.\n\n3. Remember: a block in the air must have structural support blocks underneath it (hidden blocks!).\n\n4. Type your answer in the input field and click \"SUBMIT GUESS\" to check.';
 
   @override
   String get alphabetSudokuTitle => 'ALPHABET SUDOKU';
@@ -2251,10 +2271,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Incorrect fold logic! Tap Reset or change your choice.';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'Incorrect fold logic! Click Reset or change your choice.';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'SUBMIT CHOICE';
 
   @override
   String get cubeNetFoldFailed => 'FAILED (TAP RESET)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'FAILED (CLICK RESET)';
 
   @override
   String get faceTraitAssociationMemorize => 'MEMORIZE ALL 4 PEOPLE';
@@ -3612,6 +3639,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get factorFinderSubtitle => 'Tap every factor of the target number.';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'Click every factor of the target number.';
+
+  @override
   String get collatzTitle => 'Collatz Path';
 
   @override
@@ -3817,6 +3848,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Watch the pattern and tap it back in order.';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'Watch the pattern and click it back in order.';
+
+  @override
   String get slidePuzzleSubtitle =>
       'Slide tiles into order using the empty space.';
 
@@ -3825,6 +3860,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => 'Tap the numbers in order from 1 to 25.';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'Click the numbers in order from 1 to 25.';
 
   @override
   String get simonCommandTitle => 'Simon Command';
@@ -5540,6 +5579,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6014,6 +6056,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap a cell to blacken it, tap again to mark it white.';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'Click a cell to blacken it, click again to mark it white.';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6457,8 +6503,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'Twiddle';

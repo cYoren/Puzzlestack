@@ -12,6 +12,7 @@ import '../../../core/juice/game_scaffold.dart';
 import 'kurodoko_board.dart';
 import 'kurodoko_engine.dart';
 import 'kurodoko_provider.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class KurodokoScreen extends ConsumerWidget {
   const KurodokoScreen({super.key});
@@ -109,7 +110,7 @@ class KurodokoScreen extends ConsumerWidget {
           ),
           const SizedBox(height: DesignSystem.spaceMD),
           Text(
-            l10n.kurodokoTapHint,
+            (usesPointer(context) ? l10n.kurodokoTapHintDesktop : l10n.kurodokoTapHint),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),

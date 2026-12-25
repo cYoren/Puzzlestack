@@ -9,6 +9,7 @@ import 'package:puzzle/widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'exponent_tower_engine.dart';
 import '../../../../widgets/game_hud.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class ExponentTowerScreen extends ConsumerStatefulWidget {
   const ExponentTowerScreen({super.key});
@@ -103,9 +104,9 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
     } else {
       HapticFeedbackUtil.error();
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Not in ascending order! Tap items in the tower to adjust.'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          content: Text(pointerText(context, 'Not in ascending order! Tap items in the tower to adjust.')),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
@@ -234,7 +235,7 @@ class _ExponentTowerScreenState extends ConsumerState<ExponentTowerScreen> {
             Expanded(
               child: Center(
                 child: Text(
-                  'TAP POWER BLOCKS BELOW TO STACK TOWER',
+                  pointerText(context, 'TAP POWER BLOCKS BELOW TO STACK TOWER'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Geist',

@@ -10,6 +10,7 @@ import 'package:puzzle/widgets/tangible.dart';
 import '../../../core/juice/game_scaffold.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 import '../../../../widgets/game_hud.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class ShikakuScreen extends ConsumerStatefulWidget {
   const ShikakuScreen({super.key});
@@ -293,10 +294,10 @@ class _ShikakuScreenState extends ConsumerState<ShikakuScreen> {
                 ),
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.all(24.0),
+            Padding(
+              padding: const EdgeInsets.all(24.0),
               child: Text(
-                'Tap a start cell, then tap an end cell to draw a box. Divide the grid into rectangular areas matching the numbers inside.',
+                pointerText(context, 'Tap a start cell, then tap an end cell to draw a box. Divide the grid into rectangular areas matching the numbers inside.'),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12),
               ),

@@ -12,6 +12,7 @@ import '../../../core/juice/game_scaffold.dart';
 import 'galaxies_board.dart';
 import 'galaxies_engine.dart';
 import 'galaxies_provider.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 
 class GalaxiesScreen extends ConsumerWidget {
   const GalaxiesScreen({super.key});
@@ -109,8 +110,8 @@ class GalaxiesScreen extends ConsumerWidget {
           const SizedBox(height: DesignSystem.spaceMD),
           Text(
             state.activeDot == null
-                ? l10n.galaxiesPickDot
-                : l10n.galaxiesPaintCells,
+                ? (usesPointer(context) ? l10n.galaxiesPickDotDesktop : l10n.galaxiesPickDot)
+                : (usesPointer(context) ? l10n.galaxiesPaintCellsDesktop : l10n.galaxiesPaintCells),
             style: TextStyle(
               fontSize: DesignSystem.fontSizeSM,
               fontWeight: FontWeight.w600,

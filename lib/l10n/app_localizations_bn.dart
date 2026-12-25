@@ -1285,6 +1285,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'একটি টাইল ট্যাপ করলে সেটি এবং তার সংলগ্ন টাইলগুলো টগল হয়। সমাধান করতে সমস্ত আলো নিভিয়ে দিন।';
 
   @override
+  String get lightsOutSubtitleDesktop =>
+      'একটি টাইলে ক্লিক করলে সেটি এবং তার সংলগ্ন টাইলগুলো টগল হয়। সমাধান করতে সমস্ত আলো নিভিয়ে দিন।';
+
+  @override
   String get lightsOutWinTitle => 'পাজল সমাধান!';
 
   @override
@@ -1547,6 +1551,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get primeHunterSubtitle =>
       'মৌলিক সংখ্যার জন্য বামে সোয়াইপ করুন | যৌগিক সংখ্যার জন্য ডানে সোয়াইপ করুন';
+
+  @override
+  String get primeHunterSubtitleDesktop =>
+      'মৌলিক সংখ্যার জন্য ← বা বামে টানুন | যৌগিক সংখ্যার জন্য → বা ডানে টানুন';
 
   @override
   String get tracePathTitle => 'ট্রেস পাথ';
@@ -1988,6 +1996,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'পর্দার মাঝখানে একটি বাক্য উপস্থিত হবে। এটি ব্যাকরণগতভাবে সঠিক নাকি এতে কোনো ভুল আছে তা স্থির করুন। যদি এটি ঠিক থাকে তবে \'সঠিক\' ট্যাপ করুন, অথবা যদি আপনি কোনো ভুল দেখেন তবে \'ভুল\' ট্যাপ করুন। আপনার সমস্ত জীবন হারাবেন না!';
 
   @override
+  String get grammarPoliceHowToPlayDesktop =>
+      'পর্দার মাঝখানে একটি বাক্য উপস্থিত হবে। এটি ব্যাকরণগতভাবে সঠিক নাকি এতে কোনো ভুল আছে তা স্থির করুন। যদি এটি ঠিক থাকে তবে \'সঠিক\' ক্লিক করুন, অথবা যদি আপনি কোনো ভুল দেখেন তবে \'ভুল\' ক্লিক করুন। আপনার সমস্ত জীবন হারাবেন না!';
+
+  @override
   String get reverseStroopTitle => 'রিভার্স স্ট্রুপ';
 
   @override
@@ -2025,6 +2037,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get divisibilityDashSubtitle =>
       'প্রদত্ত সংখ্যার জন্য সমস্ত এক-অংকের বিভাজক (২-৯) ট্যাপ করুন।';
+
+  @override
+  String get divisibilityDashSubtitleDesktop =>
+      'প্রদত্ত সংখ্যার জন্য সমস্ত এক-অংকের বিভাজকে (২-৯) ক্লিক করুন।';
 
   @override
   String get percentagePeakTitle => 'পার্সেন্টেজ পিক';
@@ -2131,6 +2147,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get blockCount3DHowToPlayDescription =>
       '১. ব্লকের স্তূপ ঘোরাতে থ্রিডি ভিউপোর্টের ওপর দিয়ে আপনার আঙুল ড্র্যাগ করুন।\n\n২. স্তূপের সমস্ত ব্লক গণনা করুন।\n\n৩. মনে রাখবেন: বাতাসে থাকা একটি ব্লকের নিচে অবশ্যই কাঠামোগত সাপোর্ট ব্লক থাকতে হবে (লুকানো ব্লক!)।\n\n৪. ইনপুট ফিল্ডে আপনার উত্তর টাইপ করুন এবং পরীক্ষা করতে \"অনুমান জমা দিন\" ট্যাপ করুন।';
+
+  @override
+  String get blockCount3DHowToPlayDescriptionDesktop =>
+      '১. ব্লকের স্তূপ ঘোরাতে থ্রিডি ভিউপোর্টের ওপর দিয়ে মাউস দিয়ে ড্র্যাগ করুন।\n\n২. স্তূপের সমস্ত ব্লক গণনা করুন।\n\n৩. মনে রাখবেন: বাতাসে থাকা একটি ব্লকের নিচে অবশ্যই কাঠামোগত সাপোর্ট ব্লক থাকতে হবে (লুকানো ব্লক!)।\n\n৪. ইনপুট ফিল্ডে আপনার উত্তর টাইপ করুন এবং পরীক্ষা করতে \"অনুমান জমা দিন\" ক্লিক করুন।';
 
   @override
   String get alphabetSudokuTitle => 'বর্ণমালা সুডোকু';
@@ -2256,10 +2276,17 @@ class AppLocalizationsBn extends AppLocalizations {
       'ভুল ফোল্ড লজিক! রিসেট ট্যাপ করুন বা আপনার পছন্দ পরিবর্তন করুন।';
 
   @override
+  String get cubeNetFoldIncorrectDesktop =>
+      'ভুল ফোল্ড লজিক! রিসেটে ক্লিক করুন বা আপনার পছন্দ পরিবর্তন করুন।';
+
+  @override
   String get cubeNetFoldSubmitChoice => 'পছন্দ জমা দিন';
 
   @override
   String get cubeNetFoldFailed => 'ব্যর্থ (রিসেট ট্যাপ করুন)';
+
+  @override
+  String get cubeNetFoldFailedDesktop => 'ব্যর্থ (রিসেটে ক্লিক করুন)';
 
   @override
   String get faceTraitAssociationMemorize => '৪ জনকেই মুখস্থ করুন';
@@ -3620,6 +3647,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'টার্গেট সংখ্যার সমস্ত ফ্যাক্টর চিহ্নিত করুন।';
 
   @override
+  String get factorFinderSubtitleDesktop =>
+      'টার্গেট সংখ্যার সমস্ত ফ্যাক্টর চিহ্নিত করুন।';
+
+  @override
   String get collatzTitle => 'কোলাটজ পথ';
 
   @override
@@ -3830,6 +3861,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'স্মৃতি থেকে আকারের ক্রম পুনরাবৃত্তি করুন।';
 
   @override
+  String get simonSequenceSubtitleDesktop =>
+      'স্মৃতি থেকে আকারের ক্রম পুনরাবৃত্তি করুন।';
+
+  @override
   String get slidePuzzleSubtitle =>
       'বর্গাকার স্লাইডিং গ্রিড টাইলস পুনর্বিন্যাস করুন।';
 
@@ -3838,6 +3873,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get schulteTableSubtitle => 'এক থেকে পঁচিশ পর্যন্ত সংখ্যা ট্যাপ করুন।';
+
+  @override
+  String get schulteTableSubtitleDesktop =>
+      'এক থেকে পঁচিশ পর্যন্ত সংখ্যায় ক্লিক করুন।';
 
   @override
   String get simonCommandTitle => 'সাইমন কমান্ড';
@@ -5552,6 +5591,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get phaseTapCupWithBall => 'Tap the cup with the ball!';
 
   @override
+  String get phaseTapCupWithBallDesktop => 'Click the cup with the ball!';
+
+  @override
   String get phaseTrackTheBall => 'Track the ball';
 
   @override
@@ -6027,6 +6069,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'ঘর কালো করতে ট্যাপ করুন। সাদা চিহ্নিত করতে আবার ট্যাপ করুন।';
 
   @override
+  String get kurodokoTapHintDesktop =>
+      'ঘর কালো করতে ক্লিক করুন। সাদা চিহ্নিত করতে আবার ক্লিক করুন।';
+
+  @override
   String get subitizingRushTitle => 'Subitize Rush';
 
   @override
@@ -6471,8 +6517,16 @@ class AppLocalizationsBn extends AppLocalizations {
       'Tap a dot, then tap the cells that belong to it';
 
   @override
+  String get galaxiesPickDotDesktop =>
+      'Click a dot, then click the cells that belong to it';
+
+  @override
   String get galaxiesPaintCells =>
       'Tap cells to paint them, tap a painted cell to clear it';
+
+  @override
+  String get galaxiesPaintCellsDesktop =>
+      'Click cells to paint them, click a painted cell to clear it';
 
   @override
   String get twiddleTitle => 'টুইডল';
