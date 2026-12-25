@@ -6527,4 +6527,43 @@ class AppLocalizationsFa extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position از $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'همه بازی‌ها تمام روز باز. Plus، $price یک‌بار.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'امروز $remaining از $total انتخاب باقی مانده';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'امروز $remaining از $total راهنما باقی مانده';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'شما $total انتخاب امروز را استفاده کردید';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'شما $total راهنمای امروز را استفاده کردید';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'زنجیره $days روزه شما به پنج امروز نیاز دارد.',
+      one: 'زنجیره ۱ روزه شما به پنج امروز نیاز دارد.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTodaysFive => 'پنج امروز را بازی کنید';
 }

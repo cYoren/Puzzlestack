@@ -6583,4 +6583,43 @@ class AppLocalizationsPl extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position z $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'Każda gra otwarta przez cały dzień. Plus, $price jednorazowo.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'Dziś zostało $remaining z $total wyborów';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'Dziś zostało $remaining z $total podpowiedzi';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'Wykorzystano dzisiaj $total wyborów';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'Wykorzystano dzisiaj $total podpowiedzi';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Twoja seria $days dni potrzebuje dzisiejszej Piątki.',
+      one: 'Twoja 1-dniowa seria potrzebuje dzisiejszej Piątki.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTodaysFive => 'Zagraj dzisiejszą Piątkę';
 }

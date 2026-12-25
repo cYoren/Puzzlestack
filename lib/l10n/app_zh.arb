@@ -1900,5 +1900,12 @@
   "rooms": "六个房间",
   "puzzles": "谜题",
   "shuffleCategory": "发此房间的牌",
-  "deckProgress": "{position} / {total}"
+  "deckProgress": "{position} / {total}",
+  "plusAskPride": "所有游戏全天开放。Plus，{price} 一次买断。",
+  "picksLeftToday": "今日还剩 {remaining} / {total} 次选择",
+  "hintsLeftToday": "今日还剩 {remaining} / {total} 次提示",
+  "plusUsedPicks": "你今天已用完 {total} 次选择",
+  "plusUsedHints": "你今天已用完 {total} 次提示",
+  "plusStreakNeedsFive": "{days, plural, =1{你的 1 天连续记录需要今天的五题。} other{你的 {days} 天连续记录需要今天的五题。}}",
+  "playTodaysFive": "玩今天的五题"
 }

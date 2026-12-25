@@ -6633,4 +6633,43 @@ class AppLocalizationsTa extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$total-இல் $position';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'எல்லா விளையாட்டுகளும் நாள் முழுவதும் திறந்திருக்கும். Plus, $price ஒருமுறை.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'இன்று $total இல் $remaining தேர்வுகள் மீதம்';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'இன்று $total இல் $remaining குறிப்புகள் மீதம்';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'இன்றைய $total தேர்வுகளைப் பயன்படுத்தியுள்ளீர்கள்';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'இன்றைய $total குறிப்புகளைப் பயன்படுத்தியுள்ளீர்கள்';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'உங்கள் $days நாள் தொடருக்கு இன்றைய ஐந்து தேவை.',
+      one: 'உங்கள் 1 நாள் தொடருக்கு இன்றைய ஐந்து தேவை.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTodaysFive => 'இன்றைய ஐந்தை விளையாடுங்கள்';
 }

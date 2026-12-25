@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../data/models/user_data.dart';
 import '../data/models/game_streak.dart';
+import '../data/picks/pick_ledger.dart';
 import '../data/repositories/user_repository.dart';
 import '../core/posthog.dart';
 import '../core/review_prompt_service.dart';
@@ -12,6 +14,7 @@ import '../utils/game_clock.dart';
 import '../utils/game_assist_state.dart';
 import 'game_stats_provider.dart';
 import 'game_tier_provider.dart';
+import 'pick_providers.dart';
 
 part 'user_providers.g.dart';
 
@@ -146,6 +149,39 @@ class UserDataNotifier extends _$UserDataNotifier {
   }
 }
 
+/// What the last completion did to a game's streak.
+///
+/// [extended] is true only when that solve moved the streak forward. A replay
+/// on the same day records the same game with false, so the completion sheet
+/// cannot treat every replay as a new streak hit.
+class StreakHit {
+  const StreakHit({
+    required this.gameId,
+    required this.dayKey,
+    required this.streak,
+    required this.extended,
+  });
+
+  final String gameId;
+  final String dayKey;
+  final int streak;
+  final bool extended;
+}
+
+class LastStreakHitNotifier extends Notifier<StreakHit?> {
+  @override
+  StreakHit? build() => null;
+
+  void record(StreakHit hit) {
+    state = hit;
+  }
+}
+
+final NotifierProvider<LastStreakHitNotifier, StreakHit?>
+lastStreakHitProvider = NotifierProvider<LastStreakHitNotifier, StreakHit?>(
+  LastStreakHitNotifier.new,
+);
+
 @Riverpod(keepAlive: true)
 class GameStreakNotifier extends _$GameStreakNotifier {
   @override
@@ -220,9 +256,26 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     // A fresh board starts now, so the next solve is timed on its own.
     GameClock.start(gameId);
 
-    if (assisted) return true;
+    if (assisted) {
+      ref
+          .read(lastStreakHitProvider.notifier)
+          .record(
+            StreakHit(
+              gameId: gameId,
+              dayKey: pickDayKey(DateTime.now()),
+              streak: getStreak(gameId).currentStreak,
+              extended: false,
+            ),
+          );
+      return true;
+    }
+
+    // Every real solve counts toward today's total, including a second solve
+    // of the same game, which is still a finished board.
+    unawaited(ref.read(dailySolveProvider.notifier).record());
 
     final now = DateTime.now();
+    final String dayKey = pickDayKey(now);
     final today = DateTime(now.year, now.month, now.day);
 
     final currentStreak = getStreak(gameId);
@@ -233,6 +286,16 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     );
 
     if (currentStreak.solvedToday && lastNormalized == today) {
+      ref
+          .read(lastStreakHitProvider.notifier)
+          .record(
+            StreakHit(
+              gameId: gameId,
+              dayKey: dayKey,
+              streak: currentStreak.currentStreak,
+              extended: false,
+            ),
+          );
       return true;
     }
 
@@ -263,6 +326,16 @@ class GameStreakNotifier extends _$GameStreakNotifier {
         );
 
     state = {...state, gameId: newStreak};
+    ref
+        .read(lastStreakHitProvider.notifier)
+        .record(
+          StreakHit(
+            gameId: gameId,
+            dayKey: dayKey,
+            streak: newStreakCount,
+            extended: true,
+          ),
+        );
 
     // Single batched save
     await ref

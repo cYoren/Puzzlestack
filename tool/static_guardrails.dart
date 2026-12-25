@@ -63,6 +63,7 @@ final existingBoundaryExceptions = <String>{
   'ui/core/assist/hint_request.dart -> ui/features/plus/plus_sheet.dart',
   'ui/core/juice/game_scaffold.dart -> ui/features/feed/feed_session.dart',
   'widgets/game_completion_dialog.dart -> ui/features/feed/feed_session.dart',
+  'widgets/game_completion_dialog.dart -> ui/features/plus/plus_sheet.dart',
 };
 
 List<BoundaryViolation> findImportBoundaryViolations(

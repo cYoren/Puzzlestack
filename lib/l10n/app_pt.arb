@@ -1900,5 +1900,12 @@
   "rooms": "Seis salas",
   "puzzles": "desafios",
   "shuffleCategory": "Distribuir esta sala",
-  "deckProgress": "{position} de {total}"
+  "deckProgress": "{position} de {total}",
+  "plusAskPride": "Todos os jogos abertos o dia todo. Plus, {price} uma vez.",
+  "picksLeftToday": "{remaining} de {total} escolhas restantes hoje",
+  "hintsLeftToday": "{remaining} de {total} dicas restantes hoje",
+  "plusUsedPicks": "Você usou as {total} escolhas de hoje",
+  "plusUsedHints": "Você usou as {total} dicas de hoje",
+  "plusStreakNeedsFive": "{days, plural, =1{Sua sequência de 1 dia precisa do Cinco de hoje.} other{Sua sequência de {days} dias precisa do Cinco de hoje.}}",
+  "playTodaysFive": "Jogar o Cinco de hoje"
 }

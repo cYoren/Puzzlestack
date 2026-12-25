@@ -63,7 +63,7 @@ String pickDayKey(DateTime at) {
 /// with no accounts, and the same limit the store receipt has.
 class PickLedger {
   PickLedger(this._store, {DateTime Function()? now})
-      : _now = now ?? DateTime.now;
+    : _now = now ?? DateTime.now;
 
   static const String boxName = 'picks';
   static const String dayKey = 'day';
@@ -90,6 +90,15 @@ class PickLedger {
     final PickDay spent = (await today()).spend();
     await _store.write(dayKey, spent.toJson());
     return spent;
+  }
+
+  /// Today's remaining free picks without writing a rollover, for a header
+  /// that rebuilds while the player is looking at it.
+  int remainingToday() {
+    final String key = pickDayKey(_now());
+    final PickDay? stored = PickDay.fromJson(_store.read(dayKey));
+    if (stored == null || stored.day != key) return freePicksPerDay;
+    return stored.remaining;
   }
 
   /// Has this game ever been opened from the Stack? The first play of any game

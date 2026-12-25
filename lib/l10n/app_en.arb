@@ -3275,5 +3275,60 @@
         "type": "String"
       }
     }
-  }
+  },
+  "plusAskPride": "Keep every game open all day. Plus, {price} once.",
+  "@plusAskPride": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "picksLeftToday": "{remaining} of {total} picks left today",
+  "@picksLeftToday": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hintsLeftToday": "{remaining} of {total} hints left today",
+  "@hintsLeftToday": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "plusUsedPicks": "You used today's {total} picks",
+  "@plusUsedPicks": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "plusUsedHints": "You used today's {total} hints",
+  "@plusUsedHints": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "plusStreakNeedsFive": "{days, plural, =1{Your 1-day streak needs today's Five.} other{Your {days}-day streak needs today's Five.}}",
+  "@plusStreakNeedsFive": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "playTodaysFive": "Play today's Five"
 }

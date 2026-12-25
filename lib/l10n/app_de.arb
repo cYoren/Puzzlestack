@@ -1900,5 +1900,12 @@
   "rooms": "Sechs Räume",
   "puzzles": "Rätsel",
   "shuffleCategory": "Diesen Raum geben",
-  "deckProgress": "{position} von {total}"
+  "deckProgress": "{position} von {total}",
+  "plusAskPride": "Jedes Spiel den ganzen Tag offen. Plus, {price} einmalig.",
+  "picksLeftToday": "{remaining} von {total} Auswahlen heute übrig",
+  "hintsLeftToday": "{remaining} von {total} Hinweise heute übrig",
+  "plusUsedPicks": "Du hast die {total} Auswahlen von heute verbraucht",
+  "plusUsedHints": "Du hast die {total} Hinweise von heute verbraucht",
+  "plusStreakNeedsFive": "{days, plural, =1{Deine 1-Tag-Serie braucht das heutige Fünf.} other{Deine {days}-Tage-Serie braucht das heutige Fünf.}}",
+  "playTodaysFive": "Das heutige Fünf spielen"
 }

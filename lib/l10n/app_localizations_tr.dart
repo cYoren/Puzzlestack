@@ -6549,4 +6549,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position / $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'Tüm oyunlar gün boyu açık. Plus, $price tek seferlik.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'Bugün $total seçimden $remaining tanesi kaldı';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'Bugün $total ipucundan $remaining tanesi kaldı';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'Bugünkü $total seçimi kullandınız';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'Bugünkü $total ipucunu kullandınız';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days günlük seriniz bugünkü Beşi istiyor.',
+      one: '1 günlük seriniz bugünkü Beşi istiyor.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTodaysFive => 'Bugünkü Beşi oyna';
 }

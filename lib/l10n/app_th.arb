@@ -1900,5 +1900,12 @@
   "rooms": "หกห้อง",
   "puzzles": "ปริศนา",
   "shuffleCategory": "แจกเฉพาะห้องนี้",
-  "deckProgress": "{position} จาก {total}"
+  "deckProgress": "{position} จาก {total}",
+  "plusAskPride": "เปิดทุกเกมได้ทั้งวัน Plus, {price} จ่ายครั้งเดียว",
+  "picksLeftToday": "วันนี้เหลือ {remaining} จาก {total} ตัวเลือก",
+  "hintsLeftToday": "วันนี้เหลือ {remaining} จาก {total} คำใบ้",
+  "plusUsedPicks": "คุณใช้ตัวเลือกวันนี้ครบ {total} แล้ว",
+  "plusUsedHints": "คุณใช้คำใบ้วันนี้ครบ {total} แล้ว",
+  "plusStreakNeedsFive": "{days, plural, =1{สตรีค 1 วันของคุณต้องการห้าของวันนี้} other{สตรีค {days} วันของคุณต้องการห้าของวันนี้}}",
+  "playTodaysFive": "เล่นห้าของวันนี้"
 }

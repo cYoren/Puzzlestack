@@ -68,8 +68,9 @@ Use these to settle an argument. Earlier beats later.
 3. **One more.** Solving ends on NEXT. Skipping costs nothing. Nothing ever asks "are you sure".
 4. **One app.** Paper, ink, one colour, one drag feel. A card that looks like a different app
    is a bug.
-5. **Honest.** No fake percentile, no invented streak pressure, no dark pattern at the paywall,
-   no name the player has to look up.
+5. **Honest.** No fake percentile, no invented streak pressure, no fake discount, no resetting
+   countdown, no hidden price, no dark pattern at the paywall, no name the player has to look
+   up.
 
 ## The three rooms
 
@@ -97,9 +98,22 @@ Look and motion for all three: `DESIGN.md` (lands with PR #40). Behaviour: [FEED
 - **Why this shape:** the free product is complete and never degrades, so reviews and word of
   mouth stay clean. What Plus sells is control (this game, this size, right now), which is
   exactly what the committed player wants and the casual one never misses.
-- **The paywall appears in one place:** when a fourth pick is asked for in a day, as a sheet
-  with the price and what it buys. Never in the Deal. Never before a first play. Never a
-  countdown, never a fake discount.
+- **The paywall appears in one sheet, asked for in two honest places.** One quiet Plus
+  line with the real store price on the completion sheet after a pride moment: a third or
+  later solve of the day, a hard-tier win, or a real streak hit. It never blocks NEXT PUZZLE
+  or the feed, and it opens the same sheet. The same sheet also opens when a fourth pick or
+  hint is asked for in a day. Never in the Deal. Never before a first play. Never a countdown,
+  never a fake discount, never a hidden price.
+- **The allowance is visible before the wall.** While free, the Stack header shows how many
+  picks and hints are left today. At the fourth pick the sheet states "You used today's 3
+  picks" before the offer. When a real streak is live and today's Daily Five is unsolved, the
+  fourth-pick sheet adds "Your 12-day streak needs today's Five." with playing the Five free as
+  the primary action and Plus secondary. No streak is ever invented.
+- **Planned test: one second look.** After the fourth-pick sheet is dismissed without a
+  purchase, the same sheet may return once after one more solve, at full price, and must not
+  block the solve or the feed. No modal, no timer, no confirmshaming. This is not shipped yet.
+- **The free product never degrades**, the restore button is always present, and the price is
+  the same on Play and the App Store.
 - **No ads, ever.** No ad or tracking SDK. One anonymous usage module (plain HTTPS to
   PostHog, opt-out in Settings) counts which puzzle was opened and finished, a duration bucket
   and a hint bucket. It sends nothing personal, no board and no seed, so "no personal data

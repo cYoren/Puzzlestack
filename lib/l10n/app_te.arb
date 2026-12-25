@@ -1900,5 +1900,12 @@
   "rooms": "ఆరు గదులు",
   "puzzles": "పజిల్స్",
   "shuffleCategory": "ఈ గదిని పంచు",
-  "deckProgress": "{total}లో {position}"
+  "deckProgress": "{total}లో {position}",
+  "plusAskPride": "ప్రతి ఆట రోజంతా తెరిచి ఉంటుంది. Plus, {price} ఒకసారి.",
+  "picksLeftToday": "ఈరోజు {total} లో {remaining} ఎంపికలు మిగిలాయి",
+  "hintsLeftToday": "ఈరోజు {total} లో {remaining} సూచనలు మిగిలాయి",
+  "plusUsedPicks": "మీరు ఈరోజు {total} ఎంపికలు వాడారు",
+  "plusUsedHints": "మీరు ఈరోజు {total} సూచనలు వాడారు",
+  "plusStreakNeedsFive": "{days, plural, =1{మీ 1 రోజు వరుసకు ఈరోజు ఐదు కావాలి.} other{మీ {days} రోజుల వరుసకు ఈరోజు ఐదు కావాలి.}}",
+  "playTodaysFive": "ఈరోజు ఐదు ఆడండి"
 }

@@ -1900,5 +1900,12 @@
   "rooms": "Шесть залов",
   "puzzles": "головоломки",
   "shuffleCategory": "Раздавать этот зал",
-  "deckProgress": "{position} из {total}"
+  "deckProgress": "{position} из {total}",
+  "plusAskPride": "Все игры открыты весь день. Plus, {price} один раз.",
+  "picksLeftToday": "Сегодня осталось {remaining} из {total} выборов",
+  "hintsLeftToday": "Сегодня осталось {remaining} из {total} подсказок",
+  "plusUsedPicks": "Вы использовали {total} выбора сегодня",
+  "plusUsedHints": "Вы использовали {total} подсказки сегодня",
+  "plusStreakNeedsFive": "{days, plural, =1{Вашей серии из 1 дня нужна сегодняшняя Пятёрка.} other{Вашей серии из {days} дней нужна сегодняшняя Пятёрка.}}",
+  "playTodaysFive": "Играть сегодняшнюю Пятёрку"
 }

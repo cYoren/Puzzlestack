@@ -6241,4 +6241,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position / $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'すべてのゲームを一日中開けます。Plus、$price の一回払い。';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return '今日は $total 件中 $remaining 件の選択が残っています';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return '今日は $total 件中 $remaining 件のヒントが残っています';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return '今日の $total 件の選択を使いました';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return '今日の $total 件のヒントを使いました';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days 日の連続記録には今日のファイブが必要です。',
+      one: '1 日の連続記録には今日のファイブが必要です。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTodaysFive => '今日のファイブをプレイ';
 }

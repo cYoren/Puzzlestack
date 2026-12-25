@@ -6555,4 +6555,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$position из $total';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return 'Все игры открыты весь день. Plus, $price один раз.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return 'Сегодня осталось $remaining из $total выборов';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return 'Сегодня осталось $remaining из $total подсказок';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return 'Вы использовали $total выбора сегодня';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return 'Вы использовали $total подсказки сегодня';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Вашей серии из $days дней нужна сегодняшняя Пятёрка.',
+      one: 'Вашей серии из 1 дня нужна сегодняшняя Пятёрка.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTodaysFive => 'Играть сегодняшнюю Пятёрку';
 }

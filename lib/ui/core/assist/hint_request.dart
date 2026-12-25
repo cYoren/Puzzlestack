@@ -20,13 +20,19 @@ Future<bool> requestHint(
   if (!context.mounted) return false;
 
   if (decision is HintRefused) {
-    final bool owned = await showPlusSheet(context, reason: PlusReason.hints);
+    final bool owned = await showPlusSheet(
+      context,
+      reason: PlusReason.hints,
+      usedToday: decision.usedToday,
+      freePerDay: decision.freePerDay,
+    );
     if (!context.mounted || !owned) return false;
     decision = await gate.preview();
     if (!context.mounted || decision is HintRefused) return false;
   }
 
   await gate.commit(decision);
+  ref.read(freeAllowanceProvider.notifier).refresh();
   if (!context.mounted) return false;
   postHog.boardHinted();
   onHint();

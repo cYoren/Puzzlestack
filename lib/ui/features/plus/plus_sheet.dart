@@ -3,35 +3,52 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/posthog.dart';
 import '../../../data/purchase/plus_controller.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../providers/daily_five_providers.dart';
 import '../../../providers/plus_providers.dart';
 import '../../../utils/design_system.dart';
 import '../../../utils/haptic_feedback.dart';
 import '../../../widgets/deck.dart';
 import '../../../widgets/tangible.dart';
+import '../daily/daily_five_screen.dart';
 
 /// Why the sheet is open. It changes the headline and nothing else, so there is
 /// exactly one paywall in the app and it always says the same thing about what
 /// Plus is.
-enum PlusReason { picks, hints, dailyArchive }
+enum PlusReason { picks, hints, dailyArchive, pride }
 
 /// The one paywall.
 ///
 /// This is the only place in the app that can start a purchase, opened on the
-/// fourth pick or fourth hint of a day, or when opening a past Daily Five. It
-/// shows the store's price, never ours, and it can always restore.
+/// fourth pick or fourth hint of a day, from the quiet post-solve line, or when
+/// opening a past Daily Five. It shows the store's price, never ours, and it
+/// can always restore.
+///
+/// [usedToday] and [freePerDay] come from the refusing gate, so the sheet can
+/// say how many were used before showing the offer. [onBeforePlayFive] lets the
+/// callers that put a speculative board behind the sheet remove it before the
+/// free Daily Five opens.
 ///
 /// Returns true when Plus is owned by the time it closes, so the caller can
 /// carry on with what the player was doing.
 Future<bool> showPlusSheet(
   BuildContext context, {
   PlusReason reason = PlusReason.picks,
+  int? usedToday,
+  int? freePerDay,
+  VoidCallback? onBeforePlayFive,
 }) async {
   postHog.capture('paywall_viewed', <String, Object?>{'reason': reason.name});
   final bool? owned = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (sheetContext) => _PlusSheet(reason: reason),
+    builder: (sheetContext) => _PlusSheet(
+      reason: reason,
+      usedToday: usedToday,
+      freePerDay: freePerDay,
+      onBeforePlayFive: onBeforePlayFive,
+    ),
   );
   if (owned != null) return owned;
   if (!context.mounted) return false;
@@ -42,9 +59,17 @@ Future<bool> showPlusSheet(
 }
 
 class _PlusSheet extends ConsumerStatefulWidget {
-  const _PlusSheet({required this.reason});
+  const _PlusSheet({
+    required this.reason,
+    this.usedToday,
+    this.freePerDay,
+    this.onBeforePlayFive,
+  });
 
   final PlusReason reason;
+  final int? usedToday;
+  final int? freePerDay;
+  final VoidCallback? onBeforePlayFive;
 
   @override
   ConsumerState<_PlusSheet> createState() => _PlusSheetState();
@@ -66,6 +91,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     if (state.ownsPlus) return 'Plus is yours.';
     switch (widget.reason) {
       case PlusReason.picks:
+      case PlusReason.pride:
         return 'Choose any game, any time.';
       case PlusReason.hints:
         return 'Unlimited hints, whenever you want one.';
@@ -81,6 +107,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     }
     switch (widget.reason) {
       case PlusReason.picks:
+      case PlusReason.pride:
         return 'Three picks and three hints a day are free, along with '
             'today\'s Daily Five. Plus makes picks and hints unlimited and '
             'opens every past Daily Five. One purchase, no subscription.';
@@ -98,9 +125,39 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
   @override
   Widget build(BuildContext context) {
     final PlusState state = ref.watch(plusProvider);
+    final DailyFiveSummaryState dailyFive = ref.watch(dailyFiveProvider);
+    final AppLocalizations? l10n = AppLocalizations.of(context);
     final ColorScheme colors = Theme.of(context).colorScheme;
     final Color muted = DesignSystem.muted(context);
     final Color accent = DesignSystem.accent(context);
+
+    final bool showUsed =
+        widget.reason != PlusReason.dailyArchive &&
+        widget.usedToday != null &&
+        widget.freePerDay != null &&
+        widget.usedToday! >= widget.freePerDay!;
+    final String? usedLine = showUsed
+        ? (widget.reason == PlusReason.hints
+              ? (l10n?.plusUsedHints(widget.freePerDay!) ??
+                    "You used today's ${widget.freePerDay} hints")
+              : (l10n?.plusUsedPicks(widget.freePerDay!) ??
+                    "You used today's ${widget.freePerDay} picks"))
+        : null;
+
+    // Only the fourth-pick refusal frame may use the streak line. The
+    // post-solve ask and hint refusals keep Plus as the primary action.
+    final bool isPickRefusal = showUsed && widget.reason == PlusReason.picks;
+    final bool showStreakLoss =
+        isPickRefusal &&
+        !state.ownsPlus &&
+        dailyFive.streak > 0 &&
+        !dailyFive.today.isComplete;
+    final String streakFallback = dailyFive.streak == 1
+        ? "Your 1-day streak needs today's Five."
+        : "Your ${dailyFive.streak}-day streak needs today's Five.";
+    final String? streakLine = showStreakLoss
+        ? (l10n?.plusStreakNeedsFive(dailyFive.streak) ?? streakFallback)
+        : null;
 
     return SafeArea(
       top: false,
@@ -145,6 +202,19 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                 ],
               ),
               const SizedBox(height: DesignSystem.spaceMD),
+              if (usedLine != null) ...[
+                Text(
+                  usedLine,
+                  key: const ValueKey<String>('plus_used_line'),
+                  style: TextStyle(
+                    fontSize: DesignSystem.fontSizeXS,
+                    fontWeight: FontWeight.w600,
+                    height: 1.3,
+                    color: colors.onSurface,
+                  ),
+                ),
+                const SizedBox(height: DesignSystem.spaceXS),
+              ],
               Text(
                 _headline(state),
                 style: TextStyle(
@@ -164,14 +234,36 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                   color: muted,
                 ),
               ),
+              if (streakLine != null) ...[
+                const SizedBox(height: DesignSystem.spaceSM),
+                Text(
+                  streakLine,
+                  key: const ValueKey<String>('plus_streak_line'),
+                  style: TextStyle(
+                    fontSize: DesignSystem.fontSizeSM,
+                    height: 1.35,
+                    fontWeight: FontWeight.w600,
+                    color: colors.onSurface,
+                  ),
+                ),
+              ],
               const SizedBox(height: DesignSystem.spaceLG),
               if (!state.ownsPlus && state.storeReachable) ...[
                 _price(context, state, muted),
                 const SizedBox(height: DesignSystem.spaceMD),
-                _buyButton(context, state, accent),
+                if (showStreakLoss) ...[
+                  _playFiveButton(context, accent, l10n),
+                  const SizedBox(height: DesignSystem.spaceSM),
+                  _buyButton(context, state, accent, secondary: true),
+                ] else
+                  _buyButton(context, state, accent),
                 const SizedBox(height: DesignSystem.spaceXS),
                 _restoreButton(context, state, muted),
-              ] else if (!state.ownsPlus)
+              ] else if (!state.ownsPlus) ...[
+                if (showStreakLoss) ...[
+                  _playFiveButton(context, accent, l10n),
+                  const SizedBox(height: DesignSystem.spaceSM),
+                ],
                 Text(
                   'Plus is sold in the App Store and on Google Play.',
                   style: TextStyle(
@@ -179,8 +271,8 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                     height: 1.4,
                     color: muted,
                   ),
-                )
-              else
+                ),
+              ] else
                 _doneButton(context, accent),
               if (plusNoticeText(state.notice) != null) ...[
                 const SizedBox(height: DesignSystem.spaceSM),
@@ -243,17 +335,26 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     );
   }
 
-  Widget _buyButton(BuildContext context, PlusState state, Color accent) {
+  Widget _buyButton(
+    BuildContext context,
+    PlusState state,
+    Color accent, {
+    bool secondary = false,
+  }) {
+    final Color ink = secondary
+        ? Theme.of(context).colorScheme.onSurface
+        : DesignSystem.onAccent(context);
     return TangibleContainer(
       width: double.infinity,
-      color: accent,
-      shadowColor: DesignSystem.primaryShadow,
+      color: secondary ? Theme.of(context).colorScheme.surface : accent,
+      shadowColor: secondary ? null : DesignSystem.primaryShadow,
       onTap: state.busy
           ? null
           : () async {
               HapticFeedbackUtil.mediumImpact();
-              final PlusNotice notice =
-                  await ref.read(plusProvider.notifier).buy();
+              final PlusNotice notice = await ref
+                  .read(plusProvider.notifier)
+                  .buy();
               if (!context.mounted) return;
               if (notice == PlusNotice.purchased ||
                   notice == PlusNotice.alreadyOwned) {
@@ -266,10 +367,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
             ? SizedBox(
                 width: 18,
                 height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: DesignSystem.onAccent(context),
-                ),
+                child: CircularProgressIndicator(strokeWidth: 2, color: ink),
               )
             : Text(
                 'GET PLUS',
@@ -278,9 +376,46 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                   fontSize: DesignSystem.fontSizeLG,
                   letterSpacing: 1.2,
                   height: 1,
-                  color: DesignSystem.onAccent(context),
+                  color: ink,
                 ),
               ),
+      ),
+    );
+  }
+
+  Widget _playFiveButton(
+    BuildContext context,
+    Color accent,
+    AppLocalizations? l10n,
+  ) {
+    return TangibleContainer(
+      width: double.infinity,
+      color: accent,
+      shadowColor: DesignSystem.primaryShadow,
+      onTap: () {
+        HapticFeedbackUtil.mediumImpact();
+        final NavigatorState navigator = Navigator.of(
+          context,
+          rootNavigator: true,
+        );
+        navigator.pop(false);
+        widget.onBeforePlayFive?.call();
+        navigator.push(
+          MaterialPageRoute<void>(builder: (_) => const DailyFiveScreen()),
+        );
+      },
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Center(
+        child: Text(
+          (l10n?.playTodaysFive ?? "Play today's Five").toUpperCase(),
+          style: TextStyle(
+            fontFamily: 'Bebas Neue',
+            fontSize: DesignSystem.fontSizeLG,
+            letterSpacing: 1.2,
+            height: 1,
+            color: DesignSystem.onAccent(context),
+          ),
+        ),
       ),
     );
   }
@@ -291,8 +426,9 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
         onPressed: state.busy
             ? null
             : () async {
-                final PlusNotice notice =
-                    await ref.read(plusProvider.notifier).restore();
+                final PlusNotice notice = await ref
+                    .read(plusProvider.notifier)
+                    .restore();
                 if (!context.mounted) return;
                 if (notice == PlusNotice.restored) {
                   Navigator.of(context).pop(true);
@@ -415,8 +551,9 @@ class PlusSettingsRow extends ConsumerWidget {
               onPressed: state.busy
                   ? null
                   : () async {
-                      final PlusNotice notice =
-                          await ref.read(plusProvider.notifier).restore();
+                      final PlusNotice notice = await ref
+                          .read(plusProvider.notifier)
+                          .restore();
                       if (!context.mounted) return;
                       final String message =
                           plusNoticeText(notice) ?? 'Plus is on this device.';

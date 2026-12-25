@@ -1900,5 +1900,12 @@
   "rooms": "شش اتاق",
   "puzzles": "معماها",
   "shuffleCategory": "پخش این اتاق",
-  "deckProgress": "{position} از {total}"
+  "deckProgress": "{position} از {total}",
+  "plusAskPride": "همه بازی‌ها تمام روز باز. Plus، {price} یک‌بار.",
+  "picksLeftToday": "امروز {remaining} از {total} انتخاب باقی مانده",
+  "hintsLeftToday": "امروز {remaining} از {total} راهنما باقی مانده",
+  "plusUsedPicks": "شما {total} انتخاب امروز را استفاده کردید",
+  "plusUsedHints": "شما {total} راهنمای امروز را استفاده کردید",
+  "plusStreakNeedsFive": "{days, plural, =1{زنجیره ۱ روزه شما به پنج امروز نیاز دارد.} other{زنجیره {days} روزه شما به پنج امروز نیاز دارد.}}",
+  "playTodaysFive": "پنج امروز را بازی کنید"
 }

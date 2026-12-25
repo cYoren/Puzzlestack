@@ -5,9 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/game_categories.dart';
 import '../../../data/game_metadata.dart';
+import '../../../data/picks/hint_ledger.dart';
+import '../../../data/picks/pick_ledger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/daily_five_providers.dart';
 import '../../../providers/game_session_provider.dart';
+import '../../../providers/pick_providers.dart';
+import '../../../providers/plus_providers.dart';
 import '../../../providers/user_providers.dart';
 import '../../../utils/design_system.dart';
 import '../../../utils/haptic_feedback.dart';
@@ -114,6 +118,14 @@ class DiscoveryHomeScreen extends ConsumerWidget {
   }
 
   Widget _header(BuildContext context, WidgetRef ref, List<String> hidden) {
+    final bool ownsPlus = ref.watch(plusProvider).ownsPlus;
+    final FreeAllowanceState allowance = ref.watch(freeAllowanceProvider);
+    final AppLocalizations? l10n = AppLocalizations.of(context);
+    final String? allowanceLine = ownsPlus
+        ? null
+        : '${l10n?.picksLeftToday(allowance.picksRemaining, freePicksPerDay) ?? '${allowance.picksRemaining} of $freePicksPerDay picks left today'}'
+              ' \u00b7 '
+              '${l10n?.hintsLeftToday(allowance.hintsRemaining, freeHintsPerDay) ?? '${allowance.hintsRemaining} of $freeHintsPerDay hints left today'}';
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         DesignSystem.spaceLG,
@@ -123,7 +135,29 @@ class DiscoveryHomeScreen extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          const Expanded(child: StackWordmark(size: 26)),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const StackWordmark(size: 26),
+                if (allowanceLine != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(
+                      allowanceLine,
+                      key: const ValueKey<String>('stack_allowance'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: DesignSystem.fontSize2XS,
+                        color: DesignSystem.muted(context),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
           _chromeButton(
             context,
             icon: Icons.search_rounded,

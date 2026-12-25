@@ -1900,5 +1900,12 @@
   "rooms": "여섯 개의 방",
   "puzzles": "퍼즐",
   "shuffleCategory": "이 방에서 배분",
-  "deckProgress": "{total} 중 {position}"
+  "deckProgress": "{total} 중 {position}",
+  "plusAskPride": "모든 게임을 하루 종일 열어 두세요. Plus, {price} 일회.",
+  "picksLeftToday": "오늘 {total}개 중 {remaining}개 선택 남음",
+  "hintsLeftToday": "오늘 {total}개 중 {remaining}개 힌트 남음",
+  "plusUsedPicks": "오늘의 선택 {total}개를 사용했습니다",
+  "plusUsedHints": "오늘의 힌트 {total}개를 사용했습니다",
+  "plusStreakNeedsFive": "{days, plural, =1{1일 연속 기록에는 오늘의 파이브가 필요합니다.} other{{days}일 연속 기록에는 오늘의 파이브가 필요합니다.}}",
+  "playTodaysFive": "오늘의 파이브 플레이"
 }

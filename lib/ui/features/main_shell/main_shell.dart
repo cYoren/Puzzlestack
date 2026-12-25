@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/daily_five_providers.dart';
+import '../../../providers/pick_providers.dart';
 import '../../../widgets/deck.dart';
 import '../../../providers/user_providers.dart';
 import '../../../utils/design_system.dart';
@@ -65,6 +66,8 @@ class _MainShellState extends ConsumerState<MainShell>
       _lastCheckedDate = today;
       ref.read(gameStreakProvider.notifier).refreshStatus();
       ref.read(dailyFiveProvider.notifier).refresh();
+      ref.read(freeAllowanceProvider.notifier).refresh();
+      unawaited(ref.read(dailySolveProvider.notifier).refresh());
     }
   }
 
@@ -80,6 +83,8 @@ class _MainShellState extends ConsumerState<MainShell>
     if (state == AppLifecycleState.resumed) {
       ref.read(gameStreakProvider.notifier).refreshStatus();
       ref.read(dailyFiveProvider.notifier).refresh();
+      ref.read(freeAllowanceProvider.notifier).refresh();
+      unawaited(ref.read(dailySolveProvider.notifier).refresh());
     }
   }
 
@@ -120,10 +125,7 @@ class _MainShellState extends ConsumerState<MainShell>
       body: wide
           ? Row(
               children: [
-                _SideRail(
-                  selectedIndex: _selectedIndex,
-                  onSelect: _select,
-                ),
+                _SideRail(selectedIndex: _selectedIndex, onSelect: _select),
                 Expanded(
                   child: IndexedStack(index: _selectedIndex, children: tabs),
                 ),
@@ -296,7 +298,7 @@ class _SideRail extends StatelessWidget {
 
 /// Settings, for the two places that need an entry point.
 void openSettings(BuildContext context) {
-  Navigator.of(context).push(
-    MaterialPageRoute(builder: (_) => const SettingsScreen()),
-  );
+  Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
 }

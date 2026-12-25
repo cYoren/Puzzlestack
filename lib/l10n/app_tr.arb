@@ -1900,5 +1900,12 @@
   "rooms": "Altı oda",
   "puzzles": "bulmaca",
   "shuffleCategory": "Bu odayı dağıt",
-  "deckProgress": "{position} / {total}"
+  "deckProgress": "{position} / {total}",
+  "plusAskPride": "Tüm oyunlar gün boyu açık. Plus, {price} tek seferlik.",
+  "picksLeftToday": "Bugün {total} seçimden {remaining} tanesi kaldı",
+  "hintsLeftToday": "Bugün {total} ipucundan {remaining} tanesi kaldı",
+  "plusUsedPicks": "Bugünkü {total} seçimi kullandınız",
+  "plusUsedHints": "Bugünkü {total} ipucunu kullandınız",
+  "plusStreakNeedsFive": "{days, plural, =1{1 günlük seriniz bugünkü Beşi istiyor.} other{{days} günlük seriniz bugünkü Beşi istiyor.}}",
+  "playTodaysFive": "Bugünkü Beşi oyna"
 }

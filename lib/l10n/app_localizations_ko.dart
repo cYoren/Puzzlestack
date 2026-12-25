@@ -6240,4 +6240,43 @@ class AppLocalizationsKo extends AppLocalizations {
   String deckProgress(String position, String total) {
     return '$total 중 $position';
   }
+
+  @override
+  String plusAskPride(String price) {
+    return '모든 게임을 하루 종일 열어 두세요. Plus, $price 일회.';
+  }
+
+  @override
+  String picksLeftToday(int remaining, int total) {
+    return '오늘 $total개 중 $remaining개 선택 남음';
+  }
+
+  @override
+  String hintsLeftToday(int remaining, int total) {
+    return '오늘 $total개 중 $remaining개 힌트 남음';
+  }
+
+  @override
+  String plusUsedPicks(int total) {
+    return '오늘의 선택 $total개를 사용했습니다';
+  }
+
+  @override
+  String plusUsedHints(int total) {
+    return '오늘의 힌트 $total개를 사용했습니다';
+  }
+
+  @override
+  String plusStreakNeedsFive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일 연속 기록에는 오늘의 파이브가 필요합니다.',
+      one: '1일 연속 기록에는 오늘의 파이브가 필요합니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTodaysFive => '오늘의 파이브 플레이';
 }
