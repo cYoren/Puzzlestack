@@ -353,6 +353,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Tocca le lettere per riordinare la parola nascosta!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Fai clic sulle lettere per riordinare la parola nascosta!';
+
+  @override
   String get wordScrambleWin => 'Parola Svelata!';
 
   @override
@@ -2010,6 +2014,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'SCORRI IN QUALSIASI DIREZIONE PER UNIRE';
+
+  @override
+  String get game2048InstructionDesktop => 'USA LE FRECCE O TRASCINA PER UNIRE';
 
   @override
   String get fibonacciMergeTitle => 'Fibonacci Merge';

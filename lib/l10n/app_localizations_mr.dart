@@ -352,6 +352,10 @@ class AppLocalizationsMr extends AppLocalizations {
       'लपलेला शब्द उलगडण्यासाठी अक्षरांवर टॅप करा!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'लपलेला शब्द उलगडण्यासाठी अक्षरांवर क्लिक करा!';
+
+  @override
   String get wordScrambleWin => 'शब्द उलगडला!';
 
   @override
@@ -1995,6 +1999,10 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get game2048Instruction =>
       'विलीन करण्यासाठी कोणत्याही दिशेने स्वाइप करा';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'विलीन करण्यासाठी बाण कळा वापरा किंवा ड्रॅग करा';
 
   @override
   String get fibonacciMergeTitle => 'फिबोनाची मर्ज';

@@ -73,16 +73,24 @@ class BoardGameScaffold extends StatelessWidget {
                   const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG),
               child: GameHud(children: hud),
             ),
-          const Spacer(),
-          Padding(
-            padding:
-                const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: maxBoardWidth),
-              child: board,
+          // The board takes the height that is left and stays whole: a
+          // PuzzleBoardView's AspectRatio, loosely constrained, fits both
+          // width and height, so a short window shrinks it instead of
+          // pushing it off the bottom.
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: DesignSystem.spaceLG,
+                vertical: DesignSystem.spaceSM,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: maxBoardWidth),
+                  child: board,
+                ),
+              ),
             ),
           ),
-          const Spacer(),
           if (footer != null)
             Padding(
               padding: const EdgeInsets.only(top: DesignSystem.spaceSM),

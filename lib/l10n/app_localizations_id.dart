@@ -352,6 +352,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Ketuk huruf untuk menyusun kata yang tersembunyi!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Klik huruf untuk menyusun kata yang tersembunyi!';
+
+  @override
   String get wordScrambleWin => 'Kata Terpecahkan!';
 
   @override
@@ -2008,6 +2012,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get game2048Instruction =>
       'GESER KE ARAH MANA PUN UNTUK MENGGABUNGKAN';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'GUNAKAN TOMBOL PANAH ATAU SERET UNTUK MENGGABUNGKAN';
 
   @override
   String get fibonacciMergeTitle => 'Penggabungan Fibonacci';

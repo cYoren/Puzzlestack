@@ -71,21 +71,23 @@ class _SudokuScreenState extends ConsumerState<SudokuScreen> {
         error: (err, stack) => Center(child: Text('Error: $err')),
         data: (sudoku) => Column(
           children: [
-            const Spacer(),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignSystem.spaceLG,
-              ),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: PuzzleBoardView<SudokuState>(
-                  board: SudokuBoard(state: sudoku),
-                  onMove: notifier.applyMove,
-                  onSolved: () => _onSolved(l10n),
+            // The board takes the height that is left and stays whole: the
+            // board's AspectRatio, loosely constrained, fits width and height.
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(DesignSystem.spaceLG),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: PuzzleBoardView<SudokuState>(
+                      board: SudokuBoard(state: sudoku),
+                      onMove: notifier.applyMove,
+                      onSolved: () => _onSolved(l10n),
+                    ),
+                  ),
                 ),
               ),
             ),
-            const Spacer(),
           ],
         ),
       ),

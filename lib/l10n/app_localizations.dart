@@ -773,6 +773,12 @@ abstract class AppLocalizations {
   /// **'Tap the letters to unscramble the hidden word!'**
   String get wordScrambleSubtitle;
 
+  /// No description provided for @wordScrambleSubtitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the letters to unscramble the hidden word!'**
+  String get wordScrambleSubtitleDesktop;
+
   /// No description provided for @wordScrambleWin.
   ///
   /// In en, this message translates to:
@@ -3700,6 +3706,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SWIPE IN ANY DIRECTION TO MERGE'**
   String get game2048Instruction;
+
+  /// No description provided for @game2048InstructionDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'USE THE ARROW KEYS OR DRAG TO MERGE'**
+  String get game2048InstructionDesktop;
 
   /// No description provided for @fibonacciMergeTitle.
   ///

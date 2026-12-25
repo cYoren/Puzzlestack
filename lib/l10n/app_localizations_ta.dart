@@ -353,6 +353,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'மறைக்கப்பட்ட வார்த்தையை அறிய எழுத்துக்களைத் தட்டவும்!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'மறைக்கப்பட்ட வார்த்தையை அறிய எழுத்துக்களைக் கிளிக் செய்யவும்!';
+
+  @override
   String get wordScrambleWin => 'வார்த்தை கண்டறியப்பட்டது!';
 
   @override
@@ -2030,6 +2034,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'இணைக்க எந்த திசையிலும் ஸ்வைப் செய்யவும்';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'இணைக்க அம்புக்குறி விசைகளைப் பயன்படுத்தவும் அல்லது இழுக்கவும்';
 
   @override
   String get fibonacciMergeTitle => 'பிபனச்சி இணைப்பு';

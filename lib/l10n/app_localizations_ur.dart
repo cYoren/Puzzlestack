@@ -353,6 +353,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'چھپے ہوئے لفظ کو سلجھانے کے لیے حروف پر ٹیپ کریں!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'چھپے ہوئے لفظ کو سلجھانے کے لیے حروف پر کلک کریں!';
+
+  @override
   String get wordScrambleWin => 'لفظ سلجھ گیا!';
 
   @override
@@ -1997,6 +2001,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'ضم کرنے کے لیے کسی بھی سمت سوائپ کریں';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'ضم کرنے کے لیے تیر والی کیز استعمال کریں یا گھسیٹیں';
 
   @override
   String get fibonacciMergeTitle => 'فبونیکی مرج';

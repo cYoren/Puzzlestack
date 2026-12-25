@@ -352,6 +352,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap the letters to unscramble the hidden word!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Click the letters to unscramble the hidden word!';
+
+  @override
   String get wordScrambleWin => 'Word Unraveled!';
 
   @override
@@ -1992,6 +1996,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'SWIPE IN ANY DIRECTION TO MERGE';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'USE THE ARROW KEYS OR DRAG TO MERGE';
 
   @override
   String get fibonacciMergeTitle => 'Fibonacci Merge';

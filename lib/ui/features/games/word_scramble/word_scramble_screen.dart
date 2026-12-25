@@ -1,5 +1,6 @@
 import "package:puzzle/l10n/app_localizations.dart";
 import 'package:flutter/material.dart';
+import 'package:puzzle/utils/pointer_platform.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/juice/game_scaffold.dart';
 import '../../../../utils/design_system.dart';
@@ -58,7 +59,9 @@ class _WordScrambleScreenState extends ConsumerState<WordScrambleScreen> {
 
     return GameScaffold(
       title: l10n.wordScrambleTitle.toUpperCase(),
-      subtitle: l10n.wordScrambleSubtitle,
+      subtitle: usesPointer(context)
+          ? l10n.wordScrambleSubtitleDesktop
+          : l10n.wordScrambleSubtitle,
       actions: [
         TangibleButton(
           color: colorScheme.surface,

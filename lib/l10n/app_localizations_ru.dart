@@ -352,6 +352,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нажимайте на буквы, чтобы составить слово!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Щёлкайте по буквам, чтобы составить слово!';
+
+  @override
   String get wordScrambleWin => 'Слово разгадано!';
 
   @override
@@ -1972,6 +1976,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'СМАХНИТЕ ДЛЯ СЛИЯНИЯ';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'СТРЕЛКИ ИЛИ ПЕРЕТАСКИВАНИЕ ДЛЯ СЛИЯНИЯ';
 
   @override
   String get fibonacciMergeTitle => 'Слияние Фибоначчи';

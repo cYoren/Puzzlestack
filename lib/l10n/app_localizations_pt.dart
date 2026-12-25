@@ -353,6 +353,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Toque nas letras para desembaraçar a palavra oculta!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'Clique nas letras para desembaraçar a palavra oculta!';
+
+  @override
   String get wordScrambleWin => 'Palavra Revelada!';
 
   @override
@@ -2005,6 +2009,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'DESLIZE PARA FUNDIR';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'USE AS SETAS OU ARRASTE PARA FUNDIR';
 
   @override
   String get fibonacciMergeTitle => 'Fusão de Fibonacci';

@@ -350,6 +350,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'اضغط على الحروف لفك بعثرة الكلمة المخفية!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'انقر على الحروف لفك بعثرة الكلمة المخفية!';
+
+  @override
   String get wordScrambleWin => 'تم فك رموز الكلمة!';
 
   @override
@@ -1965,6 +1969,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'اسحب في أي اتجاه للدمج';
+
+  @override
+  String get game2048InstructionDesktop => 'استخدم مفاتيح الأسهم أو اسحب للدمج';
 
   @override
   String get fibonacciMergeTitle => 'دمج فيبوناتشي';

@@ -352,6 +352,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'লুকানো শব্দটি উন্মোচন করতে অক্ষরগুলো ট্যাপ করুন!';
 
   @override
+  String get wordScrambleSubtitleDesktop =>
+      'লুকানো শব্দটি উন্মোচন করতে অক্ষরগুলোতে ক্লিক করুন!';
+
+  @override
   String get wordScrambleWin => 'শব্দ উন্মোচিত!';
 
   @override
@@ -1996,6 +2000,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get game2048Instruction => 'একত্রিত করতে যে কোনও দিকে সোয়াইপ করুন';
+
+  @override
+  String get game2048InstructionDesktop =>
+      'একত্রিত করতে তীর কী ব্যবহার করুন বা টেনে আনুন';
 
   @override
   String get fibonacciMergeTitle => 'ফিবোনাচি মার্জ';

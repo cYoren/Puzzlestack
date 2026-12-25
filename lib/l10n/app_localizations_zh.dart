@@ -341,6 +341,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wordScrambleSubtitle => '点击字母来拼出隐藏的单词！';
 
   @override
+  String get wordScrambleSubtitleDesktop => '单击字母来拼出隐藏的单词！';
+
+  @override
   String get wordScrambleWin => '单词已解开！';
 
   @override
@@ -1911,6 +1914,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get game2048Instruction => '向任何方向滑动以合并';
+
+  @override
+  String get game2048InstructionDesktop => '使用方向键或拖动以合并';
 
   @override
   String get fibonacciMergeTitle => '斐波那契合并';
