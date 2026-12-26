@@ -31,15 +31,26 @@ class UserDataNotifier extends _$UserDataNotifier {
   }
 
   int calculateLevel(int xp) {
-    final level = pow(xp / 100, 1 / 2.04).floor() + 1;
-    return level.clamp(1, 100);
+    if (xp <= 0) return 1;
+    var level = (pow(xp / 100, 1 / 2.04).floor() + 1).clamp(1, 100);
+    // The float power lands just below the threshold at exact level
+    // boundaries, so settle against xpForLevel itself: reaching a
+    // level's threshold must grant that level.
+    while (level < 100 && xp >= xpForLevel(level + 1)) {
+      level++;
+    }
+    while (level > 1 && xp < xpForLevel(level)) {
+      level--;
+    }
+    return level;
   }
 
   static final Map<int, int> _xpForLevelCache = {};
 
   int xpForLevel(int level) {
     if (level <= 1) return 0;
-    if (level >= 100) return 1000000;
+    // No cap below the formula: level 93 already needs more than the old
+    // 1000000 cap, which made xpForLevel fall as level rose to 100.
     if (_xpForLevelCache.containsKey(level)) return _xpForLevelCache[level]!;
     final xp = (100 * pow(level - 1, 2.04)).floor();
     _xpForLevelCache[level] = xp;
@@ -47,7 +58,7 @@ class UserDataNotifier extends _$UserDataNotifier {
   }
 
   Future<void> addXp(int amount) async {
-    final newXp = state.xp + amount;
+    final newXp = max(0, state.xp + amount);
     final newLevel = calculateLevel(newXp);
     final newState = state.copyWith(xp: newXp, level: newLevel);
     state = newState;

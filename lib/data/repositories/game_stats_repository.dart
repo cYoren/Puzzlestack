@@ -39,7 +39,10 @@ class GameStat {
   }
 
   GameStat record(int milliseconds, {bool assisted = false}) {
-    final next = [...times, milliseconds];
+    // Clamp into the range fromJson accepts, so a solve that took over a
+    // day (app left open) is not silently dropped on the next reload.
+    final clamped = milliseconds.clamp(1, 24 * 60 * 60 * 1000 - 1);
+    final next = [...times, clamped];
     return GameStat(
       solves: solves + 1,
       assisted: this.assisted + (assisted ? 1 : 0),
@@ -50,10 +53,10 @@ class GameStat {
   }
 
   Map<String, dynamic> toJson() => {
-        'solves': solves,
-        'assisted': assisted,
-        'times': times,
-      };
+    'solves': solves,
+    'assisted': assisted,
+    'times': times,
+  };
 
   /// Reads a stored record, dropping anything that does not make sense. A
   /// corrupt row must never stop the app from counting the next solve.
@@ -68,10 +71,16 @@ class GameStat {
         }
       }
     }
+    final solves = value['solves'] is int
+        ? (value['solves'] as int).clamp(0, 1 << 30)
+        : 0;
     return GameStat(
-      solves: value['solves'] is int ? (value['solves'] as int).clamp(0, 1 << 30) : 0,
-      assisted:
-          value['assisted'] is int ? (value['assisted'] as int).clamp(0, 1 << 30) : 0,
+      solves: solves,
+      // Assisted solves are a subset of solves; a corrupt row must not
+      // claim more assisted solves than solves.
+      assisted: value['assisted'] is int
+          ? (value['assisted'] as int).clamp(0, solves)
+          : 0,
       times: times.length > maxTimes
           ? times.sublist(times.length - maxTimes)
           : times,
@@ -160,7 +169,8 @@ class GameStatsRepository {
       if (decoded is! Map) return const {};
       return {
         for (final entry in decoded.entries)
-          if (entry.key is String) entry.key as String: GameStat.fromJson(entry.value),
+          if (entry.key is String)
+            entry.key as String: GameStat.fromJson(entry.value),
       };
     } catch (_) {
       return const {};

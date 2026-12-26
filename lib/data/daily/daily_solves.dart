@@ -65,7 +65,7 @@ class DailySolveLedger {
     final String key = dayKey ?? pickDayKey(_now());
     return _store.write(
       rowKey,
-      DailySolveCount(day: key, count: count).toJson(),
+      DailySolveCount(day: key, count: count.clamp(0, 1 << 30)).toJson(),
     );
   }
 }

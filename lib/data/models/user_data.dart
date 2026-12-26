@@ -54,8 +54,10 @@ extension UserDataValidation on UserData {
       level: level < 1 ? 1 : (level > 100 ? 100 : level),
       superStreak: (superStreak ?? 0) < 0 ? 0 : superStreak,
       totalSolved: (totalSolved ?? 0) < 0 ? 0 : totalSolved,
-      favoriteGameIds: favoriteGameIds ?? [],
-      hiddenGameIds: hiddenGameIds ?? [],
+      // Favorites and hidden games are sets everywhere they are read;
+      // a corrupt row with duplicates must not toggle twice.
+      favoriteGameIds: {...?favoriteGameIds}.toList(),
+      hiddenGameIds: {...?hiddenGameIds}.toList(),
     );
   }
 }
