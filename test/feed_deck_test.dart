@@ -61,6 +61,42 @@ void main() {
     }
   });
 
+  for (final bool retune in [false, true]) {
+    test(
+      'reshuffles keep recent games out of the next hand (retune: $retune)',
+      () {
+        final deck = FeedDeck(random: Random(11));
+        final recent = <String>[];
+        for (var i = 0; i < deck.deckSize * 3; i++) {
+          final id = deck.gameAt(i).id;
+          expect(recent, isNot(contains(id)), reason: 'repeat at card $i');
+          recent.add(id);
+          if (recent.length > minRepeatSpacing) recent.removeAt(0);
+          if (retune && i % deck.deckSize == 0) {
+            deck.gameAt(i + 2); // Face-down previews must not count as played.
+            deck.updateHistory(
+              DealHistory(liked: {recent.first}),
+              keepThroughIndex: i,
+              reweightFuture: true,
+            );
+          }
+        }
+      },
+    );
+  }
+
+  test('small decks exhaust the other games before repeating', () {
+    final keep = firstTenIds.take(5).toSet();
+    final deck = FeedDeck(
+      random: Random(17),
+      hidden: deckIds.toSet().difference(keep),
+    );
+    expect(deck.deckSize, keep.length);
+    for (var i = keep.length; i < keep.length * 3; i++) {
+      expect(deck.gameAt(i).id, deck.gameAt(i - keep.length).id);
+    }
+  });
+
   test('the counter runs 1..deckSize and never exceeds it', () {
     final deck = FeedDeck(random: Random(5));
     final int size = deck.deckSize;
@@ -231,6 +267,25 @@ void main() {
       isNot(cardKindOf(ids[size - 1])),
       reason: 'pass seam repeats the previous kind',
     );
+  });
+
+  test('a returning player who skips does not restart the opening hand', () {
+    List<String> hand(bool includeFirstTen) {
+      final deck = FeedDeck(
+        random: Random(42),
+        includeFirstTen: includeFirstTen,
+        history: const DealHistory(cardsSeen: 70),
+      );
+      final first = deck.gameAt(0).id;
+      deck.gameAt(3);
+      deck.updateHistory(
+        DealHistory(cardsSeen: 71, quickSkips: {first: 1}),
+        keepThroughIndex: 1,
+      );
+      return [for (var i = 0; i < 10; i++) deck.gameAt(i).id];
+    }
+
+    expect(hand(true), hand(false));
   });
 
   test('mid-pass preference update preserves remaining tuned first ten', () {

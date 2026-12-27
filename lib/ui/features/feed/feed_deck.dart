@@ -42,6 +42,9 @@ class FeedDeck {
   /// never collide with slot 0.
   final String? pinnedFirstId;
 
+  // Remember how this deal started. Card counts advance while a new player
+  // is still in the opening hand, and returning players never enter it.
+  late bool _hasOpeningHand;
   final Random _random;
   final Set<String> _hidden;
   DealHistory _history;
@@ -159,11 +162,7 @@ class FeedDeck {
       return;
     }
     final List<String> remainingLeading =
-        (includeFirstTen &&
-            pinnedFirstId == null &&
-            categoryId == null &&
-            passStart == 0 &&
-            keptCount < firstTenIds.length)
+        (_hasOpeningHand && passStart == 0 && keptCount < firstTenIds.length)
         ? <String>[
             for (final String id in firstTenFor(_history))
               if (!seenInCurrentPass.contains(id)) id,
@@ -174,7 +173,7 @@ class FeedDeck {
       idOf: (GameMetadata g) => g.id,
       history: _history,
       random: _random,
-      previousLastId: _dealt[keptCount - 1]?.id,
+      recent: _recentIds,
       leadingIds: remainingLeading,
       startingBeat: keptCount,
     );
@@ -222,17 +221,25 @@ class FeedDeck {
   /// Where this card sits in its pass (1-based), for the "042 / 115" counter.
   int positionInDeck(int index) => index.abs() % deckSize + 1;
 
+  // Use the full eligible deck to cap spacing, even when reordering only
+  // a few cards. updateHistory has already discarded face-down previews.
+  List<String> get _recentIds {
+    final count = min(minRepeatSpacing, deckSize - 1);
+    return [
+      for (var i = max(0, _dealt.length - count); i < _dealt.length; i++)
+        _dealt[i]!.id,
+    ];
+  }
+
   void _refill({bool firstPass = false}) {
-    final String? lastId = _dealt.isEmpty
-        ? null
-        : _dealt[_dealt.length - 1]?.id;
-    final bool leadFirstTen =
-        firstPass &&
-        includeFirstTen &&
-        pinnedFirstId == null &&
-        categoryId == null &&
-        _history.cardsSeen == 0;
-    final List<String> leadingIds = leadFirstTen
+    if (firstPass) {
+      _hasOpeningHand =
+          includeFirstTen &&
+          pinnedFirstId == null &&
+          categoryId == null &&
+          _history.cardsSeen == 0;
+    }
+    final List<String> leadingIds = firstPass && _hasOpeningHand
         ? firstTenFor(_history)
         : (firstPass && pinnedFirstId != null
               ? <String>[pinnedFirstId!]
@@ -242,7 +249,7 @@ class FeedDeck {
       idOf: (g) => g.id,
       history: _history,
       random: _random,
-      previousLastId: lastId,
+      recent: _recentIds,
       leadingIds: leadingIds,
       startingBeat: _dealt.length,
     );
