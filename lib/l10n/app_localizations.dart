@@ -11858,3 +11858,58 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'that was used.',
   );
 }
+
+/// Wave 3 keys, English until flutter gen-l10n is run in a Flutter checkout.
+/// Keys exist in app_en.arb. Replace this extension with generated getters then.
+extension Wave3Localizations on AppLocalizations {
+  String get blackBoxTitle => "Black Box";
+  String get blackBoxSubtitle => "Fire beams in. Find the hidden balls.";
+  String get blackBoxTeaching => "Teaching";
+  String get blackBoxEasy => "Easy, 3 balls";
+  String get blackBoxStandard => "Standard, 4 balls";
+  String get blackBoxBeams => "Beams";
+  String get blackBoxBalls => "Balls";
+  String get blackBoxSubmit => "Check";
+  String get blackBoxWrong => "Wrong";
+  String get blackBoxWinTitle => "BOX OPEN!";
+  String get blackBoxWinMessage => "Every hidden ball found.";
+  String get blackBoxScoreGold => "Gold: 8 beams or fewer.";
+  String get blackBoxScoreSilver => "Silver: 11 beams or fewer.";
+  String get blackBoxScoreBronze => "Bronze. Fewer beams next time.";
+  String get blackBoxTeachStraight => "Tap the ringed side. Watch the beam go straight.";
+  String get blackBoxTeachHit => "Now fire at the ball. A direct beam is absorbed.";
+  String get blackBoxTeachBend => "Now beside the ball. A ball beside the path pushes the beam away.";
+  String get blackBoxTeachReflect => "Tap the ringed side. Cornered by two balls, the beam bounces back.";
+  String get blackBoxTeachDoor => "A ball by the door sends it straight back out.";
+  String get blackBoxTeachHidden => "Now the balls are hidden. Fire beams, mark balls, then check.";
+  String get undeadTitle => "Undead";
+  String get undeadSubtitle => "Ghosts hide direct. Vampires hide in mirrors.";
+  String get undeadGhosts => "Ghosts";
+  String get undeadVampires => "Vampires";
+  String get undeadZombies => "Zombies";
+  String get undeadWinTitle => "ALL MONSTERS PLACED!";
+  String get undeadWinMessage => "Every sight line counts its visible monsters.";
+  String get creekTitle => "Creek";
+  String get creekSubtitle => "Shade cells so each corner number counts them.";
+  String get creekDecided => "Decided";
+  String get creekWinTitle => "ONE CREEK!";
+  String get creekWinMessage => "Every corner counts its black cells, and the white creek runs as one.";
+  String get aqreTitle => "Aqre";
+  String get aqreSubtitle => "Shade one connected group. Never four in a row, either colour.";
+  String get aqreDecided => "Decided";
+  String get aqreWinTitle => "NO FOUR IN A ROW!";
+  String get aqreWinMessage => "One connected group, every count met, no four in a row.";
+  String get litsTitle => "LITS";
+  String get litsSubtitle => "Shade one tetromino in every region.";
+  String get litsShaded => "Shaded";
+  String get litsWinTitle => "ONE GROUP!";
+  String get litsWinMessage => "Every region holds its tetromino.";
+  String get shakashakaDecided => "Decided";
+  String get shakashakaWinTitle => "RECTANGLES COMPLETE!";
+  String get shakashakaWinMessage => "Every white area is a rectangle.";
+  String get stickCountsTitle => "Stick Counts";
+  String get stickCountsSubtitle => "White number: stick length. Black number: ends pointing in.";
+  String get stickCountsDecided => "Decided";
+  String get stickCountsWinTitle => "STICKS LAID!";
+  String get stickCountsWinMessage => "Every length and every end count matches.";
+}

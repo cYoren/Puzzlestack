@@ -55,7 +55,7 @@ class GameProfile {
   final ArchiveReason? reason;
 }
 
-/// 323 games: 139 archive, 103 deck, 81 library.
+/// 330 games: 139 archive, 103 deck, 88 library.
 const Map<String, GameProfile> gameProfiles = {
   'ab_reversal_oddball': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'abcd': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -67,6 +67,7 @@ const Map<String, GameProfile> gameProfiles = {
   'alphabet_sudoku': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.puzzle, family: 'sudoku', reason: ArchiveReason.twin),
   'anagram_definition': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
   'angle_finder': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
+  'aqre': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'area_perimeter_match': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
   'arithmetic_chain': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'ascent': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -81,6 +82,7 @@ const Map<String, GameProfile> gameProfiles = {
   'binary_puzzle': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'binary_scale_balance': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.worksheet, family: 'balance_scale', reason: ArchiveReason.twin),
   'binomial_match': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.worksheet, reason: ArchiveReason.noGame),
+  'black_box': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'blink_detector': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'block_count_3d': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'block_escape': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -120,6 +122,7 @@ const Map<String, GameProfile> gameProfiles = {
   'countdown_math': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'counting_sheep': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'counting_span': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
+  'creek': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'cross_section_slice': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'crossing': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'crossword': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
@@ -197,6 +200,7 @@ const Map<String, GameProfile> gameProfiles = {
   'letter_grid_swapper': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
   'lighthouses': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'lights_out': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'lits': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'lock_pattern': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'logical_syllogisms': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'magic_squares': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -299,6 +303,7 @@ const Map<String, GameProfile> gameProfiles = {
   'sequence_stack': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'set_theory_venn': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
   'shadow_pivot': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'shakashaka': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'shape_shifter': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'shell_game': GameProfile(tier: GameTier.library, kind: CardKind.snap, origin: GameOrigin.lab),
   'shikaku': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -320,6 +325,7 @@ const Map<String, GameProfile> gameProfiles = {
   'spotlight_track': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'staircase_memory': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'sternberg_task': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
+  'stick_counts': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'stop_signal': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'story_builder': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'stroop_number_size': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
@@ -352,6 +358,7 @@ const Map<String, GameProfile> gameProfiles = {
   'twiddle': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'typing_speed': GameProfile(tier: GameTier.archive, kind: CardKind.word, origin: GameOrigin.puzzle, reason: ArchiveReason.noGame),
   'typoglycemia_decoder': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
+  'undead': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'unit_converter_pro': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
   'vector_dot_product': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.worksheet, reason: ArchiveReason.noGame),
   'vector_grid_alignment': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.puzzle, reason: ArchiveReason.noGame),
