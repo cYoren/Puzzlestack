@@ -99,8 +99,11 @@ void main() {
       addTearDown(tester.view.reset);
 
       final visibleId = allGamesMetadata.first.id;
+      final otherId = allGamesMetadata[1].id;
       final repository = _FakeRepository(
-        UserData.initial().copyWith(hiddenGameIds: [visibleId, 'n_back']),
+        UserData.initial().copyWith(
+          hiddenGameIds: [visibleId, otherId, 'n_back'],
+        ),
       );
       await tester.pumpWidget(_app(repository));
       await tester.pumpAndSettle();
@@ -108,12 +111,19 @@ void main() {
       final label = AppLocalizations.of(
         tester.element(find.byType(SettingsScreen)),
       )!.hiddenGames;
-      expect(find.text('$label (1)'), findsOneWidget);
-      await tester.tap(find.text('$label (1)'));
+      expect(find.text('$label (2)'), findsOneWidget);
+      await tester.tap(find.text('$label (2)'));
       await tester.pumpAndSettle();
       expect(find.text('Hidden games'), findsOneWidget);
+      expect(find.byType(ListTile), findsNWidgets(2));
+      await tester.tap(find.byIcon(Icons.restore_rounded).first);
+      await tester.pumpAndSettle();
       expect(find.byType(ListTile), findsOneWidget);
-      expect(repository.data!.hiddenGameIds, [visibleId, 'n_back']);
+      expect(repository.data!.hiddenGameIds, [otherId, 'n_back']);
+      await tester.tap(find.byIcon(Icons.restore_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('Hidden games'), findsNothing);
+      expect(repository.data!.hiddenGameIds, ['n_back']);
     },
   );
 

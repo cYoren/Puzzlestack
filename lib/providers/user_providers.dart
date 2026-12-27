@@ -135,9 +135,10 @@ class UserDataNotifier extends _$UserDataNotifier {
     unawaited(ref.read(userRepositoryProvider).saveUserData(newState));
   }
 
-  Future<void> toggleHideGame(String gameId) async {
+  void setGameHidden(String gameId, {required bool value}) {
     final hidden = List<String>.from(state.hiddenGameIds ?? []);
-    if (hidden.contains(gameId)) {
+    if (hidden.contains(gameId) == value) return;
+    if (!value) {
       hidden.remove(gameId);
     } else {
       hidden.add(gameId);
