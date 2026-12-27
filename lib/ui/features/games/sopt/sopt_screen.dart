@@ -101,7 +101,7 @@ class _SoptScreenState extends ConsumerState<SoptScreen> {
   Widget _buildPhaseIndicator(SoptState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = l10n.soptChooseNovel;
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.lastRoundCorrect == true) {
       text = l10n.soptGreatJob;
       color = DesignSystem.success;

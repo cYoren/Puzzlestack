@@ -101,7 +101,7 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
   Widget _buildPhaseIndicator(SymmetrySpanState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == SymSpanPhase.showingGrid) {
       text = l10n.phaseMemorizeRedCell;
       color = DesignSystem.error;

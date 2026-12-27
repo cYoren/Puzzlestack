@@ -154,7 +154,7 @@ class _TangibleButtonState extends State<TangibleButton> {
                     ? (resolvedColor == colorScheme.surface ||
                             resolvedColor == Colors.transparent
                         ? colorScheme.onSurface
-                        : DesignSystem.onColor(resolvedColor))
+                        : DesignSystem.onColor(resolvedColor, over: colorScheme.surface))
                     : colorScheme.onSurface.withValues(alpha: 0.3),
                 fontSize: DesignSystem.fontSizeLG,
                 fontWeight: FontWeight.w700,

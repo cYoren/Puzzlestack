@@ -97,7 +97,7 @@ class _CorsiBlocksScreenState extends ConsumerState<CorsiBlocksScreen> {
     Color color = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7);
     if (state.phase == CorsiPhase.showing) {
       text = l10n.corsiBlocksWatch;
-      color = DesignSystem.primary;
+      color = DesignSystem.accent(context);
     } else if (state.phase == CorsiPhase.inputting) {
       text = l10n.corsiBlocksRepeat;
       color = DesignSystem.accentBerry;

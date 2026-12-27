@@ -199,7 +199,7 @@ class _RhythmMasterScreenState extends ConsumerState<RhythmMasterScreen> with Si
   Color _getAccuracyColor(String label) {
     switch (label) {
       case 'PERFECT': return DesignSystem.success;
-      case 'GREAT': return DesignSystem.primary;
+      case 'GREAT': return DesignSystem.accent(context);
       case 'GOOD': return DesignSystem.accentAmber;
       case 'OK': return DesignSystem.accentOrange;
       default: return DesignSystem.error;

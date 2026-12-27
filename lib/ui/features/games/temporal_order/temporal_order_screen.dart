@@ -329,7 +329,7 @@ Widget _buildInstruction(TemporalOrderState state, BuildContext context) {
       break;
     case TemporalOrderStatus.questioning:
       text = 'DETERMINE WHICH ITEM CAME FIRST/LAST';
-      color = DesignSystem.primary;
+      color = DesignSystem.accent(context);
       break;
     case TemporalOrderStatus.success:
     case TemporalOrderStatus.completed:

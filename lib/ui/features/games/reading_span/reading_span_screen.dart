@@ -106,7 +106,7 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
   Widget _buildPhaseIndicator(ReadingSpanState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == ReadingSpanPhase.showingSentence) {
       text = l10n.readingSpanTrueFalse;
       color = DesignSystem.accentAmber;

@@ -176,25 +176,25 @@ class _FindWordScreenState extends ConsumerState<FindWordScreen>
       case LetterStatus.correctSpot:
         color = DesignSystem.success;
         shadowColor = DesignSystem.success.withValues(alpha: 0.6);
-        textColor = Colors.white;
+        textColor = DesignSystem.onColor(DesignSystem.success);
         depth = 4.0;
         break;
       case LetterStatus.wrongSpot:
         color = DesignSystem.accentAmber;
         shadowColor = DesignSystem.accentAmber.withValues(alpha: 0.6);
-        textColor = Colors.white;
+        textColor = DesignSystem.onColor(DesignSystem.accentAmber);
         depth = 4.0;
         break;
       case LetterStatus.notInWord:
         color = colorScheme.outline.withValues(alpha: 0.2);
         shadowColor = Colors.transparent;
-        textColor = colorScheme.onSurface.withValues(alpha: 0.3);
+        textColor = colorScheme.onSurface.withValues(alpha: 0.45);
         depth = 0.0;
         break;
       case LetterStatus.initial:
         if (isTyping) {
-          color = DesignSystem.primary.withValues(alpha: 0.1);
-          shadowColor = DesignSystem.primary.withValues(alpha: 0.5);
+          color = DesignSystem.accent(context).withValues(alpha: 0.1);
+          shadowColor = DesignSystem.accent(context).withValues(alpha: 0.5);
           depth = 3.0;
         }
         break;

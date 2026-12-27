@@ -123,9 +123,9 @@ class _PathRecallScreenState extends ConsumerState<PathRecallScreen> {
 
                       Color cellColor = colorScheme.outline.withValues(alpha: 0.1);
                       if (isCurrentPlayback) {
-                        cellColor = DesignSystem.primary;
+                        cellColor = DesignSystem.accent(context);
                       } else if (isPlaybackActive) {
-                        cellColor = DesignSystem.primary.withValues(alpha: 0.4);
+                        cellColor = DesignSystem.accent(context).withValues(alpha: 0.4);
                       } else if (isCurrentInput) {
                         cellColor = DesignSystem.success;
                       } else if (isUserActive) {

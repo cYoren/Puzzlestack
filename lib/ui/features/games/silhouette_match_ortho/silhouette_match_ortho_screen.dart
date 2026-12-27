@@ -202,7 +202,7 @@ class _SilhouetteMatchOrthoScreenState extends ConsumerState<SilhouetteMatchOrth
                           final option = state.options[index];
                           final isSelected = state.selectedIndex == index;
                           
-                          Color activeColor = DesignSystem.primary;
+                          Color activeColor = DesignSystem.accent(context);
                           Color cardColor = theme.colorScheme.surface;
                           Color shadow = theme.colorScheme.outline;
 
@@ -212,8 +212,8 @@ class _SilhouetteMatchOrthoScreenState extends ConsumerState<SilhouetteMatchOrth
                               shadow = theme.colorScheme.error;
                               activeColor = theme.colorScheme.error;
                             } else {
-                              cardColor = DesignSystem.primary.withValues(alpha: 0.15);
-                              shadow = DesignSystem.primary;
+                              cardColor = DesignSystem.accent(context).withValues(alpha: 0.15);
+                              shadow = DesignSystem.accent(context);
                             }
                           }
 

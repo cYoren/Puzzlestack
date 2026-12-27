@@ -104,7 +104,7 @@ class _RunningMemorySpanScreenState extends ConsumerState<RunningMemorySpanScree
 
   Widget _buildPhaseIndicator(RunningMemorySpanState state, AppLocalizations l10n) {
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == RunningSpanPhase.instruction) {
       text = l10n.runningSpanPrepareRecall(state.recallCount);
       color = DesignSystem.accentAmber;

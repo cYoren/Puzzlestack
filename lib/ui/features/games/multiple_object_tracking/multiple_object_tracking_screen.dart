@@ -201,9 +201,9 @@ class MOTPainter extends CustomPainter {
       bool shouldHighlight = state.phase == MOTPhase.highlight && ball.isTarget;
       
       if (shouldHighlight) {
-        paint.color = DesignSystem.primary;
+        paint.color = DesignSystem.accent(context);
       } else if (isSelected) {
-        paint.color = DesignSystem.primary.withValues(alpha: 0.6);
+        paint.color = DesignSystem.accent(context).withValues(alpha: 0.6);
       } else if (state.phase == MOTPhase.result && ball.isTarget) {
         paint.color = DesignSystem.success;
       } else {

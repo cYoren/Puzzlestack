@@ -163,6 +163,22 @@ void main() {
           }
         });
 
+        test('onColor composites translucent fills over the surface', () {
+          final Color translucent = DesignSystem.gameGreen.withValues(alpha: 0.5);
+          final Color overDark = Color.alphaBlend(translucent, DesignSystem.darkSurface);
+          expect(
+            DesignSystem.onColor(translucent, over: DesignSystem.darkSurface),
+            DesignSystem.onColor(overDark),
+          );
+          expect(
+            contrast(
+              DesignSystem.onColor(translucent, over: DesignSystem.darkSurface),
+              overDark,
+            ),
+            greaterThanOrEqualTo(4.5),
+          );
+        });
+
         test('onColor uses black on the dark accent, white on light indigo', () {
           expect(DesignSystem.onColor(DesignSystem.signalDark), Colors.black);
           expect(DesignSystem.onColor(DesignSystem.primary), Colors.white);

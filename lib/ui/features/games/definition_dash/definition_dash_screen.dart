@@ -137,7 +137,9 @@ class _DefinitionDashScreenState extends ConsumerState<DefinitionDashScreen> {
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w700,
-                                      color: buttonColor != null ? DesignSystem.onColor(buttonColor) : colorScheme.onSurface,
+                                      color: buttonColor != null
+                                          ? DesignSystem.onColor(buttonColor, over: colorScheme.surface)
+                                          : colorScheme.onSurface,
                                     ),
                                   ),
                                 ),

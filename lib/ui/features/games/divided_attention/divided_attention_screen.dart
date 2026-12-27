@@ -171,7 +171,7 @@ class _DividedAttentionScreenState extends ConsumerState<DividedAttentionScreen>
       Color color;
       switch (item.value) {
         case 'red': color = DesignSystem.error; break;
-        case 'blue': color = DesignSystem.primary; break;
+        case 'blue': color = DesignSystem.accent(context); break;
         case 'green': color = DesignSystem.success; break;
         case 'yellow': color = DesignSystem.accentAmber; break;
         default: color = Theme.of(context).colorScheme.onSurface;

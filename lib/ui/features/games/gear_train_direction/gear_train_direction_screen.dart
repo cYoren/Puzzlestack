@@ -229,7 +229,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
 
                 Color gColor;
                 if (isInput) {
-                  gColor = DesignSystem.primary;
+                  gColor = DesignSystem.accent(context);
                 } else if (isTarget) {
                   gColor = DesignSystem.accentEmerald;
                 } else {

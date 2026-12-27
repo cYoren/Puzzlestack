@@ -446,7 +446,7 @@ class AssociativePairsScreen extends ConsumerWidget {
         break;
       case AssociativeStatus.questioning:
         text = 'TAP THE MATCHING TRAIT';
-        color = DesignSystem.primary;
+        color = DesignSystem.accent(context);
         break;
       case AssociativeStatus.success:
       case AssociativeStatus.completed:

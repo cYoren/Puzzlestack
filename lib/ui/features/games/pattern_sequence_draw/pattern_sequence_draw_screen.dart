@@ -246,7 +246,7 @@ class _PatternSequenceDrawScreenState extends ConsumerState<PatternSequenceDrawS
                       final isUserTapped = !_isPlayingSequence && _userSequence.contains(index);
 
                       Color dotColor = isDark ? Colors.white24 : Colors.black12;
-                      if (isTargetActive) dotColor = DesignSystem.primary;
+                      if (isTargetActive) dotColor = DesignSystem.accent(context);
                       if (isUserTapped) dotColor = DesignSystem.gameGreen;
 
                       return GestureDetector(

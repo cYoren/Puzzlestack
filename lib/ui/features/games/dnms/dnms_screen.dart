@@ -100,7 +100,7 @@ class _DnmsScreenState extends ConsumerState<DnmsScreen> {
   Widget _buildPhaseIndicator(DnmsState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = l10n.dnmsChooseNovel;
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == DnmsPhase.memorize) {
       text = l10n.dnmsMemorizeSample;
       color = DesignSystem.accentAmber;

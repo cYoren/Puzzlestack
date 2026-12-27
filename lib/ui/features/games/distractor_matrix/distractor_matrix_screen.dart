@@ -317,7 +317,7 @@ class DistractorMatrixScreen extends ConsumerWidget {
         break;
       case DistractorMatrixStatus.playing:
         text = 'SELECT THE MEMORIZED CELLS';
-        color = DesignSystem.primary;
+        color = DesignSystem.accent(context);
         break;
       case DistractorMatrixStatus.success:
       case DistractorMatrixStatus.completed:

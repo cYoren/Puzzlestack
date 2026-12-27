@@ -261,7 +261,7 @@ class _DualCodingScreenState extends ConsumerState<DualCodingScreen> {
         break;
       case PitchType.mid:
         label = 'MID TONE';
-        waveColor = DesignSystem.primary;
+        waveColor = DesignSystem.accent(context);
         count = 8;
         heightMultiplier = 1.0;
         break;

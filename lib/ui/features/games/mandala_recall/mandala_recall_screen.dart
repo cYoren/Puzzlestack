@@ -105,7 +105,7 @@ class _MandalaRecallScreenState extends ConsumerState<MandalaRecallScreen> {
   Widget _buildPhaseIndicator(MandalaRecallState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == MandalaPhase.memorize) {
       text = l10n.phaseMemorizeTileColors;
       color = DesignSystem.accentAmber;
