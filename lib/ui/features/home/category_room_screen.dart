@@ -10,7 +10,7 @@ import '../../../utils/design_system.dart';
 import '../../../utils/haptic_feedback.dart';
 import '../../../widgets/deck.dart';
 import '../../core/assist/game_launch.dart';
-import '../../core/preview/game_preview.dart';
+import '../../../widgets/game_preview.dart';
 import '../feed/feed_screen.dart';
 
 /// One room of the stack: every puzzle in a category, filed as cards.

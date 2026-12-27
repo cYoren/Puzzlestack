@@ -7,7 +7,7 @@ import '../../../data/deal_preferences.dart';
 import '../../../providers/deal_preferences_provider.dart';
 import '../../../utils/design_system.dart';
 import '../../../widgets/deck.dart';
-import '../../core/preview/game_preview.dart';
+import '../../../widgets/game_preview.dart';
 
 String puzzleTasteLabel(PuzzleTaste taste) {
   switch (taste) {

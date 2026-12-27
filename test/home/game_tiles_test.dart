@@ -7,7 +7,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/ui/features/home/discovery_home_screen.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 import 'package:puzzle/providers/user_providers.dart';
-import 'package:puzzle/ui/core/preview/game_preview.dart';
+import 'package:puzzle/widgets/game_preview.dart';
 import 'package:puzzle/ui/features/home/category_room_screen.dart';
 import 'package:puzzle/utils/design_system.dart';
 
