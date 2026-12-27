@@ -14,6 +14,14 @@ and what is historical or generated. Start there when a doc is not named below.
    dependencies are merged.
 4. Then only what the job touches:
    - a game's tier and tags: [docs/CATALOG.md](docs/CATALOG.md)
+   - every name a puzzle is known by, before pitching or building one:
+     [docs/PUZZLE-ALIASES.md](docs/PUZZLE-ALIASES.md), or
+     `python3 tool/check_puzzle_alias.py "<name>"`. Most canon puzzles are
+     already in the app under another name: Light Up is `akari`, Loopy is
+     `slitherlink`, Range is `kurodoko`, Numberlink is `pipes`. `in_app`
+     means do not build it, `variant` means state the rule delta, `absent`
+     means known canon and not original. Renaming does not make a puzzle
+     original.
    - where to take puzzle ideas, generators and word lists from: [docs/SOURCES.md](docs/SOURCES.md)
    - feed behaviour: [docs/FEED.md](docs/FEED.md)
    - look and motion of surfaces: `DESIGN.md`
