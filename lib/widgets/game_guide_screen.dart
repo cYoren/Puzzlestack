@@ -7,6 +7,9 @@ import 'package:puzzle/widgets/visual_guide_diagram.dart';
 
 class GameGuideScreen extends StatelessWidget {
   final String gameId;
+
+  /// Retained for source compatibility with existing call sites. The guide
+  /// uses the single signal colour from `DESIGN.md` instead.
   final Color gameColor;
 
   /// Show a single PLAY button once the rules have been read. Used when the
@@ -161,13 +164,16 @@ class GameGuideScreen extends StatelessWidget {
   String _categoryLabel(String raw) {
     final String trimmed = raw.trim();
     if (trimmed.isEmpty) return trimmed;
-    return trimmed.split(' ').map((String word) {
-      if (word.isEmpty) return word;
-      if (word.toUpperCase() == word) {
-        return word[0] + word.substring(1).toLowerCase();
-      }
-      return word;
-    }).join(' ');
+    return trimmed
+        .split(' ')
+        .map((String word) {
+          if (word.isEmpty) return word;
+          if (word.toUpperCase() == word) {
+            return word[0] + word.substring(1).toLowerCase();
+          }
+          return word;
+        })
+        .join(' ');
   }
 
   Widget _buildSection(

@@ -8,40 +8,15 @@ import 'deck.dart';
 
 /// Visual games get a three-step picture lesson above their written guide.
 ///
-/// One rule decides what is visual, using the same motif mapping the deck
-/// already uses for tiles. Word and number games that are pure text stay
-/// text-only; board games and spatial word boards get a diagram.
-const Set<String> _spatialWordGames = <String>{
-  'crossword',
-  'word_search',
-  'find_word',
-  'word_grid_connection',
-  'word_snake_trail',
-};
-
+/// The set is curated, not inferred from a room: a game belongs here only when
+/// a small board diagram truthfully shows how it plays. Word, number, memory
+/// and reflex games whose rules are not spatial stay text-only.
+///
+/// Category is accepted so call sites keep one signature; the allowlist is the
+/// single source of truth.
 bool isVisualGuideGame(String gameId, String category) {
   final String id = gameId.toLowerCase();
-  final GamePreviewKind kind = previewKindFor(id, category);
-  switch (kind) {
-    case GamePreviewKind.letters:
-    case GamePreviewKind.numbers:
-    case GamePreviewKind.clock:
-      return false;
-    case GamePreviewKind.word:
-      return _spatialWordGames.contains(id);
-    case GamePreviewKind.grid:
-    case GamePreviewKind.maze:
-    case GamePreviewKind.ball:
-    case GamePreviewKind.path:
-    case GamePreviewKind.arrows:
-    case GamePreviewKind.bars:
-    case GamePreviewKind.stack:
-    case GamePreviewKind.shapes:
-    case GamePreviewKind.dots:
-    case GamePreviewKind.cards:
-    case GamePreviewKind.target:
-      return true;
-  }
+  return _bespokeCaptions.containsKey(id) || _visualMotifs.containsKey(id);
 }
 
 const List<String> _stepNames = <String>['Board', 'Move', 'Goal'];
@@ -134,100 +109,103 @@ const Map<String, List<String>> _bespokeCaptions = <String, List<String>>{
   ],
 };
 
-List<String> _motifCaptions(GamePreviewKind kind) {
-  switch (kind) {
-    case GamePreviewKind.grid:
-      return const <String>[
+/// Non-bespoke visual games whose motif diagram truthfully matches play.
+const Map<String, GamePreviewKind> _visualMotifs = <String, GamePreviewKind>{
+  // Grid logic.
+  'nurikabe': GamePreviewKind.grid,
+  'hitori': GamePreviewKind.grid,
+  'heyawake': GamePreviewKind.grid,
+  'fillomino': GamePreviewKind.grid,
+  'shikaku': GamePreviewKind.grid,
+  'tapa': GamePreviewKind.grid,
+  'kurodoko': GamePreviewKind.grid,
+  'norinori': GamePreviewKind.grid,
+  'gokigen_naname': GamePreviewKind.grid,
+  'magnets': GamePreviewKind.grid,
+  'dominosa': GamePreviewKind.grid,
+  'binary_puzzle': GamePreviewKind.grid,
+  'crown': GamePreviewKind.grid,
+  'kakuro': GamePreviewKind.grid,
+  'kenken': GamePreviewKind.grid,
+  'kakurasu_sums': GamePreviewKind.grid,
+  'abcd': GamePreviewKind.grid,
+  'boats': GamePreviewKind.grid,
+  'bricks': GamePreviewKind.grid,
+  'clusters': GamePreviewKind.grid,
+  'crossing': GamePreviewKind.grid,
+  'mathrax': GamePreviewKind.grid,
+  'rome': GamePreviewKind.grid,
+  'salad': GamePreviewKind.grid,
+  'seismic': GamePreviewKind.grid,
+  'map': GamePreviewKind.grid,
+  'cube': GamePreviewKind.grid,
+  'game_2048': GamePreviewKind.grid,
+  // Maze.
+  'classic_maze': GamePreviewKind.maze,
+  'rotating_maze': GamePreviewKind.maze,
+  'color_maze_nav': GamePreviewKind.maze,
+  'path_finder': GamePreviewKind.maze,
+  'ascent': GamePreviewKind.maze,
+  // Path and pipe.
+  'pipes': GamePreviewKind.path,
+  'netslide': GamePreviewKind.path,
+  'yajilin': GamePreviewKind.path,
+  'masyu': GamePreviewKind.path,
+  'laser_link': GamePreviewKind.path,
+  'mirror_maze': GamePreviewKind.path,
+  'tangle_fix': GamePreviewKind.path,
+  // Stack, sort and slide.
+  'color_flood': GamePreviewKind.stack,
+  'hue_sort': GamePreviewKind.stack,
+  'same_game': GamePreviewKind.stack,
+  'tower_of_london': GamePreviewKind.stack,
+  'twiddle': GamePreviewKind.stack,
+  'slide_puzzle': GamePreviewKind.stack,
+  // Shapes.
+  'tangram': GamePreviewKind.shapes,
+  'polyomino_tiling': GamePreviewKind.shapes,
+  // Spatial letter-search grids only.
+  'word_search': GamePreviewKind.word,
+  'find_word': GamePreviewKind.word,
+  'word_snake_trail': GamePreviewKind.word,
+};
+
+const Map<GamePreviewKind, List<String>> _motifCaptions =
+    <GamePreviewKind, List<String>>{
+      GamePreviewKind.grid: <String>[
         "Read the grid's clues and given marks.",
         'Tap a cell to place a mark that fits.',
         'Fill every cell without breaking a rule.',
-      ];
-    case GamePreviewKind.maze:
-      return const <String>[
+      ],
+      GamePreviewKind.maze: <String>[
         'Start at one side and find the way out.',
         'Trace a route through open cells only.',
         'Reach the exit to solve the maze.',
-      ];
-    case GamePreviewKind.ball:
-      return const <String>[
-        'Find the ball, the walls and the target.',
-        'Move in a line; the ball slides to a wall.',
-        'Stop on the target to finish.',
-      ];
-    case GamePreviewKind.path:
-      return const <String>[
+      ],
+      GamePreviewKind.path: <String>[
         'The two ends need one connected trail.',
         'Tap or drag along adjacent cells to link them.',
         'Join the ends with one clean path.',
-      ];
-    case GamePreviewKind.arrows:
-      return const <String>[
-        'Study the shape and its starting mark.',
-        'Rotate, fold or move one piece at a time.',
-        'Match the target shape exactly.',
-      ];
-    case GamePreviewKind.bars:
-      return const <String>[
-        'Both sides of the beam need the same value.',
-        'Move a piece or pick the value that fits.',
-        'Balance the beam to solve it.',
-      ];
-    case GamePreviewKind.stack:
-      return const <String>[
+      ],
+      GamePreviewKind.stack: <String>[
         'Look at the stacked pieces and open spaces.',
         'Move the top piece to another stack or slot.',
         'Sort every piece into its right place.',
-      ];
-    case GamePreviewKind.shapes:
-      return const <String>[
+      ],
+      GamePreviewKind.shapes: <String>[
         'Compare the outline with the pieces you have.',
         'Pick or move a piece to fit the outline.',
         'Fill the outline exactly to finish.',
-      ];
-    case GamePreviewKind.dots:
-      return const <String>[
-        'Watch or read the order of the dots.',
-        'Tap the next dot in the sequence.',
-        'Complete the whole sequence without a miss.',
-      ];
-    case GamePreviewKind.cards:
-      return const <String>[
-        'Remember where each card sits.',
-        'Flip two cards to find a matching pair.',
-        'Match every pair to clear the board.',
-      ];
-    case GamePreviewKind.target:
-      return const <String>[
-        'Keep your eyes on the open target.',
-        'Tap as soon as the mark reaches it.',
-        'Hit the target cleanly to score.',
-      ];
-    case GamePreviewKind.word:
-      return const <String>[
+      ],
+      GamePreviewKind.word: <String>[
         'Letters sit in a grid to read or trace.',
         'Tap or drag the letters that make a word.',
         'Find every word on the board.',
-      ];
-    case GamePreviewKind.letters:
-      return const <String>[
-        'Read the letters and the prompt.',
-        'Tap or type the word that fits.',
-        'Check your answer to finish.',
-      ];
-    case GamePreviewKind.numbers:
-      return const <String>[
-        'Read the numbers and the question.',
-        'Work out the value, then choose or enter it.',
-        'Submit the right answer to finish.',
-      ];
-    case GamePreviewKind.clock:
-      return const <String>[
-        'Read the clock or time cue.',
-        'Pick the time or duration that matches.',
-        'Submit the right answer to finish.',
-      ];
-  }
-}
+      ],
+    };
+
+List<String> _motifCaptionsFor(GamePreviewKind kind) =>
+    _motifCaptions[kind] ?? _motifCaptions[GamePreviewKind.grid]!;
 
 class _Lesson {
   const _Lesson({required this.captions, this.bespokeId, this.motif});
@@ -237,14 +215,14 @@ class _Lesson {
   final GamePreviewKind? motif;
 }
 
-_Lesson _lessonFor(String gameId, String category) {
+_Lesson _lessonFor(String gameId) {
   final String id = gameId.toLowerCase();
   final List<String>? bespoke = _bespokeCaptions[id];
   if (bespoke != null) {
     return _Lesson(captions: bespoke, bespokeId: id);
   }
-  final GamePreviewKind kind = previewKindFor(id, category);
-  return _Lesson(captions: _motifCaptions(kind), motif: kind);
+  final GamePreviewKind kind = _visualMotifs[id] ?? GamePreviewKind.grid;
+  return _Lesson(captions: _motifCaptionsFor(kind), motif: kind);
 }
 
 /// An interactive three-step picture lesson for a visual puzzle.
@@ -287,7 +265,7 @@ class _VisualGuideDiagramState extends State<VisualGuideDiagram> {
     final Color hair = DesignSystem.hairline(context);
     final Color signal = DesignSystem.accent(context);
     final Color paper = DesignSystem.paperOf(context);
-    final _Lesson lesson = _lessonFor(widget.gameId, widget.category);
+    final _Lesson lesson = _lessonFor(widget.gameId);
 
     return DeckCard(
       padding: const EdgeInsets.all(DesignSystem.spaceMD),
@@ -313,8 +291,12 @@ class _VisualGuideDiagramState extends State<VisualGuideDiagram> {
                   muted: muted,
                   hair: hair,
                   signal: signal,
-                  valid: DesignSystem.success,
-                  conflict: DesignSystem.error,
+                  valid: dark
+                      ? const Color(0xFF34D399)
+                      : const Color(0xFF065F46),
+                  conflict: dark
+                      ? const Color(0xFFF87171)
+                      : const Color(0xFFB91C1C),
                   bg: paper,
                 ),
               ),
@@ -385,35 +367,43 @@ class _StepPillState extends State<_StepPill> {
       button: true,
       selected: widget.selected,
       label: widget.label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => setState(() => _pressed = true),
-        onTapUp: (_) => setState(() => _pressed = false),
-        onTapCancel: () => setState(() => _pressed = false),
-        onTap: widget.onTap,
-        child: AnimatedScale(
-          scale: _pressed ? 0.97 : 1.0,
-          duration: const Duration(milliseconds: 90),
-          curve: Curves.easeOut,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
+      onTap: widget.onTap,
+      excludeSemantics: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: widget.onTap,
+          onHighlightChanged: (bool highlighted) {
+            if (_pressed != highlighted) {
+              setState(() => _pressed = highlighted);
+            }
+          },
+          borderRadius: BorderRadius.circular(DesignSystem.radiusFull),
+          child: AnimatedScale(
+            scale: _pressed ? 0.97 : 1.0,
+            duration: const Duration(milliseconds: 90),
             curve: Curves.easeOut,
-            height: 44,
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: widget.selected ? accent : Colors.transparent,
-              borderRadius: BorderRadius.circular(DesignSystem.radiusFull),
-              border: Border.all(
-                color: widget.selected ? accent : hair,
-                width: 1,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              curve: Curves.easeOut,
+              constraints: const BoxConstraints(
+                minHeight: DesignSystem.minTouchTarget,
               ),
-            ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: widget.selected ? accent : Colors.transparent,
+                borderRadius: BorderRadius.circular(DesignSystem.radiusFull),
+                border: Border.all(
+                  color: widget.selected ? accent : hair,
+                  width: 1,
+                ),
+              ),
               child: Text(
                 widget.label,
                 maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'Geist',
                   fontSize: 12.0,
@@ -428,6 +418,24 @@ class _StepPillState extends State<_StepPill> {
       ),
     );
   }
+}
+
+class _KlotskiPiece {
+  const _KlotskiPiece(
+    this.row,
+    this.col,
+    this.rows,
+    this.cols, {
+    this.hero = false,
+    this.winning = false,
+  });
+
+  final int row;
+  final int col;
+  final int rows;
+  final int cols;
+  final bool hero;
+  final bool winning;
 }
 
 class _GuidePen {
@@ -907,7 +915,7 @@ class _GuidePainter extends CustomPainter {
       58: 3,
       65: 7,
       70: 3,
-      76: 6,
+      77: 6,
     };
 
     if (p.step == 1) {
@@ -1042,8 +1050,9 @@ class _GuidePainter extends CustomPainter {
     }
 
     if (p.step >= 1) {
-      final Iterable<int> show =
-          p.step == 1 ? filled.where((int i) => i < 10) : filled;
+      final Iterable<int> show = p.step == 1
+          ? filled.where((int i) => i < 10)
+          : filled;
       for (final int index in show) {
         final int r = index ~/ 5;
         final int c = index % 5;
@@ -1564,19 +1573,22 @@ class _GuidePainter extends CustomPainter {
       <int>[3, 2, 1, 4],
     ];
 
+    // Givens are taken straight from the solution so every shown digit is
+    // consistent with the finished grid.
+    const Map<int, int> givens = <int, int>{
+      0: 2, // (0,0)
+      10: 2, // (2,2)
+    };
+
     if (p.step == 0) {
-      p.text(
-        '2',
-        p.cellCenter(board, 4, 4, 0, 0),
-        color: p.ink,
-        fontSize: cell * 0.58,
-      );
-      p.text(
-        '4',
-        p.cellCenter(board, 4, 4, 2, 2),
-        color: p.ink,
-        fontSize: cell * 0.58,
-      );
+      givens.forEach((int index, int value) {
+        p.text(
+          '$value',
+          p.cellCenter(board, 4, 4, index ~/ 4, index % 4),
+          color: p.ink,
+          fontSize: cell * 0.58,
+        );
+      });
     } else if (p.step == 1) {
       p.canvas.drawRect(
         p.cell(board, 4, 4, 0, 0),
@@ -1597,6 +1609,15 @@ class _GuidePainter extends CustomPainter {
           fontSize: cell * 0.55,
         );
       }
+      givens.forEach((int index, int value) {
+        if (index == 0) return;
+        p.text(
+          '$value',
+          p.cellCenter(board, 4, 4, index ~/ 4, index % 4),
+          color: p.ink,
+          fontSize: cell * 0.58,
+        );
+      });
       p.rrect(p.cell(board, 4, 4, 0, 1), 2, stroke: p.signal, width: 1.8);
     } else if (p.step == 2) {
       for (int r = 0; r < 4; r++) {
@@ -1967,6 +1988,18 @@ class _GuidePainter extends CustomPainter {
         path,
         p.strokePaint(p.signal.withValues(alpha: 0.45), 2),
       );
+      // Both gems on this route are collected by the time the ball stops.
+      for (final List<int> gem in gems) {
+        final Offset centre = p.cellCenter(board, 6, 6, gem[0], gem[1]);
+        p.diamond(
+          centre,
+          cell * 0.24,
+          fill: p.valid.withValues(alpha: 0.22),
+          stroke: p.valid,
+          width: 1.6,
+        );
+        p.check(centre, cell * 0.16, color: p.valid);
+      }
       p.circle(last, cell * 0.3, fill: p.signal);
       p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
     }
@@ -2124,8 +2157,8 @@ class _GuidePainter extends CustomPainter {
         4,
         fill: hero
             ? (winning
-                ? p.valid.withValues(alpha: 0.25)
-                : p.signal.withValues(alpha: 0.2))
+                  ? p.valid.withValues(alpha: 0.25)
+                  : p.signal.withValues(alpha: 0.2))
             : p.ink.withValues(alpha: 0.10),
         stroke: hero
             ? (winning ? p.valid : p.signal)
@@ -2141,42 +2174,72 @@ class _GuidePainter extends CustomPainter {
       }
     }
 
-    if (p.step == 2) {
-      block(0, 0, 2, 1);
-      block(0, 3, 2, 1);
-      block(2, 0, 1, 1);
-      block(2, 1, 1, 1);
-      block(2, 2, 1, 1);
-      block(2, 3, 1, 1);
-      block(3, 1, 2, 2, hero: true, winning: true);
-    } else {
-      block(0, 0, 2, 1);
-      block(0, 1, 2, 2, hero: true);
-      block(0, 3, 2, 1);
-      block(2, 0, 1, 2);
-      block(2, 2, 1, 2);
-      block(3, 0, 1, 1);
-      block(3, 3, 1, 1);
-      if (p.step == 1) {
-        p.rrect(
-          Rect.fromLTWH(
-            board.left + cell,
-            board.top + cell * 3,
-            cell * 2,
-            cell,
-          ).deflate(2),
-          3,
-          stroke: p.signal,
-          width: 1.6,
-        );
-        p.arrow(
-          Offset(board.center.dx, board.top + cell * 2 - 3),
-          Offset(board.center.dx, board.top + cell * 3 + cell * 0.3),
-          color: p.signal,
-          width: 2,
-          head: 5,
-        );
-      }
+    // Every step keeps the same seven pieces (14 cells); only legal slides
+    // move them. Step 1 slides the bottom-left single down one cell. Step 2
+    // is the solved board after the full legal sequence.
+    const List<_KlotskiPiece> step0 = <_KlotskiPiece>[
+      _KlotskiPiece(0, 0, 2, 1),
+      _KlotskiPiece(0, 1, 2, 2, hero: true),
+      _KlotskiPiece(0, 3, 2, 1),
+      _KlotskiPiece(2, 0, 1, 2),
+      _KlotskiPiece(2, 2, 1, 2),
+      _KlotskiPiece(3, 0, 1, 1),
+      _KlotskiPiece(3, 3, 1, 1),
+    ];
+    const List<_KlotskiPiece> step1 = <_KlotskiPiece>[
+      _KlotskiPiece(0, 0, 2, 1),
+      _KlotskiPiece(0, 1, 2, 2, hero: true),
+      _KlotskiPiece(0, 3, 2, 1),
+      _KlotskiPiece(2, 0, 1, 2),
+      _KlotskiPiece(2, 2, 1, 2),
+      _KlotskiPiece(4, 0, 1, 1),
+      _KlotskiPiece(3, 3, 1, 1),
+    ];
+    const List<_KlotskiPiece> step2 = <_KlotskiPiece>[
+      _KlotskiPiece(0, 1, 2, 1),
+      _KlotskiPiece(3, 1, 2, 2, hero: true, winning: true),
+      _KlotskiPiece(0, 2, 2, 1),
+      _KlotskiPiece(2, 0, 1, 2),
+      _KlotskiPiece(2, 2, 1, 2),
+      _KlotskiPiece(1, 0, 1, 1),
+      _KlotskiPiece(1, 3, 1, 1),
+    ];
+    final List<_KlotskiPiece> pieces = p.step == 0
+        ? step0
+        : p.step == 1
+        ? step1
+        : step2;
+    for (final _KlotskiPiece piece in pieces) {
+      block(
+        piece.row,
+        piece.col,
+        piece.rows,
+        piece.cols,
+        hero: piece.hero,
+        winning: piece.winning,
+      );
+    }
+
+    if (p.step == 1) {
+      // The single block at bottom-left slid down one cell.
+      final Offset from = Offset(
+        board.left + cell * 0.5,
+        board.top + cell * 3.5,
+      );
+      final Offset to = Offset(board.left + cell * 0.5, board.top + cell * 4.5);
+      p.arrow(
+        from + Offset(0, cell * 0.24),
+        to - Offset(0, cell * 0.24),
+        color: p.signal,
+        width: 2,
+        head: 5,
+      );
+      p.rrect(
+        Rect.fromLTWH(board.left, board.top + cell * 4, cell, cell).deflate(2),
+        3,
+        stroke: p.signal,
+        width: 1.6,
+      );
     }
   }
 
@@ -2217,46 +2280,55 @@ class _GuidePainter extends CustomPainter {
         stroke: target
             ? p.signal
             : blocker
-                ? p.conflict
-                : p.ink.withValues(alpha: 0.5),
+            ? p.conflict
+            : p.ink.withValues(alpha: 0.5),
         width: target || blocker ? 2 : 1.2,
       );
     }
 
-    if (p.step == 2) {
-      block(0, 0, 2, 1);
-      block(0, 2, 1, 2);
-      block(1, 1, 2, 1);
-      block(3, 2, 2, 1);
-      block(4, 0, 1, 2);
-      block(2, 4, 1, 2, target: true);
+    // The same seven pieces (14 cells) stay on the board in every step. Only
+    // legal axis slides move them: the vertical blocker at column 3 drops a
+    // cell, then the blocker at column 5 rises and the target slides out.
+    const List<List<int>> fixed = <List<int>>[
+      <int>[0, 0, 2, 1],
+      <int>[0, 1, 1, 2],
+      <int>[4, 0, 2, 1],
+      <int>[4, 4, 1, 2],
+    ];
+    final List<int> blocker1 = p.step == 0
+        ? <int>[2, 3, 2, 1]
+        : <int>[3, 3, 2, 1];
+    final List<int> blocker2 = p.step == 2
+        ? <int>[0, 5, 2, 1]
+        : <int>[1, 5, 2, 1];
+    final List<int> target = p.step == 2
+        ? <int>[2, 4, 1, 2]
+        : <int>[2, 0, 1, 2];
+
+    for (final List<int> b in fixed) {
+      block(b[0], b[1], b[2], b[3]);
+    }
+    block(
+      blocker1[0],
+      blocker1[1],
+      blocker1[2],
+      blocker1[3],
+      blocker: p.step == 1,
+    );
+    block(blocker2[0], blocker2[1], blocker2[2], blocker2[3]);
+    block(target[0], target[1], target[2], target[3], target: true);
+
+    if (p.step == 1) {
+      // The blocker at column 3 slides down one cell out of the target lane.
+      p.arrow(
+        Offset(board.left + cell * 3.5, board.top + cell * 2.3),
+        Offset(board.left + cell * 3.5, board.top + cell * 3.7),
+        color: p.signal,
+        width: 2,
+        head: 5,
+      );
+    } else if (p.step == 2) {
       p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
-    } else {
-      block(0, 0, 2, 1);
-      block(0, 2, 1, 2);
-      block(1, 1, 2, 1);
-      block(4, 0, 1, 2);
-      block(3, 4, 2, 1);
-      if (p.step == 1) {
-        block(1, 4, 2, 1, blocker: true);
-        block(2, 1, 1, 2, target: true);
-        p.arrow(
-          Offset(board.left + cell * 4, board.top + cell * 1 - 4),
-          Offset(board.left + cell * 4, board.top + cell * 0.45),
-          color: p.conflict,
-          width: 1.8,
-          head: 4.5,
-        );
-        p.arrow(
-          Offset(board.left + cell * 3.05, board.top + cell * 2.5),
-          Offset(board.right - 4, board.top + cell * 2.5),
-          color: p.signal,
-          width: 2,
-          head: 5,
-        );
-      } else {
-        block(2, 1, 1, 2, target: true);
-      }
     }
   }
 
@@ -2264,23 +2336,11 @@ class _GuidePainter extends CustomPainter {
 
   void _paintMotif(_GuidePen p, GamePreviewKind kind) {
     switch (kind) {
-      case GamePreviewKind.grid:
-        _motifGrid(p);
-        return;
       case GamePreviewKind.maze:
         _motifMaze(p);
         return;
-      case GamePreviewKind.ball:
-        _motifBall(p);
-        return;
       case GamePreviewKind.path:
         _motifPath(p);
-        return;
-      case GamePreviewKind.arrows:
-        _motifArrows(p);
-        return;
-      case GamePreviewKind.bars:
-        _motifBars(p);
         return;
       case GamePreviewKind.stack:
         _motifStack(p);
@@ -2288,21 +2348,10 @@ class _GuidePainter extends CustomPainter {
       case GamePreviewKind.shapes:
         _motifShapes(p);
         return;
-      case GamePreviewKind.dots:
-        _motifDots(p);
-        return;
-      case GamePreviewKind.cards:
-        _motifCards(p);
-        return;
-      case GamePreviewKind.target:
-        _motifTarget(p);
-        return;
       case GamePreviewKind.word:
         _motifWord(p);
         return;
-      case GamePreviewKind.letters:
-      case GamePreviewKind.numbers:
-      case GamePreviewKind.clock:
+      default:
         _motifGrid(p);
         return;
     }
@@ -2422,51 +2471,6 @@ class _GuidePainter extends CustomPainter {
     }
   }
 
-  void _motifBall(_GuidePen p) {
-    final Rect board = _squareArea(p, widthFactor: 0.62);
-    final double cell = board.width / 5;
-    p.grid(board, 5, 5, color: p.hair, width: 1.2);
-
-    const Set<int> walls = <int>{4, 9, 19, 24};
-    for (final int index in walls) {
-      p.rrect(
-        p.cell(board, 5, 5, index ~/ 5, index % 5).deflate(1.5),
-        2,
-        fill: p.ink.withValues(alpha: 0.78),
-      );
-    }
-
-    final Offset start = p.cellCenter(board, 5, 5, 2, 0);
-    final Offset target = p.cellCenter(board, 5, 5, 2, 4);
-    p.circle(target, cell * 0.28, stroke: p.hair, width: 1.6);
-
-    if (p.step == 0) {
-      p.circle(start, cell * 0.3, fill: p.signal);
-    } else if (p.step == 1) {
-      p.dashedLine(
-        start + Offset(cell * 0.3, 0),
-        target - Offset(cell * 0.28, 0),
-        color: p.signal,
-        width: 1.6,
-        dash: 4,
-        gap: 3,
-      );
-      p.arrow(
-        start + Offset(cell * 0.35, 0),
-        target - Offset(cell * 0.32, 0),
-        color: p.signal,
-        width: 2,
-        head: 5,
-      );
-      p.circle(start, cell * 0.3, fill: p.signal);
-      p.circle(target, cell * 0.22, stroke: p.signal, width: 1.8);
-    } else {
-      p.circle(target, cell * 0.3, fill: p.signal);
-      p.circle(target, cell * 0.42, stroke: p.valid, width: 1.8);
-      p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
-    }
-  }
-
   void _motifPath(_GuidePen p) {
     final Rect board = _squareArea(p, widthFactor: 0.66);
     final double stepX = board.width / 3;
@@ -2522,134 +2526,6 @@ class _GuidePainter extends CustomPainter {
       p.circle(scaled(path.first), stepX * 0.18, fill: p.valid);
       p.circle(scaled(path.last), stepX * 0.18, fill: p.valid);
       p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
-    }
-  }
-
-  void _motifArrows(_GuidePen p) {
-    final Rect a = _wideArea(p);
-    final double side = math.min(a.height * 0.72, a.width * 0.36);
-    final Rect left = Rect.fromCenter(
-      center: Offset(a.left + a.width * 0.28, a.center.dy),
-      width: side,
-      height: side,
-    );
-    final Rect right = Rect.fromCenter(
-      center: Offset(a.left + a.width * 0.72, a.center.dy),
-      width: side,
-      height: side,
-    );
-    final double cs = side / 3;
-    const List<List<int>> cells = <List<int>>[
-      <int>[0, 0],
-      <int>[1, 0],
-      <int>[2, 0],
-      <int>[2, 1],
-    ];
-
-    void shape(
-      Rect grid, {
-      required Color stroke,
-      required Color fill,
-      bool rotated = false,
-    }) {
-      for (final List<int> c in cells) {
-        final int r = rotated ? c[1] : c[0];
-        final int col = rotated ? 2 - c[0] : c[1];
-        final Rect rect = Rect.fromLTWH(
-          grid.left + col * cs,
-          grid.top + r * cs,
-          cs,
-          cs,
-        ).deflate(2);
-        p.rrect(rect, 3, fill: fill, stroke: stroke, width: 1.4);
-      }
-    }
-
-    if (p.step == 0) {
-      shape(left, stroke: p.ink, fill: p.ink.withValues(alpha: 0.16));
-      shape(right, stroke: p.hair, fill: Colors.transparent, rotated: true);
-    } else if (p.step == 1) {
-      shape(left, stroke: p.ink, fill: p.ink.withValues(alpha: 0.16));
-      shape(
-        right,
-        stroke: p.signal,
-        fill: p.signal.withValues(alpha: 0.16),
-        rotated: true,
-      );
-      p.curvedArrow(
-        Offset(left.right + 6, left.center.dy),
-        Offset(a.center.dx, a.top + 8),
-        Offset(right.left - 6, right.center.dy),
-        color: p.signal,
-        width: 2,
-      );
-    } else {
-      shape(left, stroke: p.ink, fill: p.ink.withValues(alpha: 0.16));
-      shape(
-        right,
-        stroke: p.valid,
-        fill: p.valid.withValues(alpha: 0.2),
-        rotated: true,
-      );
-      p.check(Offset(a.right - 6, a.top + 6), 9, color: p.valid);
-    }
-  }
-
-  void _motifBars(_GuidePen p) {
-    final Rect a = _wideArea(p);
-    final Offset fulcrum = Offset(a.center.dx, a.bottom - 22);
-    final double halfBeam = math.min(a.width * 0.32, 78);
-    final double angle = p.step == 2 ? 0 : -0.16;
-    final Offset beamCenter = Offset(a.center.dx, a.top + a.height * 0.45);
-
-    final Path stand = Path()
-      ..moveTo(fulcrum.dx, fulcrum.dy)
-      ..lineTo(fulcrum.dx - 12, fulcrum.dy + 14)
-      ..lineTo(fulcrum.dx + 12, fulcrum.dy + 14)
-      ..close();
-    p.canvas.drawPath(stand, p.fillPaint(p.ink.withValues(alpha: 0.75)));
-
-    final Offset leftEnd = beamCenter +
-        Offset(math.cos(angle) * -halfBeam, math.sin(angle) * -halfBeam);
-    final Offset rightEnd = beamCenter +
-        Offset(math.cos(angle) * halfBeam, math.sin(angle) * halfBeam);
-    p.line(leftEnd, rightEnd, color: p.ink, width: 3);
-    p.circle(beamCenter, 4, fill: p.ink);
-
-    void weight(Offset at, int count, {bool active = false}) {
-      for (int i = 0; i < count; i++) {
-        final Rect r = Rect.fromCenter(
-          center: at - Offset(0, 8 + i * 11),
-          width: 16,
-          height: 9,
-        );
-        p.rrect(
-          r,
-          2,
-          fill: active
-              ? p.signal.withValues(alpha: 0.3)
-              : p.ink.withValues(alpha: 0.2),
-          stroke: active ? p.signal : p.ink.withValues(alpha: 0.6),
-          width: 1.3,
-        );
-      }
-    }
-
-    final int leftCount = p.step == 2 ? 2 : 2;
-    final int rightCount = p.step == 2 ? 2 : 1;
-    weight(leftEnd, leftCount);
-    weight(rightEnd, rightCount);
-
-    if (p.step == 1) {
-      p.arrow(
-        rightEnd + const Offset(-2, -30),
-        rightEnd + const Offset(14, -30),
-        color: p.signal,
-        width: 2,
-        head: 5,
-      );
-    } else if (p.step == 2) {
-      p.check(Offset(a.right - 6, a.top + 6), 9, color: p.valid);
     }
   }
 
@@ -2806,150 +2682,6 @@ class _GuidePainter extends CustomPainter {
         width: 1.8,
       );
       p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
-    }
-  }
-
-  void _motifDots(_GuidePen p) {
-    final Rect board = _squareArea(p, widthFactor: 0.66);
-    final double stepX = board.width / 2;
-    final double stepY = board.height / 2;
-    Offset pt(int r, int c) =>
-        Offset(board.left + c * stepX, board.top + r * stepY);
-
-    const List<List<int>> order = <List<int>>[
-      <int>[0, 0],
-      <int>[0, 2],
-      <int>[2, 2],
-      <int>[2, 0],
-      <int>[1, 1],
-    ];
-
-    for (int r = 0; r < 3; r++) {
-      for (int c = 0; c < 3; c++) {
-        p.circle(pt(r, c), 3.4, fill: p.hair);
-      }
-    }
-
-    if (p.step == 0) {
-      p.circle(pt(order.first[0], order.first[1]), 5.5, fill: p.signal);
-    } else if (p.step == 1) {
-      p.line(
-        pt(order[0][0], order[0][1]),
-        pt(order[1][0], order[1][1]),
-        color: p.signal,
-        width: 2.2,
-      );
-      p.circle(pt(order[0][0], order[0][1]), 5, fill: p.signal);
-      p.circle(pt(order[1][0], order[1][1]), 5, fill: p.signal);
-      p.circle(pt(order[2][0], order[2][1]), 5.5, stroke: p.signal, width: 2);
-    } else {
-      final Path path = Path()
-        ..moveTo(
-          pt(order[0][0], order[0][1]).dx,
-          pt(order[0][0], order[0][1]).dy,
-        );
-      for (int i = 1; i < order.length; i++) {
-        final Offset o = pt(order[i][0], order[i][1]);
-        path.lineTo(o.dx, o.dy);
-      }
-      p.canvas.drawPath(path, p.strokePaint(p.signal, 2.2));
-      for (final List<int> o in order) {
-        p.circle(pt(o[0], o[1]), 4.5, fill: p.signal);
-      }
-      p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
-    }
-  }
-
-  void _motifCards(_GuidePen p) {
-    final Rect board = _squareArea(p, widthFactor: 0.66);
-    final double gap = 10;
-    final double cardW = (board.width - gap) / 2;
-    final double cardH = (board.height - gap) / 2;
-
-    Rect cardRect(int r, int c) => Rect.fromLTWH(
-          board.left + c * (cardW + gap),
-          board.top + r * (cardH + gap),
-          cardW,
-          cardH,
-        );
-
-    final List<int> symbols = <int>[0, 1, 0, 1];
-
-    for (int i = 0; i < 4; i++) {
-      final int r = i ~/ 2;
-      final int c = i % 2;
-      final Rect rect = cardRect(r, c).deflate(2);
-      final bool faceUp = p.step >= 1 && (p.step == 2 || i < 2);
-      final bool active = p.step == 1 && i < 2;
-      p.rrect(
-        rect,
-        5,
-        fill: faceUp ? p.bg : p.ink.withValues(alpha: 0.08),
-        stroke: active ? p.signal : p.hair,
-        width: active ? 2 : 1.2,
-      );
-      if (faceUp) {
-        if (symbols[i] == 0) {
-          p.circle(rect.center, cardW * 0.16, stroke: p.ink, width: 2);
-        } else {
-          p.diamond(rect.center, cardW * 0.19, stroke: p.ink, width: 2);
-        }
-      }
-    }
-
-    if (p.step == 1) {
-      p.line(
-        cardRect(0, 0).center,
-        cardRect(0, 1).center,
-        color: p.signal.withValues(alpha: 0.5),
-        width: 1.6,
-      );
-    } else if (p.step == 2) {
-      p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
-    }
-  }
-
-  void _motifTarget(_GuidePen p) {
-    final Rect a = _wideArea(p);
-    final Offset centre = a.center;
-    final double radius = math.min(a.height * 0.42, a.width * 0.25);
-    for (final double f in <double>[1, 0.66, 0.33]) {
-      p.circle(centre, radius * f, stroke: p.hair, width: 1.6);
-    }
-    p.line(
-      centre - Offset(radius, 0),
-      centre + Offset(radius, 0),
-      color: p.hair,
-      width: 1,
-    );
-    p.line(
-      centre - Offset(0, radius),
-      centre + Offset(0, radius),
-      color: p.hair,
-      width: 1,
-    );
-
-    if (p.step == 0) {
-      p.circle(
-        centre + Offset(radius * 0.7, -radius * 0.7),
-        math.max(4, radius * 0.13),
-        fill: p.signal,
-      );
-    } else if (p.step == 1) {
-      final Offset mark = centre + Offset(radius * 0.45, -radius * 0.45);
-      p.dashedLine(mark, centre, color: p.signal, width: 1.8, dash: 4, gap: 3);
-      p.arrow(
-        mark,
-        centre - Offset(0, radius * 0.06),
-        color: p.signal,
-        width: 2,
-        head: 5,
-      );
-      p.circle(mark, math.max(4, radius * 0.13), fill: p.signal);
-    } else {
-      p.circle(centre, math.max(5, radius * 0.16), fill: p.signal);
-      p.circle(centre, radius * 0.25, stroke: p.valid, width: 2);
-      p.check(Offset(a.right - 6, a.top + 6), 9, color: p.valid);
     }
   }
 

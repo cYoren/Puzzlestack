@@ -47,34 +47,114 @@ Future<List<FlutterErrorDetails>> _captureErrors(
   return captured;
 }
 
+const List<String> _bespokeVisualGames = <String>[
+  'water_sort',
+  'sudoku',
+  'nonogram',
+  'minesweeper',
+  'slitherlink',
+  'bridges',
+  'akari',
+  'tents_and_trees',
+  'skyscrapers',
+  'futoshiki',
+  'galaxies',
+  'signpost',
+  'inertia',
+  'lights_out',
+  'pegs',
+  'klotski',
+  'block_escape',
+];
+
+const List<String> _motifVisualGames = <String>[
+  // Grid logic.
+  'nurikabe',
+  'hitori',
+  'heyawake',
+  'fillomino',
+  'shikaku',
+  'tapa',
+  'kurodoko',
+  'norinori',
+  'gokigen_naname',
+  'magnets',
+  'dominosa',
+  'binary_puzzle',
+  'crown',
+  'kakuro',
+  'kenken',
+  'kakurasu_sums',
+  'abcd',
+  'boats',
+  'bricks',
+  'clusters',
+  'crossing',
+  'mathrax',
+  'rome',
+  'salad',
+  'seismic',
+  'map',
+  'cube',
+  'game_2048',
+  // Maze.
+  'classic_maze',
+  'rotating_maze',
+  'color_maze_nav',
+  'path_finder',
+  'ascent',
+  // Path and pipe.
+  'pipes',
+  'netslide',
+  'yajilin',
+  'masyu',
+  'laser_link',
+  'mirror_maze',
+  'tangle_fix',
+  // Stack, sort and slide.
+  'color_flood',
+  'hue_sort',
+  'same_game',
+  'tower_of_london',
+  'twiddle',
+  'slide_puzzle',
+  // Shapes.
+  'tangram',
+  'polyomino_tiling',
+  // Spatial letter-search grids.
+  'word_search',
+  'find_word',
+  'word_snake_trail',
+];
+
+const List<String> _visualGames = <String>[
+  ..._bespokeVisualGames,
+  ..._motifVisualGames,
+];
+
+const List<String> _nonVisualGames = <String>[
+  // Formerly misclassified by the broad preview motif gate.
+  'chain_reaction',
+  'silent_letter_search',
+  'digit_swap_eq',
+  'stroop_number_size',
+  'fact_binder',
+  'narrative_recall',
+  'rhythm_master',
+  'word_pair_associate_memory',
+  'crossword',
+  'word_grid_connection',
+  // Pure text games.
+  'word_scramble',
+  'quick_math',
+  'vocabulary_builder',
+  'cryptogram',
+  'word_ladder_step',
+];
+
 void main() {
-  test('visual games are classified by one shared rule', () {
-    const List<String> visualGames = <String>[
-      'water_sort',
-      'sudoku',
-      'nonogram',
-      'minesweeper',
-      'slitherlink',
-      'bridges',
-      'akari',
-      'tents_and_trees',
-      'skyscrapers',
-      'futoshiki',
-      'galaxies',
-      'signpost',
-      'inertia',
-      'lights_out',
-      'pegs',
-      'klotski',
-      'block_escape',
-      'classic_maze',
-      'crossword',
-      'word_search',
-      'find_word',
-      'word_grid_connection',
-      'word_snake_trail',
-    ];
-    for (final String id in visualGames) {
+  test('visual games are classified by one curated allowlist', () {
+    for (final String id in _visualGames) {
       final GameGuide? guide = gameGuides[id];
       expect(guide, isNotNull, reason: 'missing guide for $id');
       expect(
@@ -84,14 +164,7 @@ void main() {
       );
     }
 
-    const List<String> textOnlyGames = <String>[
-      'word_scramble',
-      'quick_math',
-      'vocabulary_builder',
-      'cryptogram',
-      'word_ladder_step',
-    ];
-    for (final String id in textOnlyGames) {
+    for (final String id in _nonVisualGames) {
       final GameGuide? guide = gameGuides[id];
       expect(guide, isNotNull, reason: 'missing guide for $id');
       expect(
@@ -146,14 +219,83 @@ void main() {
     });
   }
 
-  const List<String> textOnlyCases = <String>[
-    'word_scramble',
-    'quick_math',
-    'vocabulary_builder',
-    'cryptogram',
-  ];
-  for (final String id in textOnlyCases) {
-    testWidgets('$id stays a clean text guide', (tester) async {
+  testWidgets('every visual allowlist game renders cleanly on all steps', (
+    tester,
+  ) async {
+    _setPhone(tester);
+    for (final String id in _visualGames) {
+      final GameGuide guide = gameGuides[id]!;
+      final List<FlutterErrorDetails> errors = await _captureErrors(() async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: DesignSystem.lightTheme,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: VisualGuideDiagram(gameId: id, category: guide.category),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byType(VisualGuideDiagram),
+          findsOneWidget,
+          reason: '$id diagram missing',
+        );
+        expect(find.text('1. Board'), findsOneWidget, reason: id);
+        expect(find.text('2. Move'), findsOneWidget, reason: id);
+        expect(find.text('3. Goal'), findsOneWidget, reason: id);
+
+        final List<String> captions = <String>[];
+        for (final String label in <String>['1. Board', '2. Move', '3. Goal']) {
+          await tester.tap(find.text(label));
+          await tester.pumpAndSettle();
+          final String caption = tester
+              .widget<Text>(find.byKey(const ValueKey('visual-guide-caption')))
+              .data!;
+          expect(caption, isNotEmpty, reason: '$id $label caption');
+          captions.add(caption);
+        }
+        expect(
+          captions.toSet().length,
+          3,
+          reason: '$id should have one distinct caption per step',
+        );
+      });
+      expect(
+        errors,
+        isEmpty,
+        reason:
+            '$id reported: '
+            '${errors.map((FlutterErrorDetails e) => e.exceptionAsString()).join(' | ')}',
+      );
+    }
+  });
+
+  testWidgets('step pills meet the minimum touch target height', (
+    tester,
+  ) async {
+    _setPhone(tester);
+    await _pumpGuide(tester, 'water_sort');
+
+    for (final String label in <String>['1. Board', '2. Move', '3. Goal']) {
+      final Size size = tester.getSize(
+        find.ancestor(of: find.text(label), matching: find.byType(InkWell)),
+      );
+      expect(
+        size.height,
+        greaterThanOrEqualTo(DesignSystem.minTouchTarget),
+        reason: '$label pill is ${size.height} high',
+      );
+    }
+  });
+
+  for (final String id in _nonVisualGames) {
+    testWidgets('$id stays a clean text guide without a diagram', (
+      tester,
+    ) async {
       _setPhone(tester);
       await _pumpGuide(tester, id);
 
@@ -193,7 +335,8 @@ void main() {
         expect(
           errors,
           isEmpty,
-          reason: '$id ${mode.name} reported: '
+          reason:
+              '$id ${mode.name} reported: '
               '${errors.map((FlutterErrorDetails e) => e.exceptionAsString()).join(' | ')}',
         );
       }
