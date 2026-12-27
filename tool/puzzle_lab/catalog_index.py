@@ -84,6 +84,7 @@ ESTABLISHED_GENRE_TAGS: frozenset[str] = frozenset(
         "tents_pairing",
         "sokoban_push",
         "word_grid_or_crossword",
+        "no_touch_placement",
         "pipe_rotation",
         "number_sum_grid",
         "shading_connectivity",

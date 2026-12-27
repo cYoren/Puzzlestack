@@ -47,12 +47,12 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     --signal-soft: rgba(67, 56, 202, 0.12);
     --signal-text: #FFFFFF;
     --shadow-tint: rgba(20, 19, 14, 0.11);
-    --success: #047857;
-    --success-soft: rgba(4, 120, 87, 0.12);
-    --warn: #B45309;
-    --warn-soft: rgba(180, 83, 9, 0.13);
-    --error: #B91C1C;
-    --error-soft: rgba(185, 28, 28, 0.12);
+    --success: #065F46;
+    --success-soft: rgba(6, 95, 70, 0.10);
+    --warn: #92400E;
+    --warn-soft: rgba(146, 64, 14, 0.10);
+    --error: #991B1B;
+    --error-soft: rgba(153, 27, 27, 0.10);
     --cell-bg: #FFFFFF;
     --bed: #F4F0E5;
     --card-shadow: 0 10px 28px rgba(20, 19, 14, 0.09), 0 2px 6px rgba(20, 19, 14, 0.05);
@@ -1094,6 +1094,7 @@ function mountGridToggle(mount, board) {
           draw(won);
           if (won) markSolved();
           else {
+            clearSolved();
             const anyBad = frame.querySelector('.conflict');
             if (anyBad) setHint('Rule conflict: walls cannot touch, and suns must stay lit.', 'error');
             else setHint('Tap to cycle Wall → Dot → Empty.', 'muted');
@@ -1270,10 +1271,13 @@ function mountDualTokenMove(mount, board) {
     draw();
     if (won) {
       markSolved();
-    } else if (aBlocked || bBlocked) {
-      setHint('Wall catch! One disc held still while the other shifted.', '');
     } else {
-      setHint('Use walls to catch one disc and shift their alignment.', 'muted');
+      clearSolved();
+      if (aBlocked || bBlocked) {
+        setHint('Wall catch! One disc held still while the other shifted.', '');
+      } else {
+        setHint('Use walls to catch one disc and shift their alignment.', 'muted');
+      }
     }
   }
 
@@ -1538,10 +1542,13 @@ function mountEdgePath(mount, board) {
     draw();
     if (won) {
       markSolved();
-    } else if (vr === exit[0] && vc === exit[1]) {
-      setHint('Reached exit, but a gem pair is unsplit or an edge count is off.', 'error');
     } else {
-      setHint('Tap or drag to adjacent dots. Tap behind to backtrack.', 'muted');
+      clearSolved();
+      if (vr === exit[0] && vc === exit[1]) {
+        setHint('Reached exit, but a gem pair is unsplit or an edge count is off.', 'error');
+      } else {
+        setHint('Tap or drag to adjacent dots. Tap behind to backtrack.', 'muted');
+      }
     }
   }
 

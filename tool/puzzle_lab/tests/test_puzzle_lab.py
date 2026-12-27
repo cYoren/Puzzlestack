@@ -136,6 +136,18 @@ def test_novelty_gate_rejects_clones_and_allows_genuinely_novel_concepts() -> No
     )
     assert any(c.severity == "FAIL" for c in check_novelty(wordle_clone, entries))
 
+    # Single-tag Star Battle / no-touch placement clone must fail without an original twist
+    star_battle_clone = PuzzleMeta(
+        id="brand_new_id",
+        name="Brand New Name",
+        goal_line="Place one mark per row and column with no two touching.",
+        kind=PuzzleKind.THINK,
+        renderer="grid_toggle",
+        mechanic_tags=("no_touch_placement",),
+        novelty_claim="Non-touching placements.",
+    )
+    assert any(c.severity == "FAIL" for c in check_novelty(star_battle_clone, entries))
+
     # Alias match from tool/puzzle_aliases.json fails even under a classic alias name
     hashi_clone = PuzzleMeta(
         id="hashi_new",
