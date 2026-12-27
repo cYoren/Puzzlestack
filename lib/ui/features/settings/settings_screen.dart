@@ -599,8 +599,9 @@ class SettingsScreen extends ConsumerWidget {
                         ref
                             .read(userDataProvider.notifier)
                             .setGameHidden(id, value: false);
-                        if (hiddenIds.length == 1)
+                        if (hiddenIds.length == 1) {
                           Navigator.of(dialogContext).pop();
+                        }
                       },
                     ),
                   );
