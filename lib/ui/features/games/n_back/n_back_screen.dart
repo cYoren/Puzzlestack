@@ -98,7 +98,7 @@ class _NBackScreenState extends ConsumerState<NBackScreen> {
                           },
                           color: state.lastMatchResult == true 
                               ? DesignSystem.success 
-                              : (state.lastMatchResult == false ? DesignSystem.error : DesignSystem.primary),
+                              : (state.lastMatchResult == false ? DesignSystem.error : DesignSystem.accent(context)),
                           child: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 20),
@@ -106,7 +106,13 @@ class _NBackScreenState extends ConsumerState<NBackScreen> {
                               child: Text(
                                 l10n.btnMatch.toUpperCase(),
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: DesignSystem.onColor(
+                                    state.lastMatchResult == true
+                                        ? DesignSystem.success
+                                        : (state.lastMatchResult == false
+                                            ? DesignSystem.error
+                                            : DesignSystem.accent(context)),
+                                  ),
                                   fontWeight: FontWeight.w900,
                                   fontSize: 24,
                                   letterSpacing: 2,

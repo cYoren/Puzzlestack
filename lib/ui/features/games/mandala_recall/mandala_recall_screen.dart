@@ -248,7 +248,7 @@ class _MandalaRecallScreenState extends ConsumerState<MandalaRecallScreen> {
             child: Center(
               child: Text(
                 l10n.btnSubmit,
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 0.5),
+                style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 0.5),
               ),
             ),
           ),

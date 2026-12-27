@@ -147,7 +147,7 @@ class MirrorTracingPainter extends CustomPainter {
 
     // Draw user trace
     final tracePaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = DesignSystem.accent(context)
       ..strokeWidth = 6
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round

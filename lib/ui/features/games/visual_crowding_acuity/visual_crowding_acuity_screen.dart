@@ -205,7 +205,7 @@ class _VisualCrowdingAcuityScreenState extends ConsumerState<VisualCrowdingAcuit
             children: [
               _buildLandoltC(_currentTrial.flankerLeft, colorScheme.onSurface.withValues(alpha: 0.4)),
               SizedBox(width: _currentTrial.flankerSpacing),
-              _buildLandoltC(_currentTrial.targetOrientation, DesignSystem.primary, isTarget: true),
+              _buildLandoltC(_currentTrial.targetOrientation, DesignSystem.accent(context), isTarget: true),
               SizedBox(width: _currentTrial.flankerSpacing),
               _buildLandoltC(_currentTrial.flankerRight, colorScheme.onSurface.withValues(alpha: 0.4)),
             ],

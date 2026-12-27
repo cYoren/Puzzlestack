@@ -125,7 +125,13 @@ class _ChainReactionScreenState extends ConsumerState<ChainReactionScreen> {
                       CircleAvatar(
                         radius: 12,
                         backgroundColor: isLast ? DesignSystem.gameGreen : DesignSystem.gameBlue,
-                        child: Text(AppLocalizations.of(context)!.chainReactionText((index + 1).toString()), style: const TextStyle(fontSize: 10, color: Colors.white)),
+                        child: Text(
+                          AppLocalizations.of(context)!.chainReactionText((index + 1).toString()),
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: DesignSystem.onColor(isLast ? DesignSystem.gameGreen : DesignSystem.gameBlue),
+                          ),
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

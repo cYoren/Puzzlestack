@@ -196,7 +196,7 @@ class _OrbitTapScreenState extends ConsumerState<OrbitTapScreen> with SingleTick
 
     return Stack(
       children: [
-        _buildBall(x1, y1, DesignSystem.primary),
+        _buildBall(x1, y1, DesignSystem.accent(context)),
         _buildBall(x2, y2, DesignSystem.accentAmber),
       ],
     );

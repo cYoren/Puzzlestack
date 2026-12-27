@@ -162,9 +162,9 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
               return TangibleButton(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 depth: isSelected ? 0.0 : 4.0,
-                color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
+                color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.surface,
                 onTap: () => ref.read(faceTraitAssociationProvider.notifier).selectOccupation(opt),
-                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? Colors.white : null)),
+                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? DesignSystem.onAccent(context) : null)),
               );
             }).toList(),
           ),
@@ -180,9 +180,9 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
               return TangibleButton(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 depth: isSelected ? 0.0 : 4.0,
-                color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
+                color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.surface,
                 onTap: () => ref.read(faceTraitAssociationProvider.notifier).selectHobby(opt),
-                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? Colors.white : null)),
+                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? DesignSystem.onAccent(context) : null)),
               );
             }).toList(),
           ),
@@ -200,7 +200,10 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
             child: Center(
               child: Text(
                 l10n.finish.toUpperCase(),
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: DesignSystem.onColor(DesignSystem.accentGreen),
+                ),
               ),
             ),
           ),

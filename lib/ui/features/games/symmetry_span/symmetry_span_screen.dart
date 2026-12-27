@@ -232,10 +232,10 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
                     },
                     color: DesignSystem.success,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         'YES',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
                   ),

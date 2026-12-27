@@ -281,7 +281,7 @@ class _RoomInspectorScreenState extends ConsumerState<RoomInspectorScreen> {
                     child: _gamePhase == 'blink'
                         ? Center(
                             child: CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.primary),
+                              valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.accent(context)),
                             ),
                           )
                         : GridView.builder(

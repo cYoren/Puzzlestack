@@ -175,7 +175,7 @@ class _ColorWordMatchUpScreenState extends ConsumerState<ColorWordMatchUpScreen>
           LinearProgressIndicator(
             value: _progress,
             backgroundColor: Colors.transparent,
-            valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.primary),
+            valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.accent(context)),
           ),
           Padding(
             padding: const EdgeInsets.all(DesignSystem.spaceMD),

@@ -159,7 +159,9 @@ class _AlphabetSudokuScreenState extends ConsumerState<AlphabetSudokuScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.w900,
                             fontSize: 18,
-                            color: isCompleted ? Colors.white : DesignSystem.accent(context),
+                            color: isCompleted
+                                ? DesignSystem.onColor(DesignSystem.success)
+                                : DesignSystem.accent(context),
                           ),
                         ),
                       ),
@@ -172,7 +174,7 @@ class _AlphabetSudokuScreenState extends ConsumerState<AlphabetSudokuScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(3),
                         decoration: BoxDecoration(
-                          color: isCompleted ? DesignSystem.success : DesignSystem.primary,
+                          color: isCompleted ? DesignSystem.success : DesignSystem.accent(context),
                           shape: BoxShape.circle,
                           border: Border.all(color: Theme.of(context).colorScheme.surface, width: 1.5),
                         ),
@@ -180,8 +182,10 @@ class _AlphabetSudokuScreenState extends ConsumerState<AlphabetSudokuScreen> {
                         child: Text(
                           (9 - counts[num]!).clamp(0, 9).toString(),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: DesignSystem.onColor(
+                              isCompleted ? DesignSystem.success : DesignSystem.accent(context),
+                            ),
                             fontSize: 8,
                             fontWeight: FontWeight.w900,
                           ),

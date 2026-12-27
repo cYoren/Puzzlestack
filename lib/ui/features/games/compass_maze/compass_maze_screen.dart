@@ -150,7 +150,7 @@ class _CompassMazeScreenState extends ConsumerState<CompassMazeScreen> {
                         color: DesignSystem.success,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.exit_to_app, color: Colors.white, size: 16),
+                      child: Icon(Icons.exit_to_app, color: DesignSystem.onColor(DesignSystem.success), size: 16),
                     ),
                   ),
                   // Player

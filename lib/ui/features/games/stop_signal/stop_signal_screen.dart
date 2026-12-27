@@ -121,7 +121,7 @@ class _StopSignalScreenState extends ConsumerState<StopSignalScreen> {
   Widget _buildArrow(StopSignalState state) {
     if (state.currentTrial == null) return const SizedBox(height: 120);
 
-    final color = state.isStopVisible ? DesignSystem.error : DesignSystem.primary;
+    final color = state.isStopVisible ? DesignSystem.error : DesignSystem.accent(context);
     final icon = state.currentTrial!.direction == 0 ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded;
 
     return TangibleContainer(

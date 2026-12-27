@@ -85,8 +85,8 @@ class _EtymologyOriginScreenState extends ConsumerState<EtymologyOriginScreen> {
                         shadowColor: DesignSystem.gameGreen.withValues(alpha: 0.7),
                         child: Text(
                           state.word,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: DesignSystem.onColor(DesignSystem.gameGreen),
                             fontSize: 32,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 2,

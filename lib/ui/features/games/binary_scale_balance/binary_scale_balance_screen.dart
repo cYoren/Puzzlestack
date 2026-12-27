@@ -320,7 +320,7 @@ class ScalePainter extends CustomPainter {
 
     // Right pan hanger & pan (User side)
     const rightEnd = Offset(100, 0);
-    _drawPan(canvas, rightEnd, DesignSystem.primary);
+    _drawPan(canvas, rightEnd, isDark ? DesignSystem.signalDark : DesignSystem.primary);
 
     canvas.restore();
   }

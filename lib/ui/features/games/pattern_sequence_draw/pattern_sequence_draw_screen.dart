@@ -265,7 +265,7 @@ class _PatternSequenceDrawScreenState extends ConsumerState<PatternSequenceDrawS
                             boxShadow: isTargetActive || isUserTapped
                                 ? [
                                     BoxShadow(
-                                      color: (isTargetActive ? DesignSystem.primary : DesignSystem.gameGreen)
+                                      color: (isTargetActive ? DesignSystem.accent(context) : DesignSystem.gameGreen)
                                           .withValues(alpha: 0.4),
                                       blurRadius: 8,
                                       offset: const Offset(0, 2),

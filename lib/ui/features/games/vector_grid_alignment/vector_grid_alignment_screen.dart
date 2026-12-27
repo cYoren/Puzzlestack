@@ -357,12 +357,13 @@ class _VectorAlignmentPainter extends CustomPainter {
     canvas.rotate(userRot);
     canvas.scale(userScale);
 
+    final userColor = isDark ? DesignSystem.signalDark : DesignSystem.primary;
     final userPaint = Paint()
-      ..color = DesignSystem.primary.withValues(alpha: 0.4)
+      ..color = userColor.withValues(alpha: 0.4)
       ..style = PaintingStyle.fill;
 
     final userOutlinePaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = userColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.5;
 

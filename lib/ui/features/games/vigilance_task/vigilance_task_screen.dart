@@ -132,6 +132,7 @@ class _VigilanceTaskScreenState extends ConsumerState<VigilanceTaskScreen> {
                     currentPosition: state.currentPosition,
                     skippedPosition: state.skippedPosition,
                     outlineColor: Theme.of(context).colorScheme.outline,
+                    primaryColor: DesignSystem.accent(context),
                   ),
                 ),
               ),
@@ -176,11 +177,13 @@ class ClockPainter extends CustomPainter {
   final int currentPosition;
   final int? skippedPosition;
   final Color outlineColor;
+  final Color primaryColor;
 
   ClockPainter({
     required this.currentPosition,
     required this.skippedPosition,
     required this.outlineColor,
+    required this.primaryColor,
   });
 
   @override
@@ -209,7 +212,7 @@ class ClockPainter extends CustomPainter {
 
       final paint = Paint()
         ..color = isActive
-            ? DesignSystem.primary
+            ? primaryColor
             : isSkipped
                 ? DesignSystem.error
                 : outlineColor.withValues(alpha: 0.55)
@@ -227,12 +230,12 @@ class ClockPainter extends CustomPainter {
       center,
       tail,
       Paint()
-        ..color = DesignSystem.primary.withValues(alpha: 0.25)
+        ..color = primaryColor.withValues(alpha: 0.25)
         ..strokeWidth = 3
         ..strokeCap = StrokeCap.round,
     );
 
-    canvas.drawCircle(center, 5, Paint()..color = DesignSystem.primary);
+    canvas.drawCircle(center, 5, Paint()..color = primaryColor);
   }
 
   @override

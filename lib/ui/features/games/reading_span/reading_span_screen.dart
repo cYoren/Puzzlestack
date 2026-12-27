@@ -167,10 +167,10 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
                     },
                     color: DesignSystem.error,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         'FALSE',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
                   ),
@@ -184,10 +184,10 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
                     },
                     color: DesignSystem.success,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         'TRUE',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
                   ),

@@ -399,7 +399,7 @@ class VectorGridPainter extends CustomPainter {
       ..color = Colors.white
       ..style = PaintingStyle.fill;
     final borderPaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = isDark ? DesignSystem.signalDark : DesignSystem.primary
       ..strokeWidth = 2.0
       ..style = PaintingStyle.stroke;
 

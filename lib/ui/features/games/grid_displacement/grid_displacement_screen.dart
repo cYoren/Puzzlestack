@@ -309,7 +309,7 @@ class _GridDisplacementScreenState extends ConsumerState<GridDisplacementScreen>
                                     color: isBlank
                                         ? (isDark ? Colors.grey[700]! : Colors.grey[400]!)
                                         : (isSelected
-                                            ? DesignSystem.primary
+                                            ? DesignSystem.accent(context)
                                             : (isDark ? DesignSystem.darkOutline : DesignSystem.outline)),
                                     width: isSelected ? 2.5 : 1.5,
                                   ),

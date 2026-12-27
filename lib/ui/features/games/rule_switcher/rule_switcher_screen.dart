@@ -106,16 +106,19 @@ class _RuleSwitcherScreenState extends ConsumerState<RuleSwitcherScreen> {
   }
 
   Widget _buildCue(SwitchRule rule) {
+    final Color fill = rule == SwitchRule.number
+        ? DesignSystem.accent(context)
+        : DesignSystem.accentBerry;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       decoration: BoxDecoration(
-        color: rule == SwitchRule.number ? DesignSystem.primary : DesignSystem.accentBerry,
+        color: fill,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         rule == SwitchRule.number ? 'NUMBER RULE' : 'COLOR RULE',
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: DesignSystem.onColor(fill),
           fontWeight: FontWeight.w900,
           letterSpacing: 1.2,
         ),

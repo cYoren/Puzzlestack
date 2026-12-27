@@ -100,7 +100,7 @@ class _SilentLetterSearchScreenState extends ConsumerState<SilentLetterSearchScr
                                       style: TextStyle(
                                         fontWeight: FontWeight.w900,
                                         fontSize: 24,
-                                        color: isSelected ? Colors.white : colorScheme.onSurface,
+                                        color: isSelected ? DesignSystem.onColor(DesignSystem.gameGreen) : colorScheme.onSurface,
                                       ),
                                     ),
                                   ),

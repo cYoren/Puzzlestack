@@ -106,7 +106,9 @@ class _MinesweeperScreenState extends ConsumerState<MinesweeperScreen> {
                     style: TextStyle(
                       fontSize: 10, 
                       fontWeight: FontWeight.w900, 
-                      color: (state.isWon || state.isGameOver) ? Colors.white.withValues(alpha: 0.8) : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                      color: (state.isWon || state.isGameOver)
+                          ? DesignSystem.onColor(state.isWon ? DesignSystem.success : DesignSystem.error)
+                          : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                     ),
                   ),
                   Text(
@@ -114,7 +116,9 @@ class _MinesweeperScreenState extends ConsumerState<MinesweeperScreen> {
                     style: TextStyle(
                       fontSize: 14, 
                       fontWeight: FontWeight.w900, 
-                      color: (state.isWon || state.isGameOver) ? Colors.white : DesignSystem.accent(context),
+                      color: (state.isWon || state.isGameOver)
+                          ? DesignSystem.onColor(state.isWon ? DesignSystem.success : DesignSystem.error)
+                          : DesignSystem.accent(context),
                     ),
                   ),
                 ],

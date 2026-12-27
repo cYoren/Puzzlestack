@@ -100,7 +100,7 @@ class _SwitchTaskScreenState extends ConsumerState<SwitchTaskScreen> {
                             letterSpacing: 2,
                             fontSize: isSmall ? 14 : 16, // Reduced font size
                             color: state.rule == SwitchRule.color
-                                ? DesignSystem.accentIndigo
+                                ? DesignSystem.accent(context)
                                 : DesignSystem.accentOrange,
                           ),
                         ),
