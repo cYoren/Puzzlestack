@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
@@ -800,5 +801,72 @@ void main() {
     expect(find.byType(DealTunerCard), findsOneWidget);
     expect(_readPrefs(store).onboardingCompleted, isFalse);
     await _teardown(tester);
+  });
+
+  testWidgets('tuner and sheet controls expose semantic tap actions', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(400, 800));
+    final SemanticsHandle handle = tester.ensureSemantics();
+    try {
+      final MemoryKeyValueStore store = _storeWith(
+        const DealPreferences(
+          onboardingCompleted: false,
+          dislikedGameIds: <String>{'akari'},
+        ),
+      );
+      await tester.pumpWidget(_app(home: const FeedScreen(), store: store));
+      await tester.pump();
+
+      for (final Key key in const <Key>[
+        ValueKey<String>('deal_taste_logic'),
+        ValueKey<String>('deal_difficulty_balanced'),
+        _skipKey,
+        _startKey,
+      ]) {
+        final SemanticsData data = tester
+            .getSemantics(find.byKey(key))
+            .getSemanticsData();
+        expect(
+          data.hasAction(SemanticsAction.tap),
+          isTrue,
+          reason: '$key must expose SemanticsAction.tap',
+        );
+      }
+      await _teardown(tester);
+
+      await tester.pumpWidget(_app(home: const SettingsScreen(), store: store));
+      await tester.pumpAndSettle();
+      final Finder row = find.byKey(
+        const ValueKey<String>('settings_deal_preferences'),
+      );
+      await tester.scrollUntilVisible(
+        row,
+        160,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+
+      for (final Key key in const <Key>[
+        ValueKey<String>('deal_reset_learned'),
+        ValueKey<String>('deal_preferences_cancel'),
+        _saveKey,
+      ]) {
+        final SemanticsData data = tester
+            .getSemantics(find.byKey(key))
+            .getSemanticsData();
+        expect(
+          data.hasAction(SemanticsAction.tap),
+          isTrue,
+          reason: '$key must expose SemanticsAction.tap',
+        );
+      }
+      await _teardown(tester);
+    } finally {
+      handle.dispose();
+    }
   });
 }

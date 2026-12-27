@@ -290,6 +290,7 @@ class _TasteTile extends StatelessWidget {
       button: true,
       selected: selected,
       excludeSemantics: true,
+      onTap: onTap,
       label: '$title, $hint',
       child: _PressScale(
         onTap: onTap,
@@ -393,6 +394,7 @@ class _DifficultyButton extends StatelessWidget {
       button: true,
       selected: selected,
       excludeSemantics: true,
+      onTap: onTap,
       label: label,
       child: _PressScale(
         onTap: onTap,
@@ -647,6 +649,7 @@ class _DealTunerCardState extends State<DealTunerCard> {
             key: const ValueKey<String>('deal_onboarding_skip'),
             button: true,
             excludeSemantics: true,
+            onTap: widget.onSkip,
             label: 'Skip',
             child: _PressScale(
               onTap: widget.onSkip,
@@ -704,6 +707,7 @@ class _DealTunerCardState extends State<DealTunerCard> {
             key: const ValueKey<String>('deal_onboarding_start'),
             button: true,
             excludeSemantics: true,
+            onTap: _confirm,
             label: 'Deal',
             child: _PressScale(
               onTap: _confirm,
@@ -936,6 +940,7 @@ class _DealPreferencesSheetState extends ConsumerState<_DealPreferencesSheet> {
                         key: const ValueKey<String>('deal_preferences_cancel'),
                         button: true,
                         excludeSemantics: true,
+                        onTap: () => Navigator.of(context).pop(),
                         label: 'Cancel',
                         child: _PressScale(
                           onTap: () => Navigator.of(context).pop(),
@@ -967,6 +972,7 @@ class _DealPreferencesSheetState extends ConsumerState<_DealPreferencesSheet> {
                         key: const ValueKey<String>('deal_preferences_save'),
                         button: true,
                         excludeSemantics: true,
+                        onTap: _save,
                         label: 'Save',
                         child: _PressScale(
                           onTap: _save,
@@ -1024,6 +1030,7 @@ class _DealPreferencesSheetState extends ConsumerState<_DealPreferencesSheet> {
       key: const ValueKey<String>('deal_reset_learned'),
       button: true,
       excludeSemantics: true,
+      onTap: _toggleResetLearned,
       label: staged
           ? 'Reset learned tuning, staged. Tap again to keep.'
           : 'Reset learned tuning. Clears quick skips and less-like-this marks.',

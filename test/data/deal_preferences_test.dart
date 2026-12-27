@@ -35,7 +35,13 @@ GameStat _stat({
   int solves = 0,
   int assisted = 0,
   List<int> times = const <int>[],
-}) => GameStat(solves: solves, assisted: assisted, times: times);
+  List<int>? unassistedTimes,
+}) => GameStat(
+  solves: solves,
+  assisted: assisted,
+  times: times,
+  unassistedTimes: unassistedTimes,
+);
 
 void main() {
   group('tastes and catalog mapping', () {
@@ -1071,15 +1077,32 @@ void main() {
           solves: 3,
           assisted: 1,
           times: const <int>[50000, 60000, 200000],
+          unassistedTimes: const <int>[50000, 60000],
         ),
         'b': _stat(solves: 2, assisted: 2, times: const <int>[45000, 30000]),
         'c': _stat(solves: 5, times: const <int>[0, 120000, 120001, 5000]),
         'd': _stat(solves: 1, assisted: 3, times: const <int>[5000]),
+        // Legacy row with assisted solves and no unassistedTimes stays
+        // conservative (0) so fast assisted solves cannot falsely promote.
+        'legacy_mixed': _stat(
+          solves: 4,
+          assisted: 2,
+          times: const <int>[40000, 40000, 200000, 200000],
+        ),
       };
       expect(DealPreferenceModel.overallFastSolvesFromStats(stats), 4);
       expect(
         DealPreferenceModel.overallFastSolvesFromStats(stats, targetMs: 60000),
         3,
+      );
+      expect(
+        DealPreferenceModel.resolveFeedTierIndex(
+          tierCount: 3,
+          fixedFeedSize: false,
+          preference: DifficultyPreference.balanced,
+          gameStat: stats['legacy_mixed']!,
+        ),
+        0,
       );
     });
 
@@ -1368,6 +1391,7 @@ void main() {
             solves: 5,
             assisted: 3,
             times: const <int>[40000, 40000, 40000, 40000, 40000],
+            unassistedTimes: const <int>[40000, 40000],
           ),
         ),
         1,

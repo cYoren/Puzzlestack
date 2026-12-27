@@ -817,7 +817,9 @@ class DealPreferenceModel {
   }) {
     int total = 0;
     for (final GameStat stat in stats.values) {
-      final List<int> timed = stat.unassistedTimes ?? stat.times;
+      final List<int> timed =
+          stat.unassistedTimes ??
+          (stat.assisted == 0 ? stat.times : const <int>[]);
       final int fast = timed.where((int ms) => ms > 0 && ms <= targetMs).length;
       total += min(fast, max(0, stat.solves - stat.assisted));
     }
@@ -843,7 +845,9 @@ class DealPreferenceModel {
     if (tierCount <= 1 || fixedFeedSize) return 0;
 
     final int unassisted = max(0, gameStat.solves - gameStat.assisted);
-    final List<int> timed = gameStat.unassistedTimes ?? gameStat.times;
+    final List<int> timed =
+        gameStat.unassistedTimes ??
+        (gameStat.assisted == 0 ? gameStat.times : const <int>[]);
     final int fastTimed = timed
         .where((int ms) => ms > 0 && ms <= targetMs)
         .length;
