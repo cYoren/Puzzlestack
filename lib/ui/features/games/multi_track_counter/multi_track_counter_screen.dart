@@ -181,7 +181,7 @@ class _MultiTrackCounterScreenState extends ConsumerState<MultiTrackCounterScree
                     '$_score / $_targetScore',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                         ),
                   ),
                 ],

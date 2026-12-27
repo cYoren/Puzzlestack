@@ -197,7 +197,7 @@ class _MatrixMultiplierScreenState extends ConsumerState<MatrixMultiplierScreen>
                         child: Text(
                           '$_score / $_targetScore',
                           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                color: DesignSystem.primary,
+                                color: DesignSystem.accent(context),
                                 fontWeight: FontWeight.bold,
                               ),
                         ),

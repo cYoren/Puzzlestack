@@ -238,7 +238,7 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
                 width: 4,
                 height: 55,
                 decoration: BoxDecoration(
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -248,9 +248,9 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
           Container(
             width: 12,
             height: 12,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: DesignSystem.primary,
+              color: DesignSystem.accent(context),
             ),
           ),
         ],

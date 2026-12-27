@@ -152,6 +152,8 @@ void main() {
             DesignSystem.gameGreen,
             DesignSystem.gamePurple,
             DesignSystem.gameAmber,
+            DesignSystem.gameIndigo,
+            DesignSystem.gameViolet,
           ]) {
             expect(
               contrast(DesignSystem.onColor(fill), fill),
@@ -161,9 +163,8 @@ void main() {
           }
         });
 
-        test('onColor uses dark ink on the dark accent, white on light indigo', () {
-          expect(DesignSystem.onColor(DesignSystem.signalDark),
-              const Color(0xFF0B0A1A));
+        test('onColor uses black on the dark accent, white on light indigo', () {
+          expect(DesignSystem.onColor(DesignSystem.signalDark), Colors.black);
           expect(DesignSystem.onColor(DesignSystem.primary), Colors.white);
         });
       });

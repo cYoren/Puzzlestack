@@ -205,7 +205,7 @@ class _OddEvenFlashScreenState extends ConsumerState<OddEvenFlashScreen> {
               _getRuleText(),
               textAlign: Alignment.center.y == 0 ? TextAlign.center : TextAlign.center,
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: DesignSystem.primary,
+                    color: DesignSystem.accent(context),
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8,
                   ),

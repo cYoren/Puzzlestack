@@ -196,7 +196,7 @@ class _SemanticAssociationScreenState extends ConsumerState<SemanticAssociationS
                   child: Text(
                     '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           fontWeight: FontWeight.bold,
                         ),
                   ),
@@ -221,7 +221,7 @@ class _SemanticAssociationScreenState extends ConsumerState<SemanticAssociationS
                       child: Text(
                         clue.toUpperCase(),
                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                              color: DesignSystem.primary,
+                              color: DesignSystem.accent(context),
                               fontWeight: FontWeight.bold,
                             ),
                       ),

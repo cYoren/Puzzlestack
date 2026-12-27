@@ -139,7 +139,9 @@ class _SpoonerismSolverScreenState extends ConsumerState<SpoonerismSolverScreen>
                                   style: TextStyle(
                                     fontWeight: FontWeight.w900,
                                     fontSize: 18,
-                                    color: (isCorrect || isWrong) ? Colors.white : colorScheme.onSurface,
+                                    color: (isCorrect || isWrong)
+                                        ? DesignSystem.onColor(isCorrect ? DesignSystem.gameGreen : DesignSystem.error)
+                                        : colorScheme.onSurface,
                                   ),
                                 ),
                               ),

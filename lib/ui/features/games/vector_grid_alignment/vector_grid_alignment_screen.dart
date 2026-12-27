@@ -161,7 +161,7 @@ class _VectorGridAlignmentScreenState extends ConsumerState<VectorGridAlignmentS
               child: Text(
                 'Aligned: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),

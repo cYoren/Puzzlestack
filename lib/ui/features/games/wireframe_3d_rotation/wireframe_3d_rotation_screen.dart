@@ -295,7 +295,7 @@ class _Wireframe3DRotationScreenState extends ConsumerState<Wireframe3DRotationS
                       vertices: _currentRound.vertices,
                       edges: _currentRound.edges,
                       yawAngleRad: yaw,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),

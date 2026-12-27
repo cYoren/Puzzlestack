@@ -112,7 +112,7 @@ class DesignSystem {
   /// that are not the live colour but still have to read.
   static Color onColor(Color background) {
     final double luminance = background.computeLuminance();
-    const Color dark = Color(0xFF0B0A1A);
+    const Color dark = Color(0xFF000000);
     final double withWhite = 1.05 / (luminance + 0.05);
     final double withDark = (luminance + 0.05) / (dark.computeLuminance() + 0.05);
     return withWhite >= withDark ? Colors.white : dark;

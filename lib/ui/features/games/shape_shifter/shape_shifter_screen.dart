@@ -278,7 +278,7 @@ class _ShapeShifterScreenState extends ConsumerState<ShapeShifterScreen> {
                   child: Text(
                     '$_score / $_targetScore',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                         ),
                   ),
                 ),
