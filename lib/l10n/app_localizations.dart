@@ -11858,3 +11858,33 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'that was used.',
   );
 }
+
+/// Wave 2 keys, English until flutter gen-l10n is run in a Flutter checkout.
+/// Keys exist in app_en.arb. Replace this extension with generated getters then.
+extension Wave2Localizations on AppLocalizations {
+  String get palisadeTitle => "Palisade";
+  String get palisadeSubtitle => "Wall off regions of five. Numbers count a cell's walls.";
+  String get palisadeRegions => "Regions";
+  String get palisadeWinTitle => "REGIONS WALLED!";
+  String get palisadeWinMessage => "Every region holds five cells, every number counts its walls.";
+  String get yinYangTitle => "Yin-Yang";
+  String get yinYangSubtitle => "Shade so each colour is one connected shape. No 2x2 block.";
+  String get yinYangDecided => "Decided";
+  String get yinYangWinTitle => "TWO SHAPES, ONE BOARD!";
+  String get yinYangWinMessage => "Each colour is one connected shape, and no 2x2 block.";
+  String get edgeMatchTitle => "Edge Match";
+  String get edgeMatchSubtitle => "Match every touching number.";
+  String get edgeMatchPlaced => "Tiles placed";
+  String get edgeMatchWinTitle => "EVERY EDGE MATCHES!";
+  String get edgeMatchWinMessage => "Every touching pair shows the same number.";
+  String get castleWallTitle => "Castle Wall";
+  String get castleWallSubtitle => "Wall in the white clues. Keep black clues out.";
+  String get castleWallSegments => "Wall segments";
+  String get castleWallWinTitle => "WALL CLOSED!";
+  String get castleWallWinMessage => "White clues inside, black clues outside, arrows counted.";
+  String get stitchesTitle => "Stitches";
+  String get stitchesSubtitle => "One stitch between neighbouring regions";
+  String get stitchesPlaced => "Stitched";
+  String get stitchesWinTitle => "Sewn up";
+  String get stitchesWinMessage => "Every neighbouring pair of regions is stitched.";
+}

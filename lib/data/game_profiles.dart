@@ -55,7 +55,7 @@ class GameProfile {
   final ArchiveReason? reason;
 }
 
-/// 323 games: 139 archive, 103 deck, 81 library.
+/// 328 games: 139 archive, 103 deck, 86 library.
 const Map<String, GameProfile> gameProfiles = {
   'ab_reversal_oddball': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'abcd': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -91,6 +91,7 @@ const Map<String, GameProfile> gameProfiles = {
   'bridges': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'calculation_sprint': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
   'card_counting_memory': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
+  'castle_wall': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'category_fluency': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
   'chain_reaction': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
   'chalk_and_talk': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.brokenConcept),
@@ -145,6 +146,7 @@ const Map<String, GameProfile> gameProfiles = {
   'dual_mirror': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'dual_task_memory': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'dynamic_salience': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
+  'edge_match': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'einstein_riddle': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'etymology_origin': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
   'etymon_oddball': GameProfile(tier: GameTier.archive, kind: CardKind.word, origin: GameOrigin.puzzle, family: 'etymology_origin', reason: ArchiveReason.twin),
@@ -249,6 +251,7 @@ const Map<String, GameProfile> gameProfiles = {
   'orbit_tap': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'oxymoron_hunt': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
   'palindrome_builder': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
+  'palisade': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'pangram_sprint': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
   'paper_folding': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'path_finder': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -320,6 +323,7 @@ const Map<String, GameProfile> gameProfiles = {
   'spotlight_track': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'staircase_memory': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'sternberg_task': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
+  'stitches': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'stop_signal': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'story_builder': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'stroop_number_size': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
@@ -380,6 +384,7 @@ const Map<String, GameProfile> gameProfiles = {
   'word_surge': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
   'word_wheel': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
   'yajilin': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'yin_yang': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
 };
 
 /// The profile for [id], or null when the id is not in the catalog at all.

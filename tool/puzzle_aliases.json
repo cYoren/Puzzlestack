@@ -298,8 +298,8 @@
     },
     {
       "canonical": "Palisade",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "palisade",
       "app_title": null,
       "aliases": [
         "palisade"
@@ -1122,8 +1122,8 @@
     },
     {
       "canonical": "Yin-Yang",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "yin_yang",
       "app_title": null,
       "aliases": [
         "yin yang",
@@ -1178,8 +1178,8 @@
     },
     {
       "canonical": "Castle Wall",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "castle_wall",
       "app_title": null,
       "aliases": [
         "castle wall"
@@ -1224,8 +1224,8 @@
     },
     {
       "canonical": "Stitches",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "stitches",
       "app_title": null,
       "aliases": [
         "stitches"
@@ -1235,12 +1235,13 @@
     },
     {
       "canonical": "Tetravex",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "edge_match",
       "app_title": null,
       "aliases": [
         "tetravex",
-        "edge matching tiles"
+        "edge matching tiles",
+        "edge match"
       ],
       "source": "gnome",
       "note": ""
