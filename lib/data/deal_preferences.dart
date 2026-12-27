@@ -333,7 +333,7 @@ class DealPreferenceModel {
       if (blocked.contains(other)) score -= 0.9;
       if (disliked.contains(other)) {
         score -= 1.0;
-      } else if (liked.contains(other)) {
+      } else if (liked.contains(other) && !blocked.contains(other)) {
         score += 1.0;
       }
       final int skips = quickSkips[other] ?? 0;
@@ -378,7 +378,7 @@ class DealPreferenceModel {
       if (blocked.contains(other)) score -= 0.9;
       if (disliked.contains(other)) {
         score -= 1.0;
-      } else if (liked.contains(other)) {
+      } else if (liked.contains(other) && !blocked.contains(other)) {
         score += 1.0;
       }
       final int skips = quickSkips[other] ?? 0;
@@ -575,7 +575,7 @@ class DealPreferenceModel {
         if (blocked.contains(other)) score -= 0.9;
         if (disliked.contains(other)) {
           score -= 1.0;
-        } else if (liked.contains(other)) {
+        } else if (liked.contains(other) && !blocked.contains(other)) {
           score += 1.0;
         }
         final int skips = quickSkips[other] ?? 0;
@@ -817,9 +817,8 @@ class DealPreferenceModel {
   }) {
     int total = 0;
     for (final GameStat stat in stats.values) {
-      final int fast = stat.times
-          .where((int ms) => ms > 0 && ms <= targetMs)
-          .length;
+      final List<int> timed = stat.unassistedTimes ?? stat.times;
+      final int fast = timed.where((int ms) => ms > 0 && ms <= targetMs).length;
       total += min(fast, max(0, stat.solves - stat.assisted));
     }
     return total;
@@ -844,12 +843,13 @@ class DealPreferenceModel {
     if (tierCount <= 1 || fixedFeedSize) return 0;
 
     final int unassisted = max(0, gameStat.solves - gameStat.assisted);
-    final int fastTimed = gameStat.times
+    final List<int> timed = gameStat.unassistedTimes ?? gameStat.times;
+    final int fastTimed = timed
         .where((int ms) => ms > 0 && ms <= targetMs)
         .length;
     final int effectiveFast = min(fastTimed, unassisted);
     final int briskTimed = min(
-      gameStat.times.where((int ms) => ms > 0 && ms <= briskMs).length,
+      timed.where((int ms) => ms > 0 && ms <= briskMs).length,
       unassisted,
     );
 

@@ -130,6 +130,133 @@ void main() {
     }
   });
 
+  test('blocking a card mid-pass keeps pass 2 complete and duplicate-free', () {
+    final deck = FeedDeck(random: Random(7));
+    expect(deck.deckSize, total);
+    final String blockedId = deck.gameAt(4).id;
+    deck.updateHistory(
+      DealHistory(blocked: <String>{blockedId}),
+      keepThroughIndex: 4,
+    );
+    expect(deck.deckSize, total - 1);
+
+    final List<String> pass2 = <String>[
+      for (int i = total - 1; i < (total - 1) * 2; i++) deck.gameAt(i).id,
+    ];
+    expect(pass2.length, total - 1);
+    expect(pass2.toSet().length, total - 1, reason: 'no duplicates in pass 2');
+    expect(pass2.toSet(), deckIds.toSet().difference(<String>{blockedId}));
+  });
+
+  test('undoing a block mid-pass keeps pass 2 duplicate-free', () {
+    final deck = FeedDeck(
+      random: Random(7),
+      history: const DealHistory(blocked: <String>{'akari'}),
+    );
+    final int blockedSize = deck.deckSize;
+    expect(blockedSize, total - 1);
+    deck.gameAt(3);
+    deck.updateHistory(const DealHistory(), keepThroughIndex: 3);
+    expect(deck.deckSize, total);
+
+    final List<String> pass2 = <String>[
+      for (int i = total; i < total * 2; i++) deck.gameAt(i).id,
+    ];
+    expect(pass2.length, total);
+    expect(pass2.toSet().length, total, reason: 'no duplicates in pass 2');
+    expect(pass2.toSet(), deckIds.toSet());
+  });
+
+  test(
+    'switching locale mid-pass keeps pass 2 duplicate-free and Word-free',
+    () {
+      final deck = FeedDeck(random: Random(7));
+      expect(deck.deckSize, total);
+      deck.gameAt(3);
+      deck.updateHistory(
+        const DealHistory(localeCode: 'pt'),
+        keepThroughIndex: 3,
+      );
+      final int ptSize = deck.deckSize;
+      expect(ptSize, lessThan(total));
+      expect(ptSize, 81);
+
+      final List<String> pass2 = <String>[
+        for (int i = ptSize; i < ptSize * 2; i++) deck.gameAt(i).id,
+      ];
+      expect(pass2.length, ptSize);
+      expect(pass2.toSet().length, ptSize, reason: 'no duplicates in pass 2');
+      for (final String id in pass2) {
+        expect(
+          cardKindOf(id),
+          isNot(CardKind.word),
+          reason: '$id is a Word card in a Portuguese pass',
+        );
+      }
+    },
+  );
+
+  test('multi-pass rhythm is continuous across the pass seam', () {
+    final deck = FeedDeck(random: Random(7));
+    final int size = deck.deckSize;
+    final List<String> ids = <String>[
+      for (int i = 0; i < size * 2; i++) deck.gameAt(i).id,
+    ];
+
+    for (int i = 0; i < ids.length; i++) {
+      final CardKind expected = dealRhythm[i % dealRhythm.length];
+      final CardKind actual = cardKindOf(ids[i]);
+      expect(
+        actual == expected || actual == CardKind.think,
+        isTrue,
+        reason: 'card $i (${ids[i]}) expected $expected, got $actual',
+      );
+      if (i > 0) {
+        expect(
+          dealFamilyOf(ids[i]),
+          isNot(dealFamilyOf(ids[i - 1])),
+          reason: 'cards ${i - 1} and $i share a family',
+        );
+        final CardKind prev = cardKindOf(ids[i - 1]);
+        if (prev == CardKind.word) {
+          expect(cardKindOf(ids[i]), isNot(CardKind.word));
+        }
+        if (prev == CardKind.snap) {
+          expect(cardKindOf(ids[i]), isNot(CardKind.snap));
+        }
+      }
+    }
+    expect(
+      cardKindOf(ids[size]),
+      isNot(cardKindOf(ids[size - 1])),
+      reason: 'pass seam repeats the previous kind',
+    );
+  });
+
+  test('mid-pass preference update preserves remaining tuned first ten', () {
+    final deck = FeedDeck(random: Random(42), includeFirstTen: true);
+    final String first = deck.gameAt(0).id;
+    expect(first, firstTenIds.first);
+
+    const DealHistory mathHistory = DealHistory(
+      cardsSeen: 0,
+      localeCode: 'en',
+      preferredTastes: <PuzzleTaste>{PuzzleTaste.math},
+    );
+    deck.updateHistory(mathHistory, keepThroughIndex: 0);
+    expect(deck.gameAt(0).id, first);
+
+    final List<String> expectedRest = <String>[
+      for (final String id in firstTenFor(mathHistory))
+        if (id != first) id,
+    ];
+    final List<String> actualRest = <String>[
+      for (int i = 1; i <= 9; i++) deck.gameAt(i).id,
+    ];
+    expect(actualRest, expectedRest);
+    expect(<String>{first, ...actualRest}.length, 10);
+  });
+
   test('a preference change mid-pass reorders tail without the flag', () {
     final deck = FeedDeck(random: Random(3));
     final int size = deck.deckSize;

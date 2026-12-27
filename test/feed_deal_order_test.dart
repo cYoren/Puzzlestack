@@ -375,6 +375,60 @@ void main() {
     });
   });
 
+  group('orderPassByRhythm', () {
+    test(
+      'non-English pass substitutes Think for word leads and separates families',
+      () {
+        final List<String> pool = deckIds
+            .where((String id) => cardKindOf(id) != CardKind.word)
+            .toList(growable: false);
+        final List<String> ordered = orderPassByRhythm<String>(
+          pool: pool,
+          idOf: (String id) => id,
+          history: const DealHistory(cardsSeen: 0, localeCode: 'pt'),
+          random: Random(42),
+          leadingIds: firstTenIds,
+        );
+        expect(ordered.length, pool.length);
+        expect(ordered.toSet(), pool.toSet());
+        expect(ordered.first, firstTenIds.first);
+        for (int i = 0; i < ordered.length; i++) {
+          expect(
+            cardKindOf(ordered[i]),
+            isNot(CardKind.word),
+            reason: '${ordered[i]} is a Word card in a Portuguese pass',
+          );
+          if (i > 0) {
+            expect(
+              dealFamilyOf(ordered[i]),
+              isNot(dealFamilyOf(ordered[i - 1])),
+              reason: 'cards ${i - 1} and $i share a family',
+            );
+          }
+        }
+
+        final List<String> smallPool = <String>[
+          'water_sort',
+          'lights_out',
+          'sudoku',
+          'color_match',
+          'game_2048',
+        ];
+        final List<String> subbed = orderPassByRhythm<String>(
+          pool: smallPool,
+          idOf: (String id) => id,
+          history: const DealHistory(cardsSeen: 0, localeCode: 'pt'),
+          random: Random(42),
+          leadingIds: const <String>['water_sort', 'find_word', 'lights_out'],
+        );
+        expect(subbed.first, 'water_sort');
+        expect(cardKindOf(subbed[1]), CardKind.think);
+        expect(dealFamilyOf(subbed[1]), isNot(dealFamilyOf(subbed.first)));
+        expect(subbed.toSet(), smallPool.toSet());
+      },
+    );
+  });
+
   group('SeedHistoryStore 30-day no-repeat', () {
     test('avoids recent seeds within 30 days and expires older ones', () {
       final MemoryKeyValueStore backing = MemoryKeyValueStore();

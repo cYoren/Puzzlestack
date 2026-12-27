@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -12,6 +13,7 @@ import '../../../data/game_metadata.dart';
 import '../../../data/game_profiles.dart';
 import '../../../data/game_registry.dart';
 import '../../../data/models/user_data.dart';
+import '../../../data/repositories/game_stats_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/daily_five_providers.dart';
 import '../../../providers/deal_preferences_provider.dart';
@@ -87,6 +89,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
 
   final Map<int, int> _restartEpochs = <int, int>{};
   final Set<String> _seenThisSession = <String>{};
+  int _sessionAdvances = 0;
   DateTime _cardShownAt = DateTime.now();
   bool _currentCardSolved = false;
   String _localeCode = 'en';
@@ -154,6 +157,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
       final bool hasPriorHistory =
           (userData.totalSolved ?? 0) > 0 ||
           stats.isNotEmpty ||
+          GameStatsRepository.instance.hasAnySeen ||
           (userData.favoriteGameIds?.isNotEmpty ?? false) ||
           (userData.hiddenGameIds?.isNotEmpty ?? false) ||
           prefs.cardsSeen > 0;
@@ -222,7 +226,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
       solved: solvedIds,
       quickSkips: prefs.quickSkips,
       seen: <String>{...solvedIds, ..._seenThisSession},
-      cardsSeen: prefs.cardsSeen > totalSolved ? prefs.cardsSeen : totalSolved,
+      cardsSeen: max(prefs.cardsSeen, totalSolved + _sessionAdvances),
       localeCode: localeCode ?? _localeCode,
       disliked: prefs.dislikedGameIds,
       preferredTastes: prefs.preferredTastes,
@@ -231,6 +235,15 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
         for (final entry in stats.entries)
           if (entry.value.solves > 0) entry.key: entry.value.solves,
       },
+    );
+  }
+
+  void _syncDeck({int? keepThroughIndex, bool reweightFuture = true}) {
+    if (_deckInstance == null) return;
+    _deck.updateHistory(
+      _buildHistory(),
+      keepThroughIndex: keepThroughIndex ?? _index,
+      reweightFuture: reweightFuture,
     );
   }
 
@@ -355,14 +368,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
         return;
       }
       final GameMetadata leaving = _gameAt(_index);
-      if (!_currentCardSolved &&
-          DateTime.now().difference(_cardShownAt).inSeconds < 5) {
-        unawaited(
-          ref
-              .read(dealPreferencesProvider.notifier)
-              .recordQuickSkip(leaving.id),
-        );
-      }
+      final bool isQuickSkip =
+          !_currentCardSolved &&
+          DateTime.now().difference(_cardShownAt).inSeconds < 5;
       HapticFeedbackUtil.selectionClick();
       setState(() {
         _index += 1;
@@ -370,7 +378,12 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
         _cardShownAt = DateTime.now();
         _currentCardSolved = false;
       });
-      unawaited(ref.read(dealPreferencesProvider.notifier).recordCardSeen());
+      _sessionAdvances += 1;
+      final DealPreferencesNotifier notifier = ref.read(
+        dealPreferencesProvider.notifier,
+      );
+      unawaited(notifier.recordCardSeen());
+      if (isQuickSkip) unawaited(notifier.recordQuickSkip(leaving.id));
       _seenThisSession.add(_gameAt(_index).id);
       _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
       _settle.value = 0;
@@ -470,11 +483,6 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
       );
     }
     ref.read(userDataProvider.notifier).toggleFavorite(game.id);
-    _deck.updateHistory(
-      _buildHistory(),
-      keepThroughIndex: _index,
-      reweightFuture: true,
-    );
   }
 
   void _toggleDislike(GameMetadata game) {
@@ -488,18 +496,12 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     unawaited(
       ref.read(dealPreferencesProvider.notifier).toggleDislike(game.id),
     );
-    _deck.updateHistory(
-      _buildHistory(),
-      keepThroughIndex: _index,
-      reweightFuture: true,
-    );
   }
 
   void _block(GameMetadata game) {
     final l10n = AppLocalizations.of(context);
     HapticFeedbackUtil.mediumImpact();
     ref.read(userDataProvider.notifier).toggleHideGame(game.id);
-    _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
@@ -511,7 +513,6 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
             label: l10n?.undo ?? 'Undo',
             onPressed: () {
               ref.read(userDataProvider.notifier).toggleHideGame(game.id);
-              _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
             },
           ),
           duration: const Duration(seconds: 4),
@@ -554,6 +555,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     required double advance,
     bool live = false,
     bool fromAbove = false,
+    bool forceBack = false,
   }) {
     if (index < 0) return const SizedBox.shrink();
 
@@ -565,7 +567,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     final double scale = live ? 1 - 0.02 * a : 1.0;
     final double wash = live ? 0.45 * a : 0.16 * (1 - a);
 
-    final bool faceUp = live || a > 0.35;
+    final bool faceUp = !forceBack && (live || a > 0.35);
     final GameMetadata game = _gameAt(index);
 
     final Widget content = faceUp
@@ -649,6 +651,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
           onVerticalDragEnd: _onLiveDragEnd,
           child: DealTunerCard(
             supportsWordCards: supportsWordCards,
+            dragWash: 0.45 * a,
             onConfirm: (tastes, difficulty) => _finishOnboarding(
               tastes: tastes,
               difficulty: difficulty,
@@ -683,21 +686,20 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
 
     ref.listen<DealPreferences>(dealPreferencesProvider, (previous, next) {
       if (_deckInstance == null || _showingOnboarding) return;
-      _deck.updateHistory(
-        _buildHistory(),
-        keepThroughIndex: _index,
-        reweightFuture: true,
-      );
+      final bool orderChanged =
+          previous == null ||
+          !setEquals(previous.preferredTastes, next.preferredTastes) ||
+          previous.difficulty != next.difficulty ||
+          !setEquals(previous.dislikedGameIds, next.dislikedGameIds) ||
+          !mapEquals(previous.quickSkips, next.quickSkips);
+      if (!orderChanged) return;
+      _syncDeck();
     });
     ref.listen<UserData>(userDataProvider, (previous, next) {
       if (_deckInstance == null || _showingOnboarding) return;
       if (!listEquals(previous?.hiddenGameIds, next.hiddenGameIds) ||
           !listEquals(previous?.favoriteGameIds, next.favoriteGameIds)) {
-        _deck.updateHistory(
-          _buildHistory(),
-          keepThroughIndex: _index,
-          reweightFuture: true,
-        );
+        _syncDeck();
       }
     });
 
@@ -716,7 +718,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
 
           return Listener(
             onPointerSignal: (event) {
-              if (_settle.isAnimating) return;
+              if (_settle.isAnimating || _showingOnboarding) return;
               if (event is! PointerScrollEvent) return;
               if (event.scrollDelta.dy > 0) {
                 _animateTo(_slot);
@@ -727,8 +729,20 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
             child: Stack(
               children: [
                 if (_showingOnboarding) ...[
-                  _card(context, index: 1, depth: 2, advance: progress),
-                  _card(context, index: 0, depth: 1, advance: progress),
+                  _card(
+                    context,
+                    index: 1,
+                    depth: 2,
+                    advance: progress,
+                    forceBack: true,
+                  ),
+                  _card(
+                    context,
+                    index: 0,
+                    depth: 1,
+                    advance: progress,
+                    forceBack: true,
+                  ),
                   _onboardingCard(context, advance: progress),
                 ] else if (forward) ...[
                   _card(

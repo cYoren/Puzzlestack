@@ -359,6 +359,53 @@ void main() {
   });
 
   test(
+    'mixed fast assisted and slow unassisted solves stay easy in Balanced feed',
+    () async {
+      final FeedSession feed = FeedSession(
+        next: () {},
+        restart: () {},
+        close: () {},
+        isRoute: false,
+      );
+      FeedSession.activate(feed);
+
+      GameStat mixed = const GameStat();
+      for (int i = 0; i < 3; i++) {
+        mixed = mixed.record(40000, assisted: true);
+      }
+      mixed = mixed.record(200000).record(200000);
+
+      final MemoryKeyValueStore prefRows =
+          MemoryKeyValueStore(<String, Object?>{
+            DealPreferencesStore.storageKey: const DealPreferences(
+              onboardingCompleted: true,
+              difficulty: DifficultyPreference.balanced,
+            ).toJson(),
+          });
+      final ProviderContainer container = ProviderContainer(
+        overrides: [
+          gameTierStoreProvider.overrideWithValue(
+            GameTierStore(MemoryKeyValueStore()),
+          ),
+          dealPreferencesStoreProvider.overrideWithValue(
+            DealPreferencesStore(prefRows),
+          ),
+          gameStatsProvider.overrideWith(
+            () => _SeededStatsNotifier(<String, GameStat>{'futoshiki': mixed}),
+          ),
+          userRepositoryProvider.overrideWithValue(_FakeUserRepository()),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      expect(
+        container.read(futoshikiProvider).difficulty,
+        FutoshikiDifficulty.easy,
+      );
+    },
+  );
+
+  test(
     'Daily Five fixedFeedSize stays easy on Challenging and many solves',
     () async {
       final FeedSession daily = FeedSession(

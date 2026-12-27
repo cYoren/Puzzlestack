@@ -98,6 +98,58 @@ String _difficultyHelper(DifficultyPreference pref) {
   }
 }
 
+Set<PuzzleTaste> _sanitizeTastes(
+  Set<PuzzleTaste> tastes,
+  bool supportsWordCards,
+) {
+  final Set<PuzzleTaste> available = availablePuzzleTastes(
+    supportsWordCards: supportsWordCards,
+  ).toSet();
+  return <PuzzleTaste>{
+    for (final PuzzleTaste taste in tastes)
+      if (available.contains(taste)) taste,
+  };
+}
+
+/// 90ms 0.97 press scale shared by the tuner controls, per DESIGN.md.
+class _PressScale extends StatefulWidget {
+  const _PressScale({required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  State<_PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<_PressScale> {
+  bool _pressed = false;
+
+  void _setPressed(bool pressed) {
+    if (widget.onTap == null) return;
+    if (_pressed == pressed) return;
+    setState(() => _pressed = pressed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool enabled = widget.onTap != null;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.onTap,
+      onTapDown: enabled ? (_) => _setPressed(true) : null,
+      onTapUp: enabled ? (_) => _setPressed(false) : null,
+      onTapCancel: enabled ? () => _setPressed(false) : null,
+      child: AnimatedScale(
+        scale: _pressed && enabled ? 0.97 : 1.0,
+        duration: const Duration(milliseconds: 90),
+        curve: Curves.easeOut,
+        child: Opacity(opacity: enabled ? 1.0 : 0.45, child: widget.child),
+      ),
+    );
+  }
+}
+
 /// The shared taste and challenge picker used by first-run onboarding and the
 /// Settings sheet.
 class DealTunerControls extends StatelessWidget {
@@ -237,9 +289,9 @@ class _TasteTile extends StatelessWidget {
       key: ValueKey<String>('deal_taste_${taste.id}'),
       button: true,
       selected: selected,
+      excludeSemantics: true,
       label: '$title, $hint',
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: _PressScale(
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 90),
@@ -340,35 +392,44 @@ class _DifficultyButton extends StatelessWidget {
       key: ValueKey<String>('deal_difficulty_${difficulty.id}'),
       button: true,
       selected: selected,
+      excludeSemantics: true,
       label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: _PressScale(
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 90),
-          curve: Curves.easeOut,
-          height: 42,
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          decoration: BoxDecoration(
-            color: selected ? accent : DesignSystem.cardOf(context),
-            borderRadius: BorderRadius.circular(DesignSystem.radiusFull),
-            border: Border.all(
-              color: selected ? accent : DesignSystem.hairline(context),
-              width: 1,
-            ),
-          ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              label.toUpperCase(),
-              maxLines: 1,
-              style: TextStyle(
-                fontFamily: 'Bebas Neue',
-                fontSize: DesignSystem.fontSizeMD,
-                letterSpacing: 0.8,
-                height: 1,
-                color: foreground,
+        child: SizedBox(
+          height: 48,
+          width: double.infinity,
+          child: Center(
+            child: SizedBox(
+              width: double.infinity,
+              height: 42,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 90),
+                curve: Curves.easeOut,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                decoration: BoxDecoration(
+                  color: selected ? accent : DesignSystem.cardOf(context),
+                  borderRadius: BorderRadius.circular(DesignSystem.radiusFull),
+                  border: Border.all(
+                    color: selected ? accent : DesignSystem.hairline(context),
+                    width: 1,
+                  ),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label.toUpperCase(),
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: 'Bebas Neue',
+                      fontSize: DesignSystem.fontSizeMD,
+                      letterSpacing: 0.8,
+                      height: 1,
+                      color: foreground,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -388,6 +449,7 @@ class DealTunerCard extends StatefulWidget {
     this.onSelectionChanged,
     this.onChromeDragUpdate,
     this.onChromeDragEnd,
+    this.dragWash = 0,
   });
 
   final bool supportsWordCards;
@@ -398,6 +460,7 @@ class DealTunerCard extends StatefulWidget {
   onSelectionChanged;
   final GestureDragUpdateCallback? onChromeDragUpdate;
   final GestureDragEndCallback? onChromeDragEnd;
+  final double dragWash;
 
   @override
   State<DealTunerCard> createState() => _DealTunerCardState();
@@ -406,6 +469,21 @@ class DealTunerCard extends StatefulWidget {
 class _DealTunerCardState extends State<DealTunerCard> {
   final Set<PuzzleTaste> _selectedTastes = <PuzzleTaste>{};
   DifficultyPreference _difficulty = DifficultyPreference.balanced;
+
+  @override
+  void didUpdateWidget(covariant DealTunerCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.supportsWordCards != widget.supportsWordCards) {
+      final Set<PuzzleTaste> sanitized = _sanitizeTastes(
+        _selectedTastes,
+        widget.supportsWordCards,
+      );
+      _selectedTastes
+        ..clear()
+        ..addAll(sanitized);
+      _notifySelection();
+    }
+  }
 
   void _notifySelection() {
     widget.onSelectionChanged?.call(
@@ -427,10 +505,11 @@ class _DealTunerCardState extends State<DealTunerCard> {
   }
 
   void _confirm() {
-    widget.onConfirm(
-      Set<PuzzleTaste>.unmodifiable(_selectedTastes),
-      _difficulty,
+    final Set<PuzzleTaste> sanitized = _sanitizeTastes(
+      _selectedTastes,
+      widget.supportsWordCards,
     );
+    widget.onConfirm(Set<PuzzleTaste>.unmodifiable(sanitized), _difficulty);
   }
 
   @override
@@ -455,62 +534,77 @@ class _DealTunerCardState extends State<DealTunerCard> {
             clip: true,
             padding: EdgeInsets.zero,
             lift: isDark ? 0 : 1,
-            child: Column(
+            child: Stack(
+              fit: StackFit.expand,
               children: [
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onVerticalDragUpdate: widget.onChromeDragUpdate,
-                  onVerticalDragEnd: widget.onChromeDragEnd,
-                  child: _buildHeader(context, muted, accent),
+                Column(
+                  children: [
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onVerticalDragUpdate: widget.onChromeDragUpdate,
+                      onVerticalDragEnd: widget.onChromeDragEnd,
+                      child: _buildHeader(context, muted, accent),
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        physics: const ClampingScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'What pulls you in?',
+                              style: TextStyle(
+                                fontFamily: 'Bebas Neue',
+                                fontSize: compact
+                                    ? DesignSystem.fontSize2XL
+                                    : DesignSystem.fontSize3XL,
+                                height: 0.98,
+                                letterSpacing: 0.4,
+                                color: colors.onSurface,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Pick a few styles to tune your deal, or swipe '
+                              'up to jump straight in.',
+                              style: TextStyle(
+                                fontSize: DesignSystem.fontSizeXS,
+                                height: 1.35,
+                                color: muted,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            DealTunerControls(
+                              supportsWordCards: widget.supportsWordCards,
+                              selectedTastes: _selectedTastes,
+                              difficulty: _difficulty,
+                              onToggleTaste: _toggleTaste,
+                              onSelectDifficulty: _selectDifficulty,
+                              compact: compact,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onVerticalDragUpdate: widget.onChromeDragUpdate,
+                      onVerticalDragEnd: widget.onChromeDragEnd,
+                      child: _buildFooter(context, muted, accent),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'What pulls you in?',
-                          style: TextStyle(
-                            fontFamily: 'Bebas Neue',
-                            fontSize: compact
-                                ? DesignSystem.fontSize2XL
-                                : DesignSystem.fontSize3XL,
-                            height: 0.98,
-                            letterSpacing: 0.4,
-                            color: colors.onSurface,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Pick a few styles to tune your stack, or swipe up '
-                          'to jump straight in.',
-                          style: TextStyle(
-                            fontSize: DesignSystem.fontSizeXS,
-                            height: 1.35,
-                            color: muted,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        DealTunerControls(
-                          supportsWordCards: widget.supportsWordCards,
-                          selectedTastes: _selectedTastes,
-                          difficulty: _difficulty,
-                          onToggleTaste: _toggleTaste,
-                          onSelectDifficulty: _selectDifficulty,
-                          compact: compact,
-                        ),
-                      ],
+                if (widget.dragWash > 0)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: ColoredBox(
+                        color: DesignSystem.paperOf(
+                          context,
+                        ).withValues(alpha: widget.dragWash.clamp(0.0, 1.0)),
+                      ),
                     ),
                   ),
-                ),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onVerticalDragUpdate: widget.onChromeDragUpdate,
-                  onVerticalDragEnd: widget.onChromeDragEnd,
-                  child: _buildFooter(context, muted, accent),
-                ),
               ],
             ),
           ),
@@ -550,23 +644,26 @@ class _DealTunerCardState extends State<DealTunerCard> {
             ),
           ),
           Semantics(
+            key: const ValueKey<String>('deal_onboarding_skip'),
             button: true,
+            excludeSemantics: true,
             label: 'Skip',
-            child: GestureDetector(
-              key: const ValueKey<String>('deal_onboarding_skip'),
-              behavior: HitTestBehavior.opaque,
+            child: _PressScale(
               onTap: widget.onSkip,
-              child: SizedBox(
-                height: 44,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Center(
-                    child: Text(
-                      'Skip',
-                      style: TextStyle(
-                        fontSize: DesignSystem.fontSizeXS,
-                        fontWeight: FontWeight.w600,
-                        color: muted,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                child: SizedBox(
+                  height: 48,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Center(
+                      child: Text(
+                        'Skip',
+                        style: TextStyle(
+                          fontSize: DesignSystem.fontSizeXS,
+                          fontWeight: FontWeight.w600,
+                          color: muted,
+                        ),
                       ),
                     ),
                   ),
@@ -604,39 +701,46 @@ class _DealTunerCardState extends State<DealTunerCard> {
           ),
           const SizedBox(width: 10),
           Semantics(
+            key: const ValueKey<String>('deal_onboarding_start'),
             button: true,
+            excludeSemantics: true,
             label: 'Deal',
-            child: GestureDetector(
-              key: const ValueKey<String>('deal_onboarding_start'),
-              behavior: HitTestBehavior.opaque,
+            child: _PressScale(
               onTap: _confirm,
-              child: Container(
-                height: 40,
-                padding: const EdgeInsets.only(left: 14, right: 8),
-                decoration: BoxDecoration(
-                  color: accent,
-                  borderRadius: BorderRadius.circular(DesignSystem.radiusFull),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'DEAL',
-                      style: TextStyle(
-                        fontFamily: 'Bebas Neue',
-                        fontSize: DesignSystem.fontSizeLG,
-                        letterSpacing: 1.2,
-                        height: 1,
-                        color: onAccent,
+              child: SizedBox(
+                height: 48,
+                child: Center(
+                  child: Container(
+                    height: 40,
+                    padding: const EdgeInsets.only(left: 14, right: 8),
+                    decoration: BoxDecoration(
+                      color: accent,
+                      borderRadius: BorderRadius.circular(
+                        DesignSystem.radiusFull,
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      size: 20,
-                      color: onAccent,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'DEAL',
+                          style: TextStyle(
+                            fontFamily: 'Bebas Neue',
+                            fontSize: DesignSystem.fontSizeLG,
+                            letterSpacing: 1.2,
+                            height: 1,
+                            color: onAccent,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 20,
+                          color: onAccent,
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -674,13 +778,27 @@ class _DealPreferencesSheet extends ConsumerStatefulWidget {
 class _DealPreferencesSheetState extends ConsumerState<_DealPreferencesSheet> {
   late Set<PuzzleTaste> _selectedTastes;
   late DifficultyPreference _difficulty;
+  bool _pendingResetLearned = false;
 
   @override
   void initState() {
     super.initState();
     final DealPreferences prefs = ref.read(dealPreferencesProvider);
-    _selectedTastes = <PuzzleTaste>{...prefs.preferredTastes};
+    _selectedTastes = _sanitizeTastes(<PuzzleTaste>{
+      ...prefs.preferredTastes,
+    }, widget.supportsWordCards);
     _difficulty = prefs.difficulty;
+  }
+
+  @override
+  void didUpdateWidget(covariant _DealPreferencesSheet oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.supportsWordCards != widget.supportsWordCards) {
+      _selectedTastes = _sanitizeTastes(
+        _selectedTastes,
+        widget.supportsWordCards,
+      );
+    }
   }
 
   void _toggleTaste(PuzzleTaste taste) {
@@ -693,15 +811,27 @@ class _DealPreferencesSheetState extends ConsumerState<_DealPreferencesSheet> {
     setState(() => _difficulty = difficulty);
   }
 
+  void _toggleResetLearned() {
+    setState(() => _pendingResetLearned = !_pendingResetLearned);
+  }
+
   void _save() {
-    unawaited(
-      ref
-          .read(dealPreferencesProvider.notifier)
-          .updatePreferences(
-            preferredTastes: Set<PuzzleTaste>.unmodifiable(_selectedTastes),
-            difficulty: _difficulty,
-          ),
+    final DealPreferencesNotifier notifier = ref.read(
+      dealPreferencesProvider.notifier,
     );
+    final bool reset = _pendingResetLearned;
+    final Set<PuzzleTaste> tastes = _sanitizeTastes(
+      _selectedTastes,
+      widget.supportsWordCards,
+    );
+    final DifficultyPreference difficulty = _difficulty;
+    unawaited(() async {
+      if (reset) await notifier.resetLearnedSignals();
+      await notifier.updatePreferences(
+        preferredTastes: Set<PuzzleTaste>.unmodifiable(tastes),
+        difficulty: difficulty,
+      );
+    }());
     Navigator.of(context).pop();
   }
 
@@ -802,43 +932,69 @@ class _DealPreferencesSheetState extends ConsumerState<_DealPreferencesSheet> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      TextButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        child: Text(
-                          'Cancel',
-                          style: TextStyle(
-                            fontSize: DesignSystem.fontSizeXS,
-                            fontWeight: FontWeight.w600,
-                            color: muted,
+                      Semantics(
+                        key: const ValueKey<String>('deal_preferences_cancel'),
+                        button: true,
+                        excludeSemantics: true,
+                        label: 'Cancel',
+                        child: _PressScale(
+                          onTap: () => Navigator.of(context).pop(),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minWidth: 48,
+                              minHeight: 48,
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: Center(
+                                child: Text(
+                                  'Cancel',
+                                  style: TextStyle(
+                                    fontSize: DesignSystem.fontSizeXS,
+                                    fontWeight: FontWeight.w600,
+                                    color: muted,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Semantics(
+                        key: const ValueKey<String>('deal_preferences_save'),
                         button: true,
+                        excludeSemantics: true,
                         label: 'Save',
-                        child: GestureDetector(
-                          key: const ValueKey<String>('deal_preferences_save'),
-                          behavior: HitTestBehavior.opaque,
+                        child: _PressScale(
                           onTap: _save,
-                          child: Container(
-                            height: 40,
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: DesignSystem.accent(context),
-                              borderRadius: BorderRadius.circular(
-                                DesignSystem.radiusFull,
-                              ),
-                            ),
-                            child: Text(
-                              'SAVE',
-                              style: TextStyle(
-                                fontFamily: 'Bebas Neue',
-                                fontSize: DesignSystem.fontSizeLG,
-                                letterSpacing: 1.2,
-                                height: 1,
-                                color: DesignSystem.onAccent(context),
+                          child: SizedBox(
+                            height: 48,
+                            child: Center(
+                              child: Container(
+                                height: 40,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                ),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: DesignSystem.accent(context),
+                                  borderRadius: BorderRadius.circular(
+                                    DesignSystem.radiusFull,
+                                  ),
+                                ),
+                                child: Text(
+                                  'SAVE',
+                                  style: TextStyle(
+                                    fontFamily: 'Bebas Neue',
+                                    fontSize: DesignSystem.fontSizeLG,
+                                    letterSpacing: 1.2,
+                                    height: 1,
+                                    color: DesignSystem.onAccent(context),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -861,51 +1017,73 @@ class _DealPreferencesSheetState extends ConsumerState<_DealPreferencesSheet> {
     Color muted,
     ColorScheme colors,
   ) {
+    final bool staged = _pendingResetLearned;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color accent = DesignSystem.accent(context);
     return Semantics(
+      key: const ValueKey<String>('deal_reset_learned'),
       button: true,
-      child: InkWell(
-        key: const ValueKey<String>('deal_reset_learned'),
-        borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
-        onTap: () => unawaited(
-          ref.read(dealPreferencesProvider.notifier).resetLearnedSignals(),
-        ),
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
-            border: Border.all(color: hair, width: 1),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.restart_alt_rounded, size: 18, color: muted),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Reset learned tuning',
-                      style: TextStyle(
-                        fontSize: DesignSystem.fontSizeXS,
-                        fontWeight: FontWeight.w600,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Clears quick skips and less-like-this marks. '
-                      'Keeps solves and favourites.',
-                      style: TextStyle(
-                        fontSize: DesignSystem.fontSize2XS,
-                        height: 1.3,
-                        color: muted,
-                      ),
-                    ),
-                  ],
-                ),
+      excludeSemantics: true,
+      label: staged
+          ? 'Reset learned tuning, staged. Tap again to keep.'
+          : 'Reset learned tuning. Clears quick skips and less-like-this marks.',
+      child: _PressScale(
+        onTap: _toggleResetLearned,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: staged
+                  ? accent.withValues(alpha: isDark ? 0.18 : 0.08)
+                  : null,
+              borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
+              border: Border.all(
+                color: staged ? accent : hair,
+                width: staged ? 1.5 : 1,
               ),
-            ],
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  staged ? Icons.undo_rounded : Icons.restart_alt_rounded,
+                  size: 18,
+                  color: staged ? accent : muted,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        staged
+                            ? 'Reset learned tuning (staged)'
+                            : 'Reset learned tuning',
+                        style: TextStyle(
+                          fontSize: DesignSystem.fontSizeXS,
+                          fontWeight: FontWeight.w600,
+                          color: staged ? accent : colors.onSurface,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        staged
+                            ? 'Will clear quick skips and less-like-this '
+                                  'marks on Save. Tap again to keep.'
+                            : 'Clears quick skips and less-like-this marks. '
+                                  'Keeps solves and favourites.',
+                        style: TextStyle(
+                          fontSize: DesignSystem.fontSize2XS,
+                          height: 1.3,
+                          color: muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

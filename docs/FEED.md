@@ -47,7 +47,8 @@ open app -> a card, already playable
   **Like** adds it to favourites and raises its weight.
   **Less like this** (thumb-down) lowers that game's weight and cools its family and style
   without hiding it permanently. It is mutually exclusive with Like, and it is reversible on
-  the card or in Settings under Gameplay -> Deal preferences.
+  the card. All learned dislikes and quick skips can be cleared via `Reset learned tuning` in
+  Settings under Gameplay -> Deal preferences.
 - **Gestures.** A vertical drag that starts on the header or footer deals. A drag that starts
   on the board belongs to the board. The pause-paging lock in PR #40 is a stopgap; a Deck game
   that needs it fails check 7 and gets fixed.
@@ -76,11 +77,12 @@ A pure function of (Deck, player history, seed). No network, no model. It is tes
      Spatial, Numbers, Quick
    - bounded family affinity from signals on sibling games in the same family, excluding self
 5. **Difficulty.** The player chooses `Gentle`, `Balanced`, or `Challenging` in onboarding or
-   Settings. Feed ladder games step automatically through their available `GameLadder` tiers
-   (`Easy` -> `Medium` -> `Hard`) based on unassisted fast solves (`<= 120s`), brisk solves
-   (`<= 75s`), cross-game solve experience, and quick-skip back-off guardrails. Daily Five
-   keeps `fixedFeedSize` (the easiest feed tier) for everyone, and Stack picks keep their own
-   remembered per-game tier.
+   Settings. `Gentle` starts easy, steps up slowly to Medium, and caps at Medium in the feed
+   (leaving Hard available in the Stack). `Balanced` and `Challenging` step through all
+   available `GameLadder` tiers (`Easy` -> `Medium` -> `Hard`). The step is based on unassisted
+   fast solves (`<= 120s`), brisk solves (`<= 75s`), cross-game solve experience, and
+   quick-skip back-off guardrails. Daily Five keeps `fixedFeedSize` (the easiest feed tier) for
+   everyone, and Stack picks keep their own remembered per-game tier.
 6. **Never the same puzzle instance twice in 30 days** on one device (seed or pool-row memory).
 
 Live preference changes (like, dislike, block, quick skip, or Settings retuning) re-order the
@@ -94,7 +96,8 @@ immediately readable Deck games, alternating kinds, starting with one that is so
 30 seconds. The shipped list lives in `lib/ui/features/feed/deal_order.dart`:
 `water_sort`, `find_word`, `lights_out`, `color_match`, `sudoku` (4x4), `word_scramble`,
 `game_2048`, `schulte_table`, `nonogram` (5x5), `word_ladder`. After card ten the normal deal
-takes over. These ten cards remain the first playable cards.
+takes over. These ten cards remain the first playable cards: once tuned, they stay protected
+as the first playable cards even if preferences or quick skips change during the first hand.
 
 On a brand-new install, the first-run tuner card sits before Card 001. It is skippable by tap
 or swipe and tunes the order and starting tier of these ten cards as well as the deal after

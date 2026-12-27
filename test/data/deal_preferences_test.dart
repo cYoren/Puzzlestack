@@ -185,10 +185,7 @@ void main() {
       });
       expect(decoded.difficulty, DifficultyPreference.balanced);
       expect(decoded.dislikedGameIds, <String>{'akari'});
-      expect(decoded.quickSkips, <String, int>{
-        'huge': 20,
-        'valid': 4,
-      });
+      expect(decoded.quickSkips, <String, int>{'huge': 20, 'valid': 4});
       expect(decoded.cardsSeen, 0);
 
       final DealPreferences wrongCollections = DealPreferences.fromJson(
@@ -540,6 +537,25 @@ void main() {
         taste(liked: <String>{'bridges'}, solved: <String>{'futoshiki'}),
         closeTo(exp(1.35 * 0.28), 1e-9),
       );
+
+      // A liked cousin that is also blocked cools, never nets positive.
+      final double blockedLikedTaste = taste(
+        liked: <String>{'bridges'},
+        blocked: <String>{'bridges'},
+      );
+      expect(blockedLikedTaste, closeTo(exp(-0.9 * 0.28), 1e-9));
+      expect(blockedLikedTaste, lessThan(1.0));
+
+      final double blockedLikedFamily = DealPreferenceModel.familyMultiplier(
+        gameId: 'masyu',
+        familyOf: dealFamilyOf,
+        liked: <String>{'slitherlink'},
+        blocked: <String>{'slitherlink'},
+        solved: const <String>{},
+        quickSkips: const <String, int>{},
+      );
+      expect(blockedLikedFamily, closeTo(exp(-0.9 * 0.25), 1e-9));
+      expect(blockedLikedFamily, lessThan(1.0));
 
       // Onboarding and learned signals combine.
       final double combined = DealPreferenceModel.tasteMultiplier(
@@ -1064,6 +1080,28 @@ void main() {
       expect(
         DealPreferenceModel.overallFastSolvesFromStats(stats, targetMs: 60000),
         3,
+      );
+    });
+
+    test('mixed fast assisted and slow unassisted solves never promote', () {
+      GameStat mixed = const GameStat();
+      for (int i = 0; i < 3; i++) {
+        mixed = mixed.record(40000, assisted: true);
+      }
+      mixed = mixed.record(200000).record(200000);
+
+      final Map<String, GameStat> stats = <String, GameStat>{
+        'futoshiki': mixed,
+      };
+      expect(DealPreferenceModel.overallFastSolvesFromStats(stats), 0);
+      expect(
+        DealPreferenceModel.resolveFeedTierIndex(
+          tierCount: 3,
+          fixedFeedSize: false,
+          preference: DifficultyPreference.balanced,
+          gameStat: mixed,
+        ),
+        0,
       );
     });
   });

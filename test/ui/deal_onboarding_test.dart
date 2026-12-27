@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,10 +8,12 @@ import 'package:hive_ce/hive.dart';
 import 'package:puzzle/data/deal_preferences.dart';
 import 'package:puzzle/data/key_value_store.dart';
 import 'package:puzzle/data/models/user_data.dart';
+import 'package:puzzle/data/repositories/game_stats_repository.dart';
 import 'package:puzzle/data/repositories/user_repository.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/providers/pick_providers.dart';
 import 'package:puzzle/providers/user_providers.dart';
+import 'package:puzzle/ui/features/feed/deal_order.dart';
 import 'package:puzzle/ui/features/feed/deal_tuner_card.dart';
 import 'package:puzzle/ui/features/feed/feed_screen.dart';
 import 'package:puzzle/ui/features/settings/settings_screen.dart';
@@ -63,6 +66,40 @@ Widget _app({
       home: home,
     ),
   );
+}
+
+class _LocaleHost extends StatefulWidget {
+  const _LocaleHost({required this.store, required this.repository});
+
+  final MemoryKeyValueStore store;
+  final UserRepository repository;
+
+  @override
+  State<_LocaleHost> createState() => _LocaleHostState();
+}
+
+class _LocaleHostState extends State<_LocaleHost> {
+  Locale _locale = const Locale('en');
+
+  void setLocale(Locale locale) => setState(() => _locale = locale);
+
+  @override
+  Widget build(BuildContext context) {
+    return ProviderScope(
+      overrides: [
+        pickStoreProvider.overrideWithValue(widget.store),
+        userRepositoryProvider.overrideWithValue(widget.repository),
+      ],
+      child: MaterialApp(
+        locale: _locale,
+        theme: DesignSystem.lightTheme,
+        darkTheme: DesignSystem.darkTheme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const FeedScreen(),
+      ),
+    );
+  }
 }
 
 void _sizeTo(WidgetTester tester, Size size) {
@@ -484,11 +521,10 @@ void main() {
       await tester.tap(reset);
       await tester.pump();
 
-      final DealPreferences afterReset = _readPrefs(store);
-      expect(afterReset.dislikedGameIds, isEmpty);
-      expect(afterReset.quickSkips, isEmpty);
-      expect(afterReset.preferredTastes, isEmpty);
-      expect(find.byKey(_resetKey), findsNothing);
+      expect(find.text('Reset learned tuning (staged)'), findsOneWidget);
+      final DealPreferences afterStage = _readPrefs(store);
+      expect(afterStage.dislikedGameIds, contains('water_sort'));
+      expect(afterStage.quickSkips, containsPair('sudoku', 2));
 
       final Finder save = find.byKey(_saveKey);
       await tester.ensureVisible(save);
@@ -510,4 +546,259 @@ void main() {
       await _teardown(tester);
     },
   );
+
+  testWidgets('tuned first ten survive recordCardSeen after a normal swipe', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(400, 800));
+    final MemoryKeyValueStore store = _storeWith();
+    await tester.pumpWidget(_app(home: const FeedScreen(), store: store));
+    await tester.pump();
+
+    await tester.tap(find.byKey(_mathTasteKey));
+    await tester.pump();
+    await tester.tap(find.byKey(_startKey));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final List<String> expected = firstTenFor(
+      const DealHistory(
+        preferredTastes: <PuzzleTaste>{PuzzleTaste.math},
+        localeCode: 'en',
+      ),
+    );
+    expect(expected.first, 'game_2048');
+    expect(find.byKey(const ValueKey('card_0_game_2048_0')), findsOneWidget);
+
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 5200));
+    });
+
+    final Finder header0 = find.byKey(
+      const ValueKey<String>('feed_card_header_0'),
+    );
+    await tester.drag(header0, const Offset(0, -140));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byKey(const ValueKey('card_1_find_word_0')), findsOneWidget);
+    expect(find.byKey(ValueKey('card_1_${expected[1]}_0')), findsOneWidget);
+
+    for (int i = 2; i < 5; i++) {
+      await tester.tap(find.text('NEXT'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(
+        find.byKey(ValueKey('card_${i}_${expected[i]}_0')),
+        findsOneWidget,
+        reason: 'card $i should stay ${expected[i]} in the tuned first ten',
+      );
+    }
+    await _teardown(tester);
+  });
+
+  testWidgets(
+    'staged reset learned tuning is discarded on Cancel and applied on Save',
+    (tester) async {
+      _sizeTo(tester, const Size(400, 800));
+      final MemoryKeyValueStore store = _storeWith(
+        const DealPreferences(
+          onboardingCompleted: true,
+          dislikedGameIds: <String>{'water_sort'},
+          quickSkips: <String, int>{'sudoku': 2},
+        ),
+      );
+      await tester.pumpWidget(_app(home: const SettingsScreen(), store: store));
+      await tester.pumpAndSettle();
+
+      Future<void> openSheet({required bool scroll}) async {
+        final Finder row = find.byKey(
+          const ValueKey<String>('settings_deal_preferences'),
+        );
+        if (scroll) {
+          await tester.scrollUntilVisible(
+            row,
+            160,
+            scrollable: find.byType(Scrollable).first,
+          );
+        }
+        await tester.ensureVisible(row);
+        await tester.pumpAndSettle();
+        await tester.tap(row);
+        await tester.pumpAndSettle();
+        expect(find.text('DEAL PREFERENCES'), findsOneWidget);
+      }
+
+      await openSheet(scroll: true);
+      final Finder reset = find.byKey(_resetKey);
+      await tester.ensureVisible(reset);
+      await tester.pumpAndSettle();
+      await tester.tap(reset);
+      await tester.pump();
+      expect(find.text('Reset learned tuning (staged)'), findsOneWidget);
+
+      final DealPreferences staged = _readPrefs(store);
+      expect(staged.dislikedGameIds, contains('water_sort'));
+      expect(staged.quickSkips, containsPair('sudoku', 2));
+
+      final Finder cancel = find.byKey(
+        const ValueKey<String>('deal_preferences_cancel'),
+      );
+      await tester.ensureVisible(cancel);
+      await tester.pumpAndSettle();
+      await tester.tap(cancel);
+      await tester.pumpAndSettle();
+      expect(find.text('DEAL PREFERENCES'), findsNothing);
+
+      final DealPreferences cancelled = _readPrefs(store);
+      expect(cancelled.dislikedGameIds, contains('water_sort'));
+      expect(cancelled.quickSkips, containsPair('sudoku', 2));
+
+      await openSheet(scroll: false);
+      final Finder resetAgain = find.byKey(_resetKey);
+      await tester.ensureVisible(resetAgain);
+      await tester.pumpAndSettle();
+      await tester.tap(resetAgain);
+      await tester.pump();
+      expect(find.text('Reset learned tuning (staged)'), findsOneWidget);
+
+      final Finder save = find.byKey(_saveKey);
+      await tester.ensureVisible(save);
+      await tester.pumpAndSettle();
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(find.text('DEAL PREFERENCES'), findsNothing);
+
+      final DealPreferences saved = _readPrefs(store);
+      expect(saved.dislikedGameIds, isEmpty);
+      expect(saved.quickSkips, isEmpty);
+      await _teardown(tester);
+    },
+  );
+
+  testWidgets('switching locale drops a selected Words taste before confirm', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(400, 800));
+    final MemoryKeyValueStore store = _storeWith();
+    final _FakeUserRepository repository = _FakeUserRepository();
+    await tester.pumpWidget(_LocaleHost(store: store, repository: repository));
+    await tester.pump();
+    expect(find.byType(DealTunerCard), findsOneWidget);
+
+    await tester.tap(find.byKey(_wordTasteKey));
+    await tester.pump();
+    expect(find.text('Words'), findsOneWidget);
+
+    final _LocaleHostState host = tester.state(find.byType(_LocaleHost));
+    host.setLocale(const Locale('pt'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DealTunerCard), findsOneWidget);
+    expect(find.byKey(_wordTasteKey), findsNothing);
+
+    await tester.tap(find.byKey(_startKey));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final DealPreferences prefs = _readPrefs(store);
+    expect(prefs.preferredTastes, isNot(contains(PuzzleTaste.word)));
+    expect(prefs.preferredTastes, isEmpty);
+    await _teardown(tester);
+  });
+
+  testWidgets(
+    'returning players with seen-only stats history auto-skip onboarding',
+    (tester) async {
+      _sizeTo(tester, const Size(400, 800));
+      await tester.runAsync(() async {
+        await GameStatsRepository.instance.init();
+        await GameStatsRepository.instance.markSeen('water_sort');
+      });
+      final MemoryKeyValueStore store = _storeWith();
+      await tester.pumpWidget(_app(home: const FeedScreen(), store: store));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.byType(DealTunerCard), findsNothing);
+      expect(_readPrefs(store).onboardingCompleted, isTrue);
+      await tester.runAsync(() async {
+        final Box<dynamic> box = Hive.box<dynamic>(GameStatsRepository.boxName);
+        await box.clear();
+        await GameStatsRepository.instance.init();
+      });
+      await _teardown(tester);
+    },
+  );
+
+  testWidgets('primary tuner and sheet controls keep 48dp touch targets', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(400, 800));
+    final MemoryKeyValueStore store = _storeWith();
+    await tester.pumpWidget(_app(home: const FeedScreen(), store: store));
+    await tester.pump();
+
+    for (final Key key in const <Key>[
+      ValueKey<String>('deal_difficulty_gentle'),
+      ValueKey<String>('deal_difficulty_balanced'),
+      ValueKey<String>('deal_difficulty_challenging'),
+      ValueKey<String>('deal_onboarding_skip'),
+      ValueKey<String>('deal_onboarding_start'),
+    ]) {
+      final Finder finder = find.byKey(key);
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(finder).height,
+        greaterThanOrEqualTo(48.0),
+        reason: '$key must be at least 48dp tall',
+      );
+    }
+    await _teardown(tester);
+
+    await tester.pumpWidget(_app(home: const SettingsScreen(), store: store));
+    await tester.pumpAndSettle();
+    final Finder row = find.byKey(
+      const ValueKey<String>('settings_deal_preferences'),
+    );
+    await tester.scrollUntilVisible(
+      row,
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+
+    final Finder save = find.byKey(_saveKey);
+    expect(tester.getSize(save).height, greaterThanOrEqualTo(48.0));
+    final Finder cancel = find.byKey(
+      const ValueKey<String>('deal_preferences_cancel'),
+    );
+    expect(tester.getSize(cancel).height, greaterThanOrEqualTo(48.0));
+    await _teardown(tester);
+  });
+
+  testWidgets('mouse wheel over DealTunerCard does not dismiss onboarding', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(400, 800));
+    final MemoryKeyValueStore store = _storeWith();
+    await tester.pumpWidget(_app(home: const FeedScreen(), store: store));
+    await tester.pump();
+
+    final Offset center = tester.getCenter(find.byType(DealTunerCard));
+    final TestPointer pointer = TestPointer(1, PointerDeviceKind.mouse);
+    await tester.sendEventToBinding(pointer.hover(center));
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, 120)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(DealTunerCard), findsOneWidget);
+    expect(_readPrefs(store).onboardingCompleted, isFalse);
+    await _teardown(tester);
+  });
 }

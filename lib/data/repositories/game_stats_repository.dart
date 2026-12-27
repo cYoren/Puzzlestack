@@ -15,6 +15,7 @@ class GameStat {
     this.solves = 0,
     this.assisted = 0,
     this.times = const <int>[],
+    this.unassistedTimes,
   });
 
   final int solves;
@@ -24,6 +25,13 @@ class GameStat {
 
   /// Milliseconds per solve, most recent last, capped at [maxTimes].
   final List<int> times;
+
+  /// Milliseconds per unassisted solve, most recent last, capped at
+  /// [maxTimes]. Null for legacy rows stored before this field existed.
+  final List<int>? unassistedTimes;
+
+  /// Alias kept for callers that read the recorded unassisted times.
+  List<int>? get recordedUnassistedTimes => unassistedTimes;
 
   static const int maxTimes = 30;
 
@@ -42,6 +50,19 @@ class GameStat {
     // Clamp into the range fromJson accepts, so a solve that took over a
     // day (app left open) is not silently dropped on the next reload.
     final clamped = milliseconds.clamp(1, 24 * 60 * 60 * 1000 - 1);
+    final List<int> baseUnassisted =
+        unassistedTimes ?? (this.assisted == 0 ? times : const <int>[]);
+    final List<int> nextUnassisted;
+    if (assisted) {
+      nextUnassisted = baseUnassisted.length > maxTimes
+          ? baseUnassisted.sublist(baseUnassisted.length - maxTimes)
+          : List<int>.of(baseUnassisted);
+    } else {
+      final List<int> appended = <int>[...baseUnassisted, clamped];
+      nextUnassisted = appended.length > maxTimes
+          ? appended.sublist(appended.length - maxTimes)
+          : appended;
+    }
     final next = [...times, clamped];
     return GameStat(
       solves: solves + 1,
@@ -49,6 +70,7 @@ class GameStat {
       times: next.length > maxTimes
           ? next.sublist(next.length - maxTimes)
           : next,
+      unassistedTimes: nextUnassisted,
     );
   }
 
@@ -56,6 +78,7 @@ class GameStat {
     'solves': solves,
     'assisted': assisted,
     'times': times,
+    if (unassistedTimes != null) 'unassistedTimes': unassistedTimes,
   };
 
   /// Reads a stored record, dropping anything that does not make sense. A
@@ -74,6 +97,19 @@ class GameStat {
     final solves = value['solves'] is int
         ? (value['solves'] as int).clamp(0, 1 << 30)
         : 0;
+    List<int>? unassistedTimes;
+    final Object? rawUnassisted = value['unassistedTimes'];
+    if (rawUnassisted is List) {
+      final List<int> parsed = <int>[];
+      for (final Object? item in rawUnassisted) {
+        if (item is int && item > 0 && item < 24 * 60 * 60 * 1000) {
+          parsed.add(item);
+        }
+      }
+      unassistedTimes = parsed.length > maxTimes
+          ? parsed.sublist(parsed.length - maxTimes)
+          : parsed;
+    }
     return GameStat(
       solves: solves,
       // Assisted solves are a subset of solves; a corrupt row must not
@@ -84,6 +120,7 @@ class GameStat {
       times: times.length > maxTimes
           ? times.sublist(times.length - maxTimes)
           : times,
+      unassistedTimes: unassistedTimes,
     );
   }
 }
@@ -131,6 +168,8 @@ class GameStatsRepository {
   GameStat statFor(String gameId) => _stats[gameId] ?? const GameStat();
 
   bool hasSeen(String gameId) => _seen.contains(gameId);
+
+  bool get hasAnySeen => _seen.isNotEmpty;
 
   Future<void> markSeen(String gameId) async {
     if (!_seen.add(gameId)) return;

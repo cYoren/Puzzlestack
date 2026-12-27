@@ -139,6 +139,13 @@ class FeedDeck {
     }
 
     final int passSize = _pool.length;
+    final int slotsLeftInPass = keptCount % passSize == 0
+        ? 0
+        : passSize - (keptCount % passSize);
+    if (slotsLeftInPass == 0) {
+      _bag.clear();
+      return;
+    }
     final int passStart = (keptCount ~/ passSize) * passSize;
     final Set<String> seenInCurrentPass = <String>{
       for (int i = passStart; i < keptCount; i++)
@@ -151,17 +158,32 @@ class FeedDeck {
       _bag.clear();
       return;
     }
+    final List<String> remainingLeading =
+        (includeFirstTen &&
+            pinnedFirstId == null &&
+            categoryId == null &&
+            passStart == 0 &&
+            keptCount < firstTenIds.length)
+        ? <String>[
+            for (final String id in firstTenFor(_history))
+              if (!seenInCurrentPass.contains(id)) id,
+          ]
+        : const <String>[];
     final List<GameMetadata> ordered = orderPassByRhythm<GameMetadata>(
       pool: remaining,
       idOf: (GameMetadata g) => g.id,
       history: _history,
       random: _random,
       previousLastId: _dealt[keptCount - 1]?.id,
+      leadingIds: remainingLeading,
       startingBeat: keptCount,
     );
+    final List<GameMetadata> tail = ordered.length > slotsLeftInPass
+        ? ordered.sublist(0, slotsLeftInPass)
+        : ordered;
     _bag
       ..clear()
-      ..addAll(ordered.reversed);
+      ..addAll(tail.reversed);
   }
 
   /// The size of one full pass, for the "n / total" counter.
@@ -222,6 +244,7 @@ class FeedDeck {
       random: _random,
       previousLastId: lastId,
       leadingIds: leadingIds,
+      startingBeat: _dealt.length,
     );
     // `_bag.removeLast()` deals from the end, so store reversed.
     _bag
