@@ -470,6 +470,8 @@ class SunfallPrototype(PuzzlePrototype):
             grid_height=5,
             estimated_seconds_per_step=4.5,
             mechanic_pitch="Sunlight drops straight down. Walls cast shadows and cannot touch.",
+            mechanic_tags=("shadow_occlusion", "no_touch_placement"),
+            novelty_claim="Directional downward shadow casting couples suns, moons, and non-touching walls.",
             difficulty_tiers=("feed", "medium", "spicy"),
         )
 

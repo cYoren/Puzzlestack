@@ -24,6 +24,11 @@ _TOOL_DIR = Path(__file__).resolve().parent.parent
 if str(_TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOL_DIR))
 
+from puzzle_lab.catalog_index import (
+    generate_mechanic_index_markdown,
+    repo_root,
+    search_catalog,
+)
 from puzzle_lab.exporter import export_playtest_html
 from puzzle_lab.framework import PuzzlePrototype
 from puzzle_lab.prototypes import REGISTRY
@@ -53,6 +58,24 @@ def cmd_list(_args: argparse.Namespace) -> int:
     for pid, proto in sorted(REGISTRY.items()):
         m = proto.meta
         print(f"{pid:14s} | {m.name:14s} | {m.renderer:16s} | {m.goal_line}")
+    return 0
+
+
+def cmd_catalog(args: argparse.Namespace) -> int:
+    matches = search_catalog(args.search)
+    for e in matches[: args.limit]:
+        tags = ", ".join(sorted(e.tags)) if e.tags else "-"
+        print(f"{e.id:26s} | {e.tier:14s} | {e.room:9s} | {e.title:24s} | {tags}")
+    print(f"\nShowing {min(len(matches), args.limit)} of {len(matches)} matching entries.")
+    return 0
+
+
+def cmd_build_index(args: argparse.Namespace) -> int:
+    md = generate_mechanic_index_markdown()
+    out = Path(args.out) if args.out else repo_root() / "docs" / "MECHANIC-INDEX.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(md, encoding="utf-8")
+    print(f"Wrote mechanic index to {out}")
     return 0
 
 
@@ -140,6 +163,15 @@ def main(argv: list[str] | None = None) -> int:
 
     p_list = sub.add_parser("list", help="List registered puzzle prototypes")
     p_list.set_defaults(func=cmd_list)
+
+    p_cat = sub.add_parser("catalog", help="Search existing Puzzlestack games and external canons")
+    p_cat.add_argument("--search", default="", help="Keywords or mechanic tags to search")
+    p_cat.add_argument("--limit", type=int, default=25, help="Max results to print")
+    p_cat.set_defaults(func=cmd_catalog)
+
+    p_idx = sub.add_parser("build-index", help="Generate docs/MECHANIC-INDEX.md from the repo catalog")
+    p_idx.add_argument("--out", default="", help="Optional custom output path")
+    p_idx.set_defaults(func=cmd_build_index)
 
     p_val = sub.add_parser("validate", help="Run the full quality gate on one or more prototypes")
     p_val.add_argument("puzzles", nargs="+", help="Prototype ids or 'all'")

@@ -39,10 +39,19 @@ idea that fails even one of these six tests:
 
 ## The 6-Step Workflow
 
-### Step 1: Check for twins first
+### Step 1: Check existing games & canons FIRST (Mandatory Anti-Redundancy)
 
-Search `docs/CATALOG.md` and `lib/ui/features/games/`. Never build a twin of an existing game.
-Aim for an unused interaction or a crisp hybrid that adds a new feel to the Deal.
+Before inventing anything, inspect what Puzzlestack and classic canons already cover:
+
+```bash
+python3 tool/puzzle_lab/cli.py catalog --search "<mechanic keywords>"
+```
+
+Also read `docs/MECHANIC-INDEX.md` (regenerate anytime with `python3 tool/puzzle_lab/cli.py build-index`).
+Never reinvent an existing Puzzlestack game OR repackage a famous canon (such as The Witness
+line panels, Slitherlink, Sudoku, Nonogram, Minesweeper, Sokoban, Rush Hour, Star Battle, or
+Wordle) under a new name. Declare explicit `mechanic_tags` and a truthful `novelty_claim` in
+`PuzzleMeta`; the validator's hard `novelty` gate automatically blocks derivatives.
 
 ### Step 2: Pitch 3 tight ideas, kill 2
 

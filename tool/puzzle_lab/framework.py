@@ -444,6 +444,8 @@ class PuzzleMeta:
     grid_height: int = 5
     estimated_seconds_per_step: float = 4.0
     mechanic_pitch: str = ""
+    mechanic_tags: tuple[str, ...] = ()
+    novelty_claim: str = ""
     difficulty_tiers: tuple[str, ...] = ("feed", "medium", "spicy")
 
 

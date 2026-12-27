@@ -133,6 +133,8 @@ class CounterstepPrototype(PuzzlePrototype):
             grid_height=5,
             estimated_seconds_per_step=5.5,
             mechanic_pitch="Catch one disc on a wall to shift alignment. Zero deadlocks.",
+            mechanic_tags=("coupled_opposite_motion",),
+            novelty_claim="Two discs move in exact opposite directions on one grid; wall catches desync offset.",
             difficulty_tiers=("feed", "medium", "spicy"),
         )
 

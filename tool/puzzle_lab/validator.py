@@ -18,6 +18,7 @@ import statistics
 import time
 from typing import Any
 
+from .catalog_index import check_novelty
 from .framework import BoardEvaluation, PuzzlePrototype
 
 
@@ -143,6 +144,36 @@ def validate_prototype(
                 "contract",
                 GateStatus.PASS,
                 f'goal {len(meta.goal_line)}/60 chars, tap-only, {meta.grid_width}x{meta.grid_height} phone-safe',
+            )
+        )
+
+    # 1b. Novelty & Anti-Redundancy gate against Puzzlestack catalog + external canons
+    conflicts = check_novelty(meta)
+    hard_conflicts = [c for c in conflicts if c.severity == "FAIL"]
+    if not meta.novelty_claim.strip():
+        report.gates.append(
+            GateResult(
+                "novelty",
+                GateStatus.FAIL,
+                "missing novelty_claim explaining what is genuinely new vs existing games",
+            )
+        )
+    elif hard_conflicts:
+        top = hard_conflicts[0]
+        report.gates.append(
+            GateResult(
+                "novelty",
+                GateStatus.FAIL,
+                f"redundant with {top.entry_title} ({top.entry_id})",
+                detail="; ".join(c.reason for c in hard_conflicts[:2]),
+            )
+        )
+    else:
+        report.gates.append(
+            GateResult(
+                "novelty",
+                GateStatus.PASS,
+                f"distinct mechanic ({', '.join(meta.mechanic_tags) or 'custom'}): {meta.novelty_claim}",
             )
         )
 
