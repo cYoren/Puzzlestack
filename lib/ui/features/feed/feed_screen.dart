@@ -588,11 +588,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
             onChromeDragUpdate: live ? _onChromeDragUpdate : null,
             onChromeDragEnd: live ? _onChromeDragEnd : null,
           )
-        : DeckCard(
-            key: ValueKey('back_$index'),
-            padding: EdgeInsets.zero,
-            child: const SizedBox.expand(),
-          );
+        : const SizedBox.shrink();
 
     return Positioned.fill(
       key: ValueKey('slot_$index'),
@@ -814,6 +810,7 @@ class _CardBack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color paper = DesignSystem.paperOf(context);
     final Widget back = Padding(
       padding: EdgeInsets.fromLTRB(
         DesignSystem.spaceMD,
@@ -825,51 +822,46 @@ class _CardBack extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: DeckCard(
+            clip: true,
             padding: EdgeInsets.zero,
-            child: Align(
-              alignment: const Alignment(0, 0.42),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Opacity(opacity: 0.22, child: DeckMark(size: 52)),
-                  const SizedBox(height: 8),
-                  Opacity(
-                    opacity: 0.16,
-                    child: Text(
-                      'PUZZLESTACK',
-                      style: TextStyle(
-                        fontFamily: 'Bebas Neue',
-                        fontSize: DesignSystem.fontSizeSM,
-                        letterSpacing: 3,
-                        color: Theme.of(context).colorScheme.onSurface,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Align(
+                  alignment: const Alignment(0, 0.42),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Opacity(opacity: 0.22, child: DeckMark(size: 52)),
+                      const SizedBox(height: 8),
+                      Opacity(
+                        opacity: 0.16,
+                        child: Text(
+                          'PUZZLESTACK',
+                          style: TextStyle(
+                            fontFamily: 'Bebas Neue',
+                            fontSize: DesignSystem.fontSizeSM,
+                            letterSpacing: 3,
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+                if (wash > 0) ColoredBox(color: paper.withValues(alpha: wash)),
+              ],
             ),
           ),
         ),
       ),
     );
 
-    final Widget washed = Stack(
-      children: [
-        Positioned.fill(child: back),
-        if (wash > 0)
-          Positioned.fill(
-            child: ColoredBox(
-              color: DesignSystem.paperOf(context).withValues(alpha: wash),
-            ),
-          ),
-      ],
-    );
-
     final Animation<double>? fade = reveal;
-    if (fade == null) return washed;
+    if (fade == null) return back;
     return AnimatedBuilder(
       animation: fade,
-      child: washed,
+      child: back,
       builder: (context, child) {
         final double visibility = 1 - fade.value;
         if (visibility <= 0.01) return const SizedBox.shrink();

@@ -65,6 +65,8 @@ your PR.
 - There is no CI. Before a PR also run `flutter analyze --no-fatal-infos`,
   `dart run tool/check_boundaries.dart` and `dart run tool/check_dead_code.dart`.
 - `dart format <file>`, never a directory.
+- Review and merge are part of the flow: have a sub-agent review the diff as a picky expert, fix real findings, re-run checks, and merge when checks pass and the review is clean. Do not hand PRs to Gus for review or merge.
+- Substantial work can be orchestrated by Gemini 4 Neon high; Neon may delegate to DeepSeek V4.1 Flash sub-agents and must push back on weak plans, lazy work and vague prompts.
 - The Dart package is `puzzle`; the product is Puzzlestack.
 - PR body: the job id, what a player sees differently, before and after (screenshots for
   anything visible, timings for a feed size), and what you did not do.
