@@ -103,8 +103,8 @@ class _TopologyScreenState extends ConsumerState<TopologyScreen> {
                   },
                   color: DesignSystem.accentEmerald,
                   child: Text(l10n.yes.toUpperCase(),
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: DesignSystem.onColor(DesignSystem.accentEmerald),
                           fontWeight: FontWeight.bold,
                           fontSize: 24)),
                 ),
@@ -118,8 +118,8 @@ class _TopologyScreenState extends ConsumerState<TopologyScreen> {
                   },
                   color: colorScheme.error,
                   child: Text(l10n.no.toUpperCase(),
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: DesignSystem.onColor(colorScheme.error),
                           fontWeight: FontWeight.bold,
                           fontSize: 24)),
                 ),

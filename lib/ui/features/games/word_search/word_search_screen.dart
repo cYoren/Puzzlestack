@@ -54,7 +54,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> {
         ),
       ],
       body: state.board == null
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return Column(
@@ -235,7 +235,7 @@ class _WordSearchScreenState extends ConsumerState<WordSearchScreen> {
 
   Widget _buildSelectionLine(WordSearchState state, double cellSize) {
     if (state.selection.isEmpty) return const SizedBox.shrink();
-    return _buildLine(state.selection, cellSize, DesignSystem.primary.withValues(alpha: 0.3));
+    return _buildLine(state.selection, cellSize, DesignSystem.accent(context).withValues(alpha: 0.3));
   }
 
   Widget _buildLine(List<Point<int>> positions, double cellSize, Color color) {

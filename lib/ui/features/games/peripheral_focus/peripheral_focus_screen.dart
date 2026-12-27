@@ -242,7 +242,7 @@ class _PeripheralFocusScreenState extends ConsumerState<PeripheralFocusScreen> {
                   child: Text(
                     'Score: $_score / $_targetScore',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           fontWeight: FontWeight.bold,
                         ),
                   ),

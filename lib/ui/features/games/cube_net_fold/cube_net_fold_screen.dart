@@ -230,7 +230,7 @@ class _CubeNetFoldScreenState extends ConsumerState<CubeNetFoldScreen> {
                                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: isSelected
-                                        ? (state.isFailed ? theme.colorScheme.error : DesignSystem.primary)
+                                        ? (state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context))
                                         : theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
                                     borderRadius: BorderRadius.circular(DesignSystem.radiusXS),
                                   ),
@@ -239,7 +239,11 @@ class _CubeNetFoldScreenState extends ConsumerState<CubeNetFoldScreen> {
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w900,
-                                      color: isSelected ? Colors.white : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                                      color: isSelected
+                                          ? DesignSystem.onColor(
+                                              state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context),
+                                            )
+                                          : theme.colorScheme.onSurface.withValues(alpha: 0.7),
                                     ),
                                   ),
                                 ),
@@ -283,8 +287,12 @@ class _CubeNetFoldScreenState extends ConsumerState<CubeNetFoldScreen> {
                       child: Center(
                         child: Text(
                           state.isFailed ? (usesPointer(context) ? l10n.cubeNetFoldFailedDesktop : l10n.cubeNetFoldFailed) : l10n.cubeNetFoldSubmitChoice,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: (state.selectedIndex == null ||
+                                    state.isVictory ||
+                                    state.isFailed)
+                                ? theme.colorScheme.onSurface.withValues(alpha: 0.6)
+                                : DesignSystem.onColor(DesignSystem.success),
                             fontWeight: FontWeight.w900,
                           ),
                         ),

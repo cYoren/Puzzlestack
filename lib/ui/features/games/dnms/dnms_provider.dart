@@ -89,7 +89,7 @@ class DnmsNotifier extends _$DnmsNotifier {
   ];
 
   static const List<Color> _colors = [
-    DesignSystem.primary,
+    DesignSystem.gameIndigo,
     DesignSystem.accentAmber,
     DesignSystem.accentBerry,
     DesignSystem.success,

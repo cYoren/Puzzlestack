@@ -112,11 +112,11 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
                             style: TextStyle(
                               fontSize: 24, 
                               fontWeight: FontWeight.w900,
-                              color: state.isInvalidGuess ? DesignSystem.error : DesignSystem.primary,
+                              color: state.isInvalidGuess ? DesignSystem.error : DesignSystem.accent(context),
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Icon(state.unitIcon, size: 24, color: DesignSystem.primary),
+                          Icon(state.unitIcon, size: 24, color: DesignSystem.accent(context)),
                         ],
                       ),
                     ),
@@ -209,7 +209,7 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
         icons.add(
           Padding(
             padding: const EdgeInsets.all(1.0),
-            child: Icon(icon, size: 16, color: DesignSystem.primary),
+            child: Icon(icon, size: 16, color: DesignSystem.accent(context)),
           ),
         );
       }
@@ -233,7 +233,7 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
           ),
         ),
         const SizedBox(width: 2),
-        Icon(unitIcon, size: 16, color: DesignSystem.primary.withValues(alpha: 0.5)),
+        Icon(unitIcon, size: 16, color: DesignSystem.accent(context).withValues(alpha: 0.5)),
       ],
     );
   }
@@ -282,9 +282,9 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.backspace_rounded, color: Colors.white, size: 16),
+                      Icon(Icons.backspace_rounded, color: DesignSystem.onColor(DesignSystem.accentBerry), size: 16),
                       const SizedBox(width: 6),
-                      Text(l10n.balanceScaleBack, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
+                      Text(l10n.balanceScaleBack, style: TextStyle(color: DesignSystem.onColor(DesignSystem.accentBerry), fontSize: 12, fontWeight: FontWeight.w900)),
                     ],
                   ),
                 ),
@@ -302,9 +302,9 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.check_rounded, color: Colors.white, size: 16),
+                      Icon(Icons.check_rounded, color: DesignSystem.onColor(DesignSystem.accentEmerald), size: 16),
                       const SizedBox(width: 6),
-                      Text(l10n.balanceScaleSubmit, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
+                      Text(l10n.balanceScaleSubmit, style: TextStyle(color: DesignSystem.onColor(DesignSystem.accentEmerald), fontSize: 12, fontWeight: FontWeight.w900)),
                     ],
                   ),
                 ),

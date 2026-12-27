@@ -70,9 +70,9 @@ class _VisualStatisticalLearningScreenState extends ConsumerState<VisualStatisti
           depth: 2,
           child: Text(
             '${state.timeLeft}S',
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w900,
-              color: DesignSystem.primary,
+              color: DesignSystem.accent(context),
               fontFamily: 'JetBrainsMono',
             ),
           ),
@@ -118,7 +118,7 @@ class _VisualStatisticalLearningScreenState extends ConsumerState<VisualStatisti
       child: Icon(
         icon,
         size: 120,
-        color: DesignSystem.primary,
+        color: DesignSystem.accent(context),
       ),
     );
   }

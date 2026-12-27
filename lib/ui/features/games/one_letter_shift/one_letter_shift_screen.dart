@@ -57,20 +57,20 @@ class OneLetterShiftScreen extends ConsumerWidget {
             children: [
               TangibleContainer(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                color: DesignSystem.gameIndigo,
+                color: DesignSystem.accent(context),
                 radius: DesignSystem.radiusMD,
                 child: Text(
                   state.startWord.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 4,
-                    color: Colors.white,
+                    color: DesignSystem.onAccent(context),
                   ),
                 ),
               ),
               const SizedBox(height: 16),
-              const Icon(Icons.arrow_downward_rounded, size: 32, color: DesignSystem.gameIndigo),
+              Icon(Icons.arrow_downward_rounded, size: 32, color: DesignSystem.accent(context)),
               const SizedBox(height: 16),
               TangibleContainer(
                 padding: const EdgeInsets.all(24),

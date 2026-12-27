@@ -196,9 +196,9 @@ class _ChangeBlindnessScreenState extends ConsumerState<ChangeBlindnessScreen> {
             depth: 2,
             child: Text(
               '${state.timeLeft}S',
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w900,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
                 fontFamily: 'JetBrainsMono',
               ),
             ),
@@ -233,7 +233,7 @@ class _ChangeBlindnessScreenState extends ConsumerState<ChangeBlindnessScreen> {
                                   Icon(
                                     Icons.timer_outlined,
                                     size: 20,
-                                    color: state.timeLeft <= 10 ? DesignSystem.error : DesignSystem.primary,
+                                    color: state.timeLeft <= 10 ? DesignSystem.error : DesignSystem.accent(context),
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
@@ -241,7 +241,7 @@ class _ChangeBlindnessScreenState extends ConsumerState<ChangeBlindnessScreen> {
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w900,
-                                      color: state.timeLeft <= 10 ? DesignSystem.error : DesignSystem.primary,
+                                      color: state.timeLeft <= 10 ? DesignSystem.error : DesignSystem.accent(context),
                                       fontFamily: 'JetBrainsMono',
                                       letterSpacing: 1.0,
                                     ),

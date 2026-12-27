@@ -199,13 +199,13 @@ class _OddEvenFlashScreenState extends ConsumerState<OddEvenFlashScreen> {
             decoration: BoxDecoration(
               color: DesignSystem.primary.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
-              border: Border.all(color: DesignSystem.primary, width: 2),
+              border: Border.all(color: DesignSystem.accent(context), width: 2),
             ),
             child: Text(
               _getRuleText(),
               textAlign: Alignment.center.y == 0 ? TextAlign.center : TextAlign.center,
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: DesignSystem.primary,
+                    color: DesignSystem.accent(context),
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8,
                   ),

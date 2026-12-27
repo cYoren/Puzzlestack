@@ -240,7 +240,7 @@ class _GridDisplacementScreenState extends ConsumerState<GridDisplacementScreen>
                     child: Text(
                       '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            color: DesignSystem.primary,
+                            color: DesignSystem.accent(context),
                             fontWeight: FontWeight.bold,
                           ),
                     ),
@@ -309,7 +309,7 @@ class _GridDisplacementScreenState extends ConsumerState<GridDisplacementScreen>
                                     color: isBlank
                                         ? (isDark ? Colors.grey[700]! : Colors.grey[400]!)
                                         : (isSelected
-                                            ? DesignSystem.primary
+                                            ? DesignSystem.accent(context)
                                             : (isDark ? DesignSystem.darkOutline : DesignSystem.outline)),
                                     width: isSelected ? 2.5 : 1.5,
                                   ),
@@ -325,7 +325,7 @@ class _GridDisplacementScreenState extends ConsumerState<GridDisplacementScreen>
                                         item,
                                         size: 40,
                                         color: isSelected
-                                            ? DesignSystem.primary
+                                            ? DesignSystem.accent(context)
                                             : (isDark ? Colors.white70 : Colors.black87),
                                       ),
                               ),

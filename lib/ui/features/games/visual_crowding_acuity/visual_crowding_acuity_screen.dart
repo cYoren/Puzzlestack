@@ -157,16 +157,16 @@ class _VisualCrowdingAcuityScreenState extends ConsumerState<VisualCrowdingAcuit
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(          children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 'ACCURACY: $_score',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -205,7 +205,7 @@ class _VisualCrowdingAcuityScreenState extends ConsumerState<VisualCrowdingAcuit
             children: [
               _buildLandoltC(_currentTrial.flankerLeft, colorScheme.onSurface.withValues(alpha: 0.4)),
               SizedBox(width: _currentTrial.flankerSpacing),
-              _buildLandoltC(_currentTrial.targetOrientation, DesignSystem.primary, isTarget: true),
+              _buildLandoltC(_currentTrial.targetOrientation, DesignSystem.accent(context), isTarget: true),
               SizedBox(width: _currentTrial.flankerSpacing),
               _buildLandoltC(_currentTrial.flankerRight, colorScheme.onSurface.withValues(alpha: 0.4)),
             ],

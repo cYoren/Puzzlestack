@@ -185,7 +185,7 @@ class ConjunctionSearchScreen extends ConsumerWidget {
                       radius: DesignSystem.radiusSM,
                       child: Text(
                         '${l10n.conjunctionSearchScore}${state.score}',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: DesignSystem.primary),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: DesignSystem.accent(context)),
                       ),
                     ),
                   ],

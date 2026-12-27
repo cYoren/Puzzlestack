@@ -68,7 +68,7 @@ class BricksScreen extends ConsumerWidget {
         GameStat(
           label: l10n.bricksShaded.toUpperCase(),
           value: '${state.shaded}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
         GameStat(
           label: l10n.bricksDepth.toUpperCase(),

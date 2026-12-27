@@ -128,8 +128,8 @@ class _SyllableStackScreenState extends ConsumerState<SyllableStackScreen> {
                       child: Center(
                         child: Text(
                           syllable,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: DesignSystem.onColor(bgColor ?? DesignSystem.gameIndigo),
                             fontSize: 24,
                             fontWeight: FontWeight.w900,
                           ),
@@ -151,9 +151,9 @@ class _SyllableStackScreenState extends ConsumerState<SyllableStackScreen> {
                 TangibleButton(
                   onTap: notifier.undoLast,
                   color: DesignSystem.gameOrange,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                    child: Icon(Icons.undo_rounded, color: Colors.white),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    child: Icon(Icons.undo_rounded, color: DesignSystem.onColor(DesignSystem.gameOrange)),
                   ),
                 ),
               ],

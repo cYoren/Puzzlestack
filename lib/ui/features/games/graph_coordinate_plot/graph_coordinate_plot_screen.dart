@@ -163,7 +163,7 @@ class _GraphCoordinatePlotScreenState extends ConsumerState<GraphCoordinatePlotS
                 child: Text(
                   '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         fontWeight: FontWeight.bold,
                       ),
                 ),
@@ -331,14 +331,15 @@ class GraphPainter extends CustomPainter {
       );
       
       // Draw outer pulse ring
+      final pointColor = isDark ? DesignSystem.signalDark : DesignSystem.primary;
       final ringPaint = Paint()
-        ..color = DesignSystem.primary.withValues(alpha: 0.3)
+        ..color = pointColor.withValues(alpha: 0.3)
         ..style = PaintingStyle.fill;
       canvas.drawCircle(pointOffset, 14, ringPaint);
 
       // Draw inner solid dot
       final pointPaint = Paint()
-        ..color = DesignSystem.primary
+        ..color = pointColor
         ..style = PaintingStyle.fill;
       canvas.drawCircle(pointOffset, 7, pointPaint);
     }

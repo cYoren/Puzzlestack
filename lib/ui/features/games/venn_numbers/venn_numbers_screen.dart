@@ -290,10 +290,10 @@ class _VennCircle extends StatelessWidget {
         child: Center(
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: DesignSystem.onColor(color, over: Theme.of(context).colorScheme.surface),
             ),
           ),
         ),

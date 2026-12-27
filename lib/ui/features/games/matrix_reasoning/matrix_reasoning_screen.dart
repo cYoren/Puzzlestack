@@ -124,15 +124,15 @@ class _MatrixReasoningScreenState extends ConsumerState<MatrixReasoningScreen> {
                         decoration: BoxDecoration(
                           color: colorScheme.outline.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: DesignSystem.primary, width: 2, style: BorderStyle.solid),
+                          border: Border.all(color: DesignSystem.accent(context), width: 2, style: BorderStyle.solid),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             '?',
                             style: TextStyle(
                               fontSize: 32,
                               fontWeight: FontWeight.w900,
-                              color: DesignSystem.primary,
+                              color: DesignSystem.accent(context),
                             ),
                           ),
                         ),

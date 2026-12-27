@@ -102,7 +102,7 @@ class _DualCodingScreenState extends ConsumerState<DualCodingScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildStatCard('SCORE', '${state.score} PTS', DesignSystem.primary),
+                _buildStatCard('SCORE', '${state.score} PTS', DesignSystem.accent(context)),
                 _buildStatCard('ROUND', '${state.history.length}', DesignSystem.accentAmber),
               ],
             ),
@@ -139,7 +139,7 @@ class _DualCodingScreenState extends ConsumerState<DualCodingScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontWeight: FontWeight.w900,
-                          color: state.cardMatchPressed ? Colors.white : colorScheme.onSurface,
+                          color: state.cardMatchPressed ? DesignSystem.onColor(DesignSystem.success) : colorScheme.onSurface,
                           fontSize: 14,
                         ),
                       ),
@@ -162,7 +162,7 @@ class _DualCodingScreenState extends ConsumerState<DualCodingScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontWeight: FontWeight.w900,
-                          color: state.pitchMatchPressed ? Colors.white : colorScheme.onSurface,
+                          color: state.pitchMatchPressed ? DesignSystem.onColor(DesignSystem.success) : colorScheme.onSurface,
                           fontSize: 14,
                         ),
                       ),
@@ -261,7 +261,7 @@ class _DualCodingScreenState extends ConsumerState<DualCodingScreen> {
         break;
       case PitchType.mid:
         label = 'MID TONE';
-        waveColor = DesignSystem.primary;
+        waveColor = DesignSystem.accent(context);
         count = 8;
         heightMultiplier = 1.0;
         break;

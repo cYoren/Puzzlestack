@@ -100,7 +100,7 @@ class _DnmsScreenState extends ConsumerState<DnmsScreen> {
   Widget _buildPhaseIndicator(DnmsState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = l10n.dnmsChooseNovel;
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == DnmsPhase.memorize) {
       text = l10n.dnmsMemorizeSample;
       color = DesignSystem.accentAmber;
@@ -198,7 +198,7 @@ class _DnmsScreenState extends ConsumerState<DnmsScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statCards, '${state.currentDifficulty}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

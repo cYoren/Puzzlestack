@@ -221,7 +221,7 @@ class _PerspectiveTakingScreenState extends ConsumerState<PerspectiveTakingScree
         borderColor = DesignSystem.error;
       }
     } else if (isSelected) {
-      borderColor = DesignSystem.primary;
+      borderColor = DesignSystem.accent(context);
     }
 
     return GestureDetector(

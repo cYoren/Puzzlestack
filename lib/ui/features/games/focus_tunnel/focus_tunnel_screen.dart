@@ -222,7 +222,7 @@ class _FocusTunnelScreenState extends ConsumerState<FocusTunnelScreen> with Sing
                   ),
                   child: Text(
                     'Score: $_score / $_targetScore',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],

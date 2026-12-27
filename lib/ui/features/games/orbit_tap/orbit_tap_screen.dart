@@ -104,7 +104,7 @@ class _OrbitTapScreenState extends ConsumerState<OrbitTapScreen> with SingleTick
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     _buildStat(l10n.statLives, '❤' * state.lives, DesignSystem.error),
-                    _buildStat(l10n.statScore, '${state.score}', DesignSystem.primary),
+                    _buildStat(l10n.statScore, '${state.score}', DesignSystem.accent(context)),
                   ],
                 ),
               ),
@@ -196,7 +196,7 @@ class _OrbitTapScreenState extends ConsumerState<OrbitTapScreen> with SingleTick
 
     return Stack(
       children: [
-        _buildBall(x1, y1, DesignSystem.primary),
+        _buildBall(x1, y1, DesignSystem.accent(context)),
         _buildBall(x2, y2, DesignSystem.accentAmber),
       ],
     );

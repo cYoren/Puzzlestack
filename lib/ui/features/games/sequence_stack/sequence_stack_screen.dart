@@ -228,14 +228,14 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
                 child: Text(
                   '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         fontWeight: FontWeight.bold,
                       ),
                 ),
               ),
               const SizedBox(height: 30),
               if (_phase == 'idle') ...[
-                const Icon(Icons.layers_rounded, size: 80, color: DesignSystem.primary),
+                Icon(Icons.layers_rounded, size: 80, color: DesignSystem.accent(context)),
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: _startOperations,
@@ -290,7 +290,7 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
                                           alignment: Alignment.center,
                                           child: Text(
                                             colorName,
-                                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                                            style: TextStyle(color: DesignSystem.onColor(_getColor(colorName)), fontWeight: FontWeight.bold, fontSize: 12),
                                           ),
                                         );
                                       }).toList(),
@@ -316,7 +316,7 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
                                     onPressed: () => _addColorToUserStack(c),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: _getColor(c),
-                                      foregroundColor: Colors.white,
+                                      foregroundColor: DesignSystem.onColor(_getColor(c)),
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DesignSystem.radiusSM)),
                                     ),
                                     child: Text(c, style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -343,7 +343,7 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
                     onPressed: _onSubmit,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
-                      foregroundColor: Colors.white,
+                      foregroundColor: DesignSystem.onColor(Colors.green),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DesignSystem.radiusMD)),
                     ),
                     child: Text(AppLocalizations.of(context)!.btnSubmitStack, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),

@@ -272,7 +272,7 @@ class _MathMazeScreenState extends ConsumerState<MathMazeScreen> {
                     Text(
                       '$_runningTotal',
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            color: DesignSystem.primary,
+                            color: DesignSystem.accent(context),
                             fontWeight: FontWeight.bold,
                           ),
                     ),
@@ -331,7 +331,7 @@ class _MathMazeScreenState extends ConsumerState<MathMazeScreen> {
                                     borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                                     border: Border.all(
                                       color: _userPath.contains(Point(r, c))
-                                          ? DesignSystem.primary
+                                          ? DesignSystem.accent(context)
                                           : Colors.transparent,
                                       width: 2,
                                     ),
@@ -343,7 +343,7 @@ class _MathMazeScreenState extends ConsumerState<MathMazeScreen> {
                                       fontSize: 24,
                                       fontWeight: FontWeight.bold,
                                       color: _userPath.contains(Point(r, c))
-                                          ? DesignSystem.primary
+                                          ? DesignSystem.accent(context)
                                           : (isDark ? Colors.white70 : Colors.black87),
                                     ),
                                   ),

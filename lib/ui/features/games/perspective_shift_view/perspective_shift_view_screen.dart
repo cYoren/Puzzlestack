@@ -182,13 +182,13 @@ class _PerspectiveShiftViewScreenState extends ConsumerState<PerspectiveShiftVie
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               decoration: BoxDecoration(
-                color: DesignSystem.primary.withValues(alpha: 0.15),
+                color: DesignSystem.accent(context).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
               ),
               child: Text(
                 'Aligned: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -215,6 +215,7 @@ class _PerspectiveShiftViewScreenState extends ConsumerState<PerspectiveShiftVie
                       cameraAngle: _cameraAngle,
                       targetAngle: _targetAngle,
                       isDark: isDark,
+                      primaryColor: DesignSystem.accent(context),
                     ),
                   ),
                 ),
@@ -297,11 +298,14 @@ class _PerspectiveBlockPainter extends CustomPainter {
   final double targetAngle;
   final bool isDark;
 
+  final Color primaryColor;
+
   _PerspectiveBlockPainter({
     required this.blockOffsets,
     required this.cameraAngle,
     required this.targetAngle,
     required this.isDark,
+    required this.primaryColor,
   });
 
   @override
@@ -310,11 +314,11 @@ class _PerspectiveBlockPainter extends CustomPainter {
     final double cy = size.height / 2;
 
     final blockPaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = primaryColor
       ..style = PaintingStyle.fill;
 
     final blockOutline = Paint()
-      ..color = Colors.white.withValues(alpha: 0.8)
+      ..color = DesignSystem.onColor(primaryColor).withValues(alpha: 0.8)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
 

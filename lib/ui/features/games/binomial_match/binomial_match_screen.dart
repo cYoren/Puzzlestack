@@ -187,7 +187,7 @@ class _BinomialMatchScreenState extends ConsumerState<BinomialMatchScreen> {
                 child: Text(
                   '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         fontWeight: FontWeight.bold,
                       ),
                 ),
@@ -208,7 +208,7 @@ class _BinomialMatchScreenState extends ConsumerState<BinomialMatchScreen> {
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.2,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                       ),
                 ),
               ),

@@ -279,12 +279,12 @@ class _CountdownMathScreenState extends ConsumerState<CountdownMathScreen> {
                     children: [
                       Text(
                         AppLocalizations.of(context)!.phaseTargetNumber,
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.2),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.gameOrange), fontWeight: FontWeight.bold, letterSpacing: 1.2),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         '$_target',
-                        style: const TextStyle(color: Colors.white, fontSize: 48, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.gameOrange), fontSize: 48, fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
@@ -367,7 +367,7 @@ class _CountdownMathScreenState extends ConsumerState<CountdownMathScreen> {
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: isSelected ? Colors.white : colorScheme.onSurface,
+                            color: isSelected ? DesignSystem.onColor(DesignSystem.gameOrange) : colorScheme.onSurface,
                           ),
                         ),
                       ),

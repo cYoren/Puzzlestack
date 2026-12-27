@@ -53,7 +53,7 @@ class MirrorImageScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Text(AppLocalizations.of(context)!.mirrorImageText, style: TextStyle(color: DesignSystem.primary, fontSize: 14, letterSpacing: 2, fontWeight: FontWeight.w900)),
+            Text(AppLocalizations.of(context)!.mirrorImageText, style: TextStyle(color: DesignSystem.accent(context), fontSize: 14, letterSpacing: 2, fontWeight: FontWeight.w900)),
             const SizedBox(height: 8),
             Text(l10n.mirrorImageHowToPlay, textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7), fontSize: 12, fontWeight: FontWeight.w500, height: 1.5)),
           ],
@@ -74,7 +74,7 @@ class MirrorImageScreen extends ConsumerWidget {
             child: CustomPaint(
               painter: ShapePainter(
                 shape: shape,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
             ),
           ),
@@ -120,7 +120,7 @@ class MirrorImageScreen extends ConsumerWidget {
                     shape: state.level.options[index],
                     color: isSelected 
                         ? (isCorrect ? DesignSystem.success : DesignSystem.error)
-                        : DesignSystem.primary,
+                        : DesignSystem.accent(context),
                   ),
                 ),
               ),

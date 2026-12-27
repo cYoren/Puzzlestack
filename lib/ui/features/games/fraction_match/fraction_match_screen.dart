@@ -89,9 +89,9 @@ class _FractionMatchScreenState extends ConsumerState<FractionMatchScreen> {
                   color: colorScheme.surface,
                   child: Text(
                     '${l10n.score.toUpperCase()}: ${state.score}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w900,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),
@@ -197,7 +197,7 @@ class FractionPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
     
     final paintFill = Paint()
-      ..color = DesignSystem.primary
+      ..color = DesignSystem.accent(context)
       ..style = PaintingStyle.fill;
     
     final paintBorder = Paint()

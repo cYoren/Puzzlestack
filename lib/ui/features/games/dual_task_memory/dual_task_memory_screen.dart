@@ -217,7 +217,7 @@ class _DualTaskMemoryScreenState extends ConsumerState<DualTaskMemoryScreen> {
               child: Text(
                 '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -394,7 +394,7 @@ class _DualTaskMemoryScreenState extends ConsumerState<DualTaskMemoryScreen> {
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                       border: Border.all(
                         color: isSelected
-                            ? DesignSystem.primary
+                            ? DesignSystem.accent(context)
                             : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                         width: isSelected ? 2 : 1,
                       ),
@@ -405,7 +405,7 @@ class _DualTaskMemoryScreenState extends ConsumerState<DualTaskMemoryScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: isSelected ? DesignSystem.primary : null,
+                        color: isSelected ? DesignSystem.accent(context) : null,
                       ),
                     ),
                   ),
@@ -421,7 +421,7 @@ class _DualTaskMemoryScreenState extends ConsumerState<DualTaskMemoryScreen> {
               onPressed: _selectedRecallWords.length == 4 ? _checkRecall : null,
               style: ElevatedButton.styleFrom(
                 backgroundColor: DesignSystem.gameGreen,
-                foregroundColor: Colors.white,
+                foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                 ),

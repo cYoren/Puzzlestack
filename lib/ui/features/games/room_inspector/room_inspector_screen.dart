@@ -257,7 +257,7 @@ class _RoomInspectorScreenState extends ConsumerState<RoomInspectorScreen> {
                   ),
                   child: Text(
                     'Score: $_score / $_targetScore',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],
@@ -281,7 +281,7 @@ class _RoomInspectorScreenState extends ConsumerState<RoomInspectorScreen> {
                     child: _gamePhase == 'blink'
                         ? Center(
                             child: CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.primary),
+                              valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.accent(context)),
                             ),
                           )
                         : GridView.builder(

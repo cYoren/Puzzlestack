@@ -212,8 +212,8 @@ class _Target extends StatelessWidget {
           ],
           border: Border.all(color: Colors.white, width: 4),
         ),
-        child: const Center(
-          child: Icon(Icons.gps_fixed_rounded, color: Colors.white),
+        child: Center(
+          child: Icon(Icons.gps_fixed_rounded, color: DesignSystem.onColor(DesignSystem.accentBerry)),
         ),
       ),
     );

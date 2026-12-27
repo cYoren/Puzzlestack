@@ -193,16 +193,16 @@ class _AttentionalBlinkProbeScreenState extends ConsumerState<AttentionalBlinkPr
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(          children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 'SCORE: $_score',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -253,7 +253,7 @@ class _AttentionalBlinkProbeScreenState extends ConsumerState<AttentionalBlinkPr
                             : colorScheme.onSurface,
                       ),
                     )
-                  : const Icon(Icons.help_outline_rounded, size: 54, color: DesignSystem.primary),
+                  : Icon(Icons.help_outline_rounded, size: 54, color: DesignSystem.accent(context)),
             ),
           ),
         ],

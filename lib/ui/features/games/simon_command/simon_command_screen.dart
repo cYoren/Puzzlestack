@@ -199,7 +199,7 @@ class _SimonCommandScreenState extends ConsumerState<SimonCommandScreen> {
                                 ? Icon(
                                     Icons.science_rounded,
                                     size: 80,
-                                    color: _shapeColor == 0 ? DesignSystem.primary : DesignSystem.accentBerry,
+                                    color: _shapeColor == 0 ? DesignSystem.accent(context) : DesignSystem.accentBerry,
                                   )
                                 : const SizedBox.shrink(),
                           ),
@@ -226,7 +226,7 @@ class _SimonCommandScreenState extends ConsumerState<SimonCommandScreen> {
                                 ? Icon(
                                     Icons.science_rounded,
                                     size: 80,
-                                    color: _shapeColor == 0 ? DesignSystem.primary : DesignSystem.accentBerry,
+                                    color: _shapeColor == 0 ? DesignSystem.accent(context) : DesignSystem.accentBerry,
                                   )
                                 : const SizedBox.shrink(),
                           ),

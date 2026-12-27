@@ -103,7 +103,7 @@ class MagnetsScreen extends ConsumerWidget {
                   label: l10n.magnetsPlaced.toUpperCase(),
                   value:
                       '${state.magnetsPlaced()}/${state.puzzle.dominoCount}',
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
                 _Stat(
                   label: l10n.magnetsLevel.toUpperCase(),
@@ -203,7 +203,7 @@ class _DifficultyRow extends StatelessWidget {
           for (final difficulty in MagnetsDifficulty.values)
             TangibleButton(
               color: difficulty == selected
-                  ? DesignSystem.primary
+                  ? DesignSystem.accent(context)
                   : Theme.of(context).colorScheme.surface,
               shadowColor: Theme.of(context).colorScheme.outline,
               depth: difficulty == selected ? 2 : 3,
@@ -219,7 +219,7 @@ class _DifficultyRow extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                   letterSpacing: 0.6,
                   color: difficulty == selected
-                      ? Colors.white
+                      ? DesignSystem.onAccent(context)
                       : Theme.of(context).colorScheme.onSurface,
                 ),
               ),

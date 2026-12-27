@@ -88,7 +88,7 @@ class _PathRecallScreenState extends ConsumerState<PathRecallScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildStat(l10n.statProgress, '${state.userPath.length}/10', DesignSystem.primary),
+                _buildStat(l10n.statProgress, '${state.userPath.length}/10', DesignSystem.accent(context)),
               ],
             ),
           ),
@@ -123,9 +123,9 @@ class _PathRecallScreenState extends ConsumerState<PathRecallScreen> {
 
                       Color cellColor = colorScheme.outline.withValues(alpha: 0.1);
                       if (isCurrentPlayback) {
-                        cellColor = DesignSystem.primary;
+                        cellColor = DesignSystem.accent(context);
                       } else if (isPlaybackActive) {
-                        cellColor = DesignSystem.primary.withValues(alpha: 0.4);
+                        cellColor = DesignSystem.accent(context).withValues(alpha: 0.4);
                       } else if (isCurrentInput) {
                         cellColor = DesignSystem.success;
                       } else if (isUserActive) {
@@ -146,7 +146,7 @@ class _PathRecallScreenState extends ConsumerState<PathRecallScreen> {
                             borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                           ),
                           child: (isCurrentPlayback || isCurrentInput) 
-                            ? const Center(child: Icon(Icons.circle, color: Colors.white, size: 10))
+                            ? Center(child: Icon(Icons.circle, color: DesignSystem.onColor(cellColor), size: 10))
                             : null,
                         ),
                       );

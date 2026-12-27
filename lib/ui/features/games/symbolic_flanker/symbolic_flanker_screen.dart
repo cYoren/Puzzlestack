@@ -91,11 +91,11 @@ class _SymbolicFlankerScreenState extends ConsumerState<SymbolicFlankerScreen> {
           Center(
             child: Text(
               state.display,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 48,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 8,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
             ),
           ),

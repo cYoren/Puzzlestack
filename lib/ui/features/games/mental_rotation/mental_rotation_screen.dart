@@ -182,7 +182,7 @@ class _MentalRotationScreenState extends ConsumerState<MentalRotationScreen> {
               final isSelected = pattern.contains(index);
               return Container(
                 decoration: BoxDecoration(
-                  color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
+                  color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(4),
                 ),
               );

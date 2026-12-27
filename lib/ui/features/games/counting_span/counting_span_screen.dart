@@ -106,7 +106,7 @@ class _CountingSpanScreenState extends ConsumerState<CountingSpanScreen> {
   Widget _buildPhaseIndicator(CountingSpanState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == CountingSpanPhase.counting) {
       text = l10n.countingSpanCountCircles;
       color = DesignSystem.gameBlue;
@@ -285,7 +285,7 @@ class _CountingSpanScreenState extends ConsumerState<CountingSpanScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.countingSpanLength, '${state.currentLength}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

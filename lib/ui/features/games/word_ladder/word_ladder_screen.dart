@@ -52,12 +52,12 @@ class WordLadderScreen extends ConsumerWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildWordBadge(state.startWord, true),
+                    _buildWordBadge(context, state.startWord, true),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 12),
                       child: Icon(Icons.arrow_forward_rounded, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7), size: 18),
                     ),
-                    _buildWordBadge(state.endWord, false),
+                    _buildWordBadge(context, state.endWord, false),
                   ],
                 ),
               ),
@@ -99,19 +99,21 @@ class WordLadderScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildWordBadge(String word, bool isStart) {
+  Widget _buildWordBadge(BuildContext context, String word, bool isStart) {
     return TangibleContainer(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       radius: DesignSystem.radiusMD,
       depth: 2,
-      color: isStart ? DesignSystem.primary : DesignSystem.accentBerry,
+      color: isStart ? DesignSystem.accent(context) : DesignSystem.accentBerry,
       shadowColor: isStart ? DesignSystem.primaryShadow : const Color(0xFFBE185D),
       child: Text(
         word.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontWeight: FontWeight.w900,
           letterSpacing: 1.5,
-          color: Colors.white,
+          color: DesignSystem.onColor(
+            isStart ? DesignSystem.accent(context) : DesignSystem.accentBerry,
+          ),
           fontSize: 12,
         ),
       ),
@@ -138,7 +140,7 @@ class WordLadderScreen extends ConsumerWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.w900,
                     letterSpacing: 4,
-                    color: isLast ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7).withValues(alpha: 0.5),
+                    color: isLast ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7).withValues(alpha: 0.5),
                     fontSize: 18,
                   ),
                 ),
@@ -171,7 +173,7 @@ class WordLadderScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surface,
               border: Border.all(
-                color: letter.isNotEmpty ? DesignSystem.primary : Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
+                color: letter.isNotEmpty ? DesignSystem.accent(context) : Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
                 width: letter.isNotEmpty ? 2 : 1,
               ),
               borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
@@ -232,7 +234,7 @@ class WordLadderScreen extends ConsumerWidget {
                     notifier.addLetter(key);
                   }
                 },
-                color: (key == 'ENTER' || key == 'DEL') ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
+                color: (key == 'ENTER' || key == 'DEL') ? DesignSystem.accent(context) : Theme.of(context).colorScheme.surface,
                 shadowColor: (key == 'ENTER' || key == 'DEL') ? DesignSystem.primaryShadow : Theme.of(context).colorScheme.outline,
                 depth: 2,
                 padding: EdgeInsets.zero,
@@ -240,7 +242,7 @@ class WordLadderScreen extends ConsumerWidget {
                   height: keyHeight,
                   alignment: Alignment.center,
                   child: key == 'DEL' 
-                    ? const Icon(Icons.backspace_rounded, size: 14, color: Colors.white) 
+                    ? Icon(Icons.backspace_rounded, size: 14, color: DesignSystem.onAccent(context)) 
                     : FittedBox(
                         child: Padding(
                           padding: const EdgeInsets.all(4.0),
@@ -249,7 +251,7 @@ class WordLadderScreen extends ConsumerWidget {
                             style: TextStyle(
                               fontWeight: FontWeight.w900, 
                               fontSize: (key == 'ENTER' || key == 'DEL') ? 9 : 13,
-                              color: (key == 'ENTER' || key == 'DEL') ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                              color: (key == 'ENTER' || key == 'DEL') ? DesignSystem.onAccent(context) : Theme.of(context).colorScheme.onSurface,
                             )
                           ),
                         ),

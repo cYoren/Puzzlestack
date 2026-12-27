@@ -150,7 +150,7 @@ class _CompassMazeScreenState extends ConsumerState<CompassMazeScreen> {
                         color: DesignSystem.success,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.exit_to_app, color: Colors.white, size: 16),
+                      child: Icon(Icons.exit_to_app, color: DesignSystem.onColor(DesignSystem.success), size: 16),
                     ),
                   ),
                   // Player
@@ -162,11 +162,15 @@ class _CompassMazeScreenState extends ConsumerState<CompassMazeScreen> {
                     height: cellSize,
                     child: Container(
                       margin: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        color: DesignSystem.primary,
+                      decoration: BoxDecoration(
+                        color: DesignSystem.accent(context),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.person, color: Colors.white, size: 16),
+                      child: Icon(
+                        Icons.person,
+                        color: DesignSystem.onAccent(context),
+                        size: 16,
+                      ),
                     ),
                   ),
                 ],
@@ -199,11 +203,11 @@ class _CompassMazeScreenState extends ConsumerState<CompassMazeScreen> {
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surface,
                 shape: BoxShape.circle,
-                border: Border.all(color: DesignSystem.primary, width: 2),
+                border: Border.all(color: DesignSystem.accent(context), width: 2),
               ),
               child: Transform.rotate(
                 angle: -rotation * 3.14159 / 180,
-                child: const Icon(Icons.explore, color: DesignSystem.primary),
+                child: Icon(Icons.explore, color: DesignSystem.accent(context)),
               ),
             ),
             const SizedBox(width: DesignSystem.spaceLG),
@@ -234,8 +238,8 @@ class _CompassMazeScreenState extends ConsumerState<CompassMazeScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: Colors.white, size: 24),
-            Text(label, style: const TextStyle(fontSize: 10, color: Colors.white)),
+            Icon(icon, color: DesignSystem.onAccent(context), size: 24),
+            Text(label, style: TextStyle(fontSize: 10, color: DesignSystem.onAccent(context))),
           ],
         ),
       ),

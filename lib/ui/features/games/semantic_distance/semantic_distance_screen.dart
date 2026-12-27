@@ -252,9 +252,9 @@ class _SemanticDistanceScreenState extends ConsumerState<SemanticDistanceScreen>
                 TangibleButton(
                   onTap: () => _handleGuess(notifier),
                   color: DesignSystem.gameBlue,
-                  child: const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Icon(Icons.send_rounded, color: Colors.white),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Icon(Icons.send_rounded, color: DesignSystem.onColor(DesignSystem.gameBlue)),
                   ),
                 ),
               ],
