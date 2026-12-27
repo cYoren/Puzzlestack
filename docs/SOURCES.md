@@ -53,7 +53,7 @@ When unsure which applies, do 2. It is always allowed and it usually produces th
 
 | Source | Licence | What is in it for us |
 | --- | --- | --- |
-| **Simon Tatham's Portable Puzzle Collection** (pinned in REFERENCE.md) | MIT | Already the base of the Logic room. Still unported: Black Box, Undead, Tracks, Mosaic, Palisade. Its Mines generator guarantees a board solvable without guessing: use it for `minesweeper-no-guess` |
+| **Simon Tatham's Portable Puzzle Collection** (pinned in REFERENCE.md) | MIT | Already the base of the Logic room. Still unported: Black Box, Mosaic, Net, Palisade, Tracks, Undead. Net is rotate-tiles; `pipes` in the app is Numberlink, not Net. Full name map: [PUZZLE-ALIASES.md](PUZZLE-ALIASES.md). Its Mines generator guarantees a board solvable without guessing: use it for `minesweeper-no-guess` |
 | **x-sheep/puzzles-unreleased** | MIT (Tatham's licence text) | Thirteen more puzzles on the same framework, so the same porting pipeline applies: `abcd ascent boats bricks clusters crossing mathrax rome salad seismic spokes sticks subsets`. Boats is solitaire battleships, Ascent is a number path (Hidato), Seismic is Ripple Effect |
 | **chrisboyle/sgtpuzzles** | MIT (same text) | The Android port of the same collection. Not for code: for how each puzzle was made usable with a thumb |
 | **fogleman/rush** | MIT | Solver, generator and a database of every interesting sliding-car board, graded by moves. A graded pool for `block_escape` |
@@ -210,7 +210,7 @@ through the bar.
    `salad`, `spokes`, `bricks`, `crossing`.
 2. **The five new card types** in section 5: Line panels, Picture nonograms, Push boxes,
    Linjat, Rule grids. These are what make the Deck unlike any other puzzle app.
-3. **Tatham's remaining five**: Mosaic, Palisade, Black Box, Undead, Tracks.
+3. **Tatham's remaining six**: Mosaic, Net, Palisade, Black Box, Undead, Tracks.
 4. **Nikoli types by offline-proved pools**: Star Battle, LITS, Suguru, Shakashaka first.
 5. **Tetravex, Atomix, Hexalate, Dungeon walls, Hex mines.**
 6. **Rebuilds from the Archive** (CATALOG.md): Vector Golf, Clue grid, Knights and knaves.

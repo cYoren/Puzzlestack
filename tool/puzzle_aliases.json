@@ -1,0 +1,2991 @@
+{
+  "version": 1,
+  "checked": "2026-12-26",
+  "rule": "Check this file before pitching or building any puzzle. in_app means the decision already exists under app_id. variant means the family exists, state the rule delta or do not build. absent means known canon, not original. A puzzle is original only if its decision is not in this file and not a twin of a Deck game. Renaming does not make a puzzle original.",
+  "entries": [
+    {
+      "canonical": "Black Box",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "blackbox"
+      ],
+      "source": "tatham",
+      "note": "Hidden balls, beams hit/reflect/exit. No app equivalent."
+    },
+    {
+      "canonical": "Bridges",
+      "status": "in_app",
+      "app_id": "bridges",
+      "app_title": "Bridges",
+      "aliases": [
+        "hashiwokakero",
+        "hashi",
+        "islands"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Cube",
+      "status": "in_app",
+      "app_id": "cube",
+      "app_title": "Cube",
+      "aliases": [
+        "rolling cube"
+      ],
+      "source": "tatham",
+      "note": "Roll cube, swap bottom face colour, collect blue.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Dominosa",
+      "status": "in_app",
+      "app_id": "dominosa",
+      "app_title": "Dominosa",
+      "aliases": [
+        "domino placement"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Fifteen",
+      "status": "in_app",
+      "app_id": "slide_puzzle",
+      "app_title": "Slide Puzzle",
+      "aliases": [
+        "15 puzzle",
+        "fifteen puzzle",
+        "sliding tiles"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Filling",
+      "status": "variant",
+      "app_id": "fillomino",
+      "app_title": "Fillomino",
+      "aliases": [
+        "fillomino"
+      ],
+      "source": "tatham/nikoli",
+      "note": "Same region-size idea. Fillomino adds same-size regions never touch. Do not build Filling as new.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Flip",
+      "status": "variant",
+      "app_id": "lights_out",
+      "app_title": "Lights Out",
+      "aliases": [
+        "lights out"
+      ],
+      "source": "tatham",
+      "note": "Tatham Flip flips a chosen group shape, Lights Out flips cross. Same family, do not pitch as new.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Flood",
+      "status": "in_app",
+      "app_id": "color_flood",
+      "app_title": "Color Flood",
+      "aliases": [
+        "flood it",
+        "flood-it",
+        "color flood"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Galaxies",
+      "status": "in_app",
+      "app_id": "galaxies",
+      "app_title": "Galaxies",
+      "aliases": [
+        "tentai show",
+        "spiral galaxies"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Guess",
+      "status": "variant",
+      "app_id": "word_mastermind",
+      "app_title": "Word Mastermind",
+      "aliases": [
+        "mastermind",
+        "code breaker",
+        "guess the code"
+      ],
+      "source": "tatham",
+      "note": "Colour-code Guess is not in app, word version is. A colour version is a mode, not a new puzzle.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Inertia",
+      "status": "in_app",
+      "app_id": "inertia",
+      "app_title": "Inertia",
+      "aliases": [
+        "sliding ball",
+        "ice slide"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Keen",
+      "status": "in_app",
+      "app_id": "kenken",
+      "app_title": "KenKen",
+      "aliases": [
+        "kenken",
+        "mathdoku",
+        "calcudoku"
+      ],
+      "source": "tatham",
+      "note": "KenKen is a brand name in some markets, check naming.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Light Up",
+      "status": "in_app",
+      "app_id": "akari",
+      "app_title": "Akari",
+      "aliases": [
+        "akari",
+        "lightup"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Loopy",
+      "status": "in_app",
+      "app_id": "slitherlink",
+      "app_title": "Slitherlink",
+      "aliases": [
+        "slitherlink",
+        "fences",
+        "loop the loop"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Magnets",
+      "status": "in_app",
+      "app_id": "magnets",
+      "app_title": "Magnets",
+      "aliases": [
+        "magneti",
+        "magnetic"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Map",
+      "status": "in_app",
+      "app_id": "map",
+      "app_title": "Four Colours",
+      "aliases": [
+        "map colouring",
+        "map coloring",
+        "four colours",
+        "four colors"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mines",
+      "status": "in_app",
+      "app_id": "minesweeper",
+      "app_title": "Minesweeper",
+      "aliases": [
+        "minesweeper"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mosaic",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "mosaic"
+      ],
+      "source": "tatham",
+      "note": "Clue counts black cells in 3x3 block."
+    },
+    {
+      "canonical": "Net",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "netwalk",
+        "rotate pipes",
+        "plumber",
+        "pipe rotation"
+      ],
+      "source": "tatham",
+      "note": "Rotate tiles to reconnect network. Pipes in app is NOT this, see Numberlink."
+    },
+    {
+      "canonical": "Netslide",
+      "status": "in_app",
+      "app_id": "netslide",
+      "app_title": "Netslide",
+      "aliases": [
+        "net slide"
+      ],
+      "source": "tatham",
+      "note": "Slide rows/columns to reconnect network.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Palisade",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "palisade"
+      ],
+      "source": "tatham/nikoli",
+      "note": "Divide into equal areas, clue counts border edges."
+    },
+    {
+      "canonical": "Pattern",
+      "status": "in_app",
+      "app_id": "nonogram",
+      "app_title": "Nonogram",
+      "aliases": [
+        "nonogram",
+        "picross",
+        "griddlers",
+        "paint by numbers",
+        "hanjie"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Pearl",
+      "status": "in_app",
+      "app_id": "masyu",
+      "app_title": "Masyu Loop",
+      "aliases": [
+        "masyu",
+        "pearl"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Pegs",
+      "status": "in_app",
+      "app_id": "pegs",
+      "app_title": "Pegs",
+      "aliases": [
+        "peg solitaire"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Range",
+      "status": "in_app",
+      "app_id": "kurodoko",
+      "app_title": "Kurodoko",
+      "aliases": [
+        "kurodoko",
+        "kuromasu"
+      ],
+      "source": "tatham/nikoli",
+      "note": "Engine header already says this. Range = Kurodoko = Kuromasu.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Rectangles",
+      "status": "in_app",
+      "app_id": "shikaku",
+      "app_title": "Shikaku",
+      "aliases": [
+        "shikaku",
+        "divide by boxes"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Same Game",
+      "status": "in_app",
+      "app_id": "same_game",
+      "app_title": "Same Game",
+      "aliases": [
+        "clickomania",
+        "samegame"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Signpost",
+      "status": "in_app",
+      "app_id": "signpost",
+      "app_title": "Signpost",
+      "aliases": [
+        "sign post"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Singles",
+      "status": "in_app",
+      "app_id": "hitori",
+      "app_title": "Hitori",
+      "aliases": [
+        "hitori"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Sixteen",
+      "status": "variant",
+      "app_id": "netslide",
+      "app_title": "Netslide",
+      "aliases": [
+        "sixteen puzzle",
+        "row slide ordering"
+      ],
+      "source": "tatham",
+      "note": "Slide whole rows to order tiles. Family in app via Netslide/Slide Puzzle, exact form absent.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Slant",
+      "status": "in_app",
+      "app_id": "gokigen_naname",
+      "app_title": "Gokigen Naname",
+      "aliases": [
+        "gokigen naname",
+        "slant"
+      ],
+      "source": "tatham/nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Solo",
+      "status": "in_app",
+      "app_id": "sudoku",
+      "app_title": "Sudoku",
+      "aliases": [
+        "sudoku",
+        "number place"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Tents",
+      "status": "in_app",
+      "app_id": "tents_and_trees",
+      "app_title": "Tents & Trees",
+      "aliases": [
+        "tents and trees",
+        "tents"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Towers",
+      "status": "in_app",
+      "app_id": "skyscrapers",
+      "app_title": "Skyscrapers",
+      "aliases": [
+        "skyscrapers",
+        "towers"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Tracks",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "tracks",
+        "railway track",
+        "train tracks"
+      ],
+      "source": "tatham",
+      "note": "One track A to B, row/column counts."
+    },
+    {
+      "canonical": "Twiddle",
+      "status": "in_app",
+      "app_id": "twiddle",
+      "app_title": "Twiddle",
+      "aliases": [
+        "twiddle"
+      ],
+      "source": "tatham",
+      "note": "Rotate 2x2 blocks to order.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Undead",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "undead",
+        "haunted mirror maze",
+        "ghosts vampires zombies"
+      ],
+      "source": "tatham",
+      "note": "Mirrors, ghosts/vampires/zombies visibility counts."
+    },
+    {
+      "canonical": "Unequal",
+      "status": "in_app",
+      "app_id": "futoshiki",
+      "app_title": "Futoshiki",
+      "aliases": [
+        "futoshiki",
+        "hutosiki",
+        "unequal"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Unruly",
+      "status": "in_app",
+      "app_id": "binary_puzzle",
+      "app_title": "Binary Puzzle",
+      "aliases": [
+        "binairo",
+        "takuzu",
+        "binary puzzle",
+        "unruly"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Untangle",
+      "status": "in_app",
+      "app_id": "tangle_fix",
+      "app_title": "Tangle Fix",
+      "aliases": [
+        "untangle",
+        "planarity"
+      ],
+      "source": "tatham",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "ABCD",
+      "status": "in_app",
+      "app_id": "abcd",
+      "app_title": "Four Letters",
+      "aliases": [
+        "abcd",
+        "abc kombi",
+        "four letters"
+      ],
+      "source": "unreleased",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Ascent",
+      "status": "in_app",
+      "app_id": "ascent",
+      "app_title": "Number Path",
+      "aliases": [
+        "hidato",
+        "number path",
+        "ascent"
+      ],
+      "source": "unreleased",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Boats",
+      "status": "in_app",
+      "app_id": "boats",
+      "app_title": "Boats",
+      "aliases": [
+        "battleships solitaire",
+        "solitaire battleships",
+        "bimaru"
+      ],
+      "source": "unreleased",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Bricks",
+      "status": "in_app",
+      "app_id": "bricks",
+      "app_title": "Bricks",
+      "aliases": [
+        "tawamurenga"
+      ],
+      "source": "unreleased",
+      "note": "Hex lattice shading.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Clusters",
+      "status": "in_app",
+      "app_id": "clusters",
+      "app_title": "Clusters",
+      "aliases": [
+        "clusters"
+      ],
+      "source": "unreleased",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Crossing",
+      "status": "in_app",
+      "app_id": "crossing",
+      "app_title": "Number Crossing",
+      "aliases": [
+        "number crossing",
+        "cross sums placement"
+      ],
+      "source": "unreleased",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mathrax",
+      "status": "in_app",
+      "app_id": "mathrax",
+      "app_title": "Mathrax",
+      "aliases": [
+        "mathrax"
+      ],
+      "source": "unreleased",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Rome",
+      "status": "in_app",
+      "app_id": "rome",
+      "app_title": "Rome",
+      "aliases": [
+        "rome",
+        "arrow paths"
+      ],
+      "source": "unreleased",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Salad",
+      "status": "in_app",
+      "app_id": "salad",
+      "app_title": "Salad",
+      "aliases": [
+        "salad",
+        "abc end view variant"
+      ],
+      "source": "unreleased",
+      "note": "Border first-letter clues with holes.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Seismic",
+      "status": "in_app",
+      "app_id": "seismic",
+      "app_title": "Ripple Effect",
+      "aliases": [
+        "ripple effect",
+        "seismic"
+      ],
+      "source": "unreleased/nikoli",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Spokes",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "spokes"
+      ],
+      "source": "unreleased",
+      "note": "Not in app. Check rules before pitching."
+    },
+    {
+      "canonical": "Sticks",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "sticks"
+      ],
+      "source": "unreleased",
+      "note": "Not in app. Check rules before pitching."
+    },
+    {
+      "canonical": "Subsets",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "subsets"
+      ],
+      "source": "unreleased",
+      "note": "Not in app. Check rules before pitching."
+    },
+    {
+      "canonical": "Numberlink",
+      "status": "in_app",
+      "app_id": "pipes",
+      "app_title": "Pipes",
+      "aliases": [
+        "flow",
+        "flow free",
+        "connect the pairs",
+        "numberlink",
+        "pipes"
+      ],
+      "source": "nikoli",
+      "note": "Pipes in app IS Numberlink. This was pitched as new on 2026-12-26 in error.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Queens",
+      "status": "in_app",
+      "app_id": "crown",
+      "app_title": "Crowns",
+      "aliases": [
+        "star battle",
+        "queens",
+        "linkedin queens",
+        "crowns"
+      ],
+      "source": "nikoli",
+      "note": "One per row/column/region, none touching.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Heyawake",
+      "status": "in_app",
+      "app_id": "heyawake",
+      "app_title": "Heyawake",
+      "aliases": [
+        "heyawake"
+      ],
+      "source": "nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Kakuro",
+      "status": "in_app",
+      "app_id": "kakuro",
+      "app_title": "Kakuro",
+      "aliases": [
+        "cross sums",
+        "kakuro"
+      ],
+      "source": "nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Norinori",
+      "status": "in_app",
+      "app_id": "norinori",
+      "app_title": "Norinori",
+      "aliases": [
+        "norinori"
+      ],
+      "source": "nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Nurikabe",
+      "status": "in_app",
+      "app_id": "nurikabe",
+      "app_title": "Nurikabe",
+      "aliases": [
+        "nurikabe",
+        "islands in the stream"
+      ],
+      "source": "nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Tapa",
+      "status": "in_app",
+      "app_id": "tapa",
+      "app_title": "Tapa",
+      "aliases": [
+        "tapa"
+      ],
+      "source": "nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Yajilin",
+      "status": "in_app",
+      "app_id": "yajilin",
+      "app_title": "Yajilin",
+      "aliases": [
+        "yajilin"
+      ],
+      "source": "nikoli",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Kakurasu",
+      "status": "in_app",
+      "app_id": "kakurasu_sums",
+      "app_title": "Kakurasu Sums",
+      "aliases": [
+        "kakurasu"
+      ],
+      "source": "nikoli",
+      "note": "Library, 320dp overflow.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Tenner Grid",
+      "status": "in_app",
+      "app_id": "tenner_grid",
+      "app_title": "Tenner Grid",
+      "aliases": [
+        "tenner",
+        "from 1 to 10"
+      ],
+      "source": "nikoli",
+      "note": "Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Rush Hour",
+      "status": "in_app",
+      "app_id": "block_escape",
+      "app_title": "Block Escape",
+      "aliases": [
+        "unblock me",
+        "sliding car",
+        "block escape",
+        "rush hour"
+      ],
+      "source": "classic",
+      "note": "Brand name, app name is Block Escape.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Klotski",
+      "status": "in_app",
+      "app_id": "klotski",
+      "app_title": "Klotski Escape",
+      "aliases": [
+        "klotski"
+      ],
+      "source": "classic",
+      "note": "Twin family of Block Escape, different piece shapes.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Water Sort",
+      "status": "in_app",
+      "app_id": "water_sort",
+      "app_title": "Water Sort",
+      "aliases": [
+        "ball sort",
+        "tube sort"
+      ],
+      "source": "classic",
+      "note": "",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "2048",
+      "status": "in_app",
+      "app_id": "game_2048",
+      "app_title": "2048",
+      "aliases": [
+        "2048",
+        "threes family"
+      ],
+      "source": "classic",
+      "note": "Fibonacci Merge is the Threes-family variant in app.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Wordle",
+      "status": "in_app",
+      "app_id": "find_word",
+      "app_title": "Find Word",
+      "aliases": [
+        "wordle",
+        "find word",
+        "guess the word"
+      ],
+      "source": "classic",
+      "note": "Brand name, app name is Find Word.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Spelling Bee",
+      "status": "in_app",
+      "app_id": "word_wheel",
+      "app_title": "Word Wheel",
+      "aliases": [
+        "spelling bee",
+        "text twist",
+        "word wheel",
+        "hive"
+      ],
+      "source": "classic",
+      "note": "Brand name, app name is Word Wheel.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Cryptoquote",
+      "status": "in_app",
+      "app_id": "cryptogram",
+      "app_title": "Cryptogram",
+      "aliases": [
+        "cryptogram",
+        "cryptoquote",
+        "substitution cipher"
+      ],
+      "source": "classic",
+      "note": "",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Simon",
+      "status": "in_app",
+      "app_id": "simon_sequence",
+      "app_title": "Sequence",
+      "aliases": [
+        "simon says",
+        "sequence memory"
+      ],
+      "source": "classic",
+      "note": "",
+      "tier": "deck",
+      "kind": "snap",
+      "origin": "lab"
+    },
+    {
+      "canonical": "Einstein Riddle",
+      "status": "in_app",
+      "app_id": "einstein_riddle",
+      "app_title": "House Logic",
+      "aliases": [
+        "zebra puzzle",
+        "einstein riddle",
+        "house logic"
+      ],
+      "source": "classic",
+      "note": "",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Wisconsin Card Sorting",
+      "status": "in_app",
+      "app_id": "wisconsin_card_sorting",
+      "app_title": "Rule Finder",
+      "aliases": [
+        "rule finder",
+        "wisconsin card sorting",
+        "wcst"
+      ],
+      "source": "lab",
+      "note": "Also known as: rule finder, wisconsin card sorting, wcst.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Raven Matrices",
+      "status": "in_app",
+      "app_id": "matrix_reasoning",
+      "app_title": "Matrix Reasoning",
+      "aliases": [
+        "raven",
+        "matrix reasoning",
+        "iq matrix"
+      ],
+      "source": "lab",
+      "note": "Also known as: raven, matrix reasoning, iq matrix.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Aquarium",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "aquarium",
+        "water tanks"
+      ],
+      "source": "nikoli",
+      "note": "Tanks, water level, row/column counts."
+    },
+    {
+      "canonical": "Suguru",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "suguru",
+        "tectonic"
+      ],
+      "source": "nikoli",
+      "note": "Regions 1..size, equal digits never touch incl diagonal."
+    },
+    {
+      "canonical": "Yin-Yang",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "yin yang",
+        "yin-yang"
+      ],
+      "source": "nikoli",
+      "note": "Both colours connected, no 2x2 monochrome."
+    },
+    {
+      "canonical": "LITS",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "lits"
+      ],
+      "source": "nikoli",
+      "note": "Shade tetrominoes, no 2x2, connected."
+    },
+    {
+      "canonical": "Shakashaka",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "shakashaka"
+      ],
+      "source": "nikoli",
+      "note": "Place triangles, white regions rectangular."
+    },
+    {
+      "canonical": "Aqre",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "aqre"
+      ],
+      "source": "nikoli",
+      "note": ""
+    },
+    {
+      "canonical": "Country Road",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "country road"
+      ],
+      "source": "nikoli",
+      "note": "Loop through regions, counts per region."
+    },
+    {
+      "canonical": "Castle Wall",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "castle wall"
+      ],
+      "source": "nikoli",
+      "note": "Loop, clues inside/outside."
+    },
+    {
+      "canonical": "Cave",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "cave",
+        "bag",
+        "corral"
+      ],
+      "source": "nikoli",
+      "note": "Shade walls, numbered cells see counts."
+    },
+    {
+      "canonical": "Chocona",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "chocona"
+      ],
+      "source": "nikoli",
+      "note": "Shade rectangles, region counts."
+    },
+    {
+      "canonical": "Creek",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "creek"
+      ],
+      "source": "nikoli",
+      "note": "Corner clues, shade land, one river."
+    },
+    {
+      "canonical": "Stitches",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "stitches"
+      ],
+      "source": "nikoli",
+      "note": "Join touching regions with one stitch each."
+    },
+    {
+      "canonical": "Tetravex",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "tetravex",
+        "edge matching tiles"
+      ],
+      "source": "gnome",
+      "note": ""
+    },
+    {
+      "canonical": "Atomix",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "atomix",
+        "katomic"
+      ],
+      "source": "gnome/kde",
+      "note": "Slide atoms to form molecule."
+    },
+    {
+      "canonical": "Hexalate",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "hexalate"
+      ],
+      "source": "gottcode",
+      "note": "Rotate hex tiles, touching colours match."
+    },
+    {
+      "canonical": "Sokoban",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "sokoban",
+        "push boxes",
+        "boxoban"
+      ],
+      "source": "classic",
+      "note": "Brand check, app name would be Push Boxes."
+    },
+    {
+      "canonical": "Witness Line Panels",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "line panels",
+        "witness panels"
+      ],
+      "source": "classic",
+      "note": "Brand check, never call it after the source game."
+    },
+    {
+      "canonical": "ARC Rule Grids",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "arc",
+        "rule grids",
+        "arc-agi"
+      ],
+      "source": "classic",
+      "note": ""
+    },
+    {
+      "canonical": "Linjat",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "linjat"
+      ],
+      "source": "classic",
+      "note": "Cover dots with lines of given length."
+    },
+    {
+      "canonical": "Chess Mate in One",
+      "status": "absent",
+      "app_id": null,
+      "app_title": null,
+      "aliases": [
+        "mate in one",
+        "chess puzzle",
+        "lichess puzzle"
+      ],
+      "source": "classic",
+      "note": ""
+    },
+    {
+      "canonical": "Affix Factory",
+      "status": "in_app",
+      "app_id": "affix_factory",
+      "app_title": "Affix Factory",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Algebraic Balance",
+      "status": "in_app",
+      "app_id": "algebraic_balance",
+      "app_title": "Algebraic Balance",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Anagram Definition",
+      "status": "in_app",
+      "app_id": "anagram_definition",
+      "app_title": "Anagram Definition",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Angle Finder",
+      "status": "in_app",
+      "app_id": "angle_finder",
+      "app_title": "Angle Finder",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Area & Perimeter",
+      "status": "in_app",
+      "app_id": "area_perimeter_match",
+      "app_title": "Area & Perimeter",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Chain Calc",
+      "status": "in_app",
+      "app_id": "arithmetic_chain",
+      "app_title": "Chain Calc",
+      "aliases": [
+        "chain calc",
+        "running total"
+      ],
+      "source": "app",
+      "note": "Also known as: chain calc, running total.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Balance Scale",
+      "status": "in_app",
+      "app_id": "balance_scale",
+      "app_title": "Balance Scale",
+      "aliases": [
+        "balance scale equation"
+      ],
+      "source": "app",
+      "note": "Also known as: balance scale equation.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Base Shift",
+      "status": "in_app",
+      "app_id": "base_shift",
+      "app_title": "Base Shift",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Binary Speed",
+      "status": "in_app",
+      "app_id": "binary_code",
+      "app_title": "Binary Speed",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Block Count 3D",
+      "status": "in_app",
+      "app_id": "block_count_3d",
+      "app_title": "Block Count 3D",
+      "aliases": [
+        "count the cubes",
+        "hidden blocks"
+      ],
+      "source": "app",
+      "note": "Also known as: count the cubes, hidden blocks.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Block Stacking",
+      "status": "in_app",
+      "app_id": "block_stacking_physics",
+      "app_title": "Block Stacking",
+      "aliases": [
+        "physics stacking"
+      ],
+      "source": "app",
+      "note": "Also known as: physics stacking.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Calculation Sprint",
+      "status": "in_app",
+      "app_id": "calculation_sprint",
+      "app_title": "Calculation Sprint",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Category Fluency",
+      "status": "in_app",
+      "app_id": "category_fluency",
+      "app_title": "Category Fluency",
+      "aliases": [
+        "verbal fluency",
+        "category fluency task"
+      ],
+      "source": "quiz",
+      "note": "Also known as: verbal fluency, category fluency task.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Chain Reaction",
+      "status": "in_app",
+      "app_id": "chain_reaction",
+      "app_title": "Chain Reaction",
+      "aliases": [
+        "word chain",
+        "word association chain"
+      ],
+      "source": "app",
+      "note": "Also known as: word chain, word association chain.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Change Blindness",
+      "status": "in_app",
+      "app_id": "change_blindness",
+      "app_title": "Change Blindness",
+      "aliases": [
+        "change blindness task",
+        "spot the change"
+      ],
+      "source": "lab",
+      "note": "Also known as: change blindness task, spot the change.",
+      "tier": "deck",
+      "kind": "snap",
+      "origin": "lab"
+    },
+    {
+      "canonical": "Classic Maze",
+      "status": "in_app",
+      "app_id": "classic_maze",
+      "app_title": "Classic Maze",
+      "aliases": [
+        "maze"
+      ],
+      "source": "app",
+      "note": "Also known as: maze.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Cognate Catch",
+      "status": "in_app",
+      "app_id": "cognate_catch",
+      "app_title": "Cognate Catch",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Collatz Path",
+      "status": "in_app",
+      "app_id": "collatz",
+      "app_title": "Collatz Path",
+      "aliases": [
+        "collatz",
+        "3n plus 1",
+        "hailstone numbers"
+      ],
+      "source": "worksheet",
+      "note": "Also known as: collatz, 3n plus 1, hailstone numbers.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Colour Match",
+      "status": "in_app",
+      "app_id": "color_match",
+      "app_title": "Colour Match",
+      "aliases": [
+        "colour matching sliders"
+      ],
+      "source": "lab",
+      "note": "Also known as: colour matching sliders.",
+      "tier": "deck",
+      "kind": "snap",
+      "origin": "lab"
+    },
+    {
+      "canonical": "Common Denominator",
+      "status": "in_app",
+      "app_id": "common_denominator",
+      "app_title": "Common Denominator",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Compass Maze",
+      "status": "in_app",
+      "app_id": "compass_maze",
+      "app_title": "Compass Maze",
+      "aliases": [
+        "rotating compass maze"
+      ],
+      "source": "app",
+      "note": "Also known as: rotating compass maze.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Compound Connect",
+      "status": "in_app",
+      "app_id": "compound_connect",
+      "app_title": "Compound Connect",
+      "aliases": [
+        "compound words"
+      ],
+      "source": "app",
+      "note": "Also known as: compound words.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Context Clues",
+      "status": "in_app",
+      "app_id": "context_clues",
+      "app_title": "Context Clues",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Conundrum",
+      "status": "in_app",
+      "app_id": "conundrum_anagram",
+      "app_title": "Conundrum",
+      "aliases": [
+        "countdown conundrum",
+        "nine letter anagram"
+      ],
+      "source": "app",
+      "note": "Also known as: countdown conundrum, nine letter anagram.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Countdown Math",
+      "status": "in_app",
+      "app_id": "countdown_math",
+      "app_title": "Countdown Math",
+      "aliases": [
+        "countdown numbers game",
+        "numbers game",
+        "target number"
+      ],
+      "source": "app",
+      "note": "Also known as: countdown numbers game, numbers game, target number.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Cross-Section Slice",
+      "status": "in_app",
+      "app_id": "cross_section_slice",
+      "app_title": "Cross-Section Slice",
+      "aliases": [
+        "cross section"
+      ],
+      "source": "app",
+      "note": "Also known as: cross section.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Crossword",
+      "status": "in_app",
+      "app_id": "crossword",
+      "app_title": "Crossword",
+      "aliases": [],
+      "source": "app",
+      "note": "No Tatham/Nikoli/brand alias found in 2026-12-26 audit. Not proof of originality, twin gate still applies.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Crypto-Arithmetic",
+      "status": "in_app",
+      "app_id": "crypto_arithmetic",
+      "app_title": "Crypto-Arithmetic",
+      "aliases": [
+        "alphametic",
+        "cryptarithm"
+      ],
+      "source": "app",
+      "note": "Also known as: alphametic, cryptarithm.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Cube Net Fold",
+      "status": "in_app",
+      "app_id": "cube_net_fold",
+      "app_title": "Cube Net Fold",
+      "aliases": [
+        "cube net",
+        "net folding"
+      ],
+      "source": "app",
+      "note": "Also known as: cube net, net folding.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Definition Dash",
+      "status": "in_app",
+      "app_id": "definition_dash",
+      "app_title": "Definition Dash",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Digit Swap Equations",
+      "status": "in_app",
+      "app_id": "digit_swap_eq",
+      "app_title": "Digit Swap Equations",
+      "aliases": [
+        "digit swap"
+      ],
+      "source": "app",
+      "note": "Also known as: digit swap.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Divisibility Dash",
+      "status": "in_app",
+      "app_id": "divisibility_dash",
+      "app_title": "Divisibility Dash",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Etymology Origin",
+      "status": "in_app",
+      "app_id": "etymology_origin",
+      "app_title": "Etymology Origin",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Exponent Tower",
+      "status": "in_app",
+      "app_id": "exponent_tower",
+      "app_title": "Exponent Tower",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Factor Finder",
+      "status": "in_app",
+      "app_id": "factor_finder",
+      "app_title": "Factor Finder",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Fibonacci Merge",
+      "status": "in_app",
+      "app_id": "fibonacci_merge",
+      "app_title": "Fibonacci Merge",
+      "aliases": [
+        "threes variant",
+        "fibonacci 2048"
+      ],
+      "source": "app",
+      "note": "Also known as: threes variant, fibonacci 2048.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Fraction Match",
+      "status": "in_app",
+      "app_id": "fraction_match",
+      "app_title": "Fraction Match",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Fractional Pizza",
+      "status": "in_app",
+      "app_id": "fractional_pizza",
+      "app_title": "Fractional Pizza",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Gear Rotation",
+      "status": "in_app",
+      "app_id": "gear_rotation",
+      "app_title": "Gear Rotation",
+      "aliases": [
+        "gear train"
+      ],
+      "source": "app",
+      "note": "Also known as: gear train.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Grammar Police",
+      "status": "in_app",
+      "app_id": "grammar_police",
+      "app_title": "Grammar Police",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Homophone Hunt",
+      "status": "in_app",
+      "app_id": "homophone_hunt",
+      "app_title": "Homophone Hunt",
+      "aliases": [
+        "homophones"
+      ],
+      "source": "app",
+      "note": "Also known as: homophones.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Hue Sort",
+      "status": "in_app",
+      "app_id": "hue_sort",
+      "app_title": "Hue Sort",
+      "aliases": [
+        "i love hue",
+        "gradient sort",
+        "colour gradient"
+      ],
+      "source": "app",
+      "note": "Also known as: i love hue, gradient sort, colour gradient.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Inequality Dash",
+      "status": "in_app",
+      "app_id": "inequality_dash",
+      "app_title": "Inequality Dash",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Interlock Puzzle",
+      "status": "in_app",
+      "app_id": "interlock_puzzle",
+      "app_title": "Interlock Puzzle",
+      "aliases": [
+        "interlocking blocks",
+        "burr puzzle family"
+      ],
+      "source": "app",
+      "note": "Also known as: interlocking blocks, burr puzzle family.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Laser Link",
+      "status": "in_app",
+      "app_id": "laser_link",
+      "app_title": "Laser Link",
+      "aliases": [
+        "laser mirrors",
+        "mirror laser"
+      ],
+      "source": "app",
+      "note": "Also known as: laser mirrors, mirror laser.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Letter Bridge",
+      "status": "in_app",
+      "app_id": "letter_bridge",
+      "app_title": "Letter Bridge",
+      "aliases": [
+        "missing letter bridge"
+      ],
+      "source": "app",
+      "note": "Also known as: missing letter bridge.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Letter Swapper",
+      "status": "in_app",
+      "app_id": "letter_grid_swapper",
+      "app_title": "Letter Swapper",
+      "aliases": [
+        "letter swap grid"
+      ],
+      "source": "app",
+      "note": "Also known as: letter swap grid.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Lighthouses",
+      "status": "in_app",
+      "app_id": "lighthouses",
+      "app_title": "Lighthouses",
+      "aliases": [
+        "lighthouse boats"
+      ],
+      "source": "app",
+      "note": "Also known as: lighthouse boats.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Lock Pattern",
+      "status": "in_app",
+      "app_id": "lock_pattern",
+      "app_title": "Lock Pattern",
+      "aliases": [
+        "android pattern lock",
+        "pattern lock deduction"
+      ],
+      "source": "app",
+      "note": "Also known as: android pattern lock, pattern lock deduction.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Logical Syllogisms",
+      "status": "in_app",
+      "app_id": "logical_syllogisms",
+      "app_title": "Logical Syllogisms",
+      "aliases": [
+        "syllogisms",
+        "knights and knaves family"
+      ],
+      "source": "app",
+      "note": "Also known as: syllogisms, knights and knaves family.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Magic Square",
+      "status": "in_app",
+      "app_id": "magic_squares",
+      "app_title": "Magic Square",
+      "aliases": [
+        "magic square"
+      ],
+      "source": "app",
+      "note": "Also known as: magic square.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Math Guess",
+      "status": "in_app",
+      "app_id": "math_guess",
+      "app_title": "Math Guess",
+      "aliases": [
+        "higher lower",
+        "guess the number"
+      ],
+      "source": "app",
+      "note": "Also known as: higher lower, guess the number.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Math Maze",
+      "status": "in_app",
+      "app_id": "math_maze",
+      "app_title": "Math Maze",
+      "aliases": [
+        "arithmetic maze"
+      ],
+      "source": "app",
+      "note": "Also known as: arithmetic maze.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Math Path",
+      "status": "in_app",
+      "app_id": "math_path",
+      "app_title": "Math Path",
+      "aliases": [
+        "target sum path"
+      ],
+      "source": "app",
+      "note": "Also known as: target sum path.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "3D Maze Nav",
+      "status": "in_app",
+      "app_id": "maze_nav_3d",
+      "app_title": "3D Maze Nav",
+      "aliases": [
+        "3d maze"
+      ],
+      "source": "app",
+      "note": "Also known as: 3d maze.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mental Abacus",
+      "status": "in_app",
+      "app_id": "mental_abacus",
+      "app_title": "Mental Abacus",
+      "aliases": [
+        "soroban",
+        "abacus mental math"
+      ],
+      "source": "worksheet",
+      "note": "Also known as: soroban, abacus mental math.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Mental Calendar",
+      "status": "in_app",
+      "app_id": "mental_calendar",
+      "app_title": "Mental Calendar",
+      "aliases": [
+        "day of week calculation",
+        "doomsday algorithm"
+      ],
+      "source": "worksheet",
+      "note": "Also known as: day of week calculation, doomsday algorithm.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Mental Mapping",
+      "status": "in_app",
+      "app_id": "mental_mapping",
+      "app_title": "Mental Mapping",
+      "aliases": [
+        "route following"
+      ],
+      "source": "app",
+      "note": "Also known as: route following.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mental Rotation",
+      "status": "in_app",
+      "app_id": "mental_rotation",
+      "app_title": "Mental Rotation",
+      "aliases": [
+        "shepard metzler",
+        "mental rotation task"
+      ],
+      "source": "app",
+      "note": "Also known as: shepard metzler, mental rotation task.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mirror Image",
+      "status": "in_app",
+      "app_id": "mirror_image",
+      "app_title": "Mirror Image",
+      "aliases": [
+        "mirror reflection"
+      ],
+      "source": "app",
+      "note": "Also known as: mirror reflection.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mirror Maze",
+      "status": "in_app",
+      "app_id": "mirror_maze",
+      "app_title": "Mirror Maze",
+      "aliases": [
+        "laser mirror maze"
+      ],
+      "source": "app",
+      "note": "Also known as: laser mirror maze.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Mirror Tracing",
+      "status": "in_app",
+      "app_id": "mirror_tracing",
+      "app_title": "Mirror Tracing",
+      "aliases": [
+        "mirror drawing task"
+      ],
+      "source": "app",
+      "note": "Also known as: mirror drawing task.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Operator Mix",
+      "status": "in_app",
+      "app_id": "missing_operator",
+      "app_title": "Operator Mix",
+      "aliases": [
+        "missing operators",
+        "operator mix"
+      ],
+      "source": "app",
+      "note": "Also known as: missing operators, operator mix.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Missing Vowels",
+      "status": "in_app",
+      "app_id": "missing_vowels",
+      "app_title": "Missing Vowels",
+      "aliases": [
+        "vowel reconstruction",
+        "disemvoweled words"
+      ],
+      "source": "app",
+      "note": "Also known as: vowel reconstruction, disemvoweled words.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Modulo Clock",
+      "status": "in_app",
+      "app_id": "modulo_clock",
+      "app_title": "Modulo Clock",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Negative Space",
+      "status": "in_app",
+      "app_id": "negative_space_detection",
+      "app_title": "Negative Space",
+      "aliases": [
+        "negative space"
+      ],
+      "source": "app",
+      "note": "Also known as: negative space.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Number Bonds",
+      "status": "in_app",
+      "app_id": "number_bonds",
+      "app_title": "Number Bonds",
+      "aliases": [
+        "number bonds"
+      ],
+      "source": "app",
+      "note": "Also known as: number bonds.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Numerical Estimation",
+      "status": "in_app",
+      "app_id": "numerical_estimation",
+      "app_title": "Numerical Estimation",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "One-Letter Shift",
+      "status": "in_app",
+      "app_id": "one_letter_shift",
+      "app_title": "One-Letter Shift",
+      "aliases": [
+        "one letter change",
+        "word ladder step"
+      ],
+      "source": "app",
+      "note": "Also known as: one letter change, word ladder step.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Oxymoron Hunt",
+      "status": "in_app",
+      "app_id": "oxymoron_hunt",
+      "app_title": "Oxymoron Hunt",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Palindrome Builder",
+      "status": "in_app",
+      "app_id": "palindrome_builder",
+      "app_title": "Palindrome Builder",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Pangram Sprint",
+      "status": "in_app",
+      "app_id": "pangram_sprint",
+      "app_title": "Pangram Sprint",
+      "aliases": [
+        "pangram"
+      ],
+      "source": "app",
+      "note": "Also known as: pangram.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Paper Folding",
+      "status": "in_app",
+      "app_id": "paper_folding",
+      "app_title": "Paper Folding",
+      "aliases": [
+        "paper punch folding",
+        "hole punch folding"
+      ],
+      "source": "app",
+      "note": "Also known as: paper punch folding, hole punch folding.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Path Finder",
+      "status": "in_app",
+      "app_id": "path_finder",
+      "app_title": "Path Finder",
+      "aliases": [
+        "hidden path"
+      ],
+      "source": "app",
+      "note": "Also known as: hidden path.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Path Intersect",
+      "status": "in_app",
+      "app_id": "path_intersect",
+      "app_title": "Path Intersect",
+      "aliases": [
+        "non crossing paths",
+        "route without crossing"
+      ],
+      "source": "app",
+      "note": "Also known as: non crossing paths, route without crossing.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Percentage Peak",
+      "status": "in_app",
+      "app_id": "percentage_peak",
+      "app_title": "Percentage Peak",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Perspective Shift",
+      "status": "in_app",
+      "app_id": "perspective_shift_view",
+      "app_title": "Perspective Shift",
+      "aliases": [
+        "perspective shift"
+      ],
+      "source": "app",
+      "note": "Also known as: perspective shift.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Perspective Taking",
+      "status": "in_app",
+      "app_id": "perspective_taking",
+      "app_title": "Perspective Taking",
+      "aliases": [
+        "perspective taking task"
+      ],
+      "source": "app",
+      "note": "Also known as: perspective taking task.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Phonetic Guess",
+      "status": "in_app",
+      "app_id": "phonetic_guess",
+      "app_title": "Phonetic Guess",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Polyomino",
+      "status": "in_app",
+      "app_id": "polyomino_tiling",
+      "app_title": "Polyomino",
+      "aliases": [
+        "pentomino",
+        "polyomino packing"
+      ],
+      "source": "app",
+      "note": "Also known as: pentomino, polyomino packing.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Portmanteau Split",
+      "status": "in_app",
+      "app_id": "portmanteau_split",
+      "app_title": "Portmanteau Split",
+      "aliases": [
+        "portmanteau"
+      ],
+      "source": "app",
+      "note": "Also known as: portmanteau.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Prime Factor Trees",
+      "status": "in_app",
+      "app_id": "prime_factor_trees",
+      "app_title": "Prime Factor Trees",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Prime Hunter",
+      "status": "in_app",
+      "app_id": "prime_hunter",
+      "app_title": "Prime Hunter",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Quick Math",
+      "status": "in_app",
+      "app_id": "quick_math",
+      "app_title": "Quick Math",
+      "aliases": [
+        "arithmetic sprint"
+      ],
+      "source": "app",
+      "note": "Also known as: arithmetic sprint.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Rhyme Master",
+      "status": "in_app",
+      "app_id": "rhyme_master",
+      "app_title": "Rhyme Master",
+      "aliases": [
+        "rhyming words"
+      ],
+      "source": "app",
+      "note": "Also known as: rhyming words.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Roman Arithmetic",
+      "status": "in_app",
+      "app_id": "roman_arithmetic",
+      "app_title": "Roman Arithmetic",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Rotating Maze",
+      "status": "in_app",
+      "app_id": "rotating_maze",
+      "app_title": "Rotating Maze",
+      "aliases": [
+        "tilt maze",
+        "gravity maze"
+      ],
+      "source": "app",
+      "note": "Also known as: tilt maze, gravity maze.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Schulte Table",
+      "status": "in_app",
+      "app_id": "schulte_table",
+      "app_title": "Schulte Table",
+      "aliases": [
+        "schulte table",
+        "number hunt"
+      ],
+      "source": "lab",
+      "note": "Also known as: schulte table, number hunt.",
+      "tier": "deck",
+      "kind": "snap",
+      "origin": "lab"
+    },
+    {
+      "canonical": "Semantic Link",
+      "status": "in_app",
+      "app_id": "semantic_link",
+      "app_title": "Semantic Link",
+      "aliases": [
+        "connecting word",
+        "only connect link"
+      ],
+      "source": "quiz",
+      "note": "Also known as: connecting word, only connect link.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Sentence Unscramble",
+      "status": "in_app",
+      "app_id": "sentence_unscramble",
+      "app_title": "Sentence Unscramble",
+      "aliases": [
+        "sentence scramble"
+      ],
+      "source": "app",
+      "note": "Also known as: sentence scramble.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Sequence Sleuth",
+      "status": "in_app",
+      "app_id": "sequence_sleuth",
+      "app_title": "Sequence Sleuth",
+      "aliases": [
+        "number sequence",
+        "missing number sequence"
+      ],
+      "source": "app",
+      "note": "Also known as: number sequence, missing number sequence.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Venn Sets",
+      "status": "in_app",
+      "app_id": "set_theory_venn",
+      "app_title": "Venn Sets",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Shadow Pivot",
+      "status": "in_app",
+      "app_id": "shadow_pivot",
+      "app_title": "Shadow Pivot",
+      "aliases": [
+        "shadow matching 3d"
+      ],
+      "source": "app",
+      "note": "Also known as: shadow matching 3d.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Shell Game",
+      "status": "in_app",
+      "app_id": "shell_game",
+      "app_title": "Shell Game",
+      "aliases": [
+        "cups and ball",
+        "thimble rig"
+      ],
+      "source": "lab",
+      "note": "Also known as: cups and ball, thimble rig.",
+      "tier": "library",
+      "kind": "snap",
+      "origin": "lab"
+    },
+    {
+      "canonical": "Silent Letter Search",
+      "status": "in_app",
+      "app_id": "silent_letter_search",
+      "app_title": "Silent Letter Search",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Silhouette Match",
+      "status": "in_app",
+      "app_id": "silhouette_match",
+      "app_title": "Silhouette Match",
+      "aliases": [
+        "silhouette matching"
+      ],
+      "source": "app",
+      "note": "Also known as: silhouette matching.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Spelling Sprint",
+      "status": "in_app",
+      "app_id": "spelling_sprint",
+      "app_title": "Spelling Sprint",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Spoonerism Solver",
+      "status": "in_app",
+      "app_id": "spoonerism_solver",
+      "app_title": "Spoonerism Solver",
+      "aliases": [
+        "spoonerisms"
+      ],
+      "source": "app",
+      "note": "Also known as: spoonerisms.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Sum Pyramid",
+      "status": "in_app",
+      "app_id": "sum_pyramid",
+      "app_title": "Sum Pyramid",
+      "aliases": [
+        "number pyramid",
+        "addition pyramid"
+      ],
+      "source": "app",
+      "note": "Also known as: number pyramid, addition pyramid.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Sum Snake",
+      "status": "in_app",
+      "app_id": "sum_snake",
+      "app_title": "Sum Snake",
+      "aliases": [
+        "target sum snake"
+      ],
+      "source": "app",
+      "note": "Also known as: target sum snake.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Syllable Stack",
+      "status": "in_app",
+      "app_id": "syllable_stack",
+      "app_title": "Syllable Stack",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Symbol Logic",
+      "status": "in_app",
+      "app_id": "symbol_logic",
+      "app_title": "Symbol Logic",
+      "aliases": [
+        "symbol algebra",
+        "picture equations"
+      ],
+      "source": "app",
+      "note": "Also known as: symbol algebra, picture equations.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Symmetry",
+      "status": "in_app",
+      "app_id": "symmetry",
+      "app_title": "Symmetry",
+      "aliases": [
+        "mirror symmetry completion"
+      ],
+      "source": "app",
+      "note": "Also known as: mirror symmetry completion.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Tangram Puzzle",
+      "status": "in_app",
+      "app_id": "tangram",
+      "app_title": "Tangram Puzzle",
+      "aliases": [
+        "tangram"
+      ],
+      "source": "app",
+      "note": "Also known as: tangram.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Target 10",
+      "status": "in_app",
+      "app_id": "target_10",
+      "app_title": "Target 10",
+      "aliases": [
+        "make ten",
+        "make 10"
+      ],
+      "source": "app",
+      "note": "Also known as: make ten, make 10.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Topology",
+      "status": "in_app",
+      "app_id": "topology",
+      "app_title": "Topology",
+      "aliases": [
+        "homeomorphism",
+        "topology equivalence"
+      ],
+      "source": "app",
+      "note": "Also known as: homeomorphism, topology equivalence.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Tower of London",
+      "status": "in_app",
+      "app_id": "tower_of_london",
+      "app_title": "Tower of London",
+      "aliases": [
+        "tower of london task",
+        "tower of hanoi family"
+      ],
+      "source": "app",
+      "note": "Also known as: tower of london task, tower of hanoi family.",
+      "tier": "deck",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Trace Path",
+      "status": "in_app",
+      "app_id": "trace_path",
+      "app_title": "Trace Path",
+      "aliases": [
+        "path tracing"
+      ],
+      "source": "app",
+      "note": "Also known as: path tracing.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Triplets Trio",
+      "status": "in_app",
+      "app_id": "triplets_logic",
+      "app_title": "Triplets Trio",
+      "aliases": [
+        "triplets trio"
+      ],
+      "source": "app",
+      "note": "Also known as: triplets trio.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Typoglycemia Decoder",
+      "status": "in_app",
+      "app_id": "typoglycemia_decoder",
+      "app_title": "Typoglycemia Decoder",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    },
+    {
+      "canonical": "Unit Converter",
+      "status": "in_app",
+      "app_id": "unit_converter_pro",
+      "app_title": "Unit Converter",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Venn Numbers",
+      "status": "in_app",
+      "app_id": "venn_numbers",
+      "app_title": "Venn Numbers",
+      "aliases": [],
+      "source": "worksheet",
+      "note": "Generic school drill name, no canon puzzle alias found in 2026-12-26 audit. Worksheet origin.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "worksheet"
+    },
+    {
+      "canonical": "Verbal Analogies",
+      "status": "in_app",
+      "app_id": "verbal_analogies",
+      "app_title": "Verbal Analogies",
+      "aliases": [
+        "word analogies",
+        "miller analogies"
+      ],
+      "source": "app",
+      "note": "Also known as: word analogies, miller analogies.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Visual Search",
+      "status": "in_app",
+      "app_id": "visual_search",
+      "app_title": "Visual Search",
+      "aliases": [
+        "visual search task"
+      ],
+      "source": "lab",
+      "note": "Also known as: visual search task.",
+      "tier": "deck",
+      "kind": "snap",
+      "origin": "lab"
+    },
+    {
+      "canonical": "Word Connections",
+      "status": "in_app",
+      "app_id": "word_grid_connection",
+      "app_title": "Word Connections",
+      "aliases": [
+        "connections",
+        "nyt connections",
+        "word connections",
+        "grouping words"
+      ],
+      "source": "app",
+      "note": "Also known as: connections, nyt connections, word connections, grouping words.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Word Ladder",
+      "status": "in_app",
+      "app_id": "word_ladder",
+      "app_title": "Word Ladder",
+      "aliases": [
+        "word ladder",
+        "doublets"
+      ],
+      "source": "app",
+      "note": "Also known as: word ladder, doublets.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Word Scramble",
+      "status": "in_app",
+      "app_id": "word_scramble",
+      "app_title": "Word Scramble",
+      "aliases": [
+        "anagram scramble",
+        "unscramble"
+      ],
+      "source": "app",
+      "note": "Also known as: anagram scramble, unscramble.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Word Search",
+      "status": "in_app",
+      "app_id": "word_search",
+      "app_title": "Word Search",
+      "aliases": [
+        "word search",
+        "word find"
+      ],
+      "source": "app",
+      "note": "Also known as: word search, word find.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Word Snake",
+      "status": "in_app",
+      "app_id": "word_snake_trail",
+      "app_title": "Word Snake",
+      "aliases": [
+        "word snake",
+        "boggle snake"
+      ],
+      "source": "app",
+      "note": "Also known as: word snake, boggle snake.",
+      "tier": "deck",
+      "kind": "word",
+      "origin": "puzzle"
+    },
+    {
+      "canonical": "Word Surge",
+      "status": "in_app",
+      "app_id": "word_surge",
+      "app_title": "Word Surge",
+      "aliases": [],
+      "source": "quiz",
+      "note": "Generic word/knowledge quiz name, no canon puzzle alias found in 2026-12-26 audit. Quiz origin.",
+      "tier": "library",
+      "kind": "word",
+      "origin": "quiz"
+    }
+  ],
+  "coverage": {
+    "visible_games": 184,
+    "deck": 103,
+    "library": 81,
+    "visible_ids_covered": 184
+  }
+}
