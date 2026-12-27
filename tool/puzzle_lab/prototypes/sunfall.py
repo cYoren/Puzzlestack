@@ -1,4 +1,4 @@
-"""Prototype 1: Sunfall — Sunlight & Shadow Deduction Puzzle.
+"""Prototype 1: Sunfall: Sunlight and Shadow Deduction Puzzle.
 
 Original mechanic:
 - Sunlight shines straight down every column.
@@ -469,7 +469,7 @@ class SunfallPrototype(PuzzlePrototype):
             grid_width=5,
             grid_height=5,
             estimated_seconds_per_step=4.5,
-            mechanic_pitch="Sunlight drops straight down. Walls cast shadows and cannot touch.",
+            mechanic_pitch="Sunlight drops straight down. Walls cast shadows and cannot touch orthogonally.",
             mechanic_tags=("shadow_occlusion", "no_touch_placement"),
             novelty_claim="Directional downward shadow casting couples suns, moons, and non-touching walls.",
             difficulty_tiers=("feed", "medium", "spicy"),
@@ -674,6 +674,8 @@ class SunfallPrototype(PuzzlePrototype):
             total_clues=total_clues,
             structural_hash=sig,
             generation_ms=generation_ms,
+            board_width=board.width,
+            board_height=board.height,
         )
 
     def to_playtest_payload(

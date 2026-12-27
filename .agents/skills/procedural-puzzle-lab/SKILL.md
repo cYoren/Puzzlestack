@@ -39,19 +39,22 @@ idea that fails even one of these six tests:
 
 ## The 6-Step Workflow
 
-### Step 1: Check existing games & canons FIRST (Mandatory Anti-Redundancy)
+### Step 1: Check existing games, aliases & canons FIRST (Mandatory Anti-Redundancy)
 
 Before inventing anything, inspect what Puzzlestack and classic canons already cover:
 
 ```bash
+python3 tool/check_puzzle_alias.py "<proposed name or mechanic>"
 python3 tool/puzzle_lab/cli.py catalog --search "<mechanic keywords>"
 ```
 
-Also read `docs/MECHANIC-INDEX.md` (regenerate anytime with `python3 tool/puzzle_lab/cli.py build-index`).
-Never reinvent an existing Puzzlestack game OR repackage a famous canon (such as The Witness
-line panels, Slitherlink, Sudoku, Nonogram, Minesweeper, Sokoban, Rush Hour, Star Battle, or
-Wordle) under a new name. Declare explicit `mechanic_tags` and a truthful `novelty_claim` in
-`PuzzleMeta`; the validator's hard `novelty` gate automatically blocks derivatives.
+Also read `docs/PUZZLE-ALIASES.md` and `docs/MECHANIC-INDEX.md` (regenerate anytime with
+`python3 tool/puzzle_lab/cli.py build-index`). Never reinvent an existing Puzzlestack game OR
+repackage a famous canon (such as The Witness line panels, Slitherlink, Sudoku, Nonogram,
+Minesweeper, Sokoban, Rush Hour, Star Battle, LITS, Suguru, Shakashaka, Palisade, Tracks,
+Numberlink, or Wordle) under a new name. Declare explicit `mechanic_tags` and a truthful
+`novelty_claim` in `PuzzleMeta`; the validator's hard `novelty` gate checks `docs/CATALOG.md`,
+`tool/puzzle_aliases.json`, and classic canons automatically.
 
 ### Step 2: Pitch 3 tight ideas, kill 2
 
@@ -73,17 +76,18 @@ Choose the solver architecture that matches the mechanic (all in `tool/puzzle_la
   - Subclass `StateSpacePuzzle` and call `analyze_state_space(puzzle)`.
   - Enforce `solvable == True`, `deadlock_states == 0`, `greedy_solves == False`,
     `interesting_steps >= 2`, and tight feed par (typically 6 to 10 moves).
-- **Path / partition puzzles** (e.g. `seam.py`):
+- **Path / partition puzzles:**
   - Implement an exact branch-and-bound solution counter (`limit=2`) with early pruning.
   - Prune clues until redundant clues hit 0 while keeping every rule type load-bearing.
 
 Register the prototype in `tool/puzzle_lab/prototypes/__init__.py` (or pass `module:Class` to
 the CLI for ad-hoc experiments).
 
-### Step 4: Run the validator (hard gate)
+### Step 4: Run the validator and test suite (hard gate)
 
 ```bash
 python3 tool/puzzle_lab/cli.py validate <id> --count 30 --tier feed
+pytest -v tool/puzzle_lab/tests/test_puzzle_lab.py
 ```
 
 Every hard gate must **PASS** before showing anything to Gus:

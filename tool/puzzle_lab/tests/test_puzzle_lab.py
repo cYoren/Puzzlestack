@@ -6,13 +6,30 @@ import json
 from pathlib import Path
 import sys
 
+import pytest
+
 TOOL_DIR = Path(__file__).resolve().parents[2]
 if str(TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(TOOL_DIR))
 
-from puzzle_lab.catalog_index import check_novelty, load_catalog, search_catalog
+from puzzle_lab.catalog_index import (
+    _parse_catalog_tiers,
+    _parse_guides,
+    check_novelty,
+    generate_mechanic_index_markdown,
+    load_catalog,
+    repo_root,
+    search_catalog,
+)
 from puzzle_lab.cli import main as cli_main
-from puzzle_lab.framework import PuzzleKind, PuzzleMeta, PuzzleVerdict, analyze_state_space, rate
+from puzzle_lab.framework import (
+    PuzzleKind,
+    PuzzleMeta,
+    PuzzleVerdict,
+    StateSpacePuzzle,
+    analyze_state_space,
+    rate,
+)
 from puzzle_lab.prototypes import REGISTRY
 from puzzle_lab.prototypes.counterstep import CounterstepBoard, CounterstepSpace
 from puzzle_lab.prototypes.sunfall import SUNFALL_RULES, SunfallBoard, SunfallModel
@@ -27,15 +44,64 @@ def test_sunfall_rejects_ambiguous_and_impossible_boards() -> None:
     assert rate(SunfallModel.from_board(imp), SUNFALL_RULES).verdict == PuzzleVerdict.IMPOSSIBLE
 
 
-def test_counterstep_detects_unsolvable() -> None:
+def test_counterstep_detects_unsolvable_and_blocks_swap_collision() -> None:
     walls = frozenset({(0, 1), (1, 0), (1, 1)})
     imp = CounterstepBoard(3, 3, walls, (2, 2), (2, 0), (0, 0), (0, 2))
-    res = analyze_state_space(CounterstepSpace(imp))
-    assert not res.solvable
+    assert not analyze_state_space(CounterstepSpace(imp)).solvable
+
+    # Discs at (0, 0) and (0, 1): moving Right makes A->(0,1) and B->(0,0), which must be blocked
+    swap_board = CounterstepBoard(3, 1, frozenset(), (0, 0), (0, 1), (0, 2), (0, 0))
+    nbrs = dict(CounterstepSpace(swap_board).neighbors(((0, 0), (0, 1))))
+    assert "R" not in nbrs
 
 
-def test_novelty_gate_rejects_witness_and_existing_clones() -> None:
-    # A Witness/Slitherlink-style edge-partition + edge-count derivative MUST fail novelty!
+def test_analyze_state_space_stops_expanding_past_terminal_goal() -> None:
+    class _LineWithTrapAfterGoal(StateSpacePuzzle[int]):
+        @property
+        def initial_state(self) -> int:
+            return 0
+
+        def is_goal(self, state: int) -> bool:
+            return state == 1
+
+        def neighbors(self, state: int):
+            if state == 0:
+                return [("win", 1)]
+            if state == 1:
+                return [("trap", 2)]  # Must NOT be expanded because state 1 is terminal
+            return []
+
+    res = analyze_state_space(_LineWithTrapAfterGoal())
+    assert res.solvable
+    assert res.optimal_length == 1
+    assert res.reachable_states == 2
+    assert res.deadlock_states == 0
+
+
+def test_catalog_tiers_and_guides_parse_real_repo_accurately() -> None:
+    root = repo_root()
+    tiers = _parse_catalog_tiers(root)
+    assert tiers["sudoku"] == ("LOGIC", "deck")
+    assert tiers["water_sort"] == ("LOGIC", "deck")
+    assert tiers["minesweeper"] == ("LOGIC", "library")
+    assert tiers["alphabet_sudoku"] == ("LOGIC", "archive")
+    deck_count = sum(1 for _, t in tiers.values() if t == "deck")
+    lib_count = sum(1 for _, t in tiers.values() if t == "library")
+    arch_count = sum(1 for _, t in tiers.values() if t == "archive")
+    assert deck_count >= 90
+    assert lib_count >= 70
+    assert arch_count >= 100
+
+    # Guides with apostrophes must not truncate mid-sentence
+    guides = _parse_guides(root)
+    assert "hitori" in guides
+    assert len(guides["hitori"][2]) > 25
+
+
+def test_novelty_gate_rejects_clones_and_allows_genuinely_novel_concepts() -> None:
+    entries = load_catalog()
+
+    # Witness/Slitherlink derivative fails
     seam_like = PuzzleMeta(
         id="seam_clone",
         name="Seam",
@@ -45,27 +111,65 @@ def test_novelty_gate_rejects_witness_and_existing_clones() -> None:
         mechanic_tags=("edge_loop_or_path", "region_partition", "edge_count_clue"),
         novelty_claim="Edge path splitting gems.",
     )
-    conflicts = check_novelty(seam_like)
-    assert any(c.severity == "FAIL" for c in conflicts)
+    assert any(c.severity == "FAIL" for c in check_novelty(seam_like, entries))
 
-    # An existing Puzzlestack game duplicate MUST fail novelty!
-    sudoku_clone = PuzzleMeta(
-        id="sudoku",
-        name="Sudoku",
-        goal_line="Fill each row and column with 1 to 9.",
+    # Single-tag established clones (Numberlink, Wordle, Star Battle) fail
+    numberlink_clone = PuzzleMeta(
+        id="pipe_pairs",
+        name="Color Connect",
+        goal_line="Connect matching pairs across the grid.",
+        kind=PuzzleKind.THINK,
+        renderer="edge_path",
+        mechanic_tags=("edge_loop_or_path",),
+        novelty_claim="Connect pairs.",
+    )
+    assert any(c.severity == "FAIL" for c in check_novelty(numberlink_clone, entries))
+
+    wordle_clone = PuzzleMeta(
+        id="five_guess",
+        name="Five Guess",
+        goal_line="Guess the hidden 5-letter word.",
+        kind=PuzzleKind.WORD,
+        renderer="grid_toggle",
+        mechanic_tags=("word_grid_or_crossword",),
+        novelty_claim="5-letter word guess.",
+    )
+    assert any(c.severity == "FAIL" for c in check_novelty(wordle_clone, entries))
+
+    # Alias match from tool/puzzle_aliases.json fails even under a classic alias name
+    hashi_clone = PuzzleMeta(
+        id="hashi_new",
+        name="Hashiwokakero",
+        goal_line="Link islands cleanly.",
+        kind=PuzzleKind.THINK,
+        renderer="edge_path",
+        mechanic_tags=("custom_tag",),
+        novelty_claim="Islands.",
+    )
+    assert any(c.severity == "FAIL" for c in check_novelty(hashi_clone, entries))
+
+    # False-positive guard: etymology_origin must NOT be tagged latin_square
+    etym = next(e for e in entries if e.id == "etymology_origin")
+    assert "latin_square" not in etym.tags
+
+    # Genuinely novel mechanic passes cleanly
+    novel = PuzzleMeta(
+        id="tidal_weave",
+        name="Tidal Weave",
+        goal_line="Flip sluice gates so pressure equalizes in each chamber.",
         kind=PuzzleKind.THINK,
         renderer="grid_toggle",
-        mechanic_tags=("latin_square",),
-        novelty_claim="Classic 9x9 grid.",
+        mechanic_tags=("hydraulic_pressure_balance",),
+        novelty_claim="Directional chamber pressure equalization through coupled sluice gates.",
     )
-    assert any(c.severity == "FAIL" for c in check_novelty(sudoku_clone))
+    assert check_novelty(novel, entries) == []
 
 
-def test_catalog_index_loads_repo_games_and_search_works() -> None:
-    entries = load_catalog()
-    assert len(entries) >= 300
-    hits = search_catalog("water sort", entries)
-    assert any(e.id == "water_sort" for e in hits)
+def test_mechanic_index_covers_visible_games() -> None:
+    md = generate_mechanic_index_markdown()
+    assert "deck," in md and "library," in md and "archive)" in md
+    assert "Additional Visible Games by Room" in md
+    assert "`water_sort` (deck)" in md
 
 
 def test_all_registered_prototypes_pass_feed_validation() -> None:
@@ -78,21 +182,25 @@ def test_all_registered_prototypes_pass_feed_validation() -> None:
         )
 
 
-def test_cli_export_builds_valid_self_contained_html(tmp_path: Path) -> None:
+def test_cli_export_builds_safe_self_contained_html_with_cleanup(tmp_path: Path) -> None:
     out_html = tmp_path / "playtest.html"
     rc = cli_main(["export", "all", "--out", str(out_html), "--boards", "3", "--validate-count", "8"])
     assert rc == 0
     text = out_html.read_text(encoding="utf-8")
     assert "PUZZLESTACK LAB" in text
     assert "__PUZZLE_PACK_JSON__" not in text
-    assert "Sunfall" in text
-    assert "Counterstep" in text
-    assert "<script src=" not in text
-    assert "<link " not in text
-    assert "fetch(" not in text
+    assert "Sunfall" in text and "Counterstep" in text
+    assert "state.controller.destroy()" in text
+    assert "maximum-scale=1" not in text
+    assert "<script src=" not in text and "<link " not in text and "fetch(" not in text
 
 
-def test_cli_validate_json_output(capsys) -> None:
+def test_cli_validates_bad_arguments_and_json_output(capsys) -> None:
+    with pytest.raises(SystemExit):
+        cli_main(["validate", "counterstep", "--count", "0"])
+    with pytest.raises(SystemExit):
+        cli_main(["export", "counterstep", "--out", "/tmp/unused.html", "--boards", "0"])
+
     rc = cli_main(["validate", "counterstep", "--count", "6", "--json"])
     assert rc == 0
     data = json.loads(capsys.readouterr().out)

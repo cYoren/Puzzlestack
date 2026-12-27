@@ -1,4 +1,4 @@
-"""Prototype 2: Counterstep — Opposite-Motion Coupled Disc Puzzle.
+"""Prototype 2: Counterstep: Opposite-Motion Coupled Disc Puzzle.
 
 Original mechanic:
 - Two discs share one small grid: Indigo follows your tapped direction (1 step)
@@ -212,6 +212,8 @@ class CounterstepPrototype(PuzzlePrototype):
             interesting_steps=analysis.interesting_steps,
             structural_hash=sig,
             generation_ms=generation_ms,
+            board_width=board.width,
+            board_height=board.height,
         )
 
     def to_playtest_payload(

@@ -204,6 +204,18 @@ def validate_prototype(
         )
         return report
 
+    # Verify actual generated board dimensions (catches spicy/medium grids exceeding phone bounds)
+    max_w = max((e.board_width or meta.grid_width) for e in evals)
+    max_h = max((e.board_height or meta.grid_height) for e in evals)
+    if max_w > 8 or max_h > 8:
+        report.gates.append(
+            GateResult(
+                "board_bounds",
+                GateStatus.FAIL,
+                f"generated {max_w}x{max_h} exceeds 8x8 phone-safe target bound",
+            )
+        )
+
     # 3. Fairness gate (hard: 100% fair, unique, no-guess)
     unfair = [e for e in evals if not e.fair]
     non_unique = [e for e in evals if not e.unique]

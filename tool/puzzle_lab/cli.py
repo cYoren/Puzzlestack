@@ -80,6 +80,8 @@ def cmd_build_index(args: argparse.Namespace) -> int:
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
+    if args.count < 1:
+        raise SystemExit("--count must be >= 1")
     protos = _resolve_prototypes(args.puzzles)
     reports = []
     any_fail = False
@@ -102,6 +104,10 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_export(args: argparse.Namespace) -> int:
+    if args.boards < 1:
+        raise SystemExit("--boards must be >= 1")
+    if args.validate_count < 1:
+        raise SystemExit("--validate-count must be >= 1")
     protos = _resolve_prototypes(args.puzzles)
     pack_puzzles: list[dict[str, Any]] = []
 
@@ -129,12 +135,21 @@ def cmd_export(args: argparse.Namespace) -> int:
         for idx, tier in enumerate(chosen_tiers):
             seed = args.seed_start + 500 + idx * 17
             t0 = time.perf_counter()
-            board = proto.generate(seed, tier=tier)
+            try:
+                board = proto.generate(seed, tier=tier)
+            except Exception as exc:  # noqa: BLE001
+                raise SystemExit(
+                    f"Failed to generate board for {proto.meta.id} seed={seed} tier={tier}: {exc}"
+                ) from exc
             ms = (time.perf_counter() - t0) * 1000.0
             ev = proto.evaluate(board, seed=seed, tier=tier, generation_ms=ms)
             if not (ev.fair and ev.unique and ev.no_guess):
                 raise SystemExit(
                     f"Exported board {proto.meta.id} seed={seed} tier={tier} failed fairness: {ev}"
+                )
+            if (ev.board_width or proto.meta.grid_width) > 8 or (ev.board_height or proto.meta.grid_height) > 8:
+                raise SystemExit(
+                    f"Exported board {proto.meta.id} seed={seed} tier={tier} exceeds 8x8 phone bound"
                 )
             payload = proto.to_playtest_payload(board, ev)
             payload["tier"] = tier

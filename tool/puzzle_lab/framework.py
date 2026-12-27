@@ -327,6 +327,8 @@ def analyze_state_space(
         cur_d = dist[cur]
         if puzzle.is_goal(cur):
             goal_states.append(cur)
+            # Goal states are terminal: do not expand moves past a solved state.
+            continue
         for action, nxt in puzzle.neighbors(cur):
             if nxt == cur:
                 continue
@@ -471,6 +473,8 @@ class BoardEvaluation:
     interesting_steps: int = 0
     structural_hash: str = ""
     generation_ms: float = 0.0
+    board_width: int | None = None
+    board_height: int | None = None
     notes: tuple[str, ...] = ()
 
 

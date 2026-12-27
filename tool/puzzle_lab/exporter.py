@@ -19,7 +19,12 @@ def export_playtest_html(
     """Write a self-contained interactive playtest HTML artifact."""
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    payload_json = json.dumps(pack, separators=(",", ":")).replace("</", "<\\/")
+    payload_json = (
+        json.dumps(pack, separators=(",", ":"))
+        .replace("<", "\\u003c")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
     html = _HTML_TEMPLATE.replace("__PUZZLE_PACK_JSON__", payload_json)
     out.write_text(html, encoding="utf-8")
     return out
@@ -29,23 +34,25 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Puzzlestack Lab — Playtest Artifact</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzlestack Lab: Playtest Artifact</title>
 <style>
   :root {
     --paper: #EBE6D8;
     --card: #FFFEFB;
     --hair: #D8D1BE;
     --ink: #14130E;
-    --muted: #6B6659;
+    --muted: #5C574B;
     --signal: #4338CA;
     --signal-soft: rgba(67, 56, 202, 0.12);
     --signal-text: #FFFFFF;
     --shadow-tint: rgba(20, 19, 14, 0.11);
-    --success: #10B981;
-    --success-soft: rgba(16, 185, 129, 0.14);
-    --error: #EF4444;
-    --error-soft: rgba(239, 68, 68, 0.14);
+    --success: #047857;
+    --success-soft: rgba(4, 120, 87, 0.12);
+    --warn: #B45309;
+    --warn-soft: rgba(180, 83, 9, 0.13);
+    --error: #B91C1C;
+    --error-soft: rgba(185, 28, 28, 0.12);
     --cell-bg: #FFFFFF;
     --bed: #F4F0E5;
     --card-shadow: 0 10px 28px rgba(20, 19, 14, 0.09), 0 2px 6px rgba(20, 19, 14, 0.05);
@@ -55,15 +62,17 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     --card: #141416;
     --hair: #26262A;
     --ink: #F1EFE7;
-    --muted: #9C988C;
+    --muted: #A6A296;
     --signal: #9C97FF;
     --signal-soft: rgba(156, 151, 255, 0.18);
     --signal-text: #08080A;
     --shadow-tint: rgba(156, 151, 255, 0.12);
-    --success: #10B981;
-    --success-soft: rgba(16, 185, 129, 0.18);
-    --error: #EF4444;
-    --error-soft: rgba(239, 68, 68, 0.18);
+    --success: #34D399;
+    --success-soft: rgba(52, 211, 153, 0.16);
+    --warn: #FBBF24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --error: #F87171;
+    --error-soft: rgba(248, 113, 113, 0.16);
     --cell-bg: #1E1E22;
     --bed: #0E0E11;
     --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
@@ -198,8 +207,8 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     font-weight: 800;
     padding: 1px 5px;
     border-radius: 99px;
-    background: rgba(217, 119, 6, 0.15);
-    color: #D97706;
+    background: var(--warn-soft);
+    color: var(--warn);
   }
   .badge-fail {
     font-size: 9px;
@@ -404,7 +413,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
   .row-clue.bad { color: var(--error); background: var(--error-soft); }
   .gcell {
     aspect-ratio: 1 / 1;
-    min-height: 44px;
+    min-width: 0;
     border-radius: 8px;
     border: 1.5px solid var(--hair);
     background: var(--cell-bg);
@@ -416,6 +425,12 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     cursor: pointer;
     position: relative;
     transition: transform 90ms ease-out, background 120ms ease, border-color 120ms ease;
+  }
+  @media (max-width: 380px) {
+    body { padding: 8px 6px 20px; }
+    .stage { padding: 10px 8px 8px; }
+    .board-frame { padding: 6px; }
+    .grid-wrap, .dual-grid { gap: 3px; }
   }
   .gcell:active { transform: scale(0.95); }
   .gcell.shaded {
@@ -820,6 +835,14 @@ function markSolved() {
   renderBoardDots();
 }
 
+function clearSolved() {
+  const key = boardKey(state.gameIdx, state.boardIdx);
+  if (state.solvedMap[key] !== undefined) {
+    delete state.solvedMap[key];
+    renderBoardDots();
+  }
+}
+
 function renderTabs() {
   const el = document.getElementById('gameTabs');
   el.innerHTML = '';
@@ -829,13 +852,20 @@ function renderTabs() {
     btn.className = 'tab' + (idx === state.gameIdx ? ' active' : '');
     const status = p.report.overall_status;
     const badgeCls = status === 'PASS' ? 'badge-pass' : (status === 'WARN' ? 'badge-warn' : 'badge-fail');
-    btn.innerHTML = `
-      <div class="tab-title">
-        <span>${p.meta.name}</span>
-        <span class="${badgeCls}">${status}</span>
-      </div>
-      <div class="tab-sub">${p.meta.renderer.replaceAll('_', ' ')}</div>
-    `;
+    const titleRow = document.createElement('div');
+    titleRow.className = 'tab-title';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = p.meta.name;
+    const badgeSpan = document.createElement('span');
+    badgeSpan.className = badgeCls;
+    badgeSpan.textContent = status;
+    titleRow.appendChild(nameSpan);
+    titleRow.appendChild(badgeSpan);
+    const sub = document.createElement('div');
+    sub.className = 'tab-sub';
+    sub.textContent = p.meta.renderer.replaceAll('_', ' ');
+    btn.appendChild(titleRow);
+    btn.appendChild(sub);
     btn.onclick = () => {
       state.gameIdx = idx;
       state.boardIdx = 0;
@@ -883,6 +913,10 @@ function renderAll() {
 }
 
 function renderBoard() {
+  if (state.controller && typeof state.controller.destroy === 'function') {
+    state.controller.destroy();
+    state.controller = null;
+  }
   const g = currentGame();
   const b = currentBoard();
   renderBoardDots();
@@ -891,8 +925,14 @@ function renderBoard() {
   document.getElementById('gameTitle').textContent = g.meta.name;
   document.getElementById('gamePitch').textContent = g.meta.mechanic_pitch;
 
-  const chips = (b.proof_chips || []).map((c) => `<span class="proof-chip">${c}</span>`).join('');
-  document.getElementById('proofLine').innerHTML = chips;
+  const proofEl = document.getElementById('proofLine');
+  proofEl.innerHTML = '';
+  (b.proof_chips || []).forEach((c) => {
+    const chip = document.createElement('span');
+    chip.className = 'proof-chip';
+    chip.textContent = c;
+    proofEl.appendChild(chip);
+  });
 
   const mount = document.getElementById('boardMount');
   mount.innerHTML = '';
@@ -932,7 +972,7 @@ function mountGridToggle(mount, board) {
   frame.className = 'board-frame';
   mount.appendChild(frame);
 
-  setHint('Tap a cell to place a wall. Tap again to mark clear (dot).', 'muted');
+  setHint('Left numbers = walls per row. Walls cannot touch orthogonally. Tap: Wall -> Dot -> Clear.', 'muted');
 
   function computeShadow() {
     const shaded = Array.from({ length: h }, () => Array(w).fill(false));
@@ -1075,14 +1115,17 @@ function mountGridToggle(mount, board) {
 
   draw();
   return {
+    destroy() {},
     undo() {
       if (!history.length) return;
+      clearSolved();
       const prev = history.pop();
       for (let r = 0; r < h; r++) cells[r] = prev[r];
       hintCell = null;
       draw();
     },
     reset() {
+      clearSolved();
       history.length = 0;
       for (let r = 0; r < h; r++) cells[r].fill(0);
       hintCell = null;
@@ -1309,7 +1352,9 @@ function mountDualTokenMove(mount, board) {
     }
   }
 
+  let active = true;
   const keyHandler = (e) => {
+    if (!active) return;
     if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
     const map = { ArrowUp: 'U', w: 'U', ArrowDown: 'D', s: 'D', ArrowLeft: 'L', a: 'L', ArrowRight: 'R', d: 'R' };
     if (map[e.key]) {
@@ -1325,8 +1370,14 @@ function mountDualTokenMove(mount, board) {
   draw();
 
   return {
+    destroy() {
+      active = false;
+      window.removeEventListener('keydown', keyHandler);
+      if (window._dualKeyHandler === keyHandler) window._dualKeyHandler = null;
+    },
     undo() {
       if (!history.length) return;
+      clearSolved();
       const [pa, pb] = history.pop();
       posA = pa;
       posB = pb;
@@ -1334,6 +1385,7 @@ function mountDualTokenMove(mount, board) {
       draw();
     },
     reset() {
+      clearSolved();
       history.length = 0;
       posA = board.start_a.slice();
       posB = board.start_b.slice();
@@ -1356,7 +1408,7 @@ function mountDualTokenMove(mount, board) {
 }
 
 // =========================================================================
-// Renderer 3: edge_path (Seam — paper-slicing region partition + edge counts)
+// Renderer 3: edge_path (paper-slicing region partition + edge counts)
 // =========================================================================
 function mountEdgePath(mount, board) {
   const rows = board.height; // cells
@@ -1695,18 +1747,24 @@ function mountEdgePath(mount, board) {
     frame.appendChild(svg);
   }
 
-  window.addEventListener('pointerup', () => { dragging = false; });
+  const pointerUpHandler = () => { dragging = false; };
+  window.addEventListener('pointerup', pointerUpHandler);
   setHint('Start at the filled dot ● and draw one seam to the ring ◎.', 'muted');
   draw();
 
   return {
+    destroy() {
+      window.removeEventListener('pointerup', pointerUpHandler);
+    },
     undo() {
       if (!history.length) return;
+      clearSolved();
       path = history.pop();
       hintEdge = null;
       draw();
     },
     reset() {
+      clearSolved();
       history.length = 0;
       path = [start.slice()];
       hintEdge = null;
@@ -1778,7 +1836,7 @@ document.getElementById('copyVerdictsBtn').onclick = async () => {
   const lines = PACK.puzzles.map((p) => {
     const v = state.verdicts[p.meta.id] || {};
     const solved = p.boards.filter((_, i) => Boolean(state.solvedMap[`${p.meta.id}#${i}`])).length;
-    return `- ${p.meta.name}: ${v.choice || 'Unrated'} (${solved}/${p.boards.length} solved)${v.note ? ' — ' + v.note : ''}`;
+    return `- ${p.meta.name}: ${v.choice || 'Unrated'} (${solved}/${p.boards.length} solved)${v.note ? ': ' + v.note : ''}`;
   });
   const text = `Playtest verdicts:\n${lines.join('\n')}`;
   try {
