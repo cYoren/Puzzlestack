@@ -242,7 +242,7 @@ class _PadKey extends StatelessWidget {
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: color != null && color != Theme.of(context).colorScheme.surface
-                    ? Colors.white
+                    ? DesignSystem.onColor(color!, over: Theme.of(context).colorScheme.surface)
                     : Theme.of(context).colorScheme.onSurface,
               ),
             ),

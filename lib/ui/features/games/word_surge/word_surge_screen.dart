@@ -153,9 +153,7 @@ class _WordSurgeScreenState extends ConsumerState<WordSurgeScreen> {
                   onPressed: state.selectedOption == null ? () => notifier.selectOption(option) : null,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: buttonColor,
-                    foregroundColor: isSelected || (state.selectedOption != null && isCorrect)
-                        ? Colors.white
-                        : colorScheme.onSurface,
+                    foregroundColor: DesignSystem.onColor(buttonColor, over: colorScheme.surface),
                     side: BorderSide(
                       color: isSelected ? Colors.transparent : colorScheme.outline.withValues(alpha: 0.5),
                       width: 2,

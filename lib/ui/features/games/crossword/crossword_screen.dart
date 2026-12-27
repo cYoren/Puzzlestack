@@ -351,7 +351,7 @@ extension _CrosswordScreenControls on _CrosswordScreenState {
             height: 40, // Reduced from 48
             alignment: Alignment.center,
             child: label == 'DEL'
-                ? Icon(Icons.backspace_rounded, size: 16, color: Colors.white)
+                ? Icon(Icons.backspace_rounded, size: 16, color: DesignSystem.onColor(DesignSystem.accentBerry))
                 : Text(
                     label,
                     style: TextStyle(

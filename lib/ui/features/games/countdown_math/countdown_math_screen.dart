@@ -367,7 +367,7 @@ class _CountdownMathScreenState extends ConsumerState<CountdownMathScreen> {
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: isSelected ? Colors.white : colorScheme.onSurface,
+                            color: isSelected ? DesignSystem.onColor(DesignSystem.gameOrange) : colorScheme.onSurface,
                           ),
                         ),
                       ),

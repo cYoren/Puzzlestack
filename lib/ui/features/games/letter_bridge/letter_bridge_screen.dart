@@ -120,7 +120,9 @@ class LetterBridgeScreen extends ConsumerWidget {
             fontSize: 28,
             fontWeight: FontWeight.w900,
             height: 1.0,
-            color: state.userLetter.isEmpty ? Theme.of(context).colorScheme.onSurface : Colors.white,
+            color: state.userLetter.isEmpty
+                ? Theme.of(context).colorScheme.onSurface
+                : DesignSystem.onColor(color, over: Theme.of(context).colorScheme.surface),
           ),
         ),
       ),

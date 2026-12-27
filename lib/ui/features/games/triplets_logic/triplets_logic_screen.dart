@@ -499,7 +499,7 @@ class _TripletsLogicScreenState extends ConsumerState<TripletsLogicScreen> {
         ),
         child: Icon(
           icon,
-          color: isSelected ? Colors.white : color,
+          color: isSelected ? DesignSystem.onColor(color) : color,
           size: 24,
         ),
       ),

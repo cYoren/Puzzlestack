@@ -281,8 +281,8 @@ class _GokigenNanameScreenState extends ConsumerState<GokigenNanameScreen> {
                             alignment: Alignment.center,
                             child: Text(
                               '${_clues[r][c]}',
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: DesignSystem.onColor(DesignSystem.gameGreen),
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
                               ),

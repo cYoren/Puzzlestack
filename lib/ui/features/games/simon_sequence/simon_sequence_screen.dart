@@ -91,7 +91,10 @@ class _SimonSequenceScreenState extends ConsumerState<SimonSequenceScreen> {
                     fontSize: 14,
                     fontWeight: FontWeight.w900,
                     color: state.isShowingSequence
-                        ? Colors.white
+                        ? DesignSystem.onColor(
+                            colorScheme.outline.withValues(alpha: 0.5),
+                            over: colorScheme.surface,
+                          )
                         : DesignSystem.onAccent(context),
                   ),
                 ),

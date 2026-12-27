@@ -232,7 +232,7 @@ class _CryptogramScreenState extends ConsumerState<CryptogramScreen> {
                         child: Container(
                           height: 40,
                           alignment: Alignment.center,
-                          child: const Icon(Icons.backspace_rounded, color: Colors.white, size: 16),
+                          child: Icon(Icons.backspace_rounded, color: DesignSystem.onColor(DesignSystem.accentBerry), size: 16),
                         ),
                       ),
                     ),

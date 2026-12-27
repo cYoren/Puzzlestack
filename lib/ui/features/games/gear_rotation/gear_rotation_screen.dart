@@ -399,7 +399,7 @@ class _GearChainPainter extends CustomPainter {
             style: TextStyle(
               fontSize: 22 * scale,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: DesignSystem.onColor(gearColor),
             ),
           ),
           textDirection: TextDirection.ltr,

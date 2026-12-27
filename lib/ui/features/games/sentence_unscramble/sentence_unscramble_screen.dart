@@ -162,8 +162,8 @@ class _SentenceUnscrambleScreenState extends ConsumerState<SentenceUnscrambleScr
                                     child: FittedBox(
                                       child: Text(
                                         state.currentWords[index],
-                                        style: const TextStyle(
-                                          color: Colors.white,
+                                        style: TextStyle(
+                                          color: DesignSystem.onColor(bgColor ?? DesignSystem.gameBlue),
                                           fontSize: 18,
                                           fontWeight: FontWeight.w900,
                                         ),

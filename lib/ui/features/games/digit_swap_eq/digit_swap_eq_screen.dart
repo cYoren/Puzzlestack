@@ -303,7 +303,7 @@ class _DigitSwapEqScreenState extends ConsumerState<DigitSwapEqScreen> {
             fontSize: 26,
             fontWeight: FontWeight.bold,
             color: isSelected
-                ? Colors.white
+                ? DesignSystem.onColor(DesignSystem.gameOrange)
                 : (isDark ? Colors.white70 : Colors.black87),
           ),
         ),

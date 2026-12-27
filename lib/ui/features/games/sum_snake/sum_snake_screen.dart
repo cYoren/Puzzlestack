@@ -139,9 +139,12 @@ class _SumSnakeScreenState extends ConsumerState<SumSnakeScreen> {
             child: Text(
               state.grid[y][x].toString(),
               style: TextStyle(
-                color: isInPath
-                    ? (isLast ? DesignSystem.onAccent(context) : Colors.white)
-                    : Theme.of(context).colorScheme.onSurface,
+                color: DesignSystem.onColor(
+                  isInPath
+                      ? (isLast ? DesignSystem.accent(context) : DesignSystem.accent(context).withValues(alpha: 0.6))
+                      : Theme.of(context).colorScheme.surface,
+                  over: Theme.of(context).colorScheme.surface,
+                ),
                 fontWeight: FontWeight.w900,
                 fontSize: 20,
               ),

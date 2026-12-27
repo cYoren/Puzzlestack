@@ -213,7 +213,7 @@ class ContextCluesScreen extends ConsumerWidget {
                         fontSize: 15,
                         fontWeight: FontWeight.w900,
                         color: state.selectedOption != null
-                            ? Colors.white
+                            ? DesignSystem.onColor(btnColor, over: colorScheme.surface)
                             : colorScheme.onSurface,
                       ),
                     ),

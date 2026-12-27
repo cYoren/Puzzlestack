@@ -239,7 +239,11 @@ class _CubeNetFoldScreenState extends ConsumerState<CubeNetFoldScreen> {
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w900,
-                                      color: isSelected ? Colors.white : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                                      color: isSelected
+                                          ? DesignSystem.onColor(
+                                              state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context),
+                                            )
+                                          : theme.colorScheme.onSurface.withValues(alpha: 0.7),
                                     ),
                                   ),
                                 ),

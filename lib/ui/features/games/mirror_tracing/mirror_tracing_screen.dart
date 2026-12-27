@@ -192,7 +192,7 @@ class MirrorTracingPainter extends CustomPainter {
     final textPainter = TextPainter(
       text: TextSpan(
         text: text,
-        style: const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold),
+        style: TextStyle(color: DesignSystem.onColor(color), fontSize: 8, fontWeight: FontWeight.bold),
       ),
       textDirection: TextDirection.ltr,
     );

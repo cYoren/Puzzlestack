@@ -191,7 +191,7 @@ class _MagicSquaresScreenState extends ConsumerState<MagicSquaresScreen> {
             color: DesignSystem.error,
             shadowColor: const Color(0xFFB91C1C),
             child: Center(
-              child: Text(AppLocalizations.of(context)!.magicSquaresText, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+              child: Text(AppLocalizations.of(context)!.magicSquaresText, style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900)),
             ),
           ),
         ],

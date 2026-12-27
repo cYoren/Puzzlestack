@@ -309,7 +309,7 @@ Widget _buildOptionCard(WidgetRef ref, TemporalOrderState state, int item, Build
         child: Icon(
           icon,
           color: (state.status == TemporalOrderStatus.success || state.status == TemporalOrderStatus.failure)
-              ? Colors.white
+              ? DesignSystem.onColor(cardColor, over: Theme.of(context).colorScheme.surface)
               : color,
           size: 48,
         ),

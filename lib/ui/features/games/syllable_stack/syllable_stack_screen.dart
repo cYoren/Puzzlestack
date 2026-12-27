@@ -128,8 +128,8 @@ class _SyllableStackScreenState extends ConsumerState<SyllableStackScreen> {
                       child: Center(
                         child: Text(
                           syllable,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: DesignSystem.onColor(bgColor ?? DesignSystem.gameIndigo),
                             fontSize: 24,
                             fontWeight: FontWeight.w900,
                           ),
