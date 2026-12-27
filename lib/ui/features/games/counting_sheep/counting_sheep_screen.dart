@@ -105,7 +105,7 @@ class _CountingSheepScreenState extends ConsumerState<CountingSheepScreen> {
                   color: _getDifficultyColor(d),
                   child: Text(
                     d.name.toUpperCase(),
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 1.2),
+                    style: TextStyle(color: DesignSystem.onColor(_getDifficultyColor(d)), fontWeight: FontWeight.w900, letterSpacing: 1.2),
                   ),
                 ),
               ),

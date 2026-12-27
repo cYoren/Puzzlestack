@@ -410,9 +410,7 @@ class AssociativePairsScreen extends ConsumerWidget {
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w900,
-                                    color: state.selectedOption != null
-                                        ? Colors.white
-                                        : Theme.of(context).colorScheme.onSurface,
+                                    color: DesignSystem.onColor(btnColor, over: Theme.of(context).colorScheme.surface),
                                   ),
                                 ),
                               ],
@@ -420,9 +418,7 @@ class AssociativePairsScreen extends ConsumerWidget {
                           )
                         : Icon(
                             _getShapeIcon(option as AssocShape),
-                            color: state.selectedOption != null
-                                ? Colors.white
-                                : Theme.of(context).colorScheme.onSurface,
+                            color: DesignSystem.onColor(btnColor, over: Theme.of(context).colorScheme.surface),
                             size: 32,
                           ),
                   ),

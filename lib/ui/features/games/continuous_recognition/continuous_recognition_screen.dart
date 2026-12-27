@@ -161,11 +161,13 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
                     },
               color: DesignSystem.gameBlue,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'NEW',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: answered
+                        ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45)
+                        : DesignSystem.onColor(DesignSystem.gameBlue),
                     fontWeight: FontWeight.w900,
                     fontSize: 18,
                     letterSpacing: 1,
@@ -185,11 +187,13 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
                     },
               color: DesignSystem.accentAmber,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'OLD',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: answered
+                        ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45)
+                        : DesignSystem.onColor(DesignSystem.accentAmber),
                     fontWeight: FontWeight.w900,
                     fontSize: 18,
                     letterSpacing: 1,

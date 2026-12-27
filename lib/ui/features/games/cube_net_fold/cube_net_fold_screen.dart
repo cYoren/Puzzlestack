@@ -230,7 +230,7 @@ class _CubeNetFoldScreenState extends ConsumerState<CubeNetFoldScreen> {
                                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: isSelected
-                                        ? (state.isFailed ? theme.colorScheme.error : DesignSystem.primary)
+                                        ? (state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context))
                                         : theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
                                     borderRadius: BorderRadius.circular(DesignSystem.radiusXS),
                                   ),

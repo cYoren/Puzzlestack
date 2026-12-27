@@ -245,7 +245,7 @@ class _SilhouetteMatchOrthoScreenState extends ConsumerState<SilhouetteMatchOrth
                                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                                       decoration: BoxDecoration(
                                         color: isSelected
-                                            ? (state.isFailed ? theme.colorScheme.error : DesignSystem.primary)
+                                            ? (state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context))
                                             : theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
                                         borderRadius: BorderRadius.circular(DesignSystem.radiusXS),
                                       ),
@@ -254,7 +254,9 @@ class _SilhouetteMatchOrthoScreenState extends ConsumerState<SilhouetteMatchOrth
                                         style: TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w900,
-                                          color: isSelected ? Colors.white : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                                          color: isSelected
+                                              ? DesignSystem.onColor(state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context))
+                                              : theme.colorScheme.onSurface.withValues(alpha: 0.7),
                                         ),
                                       ),
                                     ),

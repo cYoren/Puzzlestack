@@ -163,7 +163,7 @@ class _GroceryListScreenState extends ConsumerState<GroceryListScreen> {
                   depth: 4.0,
                   radius: DesignSystem.radiusLG,
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.surface,
                   shadowColor: Theme.of(context).colorScheme.outline,
                   child: Center(
                     child: FittedBox(

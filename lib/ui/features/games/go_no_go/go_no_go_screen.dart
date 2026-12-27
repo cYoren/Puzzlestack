@@ -146,7 +146,7 @@ class _GoNoGoScreenState extends ConsumerState<GoNoGoScreen> {
         child: Icon(
           icon,
           size: 120,
-          color: Colors.white,
+          color: DesignSystem.onColor(color),
         ),
       ),
     );

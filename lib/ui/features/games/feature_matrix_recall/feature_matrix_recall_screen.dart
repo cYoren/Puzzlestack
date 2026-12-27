@@ -377,8 +377,8 @@ class _FeatureMatrixRecallScreenState extends ConsumerState<FeatureMatrixRecallS
     Widget child = Center(
       child: Text(
         symbol,
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: DesignSystem.onColor(color),
           fontSize: 22,
           fontWeight: FontWeight.bold,
         ),
@@ -395,7 +395,7 @@ class _FeatureMatrixRecallScreenState extends ConsumerState<FeatureMatrixRecallS
             alignment: const Alignment(0, 0.4),
             child: Text(
               symbol,
-              style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+              style: TextStyle(color: DesignSystem.onColor(color), fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ),
         );

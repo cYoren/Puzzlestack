@@ -226,7 +226,7 @@ class DistractorMatrixScreen extends ConsumerWidget {
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
                           color: isCorrect != null && option == question.correctAnswer
-                              ? Colors.white
+                              ? DesignSystem.onColor(DesignSystem.accentEmerald)
                               : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),

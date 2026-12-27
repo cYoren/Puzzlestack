@@ -110,8 +110,8 @@ class _EtymonOddballScreenState extends ConsumerState<EtymonOddballScreen> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w900,
                                   fontSize: 18,
-                                  color: (state.isGameOver && (isCorrect || isSelected)) 
-                                      ? Colors.white 
+                                  color: (state.isGameOver && (isCorrect || isSelected))
+                                      ? DesignSystem.onColor(btnColor)
                                       : colorScheme.onSurface,
                                 ),
                               ),

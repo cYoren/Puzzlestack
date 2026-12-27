@@ -262,6 +262,13 @@ class _GearRotationScreenState extends ConsumerState<GearRotationScreen>
         onPressed: _isAnswered ? null : () => _onAnswer(directionValue),
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? (isDark ? DesignSystem.darkSurface : Colors.white),
+          disabledBackgroundColor: backgroundColor ?? (isDark ? DesignSystem.darkSurface : Colors.white),
+          foregroundColor: backgroundColor != null
+              ? DesignSystem.onColor(backgroundColor)
+              : (isDark ? Colors.white : Colors.black87),
+          disabledForegroundColor: backgroundColor != null
+              ? DesignSystem.onColor(backgroundColor)
+              : (isDark ? Colors.white : Colors.black87),
           side: BorderSide(
             color: backgroundColor ?? (isSelected ? btnColor : (isDark ? DesignSystem.darkOutline : DesignSystem.outline)),
             width: 2.5,
@@ -273,12 +280,7 @@ class _GearRotationScreenState extends ConsumerState<GearRotationScreen>
         child: Text(
           label,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            color: backgroundColor != null
-                ? Colors.white
-                : (isDark ? Colors.white : Colors.black87),
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
     );

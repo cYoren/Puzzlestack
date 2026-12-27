@@ -34,7 +34,7 @@ class TemporalOrderScreen extends ConsumerWidget {
 
   static const List<Color> colorsList = [
     DesignSystem.accentAmber,
-    DesignSystem.primary,
+    DesignSystem.gameIndigo,
     DesignSystem.accentTeal,
     DesignSystem.accentBerry,
     Colors.deepOrangeAccent,

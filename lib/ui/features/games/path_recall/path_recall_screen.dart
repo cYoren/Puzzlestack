@@ -146,7 +146,7 @@ class _PathRecallScreenState extends ConsumerState<PathRecallScreen> {
                             borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                           ),
                           child: (isCurrentPlayback || isCurrentInput) 
-                            ? const Center(child: Icon(Icons.circle, color: Colors.white, size: 10))
+                            ? Center(child: Icon(Icons.circle, color: DesignSystem.onColor(cellColor), size: 10))
                             : null,
                         ),
                       );

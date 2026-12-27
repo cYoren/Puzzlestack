@@ -156,10 +156,10 @@ class _TargetNumberScreenState extends ConsumerState<TargetNumberScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              Text(
                 'TARGET',
                 style: TextStyle(
-                  color: Colors.white70,
+                  color: DesignSystem.onColor(DesignSystem.accentAmber).withValues(alpha: 0.8),
                   fontSize: 10,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 2.0,
@@ -167,8 +167,8 @@ class _TargetNumberScreenState extends ConsumerState<TargetNumberScreen> {
               ),
               Text(
                 '$target',
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: DesignSystem.onColor(DesignSystem.accentAmber),
                   fontSize: 48,
                   fontWeight: FontWeight.w900,
                 ),

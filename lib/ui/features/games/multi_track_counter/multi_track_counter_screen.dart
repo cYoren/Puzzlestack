@@ -287,7 +287,9 @@ class _MultiTrackCounterScreenState extends ConsumerState<MultiTrackCounterScree
                                     style: TextStyle(
                                       fontSize: 32,
                                       fontWeight: FontWeight.bold,
-                                      color: isTarget ? Colors.white : (isDark ? Colors.white : Colors.black87),
+                                      color: isTarget
+                                          ? DesignSystem.onColor(DesignSystem.gameOrange)
+                                          : (isDark ? Colors.white : Colors.black87),
                                     ),
                                   ),
                                 ),

@@ -290,7 +290,7 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
                                           alignment: Alignment.center,
                                           child: Text(
                                             colorName,
-                                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                                            style: TextStyle(color: DesignSystem.onColor(_getColor(colorName)), fontWeight: FontWeight.bold, fontSize: 12),
                                           ),
                                         );
                                       }).toList(),
@@ -316,7 +316,7 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
                                     onPressed: () => _addColorToUserStack(c),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: _getColor(c),
-                                      foregroundColor: Colors.white,
+                                      foregroundColor: DesignSystem.onColor(_getColor(c)),
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DesignSystem.radiusSM)),
                                     ),
                                     child: Text(c, style: const TextStyle(fontWeight: FontWeight.bold)),

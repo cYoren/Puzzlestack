@@ -466,10 +466,10 @@ class _FirstPersonViewPainter extends CustomPainter {
       canvas.drawRect(frontWall, exitPaint);
       
       final textPainter = TextPainter(
-        text: const TextSpan(
+        text: TextSpan(
           text: 'EXIT',
           style: TextStyle(
-            color: Colors.white,
+            color: DesignSystem.onColor(DesignSystem.gameGreen),
             fontWeight: FontWeight.bold,
             fontSize: 16,
             letterSpacing: 1.5,

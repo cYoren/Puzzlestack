@@ -124,7 +124,11 @@ class _GrammarSortScreenState extends ConsumerState<GrammarSortScreen> {
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w900,
-                      color: state.lastCorrect != null ? Colors.white : colorScheme.onSurface,
+                      color: state.lastCorrect != null
+                          ? DesignSystem.onColor(
+                              state.lastCorrect == true ? DesignSystem.gameGreen : DesignSystem.error,
+                            )
+                          : colorScheme.onSurface,
                       letterSpacing: 2,
                     ),
                   ),
