@@ -508,7 +508,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
       ..showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(24, 0, 24, 88),
+          margin: const EdgeInsets.fromLTRB(24, 0, 24, 148),
           content: Text(l10n?.gameHidden ?? 'Hidden from the deal'),
           action: SnackBarAction(
             label: l10n?.undo ?? 'Undo',

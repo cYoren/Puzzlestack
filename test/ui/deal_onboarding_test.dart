@@ -178,6 +178,10 @@ void main() {
     final undo = AppLocalizations.of(
       tester.element(find.byType(FeedScreen)),
     )!.undo;
+    expect(
+      tester.getBottomLeft(find.byType(SnackBarAction)).dy,
+      lessThan(tester.getTopLeft(find.text("NEXT")).dy),
+    );
     await tester.tap(find.text(undo));
     await tester.pump();
     expect(repository.data!.hiddenGameIds, isEmpty);
