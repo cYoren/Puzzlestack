@@ -59,6 +59,12 @@ reason). Edit this document, run the script, commit both. `test/content/game_pro
 parses this file again and fails if the two disagree, so a verdict cannot live here and not in
 the app.
 
+Names: a game may be known by a Tatham, Nikoli or brand name that is not its
+id or title. [PUZZLE-ALIASES.md](PUZZLE-ALIASES.md) maps every such name to
+its id for all 184 visible games, and `tool/check_puzzle_alias.py` answers in
+one command. Check it before adding a game, so a twin is not built under a
+second name.
+
 ## Logic (63)
 
 The strongest room and the core of the Deck. Nearly all are unique-solution puzzles from the

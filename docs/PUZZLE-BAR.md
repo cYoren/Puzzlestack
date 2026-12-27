@@ -142,7 +142,7 @@ One game or one family per PR.
 
 ## Adding a new game
 
-Only when it adds a puzzle idea the Deck lacks. Follow `GAME_DEV_GUIDE.md` for the mechanics
+Only when it adds a puzzle idea the Deck lacks, checked against [PUZZLE-ALIASES.md](PUZZLE-ALIASES.md) by every name the puzzle is known by, not only its title. Renaming a canon puzzle does not make it new. Follow `GAME_DEV_GUIDE.md` for the mechanics
 and this file for whether it should exist. Unique-solution logic puzzles from Tatham's
 collection or the Nikoli canon are the preferred source. A new game enters as Library and is
 promoted by the procedure above.

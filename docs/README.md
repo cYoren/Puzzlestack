@@ -29,6 +29,7 @@ line and no row here is unverified: check it against code before citing it.
 | `PRODUCT.md` | Direction, audience, business model |
 | `PUZZLE-BAR.md` | The ten checks a game passes to be dealt |
 | `CATALOG.md` | Tier verdict for every registry id, the only doc that owns counts |
+| `PUZZLE-ALIASES.md` | Every name each puzzle is known by (Tatham, Nikoli, brand), mapped to its id; check before adding a game |
 | `FEED.md` | Feed behaviour and deal order |
 | `GAME_DEV_GUIDE.md` | How a game is wired in |
 | `SOURCES.md` | Where puzzle ideas, generators and word lists come from |

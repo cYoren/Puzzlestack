@@ -14,6 +14,14 @@ and what is historical or generated. Start there when a doc is not named below.
    dependencies are merged.
 4. Then only what the job touches:
    - a game's tier and tags: [docs/CATALOG.md](docs/CATALOG.md)
+   - every name a puzzle is known by, before pitching or building one:
+     [docs/PUZZLE-ALIASES.md](docs/PUZZLE-ALIASES.md), or
+     `python3 tool/check_puzzle_alias.py "<name>"`. Most canon puzzles are
+     already in the app under another name: Light Up is `akari`, Loopy is
+     `slitherlink`, Range is `kurodoko`, Numberlink is `pipes`. `in_app`
+     means do not build it, `variant` means state the rule delta, `absent`
+     means known canon and not original. Renaming does not make a puzzle
+     original.
    - where to take puzzle ideas, generators and word lists from: [docs/SOURCES.md](docs/SOURCES.md)
    - feed behaviour: [docs/FEED.md](docs/FEED.md)
    - look and motion of surfaces: `DESIGN.md`
@@ -57,6 +65,8 @@ your PR.
 - There is no CI. Before a PR also run `flutter analyze --no-fatal-infos`,
   `dart run tool/check_boundaries.dart` and `dart run tool/check_dead_code.dart`.
 - `dart format <file>`, never a directory.
+- Review and merge are part of the flow: have a sub-agent review the diff as a picky expert, fix real findings, re-run checks, and merge when checks pass and the review is clean. Do not hand PRs to Gus for review or merge.
+- Substantial work can be orchestrated by Gemini 4 Neon high; Neon may delegate to DeepSeek V4.1 Flash sub-agents and must push back on weak plans, lazy work and vague prompts.
 - The Dart package is `puzzle`; the product is Puzzlestack.
 - PR body: the job id, what a player sees differently, before and after (screenshots for
   anything visible, timings for a feed size), and what you did not do.
