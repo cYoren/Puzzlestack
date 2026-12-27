@@ -52,7 +52,9 @@ enforced both. The second is right. The first is the problem.
    and the store copy counts only what a player can open. First pass: 313 becomes about 224
    visible, with about 139 Deck candidates. See [CATALOG.md](CATALOG.md).
 3. **A card is about a minute.** Every Deck game has a feed size that a first-timer solves in
-   30 to 120 seconds. Full sizes and hard tiers live in the Library.
+   30 to 120 seconds. Feed ladder games step up through their available tiers as the player
+   solves, or start sharper when the player chooses Challenging in onboarding or Settings,
+   while the Stack still lets committed players open any game and tier directly.
 4. **The card teaches itself.** No rules page before play. A goal line a stranger understands,
    and a nudge if they stall.
 5. **The deal is free. The choice is Plus.** One purchase, once. No ads, no subscription, no
@@ -122,7 +124,9 @@ Look and motion for all three: `DESIGN.md` (lands with PR #40). Behaviour: [FEED
   the same on Play and the App Store.
 - **No ads, ever.** No ad or tracking SDK. One anonymous usage module (plain HTTPS to
   PostHog, opt-out in Settings) counts which puzzle was opened and finished, a duration bucket
-  and a hint bucket. It sends nothing personal, no board and no seed, so "no personal data
+  and a hint bucket. Onboarding taste choices, difficulty preferences, likes, dislikes, quick
+  skips, and blocks stay strictly local on the device and are never sent to analytics or any
+  server. The module sends nothing personal, no board and no seed, so "no personal data
   collected" is on the store page and is true.
 - **No subscription.** There is no server and no recurring cost to justify one.
 - The repo is GPL-3.0 and public. We sell the convenience of the store build, which the GPL
@@ -142,8 +146,8 @@ backend is out.
 
 - The release gate in [ROADMAP.md](../ROADMAP.md): numbers an agent can check.
 - A device pass by a person on a cheap Android phone before every store build.
-- Store reviews and the in-app "block this puzzle" count, which stays on the device and feeds
-  the deal.
+- Store reviews and local likes, explicit dislikes, blocks, quick skips, and deal preferences,
+  which stay on the device and feed the deal.
 
 ## Open decisions for Gus
 

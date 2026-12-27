@@ -18,7 +18,7 @@ import '../../../utils/haptic_feedback.dart';
 import '../../../utils/navigation_utils.dart';
 import '../../../widgets/deck.dart';
 import '../../core/assist/game_launch.dart';
-import '../../core/preview/game_preview.dart';
+import '../../../widgets/game_preview.dart';
 import '../daily/daily_five_screen.dart';
 import '../main_shell/main_shell.dart';
 import '../feed/feed_screen.dart';

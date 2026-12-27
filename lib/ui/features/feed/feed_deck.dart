@@ -22,11 +22,11 @@ class FeedDeck {
     this.pinnedFirstId,
     SeedHistoryStore? seedStore,
     DateTime Function()? now,
-  })  : _random = random ?? Random(),
-        _hidden = hidden,
-        _history = history ?? const DealHistory(),
-        _seedStore = seedStore,
-        _now = now ?? DateTime.now {
+  }) : _random = random ?? Random(),
+       _hidden = hidden,
+       _history = history ?? const DealHistory(),
+       _seedStore = seedStore,
+       _now = now ?? DateTime.now {
     _pool = _buildPool();
     _refill(firstPass: true);
   }
@@ -82,27 +82,108 @@ class FeedDeck {
     final List<GameMetadata> fallback = categoryId == null
         ? GameFeed.feedPool()
         : GameFeed.feedPool()
-            .where((g) => g.category == categoryId)
-            .toList(growable: false);
+              .where((g) => g.category == categoryId)
+              .toList(growable: false);
     return fallback.isEmpty ? GameFeed.feedPool() : fallback;
   }
 
-  /// Updates history weights, locale eligibility, and blocked games.
+  /// Updates history weights, locale eligibility, blocked games, and learned
+  /// or chosen deal preferences.
   ///
-  /// When the eligible language or blocked set changes, rebuilds `_pool`, drops
-  /// any pre-dealt future slots above [keepThroughIndex], and refills `_bag` so
-  /// disallowed cards (such as English Word cards on a non-English locale) never
-  /// appear.
-  void updateHistory(DealHistory next, {int keepThroughIndex = -1}) {
+  /// When the eligible language, blocked set or prefs change, or
+  /// [reweightFuture] is set, future cards are re-ordered. With
+  /// [keepThroughIndex] below zero the whole deal restarts from card 0 (used
+  /// when onboarding completes). Otherwise cards at or below [keepThroughIndex]
+  /// stay untouched and only the remaining pass is re-ordered. No card ever
+  /// repeats inside a pass.
+  void updateHistory(
+    DealHistory next, {
+    int keepThroughIndex = -1,
+    bool reweightFuture = false,
+  }) {
     final bool poolChanged =
         next.supportsWordCards != _history.supportsWordCards ||
-            !setEquals(next.blocked, _history.blocked);
+        !setEquals(next.blocked, _history.blocked);
+    final bool preferencesChanged =
+        !setEquals(next.preferredTastes, _history.preferredTastes) ||
+        next.difficulty != _history.difficulty ||
+        !setEquals(next.liked, _history.liked) ||
+        !setEquals(next.disliked, _history.disliked) ||
+        !mapEquals(next.quickSkips, _history.quickSkips);
     _history = next;
-    if (!poolChanged) return;
+    if (!poolChanged && !reweightFuture && !preferencesChanged) return;
 
-    _pool = _buildPool();
+    if (keepThroughIndex < 0) {
+      _pool = _buildPool();
+      _dealt.clear();
+      _seeds.clear();
+      _refill(firstPass: true);
+      return;
+    }
+
+    if (poolChanged) {
+      _pool = _buildPool();
+    }
     _dealt.removeWhere((int idx, _) => idx > keepThroughIndex);
-    _refill(firstPass: _dealt.isEmpty);
+    _seeds.removeWhere((String key, _) {
+      final int sep = key.indexOf(':');
+      if (sep <= 0) return true;
+      final int? idx = int.tryParse(key.substring(0, sep));
+      return idx == null || idx > keepThroughIndex;
+    });
+
+    final int keptCount = _dealt.length;
+    if (keptCount == 0) {
+      _refill(firstPass: true);
+      return;
+    }
+
+    final int passSize = _pool.length;
+    final int slotsLeftInPass = keptCount % passSize == 0
+        ? 0
+        : passSize - (keptCount % passSize);
+    if (slotsLeftInPass == 0) {
+      _bag.clear();
+      return;
+    }
+    final int passStart = (keptCount ~/ passSize) * passSize;
+    final Set<String> seenInCurrentPass = <String>{
+      for (int i = passStart; i < keptCount; i++)
+        if (_dealt[i] != null) _dealt[i]!.id,
+    };
+    final List<GameMetadata> remaining = _pool
+        .where((GameMetadata g) => !seenInCurrentPass.contains(g.id))
+        .toList(growable: false);
+    if (remaining.isEmpty) {
+      _bag.clear();
+      return;
+    }
+    final List<String> remainingLeading =
+        (includeFirstTen &&
+            pinnedFirstId == null &&
+            categoryId == null &&
+            passStart == 0 &&
+            keptCount < firstTenIds.length)
+        ? <String>[
+            for (final String id in firstTenFor(_history))
+              if (!seenInCurrentPass.contains(id)) id,
+          ]
+        : const <String>[];
+    final List<GameMetadata> ordered = orderPassByRhythm<GameMetadata>(
+      pool: remaining,
+      idOf: (GameMetadata g) => g.id,
+      history: _history,
+      random: _random,
+      previousLastId: _dealt[keptCount - 1]?.id,
+      leadingIds: remainingLeading,
+      startingBeat: keptCount,
+    );
+    final List<GameMetadata> tail = ordered.length > slotsLeftInPass
+        ? ordered.sublist(0, slotsLeftInPass)
+        : ordered;
+    _bag
+      ..clear()
+      ..addAll(tail.reversed);
   }
 
   /// The size of one full pass, for the "n / total" counter.
@@ -125,11 +206,7 @@ class FeedDeck {
     return _seeds.putIfAbsent(key, () {
       final SeedHistoryStore? store = _seedStore;
       if (store != null) {
-        return store.nextSeed(
-          gameId: gameId,
-          today: _now(),
-          random: _random,
-        );
+        return store.nextSeed(gameId: gameId, today: _now(), random: _random);
       }
       return _random.nextInt(0x7fffffff - 1) + 1;
     });
@@ -146,18 +223,20 @@ class FeedDeck {
   int positionInDeck(int index) => index.abs() % deckSize + 1;
 
   void _refill({bool firstPass = false}) {
-    final String? lastId =
-        _dealt.isEmpty ? null : _dealt[_dealt.length - 1]?.id;
-    final bool leadFirstTen = firstPass &&
+    final String? lastId = _dealt.isEmpty
+        ? null
+        : _dealt[_dealt.length - 1]?.id;
+    final bool leadFirstTen =
+        firstPass &&
         includeFirstTen &&
         pinnedFirstId == null &&
         categoryId == null &&
         _history.cardsSeen == 0;
     final List<String> leadingIds = leadFirstTen
-        ? firstTenIds
+        ? firstTenFor(_history)
         : (firstPass && pinnedFirstId != null
-            ? <String>[pinnedFirstId!]
-            : const <String>[]);
+              ? <String>[pinnedFirstId!]
+              : const <String>[]);
     final List<GameMetadata> ordered = orderPassByRhythm<GameMetadata>(
       pool: _pool,
       idOf: (g) => g.id,
@@ -165,6 +244,7 @@ class FeedDeck {
       random: _random,
       previousLastId: lastId,
       leadingIds: leadingIds,
+      startingBeat: _dealt.length,
     );
     // `_bag.removeLast()` deals from the end, so store reversed.
     _bag
