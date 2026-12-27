@@ -18,8 +18,11 @@ open app -> a card, already playable
         next card
 ```
 
-- **Cold start to a playable board: under 2 seconds.** No splash content, no tour, no sign-in,
-  no permission prompt, no "what's new".
+- **Cold start to a playable board: under 2 seconds.** No splash content, no account, no tour,
+  no sign-in, no permission prompt, no "what's new".
+- **First-run tuner.** On a brand-new install, a single skippable local tuner card sits on top
+  of the deck to pick preferred puzzle styles and a starting challenge. Swipe up or tap Skip to
+  play immediately. Returning launches open straight onto a playable card.
 - **Swipe up deals the next card at any moment**, solved or not. No confirmation. Swipe down
   goes back one card and that card is as it was left. Only one card back is kept.
 - **Solving** shows one line (time, and "best" if it is one) and a NEXT button. A swipe does
@@ -33,7 +36,7 @@ open app -> a card, already playable
 | Header | kind and room, small; nothing tappable that a thumb hits by accident |
 | Goal line | one sentence, 60 characters, from `app_en.arb` `<game>Goal` |
 | Board | the game at feed size, full width |
-| Footer | title, undo, restart, `?` (guide), heart (like), eye-off (block), NEXT |
+| Footer | title, undo, restart, `?` (guide), heart (like), thumb-down (less like this), eye-off (block), NEXT |
 
 - **The goal line is the tutorial.** The guide stays behind `?`. In the feed the rules page is
   never shown first.
@@ -42,6 +45,9 @@ open app -> a card, already playable
 - **Hint** fills or marks one deducible step. 3 a day free, unlimited with Plus.
 - **Block** removes the game from this player's deal for good, with an undo snackbar.
   **Like** adds it to favourites and raises its weight.
+  **Less like this** (thumb-down) lowers that game's weight and cools its family and style
+  without hiding it permanently. It is mutually exclusive with Like, and it is reversible on
+  the card or in Settings under Gameplay -> Deal preferences.
 - **Gestures.** A vertical drag that starts on the header or footer deals. A drag that starts
   on the board belongs to the board. The pause-paging lock in PR #40 is a stopgap; a Deck game
   that needs it fails check 7 and gets fixed.
@@ -51,31 +57,49 @@ open app -> a card, already playable
 A pure function of (Deck, player history, seed). No network, no model. It is tested.
 
 1. **Pool** = Deck, minus blocked games, minus Word cards with no content in the app language.
-2. **Rhythm.** Kinds follow a repeating bar of eight: `Think Word Think Snap Think Word Think
-   Snap`. If a kind has no eligible card, Think fills the slot.
+2. **Rhythm.** The baseline eight-card bar is `Think Word Think Snap Think Word Think Snap`.
+   It is gently adapted when explicit preferences or strong learned signals favor a kind,
+   never placing two Word or two Snap cards back-to-back. If a kind has no eligible card, Think
+   fills the slot as the fallback.
 3. **Spacing.** No game twice within 20 cards. No two games of the same family in a row
    (two loop puzzles, two anagram games).
-4. **Weight** inside a kind, multiplied together:
-   - liked: x3
-   - solved before and not skipped: x1.5
-   - skipped within 5 seconds, each time: x0.5, floor x0.1
-   - never seen: x2 for a player's first 100 cards, x1.2 after
-5. **Difficulty.** A game the player has not solved is dealt at its easiest feed size. After
-   two solves under the target time the next deal of that game steps up one feed tier, if it
-   has one.
+4. **Weight** inside a kind, using the unified local preference model in
+   `lib/data/deal_preferences.dart`, multiplied together:
+   - direct per-game weight:
+     - liked: x3
+     - explicit dislike (`Less like this`): x0.2
+     - solved without quick skips or dislike: x1.5, rising to x1.8 on repeat solves
+     - quick skips under 5 seconds, each time: x0.5, floor x0.1 (persisted locally)
+     - unseen: x2 for a player's first 100 cards, x1.2 after
+   - bounded taste affinity from onboarding and Settings choices plus likes, solves,
+     dislikes, blocks, and quick skips on other games in the same style: Logic, Words,
+     Spatial, Numbers, Quick
+   - bounded family affinity from signals on sibling games in the same family, excluding self
+5. **Difficulty.** The player chooses `Gentle`, `Balanced`, or `Challenging` in onboarding or
+   Settings. Feed ladder games step automatically through their available `GameLadder` tiers
+   (`Easy` -> `Medium` -> `Hard`) based on unassisted fast solves (`<= 120s`), brisk solves
+   (`<= 75s`), cross-game solve experience, and quick-skip back-off guardrails. Daily Five
+   keeps `fixedFeedSize` (the easiest feed tier) for everyone, and Stack picks keep their own
+   remembered per-game tier.
 6. **Never the same puzzle instance twice in 30 days** on one device (seed or pool-row memory).
+
+Live preference changes (like, dislike, block, quick skip, or Settings retuning) re-order the
+remaining un-dealt cards of the current pass without altering already-dealt cards or breaking
+pass uniqueness or the 30-day seed no-repeat.
 
 ## The first session
 
 The first ten cards are a fixed, hand-picked order: the easiest feed size of ten of the most
 immediately readable Deck games, alternating kinds, starting with one that is solved in under
-30 seconds. The list belongs beside the Deck list in `lib/data/game_profiles.dart` (job
-`first-ten`; not built yet). After card ten the normal deal takes over. There is no onboarding
-screen; these ten cards are the onboarding.
+30 seconds. The shipped list lives in `lib/ui/features/feed/deal_order.dart`:
+`water_sort`, `find_word`, `lights_out`, `color_match`, `sudoku` (4x4), `word_scramble`,
+`game_2048`, `schulte_table`, `nonogram` (5x5), `word_ladder`. After card ten the normal deal
+takes over. These ten cards remain the first playable cards.
 
-Starting proposal, to be confirmed by play: `water_sort`, `find_word`, `lights_out`,
-`memory_matrix`, `sudoku` (4x4), `word_scramble`, `game_2048`, `schulte_table`, `nonogram`
-(5x5), `word_ladder`.
+On a brand-new install, the first-run tuner card sits before Card 001. It is skippable by tap
+or swipe and tunes the order and starting tier of these ten cards as well as the deal after
+them. Returning players with existing history skip the tuner automatically. Anyone can retune
+later in Settings under Gameplay -> Deal preferences.
 
 ## Daily Five
 

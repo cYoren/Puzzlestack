@@ -1,10 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:puzzle/data/deal_preferences.dart';
 import 'package:puzzle/data/game_categories.dart';
 import 'package:puzzle/data/game_metadata.dart';
 import 'package:puzzle/data/game_profiles.dart';
 import 'package:puzzle/data/game_registry.dart';
+import 'package:puzzle/ui/features/feed/deal_order.dart';
 import 'package:puzzle/ui/features/feed/feed_deck.dart';
 
 /// The feed's promise is that every card is new until the deck runs out, and
@@ -24,8 +26,9 @@ void main() {
 
   test('a category deck deals only from that category', () {
     final deck = FeedDeck(categoryId: 'LOGIC', random: Random(7));
-    final expected =
-        GameCategories.deck.where((g) => g.category == 'LOGIC').length;
+    final expected = GameCategories.deck
+        .where((g) => g.category == 'LOGIC')
+        .length;
     expect(deck.deckSize, expected);
 
     final seen = <String>{};
@@ -93,5 +96,94 @@ void main() {
     // Asking twice is stable, and reaching card 3 deals only up to card 3.
     expect(deck.gameAt(0).id, deck.gameAt(0).id);
     expect(deck.gameAt(3).id, isNotEmpty);
+  });
+
+  test('reweightFuture keeps the prefix and re-orders rest of the pass', () {
+    final deck = FeedDeck(random: Random(7));
+    final int size = deck.deckSize;
+    final List<String> initial = <String>[
+      for (int i = 0; i < 12; i++) deck.gameAt(i).id,
+    ];
+
+    deck.updateHistory(
+      const DealHistory(liked: <String>{'akari'}, disliked: <String>{'sudoku'}),
+      keepThroughIndex: 4,
+      reweightFuture: true,
+    );
+
+    for (int i = 0; i <= 4; i++) {
+      expect(deck.gameAt(i).id, initial[i]);
+    }
+
+    final List<String> pass = <String>[
+      for (int i = 0; i < size; i++) deck.gameAt(i).id,
+    ];
+    expect(pass.sublist(0, 5), initial.sublist(0, 5));
+    expect(pass.toSet().length, size, reason: 'no duplicates in the pass');
+    expect(pass.toSet(), deckIds.toSet());
+    for (int i = 1; i < pass.length; i++) {
+      expect(
+        dealFamilyOf(pass[i]),
+        isNot(dealFamilyOf(pass[i - 1])),
+        reason: 'reordered cards $i and ${i - 1} share a family',
+      );
+    }
+  });
+
+  test('a preference change mid-pass reorders tail without the flag', () {
+    final deck = FeedDeck(random: Random(3));
+    final int size = deck.deckSize;
+    final List<String> initial = <String>[
+      for (int i = 0; i < 8; i++) deck.gameAt(i).id,
+    ];
+
+    deck.updateHistory(
+      const DealHistory(preferredTastes: <PuzzleTaste>{PuzzleTaste.math}),
+      keepThroughIndex: 2,
+    );
+
+    expect(<String>[
+      for (int i = 0; i <= 2; i++) deck.gameAt(i).id,
+    ], initial.sublist(0, 3));
+    final List<String> pass = <String>[
+      for (int i = 0; i < size; i++) deck.gameAt(i).id,
+    ];
+    expect(pass.toSet().length, size);
+    expect(pass.toSet(), deckIds.toSet());
+  });
+
+  test('onboarding completion with keepThroughIndex -1 restarts pass 1', () {
+    final deck = FeedDeck(random: Random(42), includeFirstTen: true);
+    final List<String> initial = <String>[
+      for (int i = 0; i < 10; i++) deck.gameAt(i).id,
+    ];
+    expect(initial, firstTenIds);
+
+    const DealHistory mathHistory = DealHistory(
+      cardsSeen: 0,
+      localeCode: 'en',
+      preferredTastes: <PuzzleTaste>{PuzzleTaste.math},
+    );
+    deck.updateHistory(mathHistory);
+
+    final List<String> restarted = <String>[
+      for (int i = 0; i < 10; i++) deck.gameAt(i).id,
+    ];
+    expect(restarted.first, 'game_2048');
+    expect(restarted, firstTenFor(mathHistory));
+    expect(restarted.toSet(), firstTenIds.toSet());
+
+    // Completing onboarding again with quick taste restarts again.
+    const DealHistory quickHistory = DealHistory(
+      cardsSeen: 0,
+      localeCode: 'en',
+      preferredTastes: <PuzzleTaste>{PuzzleTaste.quick},
+    );
+    deck.updateHistory(quickHistory);
+    final List<String> quickRestart = <String>[
+      for (int i = 0; i < 10; i++) deck.gameAt(i).id,
+    ];
+    expect(quickRestart.first, 'color_match');
+    expect(quickRestart, firstTenFor(quickHistory));
   });
 }
