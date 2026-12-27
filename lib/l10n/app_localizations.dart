@@ -11858,3 +11858,33 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'that was used.',
   );
 }
+
+/// Wave 1 keys, English until flutter gen-l10n is run in a Flutter checkout.
+/// Keys exist in app_en.arb. Replace this extension with generated getters then.
+extension Wave1Localizations on AppLocalizations {
+  String get aquariumTitle => "Aquarium";
+  String get aquariumSubtitle => "Fill each tank to match the row and column counts.";
+  String get aquariumFilled => "Filled";
+  String get aquariumWinTitle => "TANKS FULL!";
+  String get aquariumWinMessage => "Every tank level matches the counts.";
+  String get mosaicTitle => "Mosaic";
+  String get mosaicSubtitle => "Shade cells so each number counts its black neighbours.";
+  String get mosaicDecided => "Decided";
+  String get mosaicWinTitle => "PICTURE COMPLETE!";
+  String get mosaicWinMessage => "Every number counts its black neighbours.";
+  String get tracksTitle => "Tracks";
+  String get tracksSubtitle => "Lay one track from A to B matching the counts.";
+  String get tracksLaid => "Track cells";
+  String get tracksWinTitle => "TRACK LAID!";
+  String get tracksWinMessage => "One track from A to B, counts met.";
+  String get suguruTitle => "Suguru";
+  String get suguruSubtitle => "Fill each region. Equal numbers never touch.";
+  String get suguruFilled => "Filled";
+  String get suguruWinTitle => "REGIONS FILLED!";
+  String get suguruWinMessage => "Every region complete, no equal neighbours.";
+  String get linjatTitle => "Linjat";
+  String get linjatSubtitle => "Grow each number into a line. Cover every dot.";
+  String get linjatCovered => "Dots covered";
+  String get linjatWinTitle => "EVERY DOT COVERED!";
+  String get linjatWinMessage => "Each line is exactly its number long.";
+}
