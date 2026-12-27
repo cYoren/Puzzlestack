@@ -1698,7 +1698,7 @@ class _WordWheelScreenState extends ConsumerState<WordWheelScreen> {
                       _currentInput,
                       style:
                           Theme.of(context).textTheme.headlineMedium?.copyWith(
-                                color: DesignSystem.primary,
+                                color: DesignSystem.accent(context),
                                 letterSpacing: 2.0,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -1710,13 +1710,13 @@ class _WordWheelScreenState extends ConsumerState<WordWheelScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    color: DesignSystem.primary.withValues(alpha: 0.1),
+                    color: DesignSystem.accent(context).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                   ),
                   child: Text(
                     '$_score / $_targetScore',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           fontWeight: FontWeight.bold,
                         ),
                   ),
@@ -1770,7 +1770,7 @@ class _WordWheelScreenState extends ConsumerState<WordWheelScreen> {
                         width: 72,
                         height: 72,
                         decoration: BoxDecoration(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           shape: BoxShape.circle,
                           boxShadow: const [
                             BoxShadow(
@@ -1783,10 +1783,10 @@ class _WordWheelScreenState extends ConsumerState<WordWheelScreen> {
                         alignment: Alignment.center,
                         child: Text(
                           _currentPuzzle.centralLetter,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 26,
                             fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            color: DesignSystem.onAccent(context),
                           ),
                         ),
                       ),
@@ -1837,8 +1837,8 @@ class _WordWheelScreenState extends ConsumerState<WordWheelScreen> {
                 ElevatedButton(
                   onPressed: _onSubmit,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: DesignSystem.primary,
-                    foregroundColor: Colors.white,
+                    backgroundColor: DesignSystem.accent(context),
+                    foregroundColor: DesignSystem.onAccent(context),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 32, vertical: 16),
                     shape: RoundedRectangleBorder(

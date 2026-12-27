@@ -71,7 +71,7 @@ class _EtymologyOriginScreenState extends ConsumerState<EtymologyOriginScreen> {
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return Padding(

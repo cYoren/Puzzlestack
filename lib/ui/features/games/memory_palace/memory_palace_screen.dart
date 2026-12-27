@@ -128,7 +128,7 @@ class MemoryPalaceScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: displayText != null ? DesignSystem.primary : Colors.transparent,
+                      color: displayText != null ? DesignSystem.accent(context) : Colors.transparent,
                     ),
                   ),
                 ),

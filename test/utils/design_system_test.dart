@@ -125,6 +125,49 @@ void main() {
         expect(DesignSystem.darkOutlineVariant, isNotNull);
       });
 
+      group('dark mode contrast', () {
+        double contrast(Color a, Color b) {
+          final double la = a.computeLuminance();
+          final double lb = b.computeLuminance();
+          final double hi = la > lb ? la : lb;
+          final double lo = la > lb ? lb : la;
+          return (hi + 0.05) / (lo + 0.05);
+        }
+
+        test('live indigo reads on the dark card', () {
+          expect(
+            contrast(DesignSystem.signalDark, DesignSystem.darkSurface),
+            greaterThanOrEqualTo(4.5),
+          );
+        });
+
+        test('onColor picks a foreground that reads on every fill', () {
+          for (final Color fill in <Color>[
+            DesignSystem.primary,
+            DesignSystem.signalDark,
+            DesignSystem.success,
+            DesignSystem.error,
+            DesignSystem.accentBerry,
+            DesignSystem.gameBlue,
+            DesignSystem.gameGreen,
+            DesignSystem.gamePurple,
+            DesignSystem.gameAmber,
+          ]) {
+            expect(
+              contrast(DesignSystem.onColor(fill), fill),
+              greaterThanOrEqualTo(4.5),
+              reason: '$fill needs a readable foreground',
+            );
+          }
+        });
+
+        test('onColor uses dark ink on the dark accent, white on light indigo', () {
+          expect(DesignSystem.onColor(DesignSystem.signalDark),
+              const Color(0xFF0B0A1A));
+          expect(DesignSystem.onColor(DesignSystem.primary), Colors.white);
+        });
+      });
+
       test('game accent colors are defined', () {
         expect(DesignSystem.gameBlue, isNotNull);
         expect(DesignSystem.gameGreen, isNotNull);

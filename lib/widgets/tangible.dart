@@ -151,9 +151,10 @@ class _TangibleButtonState extends State<TangibleButton> {
               style: TextStyle(
                 fontFamily: 'Geist',
                 color: isEnabled
-                    ? (resolvedColor == colorScheme.surface || resolvedColor == Colors.transparent
+                    ? (resolvedColor == colorScheme.surface ||
+                            resolvedColor == Colors.transparent
                         ? colorScheme.onSurface
-                        : Colors.white)
+                        : DesignSystem.onColor(resolvedColor))
                     : colorScheme.onSurface.withValues(alpha: 0.3),
                 fontSize: DesignSystem.fontSizeLG,
                 fontWeight: FontWeight.w700,

@@ -92,7 +92,7 @@ class _SumSnakeScreenState extends ConsumerState<SumSnakeScreen> {
       children: [
         _buildStatCard("TARGET", state.targetSum.toString(), DesignSystem.accentAmber),
         _buildStatCard("CURRENT", state.currentSum.toString(), 
-          state.currentSum > state.targetSum ? DesignSystem.error : DesignSystem.primary),
+          state.currentSum > state.targetSum ? DesignSystem.error : DesignSystem.accent(context)),
       ],
     );
   }
@@ -134,12 +134,14 @@ class _SumSnakeScreenState extends ConsumerState<SumSnakeScreen> {
               notifier.toggleCell(x, y);
             },
             color: isInPath 
-              ? (isLast ? DesignSystem.primary : DesignSystem.primary.withValues(alpha: 0.6)) 
+              ? (isLast ? DesignSystem.accent(context) : DesignSystem.accent(context).withValues(alpha: 0.6)) 
               : Theme.of(context).colorScheme.surface,
             child: Text(
               state.grid[y][x].toString(),
               style: TextStyle(
-                color: isInPath ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                color: isInPath
+                    ? (isLast ? DesignSystem.onAccent(context) : Colors.white)
+                    : Theme.of(context).colorScheme.onSurface,
                 fontWeight: FontWeight.w900,
                 fontSize: 20,
               ),

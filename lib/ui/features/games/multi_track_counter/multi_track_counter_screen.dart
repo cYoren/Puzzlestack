@@ -160,7 +160,7 @@ class _MultiTrackCounterScreenState extends ConsumerState<MultiTrackCounterScree
               decoration: BoxDecoration(
                 color: DesignSystem.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
-                border: Border.all(color: DesignSystem.primary.withValues(alpha: 0.2), width: 1.5),
+                border: Border.all(color: DesignSystem.accent(context).withValues(alpha: 0.2), width: 1.5),
               ),
                 child: GameHud(children: [
                   Text(

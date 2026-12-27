@@ -68,7 +68,7 @@ class SaladScreen extends ConsumerWidget {
         GameStat(
           label: l10n.saladWritten.toUpperCase(),
           value: '${state.written}/${state.n * state.n}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
       ],
       board: PuzzleBoardView<SaladState>(

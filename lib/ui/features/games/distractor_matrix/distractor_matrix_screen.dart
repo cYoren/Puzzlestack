@@ -117,7 +117,7 @@ class DistractorMatrixScreen extends ConsumerWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildStatCard('LEVEL', '${state.currentLevel}/5', DesignSystem.accentAmber, context),
-        _buildStatCard('TILES', '${state.targetPattern.length}', DesignSystem.primary, context),
+        _buildStatCard('TILES', '${state.targetPattern.length}', DesignSystem.accent(context), context),
         _buildStatCard('STRIKES', '${state.mathStrikes}/3', DesignSystem.accentBerry, context),
       ],
     );

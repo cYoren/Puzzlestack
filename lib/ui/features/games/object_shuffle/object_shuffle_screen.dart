@@ -90,7 +90,7 @@ class _ObjectShuffleScreenState extends ConsumerState<ObjectShuffleScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildStat('TARGET', 'TRACK STAR', DesignSystem.primary),
+                _buildStat('TARGET', 'TRACK STAR', DesignSystem.accent(context)),
               ],
             ),
           ),
@@ -202,7 +202,7 @@ class _Shell extends StatelessWidget {
               ? (isTarget ? DesignSystem.primary : Theme.of(context).colorScheme.outline.withValues(alpha: 0.3))
               : (isSwapping ? DesignSystem.primary.withValues(alpha: 0.05) : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7).withValues(alpha: 0.1)),
             borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
-            border: isSwapping ? Border.all(color: DesignSystem.primary.withValues(alpha: 0.3), width: 2) : null,
+            border: isSwapping ? Border.all(color: DesignSystem.accent(context).withValues(alpha: 0.3), width: 2) : null,
           ),
           child: isRevealed && isTarget 
             ? Icon(Icons.star_rounded, color: Colors.white, size: 24)

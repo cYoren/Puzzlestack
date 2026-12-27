@@ -239,7 +239,7 @@ class _MatrixMultiplierScreenState extends ConsumerState<MatrixMultiplierScreen>
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(DesignSystem.radiusXS),
                                   border: Border.all(
-                                    color: isRowSelected ? DesignSystem.primary : Colors.transparent,
+                                    color: isRowSelected ? DesignSystem.accent(context) : Colors.transparent,
                                     width: 1.5,
                                   ),
                                 ),
@@ -253,7 +253,7 @@ class _MatrixMultiplierScreenState extends ConsumerState<MatrixMultiplierScreen>
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
-                                          color: isRowSelected ? DesignSystem.primary : null,
+                                          color: isRowSelected ? DesignSystem.accent(context) : null,
                                         ),
                                       ),
                                     );
@@ -293,7 +293,7 @@ class _MatrixMultiplierScreenState extends ConsumerState<MatrixMultiplierScreen>
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(DesignSystem.radiusXS),
                                   border: Border.all(
-                                    color: isColSelected ? DesignSystem.primary : Colors.transparent,
+                                    color: isColSelected ? DesignSystem.accent(context) : Colors.transparent,
                                     width: 1.5,
                                   ),
                                 ),
@@ -307,7 +307,7 @@ class _MatrixMultiplierScreenState extends ConsumerState<MatrixMultiplierScreen>
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
-                                          color: isColSelected ? DesignSystem.primary : null,
+                                          color: isColSelected ? DesignSystem.accent(context) : null,
                                         ),
                                       ),
                                     );

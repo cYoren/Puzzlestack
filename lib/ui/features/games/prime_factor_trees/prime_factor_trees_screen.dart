@@ -134,7 +134,7 @@ class _PrimeFactorTreesScreenState extends ConsumerState<PrimeFactorTreesScreen>
                     'Score: $_score / $_targetScore',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),

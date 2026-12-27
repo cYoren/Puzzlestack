@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:puzzle/utils/design_system.dart';
+import 'package:puzzle/ui/features/games/shared/board_game_scaffold.dart';
 import 'package:puzzle/widgets/tangible.dart';
 
 Widget wrapInApp(Widget child) => MaterialApp(
@@ -139,6 +141,59 @@ void main() {
   });
 
   group('TangibleButton', () {
+    testWidgets('dark default button uses dark ink on the live indigo',
+        (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        theme: DesignSystem.darkTheme,
+        home: Scaffold(
+          body: TangibleButton(
+            onTap: () {},
+            child: const Text('Go'),
+          ),
+        ),
+      ));
+      final rich = tester.widget<RichText>(
+        find
+            .descendant(
+              of: find.byType(TangibleButton),
+              matching: find.byType(RichText),
+            )
+            .first,
+      );
+      expect(
+        rich.text.style?.color,
+        DesignSystem.onColor(DesignSystem.signalDark),
+      );
+    });
+
+    testWidgets('dark chip selected state uses dark ink on the live indigo',
+        (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        theme: DesignSystem.darkTheme,
+        home: Scaffold(
+          body: BoardGameChip(
+            label: 'EASY',
+            selected: true,
+            onTap: () {},
+          ),
+        ),
+      ));
+      final rich = tester.widget<RichText>(
+        find
+            .descendant(
+              of: find.byType(BoardGameChip),
+              matching: find.byType(RichText),
+            )
+            .first,
+      );
+      expect(
+        rich.text.style?.color,
+        DesignSystem.onAccent(
+          tester.element(find.byType(BoardGameChip)),
+        ),
+      );
+    });
+
     testWidgets('renders child widget', (tester) async {
       await tester.pumpWidget(wrapInApp(
         const TangibleButton(

@@ -181,7 +181,7 @@ class _VektorVectorScreenState extends ConsumerState<VektorVectorScreen> {
                     '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),

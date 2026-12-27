@@ -399,7 +399,7 @@ class _TripletsLogicScreenState extends ConsumerState<TripletsLogicScreen> {
                   ),
                   child: Text(
                     '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],

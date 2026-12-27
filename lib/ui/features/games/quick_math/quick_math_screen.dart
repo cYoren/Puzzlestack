@@ -118,10 +118,10 @@ class _QuickMathScreenState extends ConsumerState<QuickMathScreen> {
                                   state.currentInput.isEmpty
                                       ? '?'
                                       : state.currentInput,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 32,
                                     fontWeight: FontWeight.bold,
-                                    color: DesignSystem.primary,
+                                    color: DesignSystem.accent(context),
                                   ),
                                 ),
                               ),

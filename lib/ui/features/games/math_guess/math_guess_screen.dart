@@ -99,14 +99,14 @@ class _MathGuessScreenState extends ConsumerState<MathGuessScreen> {
         actions: [
           TangibleButton(
             onTap: () => Navigator.pop(context),
-            color: DesignSystem.primary,
+            color: DesignSystem.accent(context),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             radius: DesignSystem.radiusSM,
             child: Text(
               l10n.btnStartGame.toUpperCase(),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: DesignSystem.onAccent(context),
               ),
             ),
           ),
@@ -305,7 +305,7 @@ class _MathGuessScreenState extends ConsumerState<MathGuessScreen> {
         final isLow = record.result.contains('LOW');
         final Color bubbleColor = isCorrect
             ? DesignSystem.accentEmerald
-            : (isLow ? DesignSystem.primary : DesignSystem.accentBerry);
+            : (isLow ? DesignSystem.accent(context) : DesignSystem.accentBerry);
 
         return Container(
           margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),

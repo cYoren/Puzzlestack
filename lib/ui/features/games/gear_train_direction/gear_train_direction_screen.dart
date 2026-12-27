@@ -180,16 +180,16 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
           color: colorScheme.surface,
           child: Row(
             children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 '$_score / $targetScore',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -305,7 +305,7 @@ class _GearTrainDirectionScreenState extends ConsumerState<GearTrainDirectionScr
               fit: BoxFit.scaleDown,
               child: Row(            mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.rotate_right_rounded, color: DesignSystem.primary, size: 24),
+                Icon(Icons.rotate_right_rounded, color: DesignSystem.accent(context), size: 24),
                 SizedBox(width: 8),
                 Text(
                   'CLOCKWISE',

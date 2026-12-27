@@ -109,12 +109,12 @@ class _OddOneOutScreenState extends ConsumerState<OddOneOutScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        _buildStatCard(context, 'SCORE', '${state.score}', DesignSystem.primary),
+        _buildStatCard(context, 'SCORE', '${state.score}', DesignSystem.accent(context)),
         _buildStatCard(
           context,
           'TIME', 
           '${state.timeLeft}s', 
-          state.timeLeft < 10 ? DesignSystem.accentBerry : DesignSystem.primary
+          state.timeLeft < 10 ? DesignSystem.accentBerry : DesignSystem.accent(context)
         ),
       ],
     );

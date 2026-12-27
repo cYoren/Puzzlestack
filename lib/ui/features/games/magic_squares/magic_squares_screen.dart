@@ -133,7 +133,7 @@ class _MagicSquaresScreenState extends ConsumerState<MagicSquaresScreen> {
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w900,
-                                  color: isFixed ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7) : DesignSystem.primary,
+                                  color: isFixed ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7) : DesignSystem.accent(context),
                                 ),
                               ),
                             ),

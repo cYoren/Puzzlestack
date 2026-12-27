@@ -282,7 +282,7 @@ class _WordGridConnectionScreenState extends ConsumerState<WordGridConnectionScr
                   ),
                   child: Text(
                     'Solved: ${_solvedCategories.length} / 4',
-                    style: const TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],
@@ -341,7 +341,7 @@ class _WordGridConnectionScreenState extends ConsumerState<WordGridConnectionScr
                         borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                         border: Border.all(
                           color: isSelected
-                              ? DesignSystem.primary
+                              ? DesignSystem.accent(context)
                               : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                           width: 2,
                         ),
@@ -353,7 +353,7 @@ class _WordGridConnectionScreenState extends ConsumerState<WordGridConnectionScr
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
-                          color: isSelected ? DesignSystem.primary : null,
+                          color: isSelected ? DesignSystem.accent(context) : null,
                         ),
                       ),
                     ),

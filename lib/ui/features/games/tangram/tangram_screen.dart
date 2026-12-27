@@ -382,7 +382,7 @@ class _TangramScreenState extends ConsumerState<TangramScreen> {
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                           border: Border.all(
-                            color: isSelected ? DesignSystem.primary : Colors.transparent,
+                            color: isSelected ? DesignSystem.accent(context) : Colors.transparent,
                             width: 2,
                           ),
                         ),
@@ -418,7 +418,7 @@ class _TangramScreenState extends ConsumerState<TangramScreen> {
                                 child: Icon(
                                   Icons.rotate_right_rounded,
                                   size: 14,
-                                  color: DesignSystem.primary,
+                                  color: DesignSystem.accent(context),
                                 ),
                               ),
                             Text(
@@ -426,7 +426,7 @@ class _TangramScreenState extends ConsumerState<TangramScreen> {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: isPlaced ? Colors.grey : (isSelected ? DesignSystem.primary : null),
+                                color: isPlaced ? Colors.grey : (isSelected ? DesignSystem.accent(context) : null),
                               ),
                             ),
                           ],

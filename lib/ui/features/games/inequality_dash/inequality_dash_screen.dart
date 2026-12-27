@@ -289,11 +289,11 @@ class _InequalityDashScreenState extends ConsumerState<InequalityDashScreen> {
                             shadowColor: colorScheme.primary.withValues(alpha: 0.7),
                             padding: const EdgeInsets.symmetric(vertical: DesignSystem.spaceMD),
                             onTap: () => _handleOperatorTap('<'),
-                            child: const Center(
+                            child: Center(
                               child: Text(
                                 '<',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: DesignSystem.onColor(colorScheme.primary),
                                   fontWeight: FontWeight.w900,
                                   fontSize: 32,
                                 ),
@@ -310,11 +310,11 @@ class _InequalityDashScreenState extends ConsumerState<InequalityDashScreen> {
                             shadowColor: DesignSystem.accentAmber.withValues(alpha: 0.7),
                             padding: const EdgeInsets.symmetric(vertical: DesignSystem.spaceMD),
                             onTap: () => _handleOperatorTap('='),
-                            child: const Center(
+                            child: Center(
                               child: Text(
                                 '=',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: DesignSystem.onColor(DesignSystem.accentAmber),
                                   fontWeight: FontWeight.w900,
                                   fontSize: 32,
                                 ),
@@ -331,11 +331,11 @@ class _InequalityDashScreenState extends ConsumerState<InequalityDashScreen> {
                             shadowColor: DesignSystem.accentBerry.withValues(alpha: 0.7),
                             padding: const EdgeInsets.symmetric(vertical: DesignSystem.spaceMD),
                             onTap: () => _handleOperatorTap('>'),
-                            child: const Center(
+                            child: Center(
                               child: Text(
                                 '>',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: DesignSystem.onColor(DesignSystem.accentBerry),
                                   fontWeight: FontWeight.w900,
                                   fontSize: 32,
                                 ),

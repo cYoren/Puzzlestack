@@ -151,7 +151,7 @@ class _CorsiBlocksScreenState extends ConsumerState<CorsiBlocksScreen> {
                 child: Center(
                   child: isHighlighted 
                       ? const Icon(Icons.star_rounded, color: Colors.white, size: 32)
-                      : (isTapped ? const Icon(Icons.check_rounded, color: DesignSystem.primary, size: 24) : null),
+                      : (isTapped ? Icon(Icons.check_rounded, color: DesignSystem.accent(context), size: 24) : null),
                 ),
               );
             },
@@ -176,7 +176,7 @@ class _CorsiBlocksScreenState extends ConsumerState<CorsiBlocksScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statSpan, '${state.currentLength}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

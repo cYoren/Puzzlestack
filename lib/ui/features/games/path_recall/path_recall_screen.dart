@@ -88,7 +88,7 @@ class _PathRecallScreenState extends ConsumerState<PathRecallScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildStat(l10n.statProgress, '${state.userPath.length}/10', DesignSystem.primary),
+                _buildStat(l10n.statProgress, '${state.userPath.length}/10', DesignSystem.accent(context)),
               ],
             ),
           ),

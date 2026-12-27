@@ -80,10 +80,10 @@ class _OperationSpanScreenState extends ConsumerState<OperationSpanScreen> {
           children: [
             Text(
               '${l10n.score}: ${state.score}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w900,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
             ),
             const SizedBox(height: DesignSystem.spaceLG),
@@ -191,7 +191,7 @@ class _OperationSpanScreenState extends ConsumerState<OperationSpanScreen> {
     return Center(
       child: Text(
         state.currentLetter,
-        style: const TextStyle(fontSize: 80, fontWeight: FontWeight.w900, color: DesignSystem.primary),
+        style: TextStyle(fontSize: 80, fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
       ),
     );
   }

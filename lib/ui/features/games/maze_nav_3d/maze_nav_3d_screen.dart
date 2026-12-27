@@ -207,13 +207,13 @@ class _MazeNav3DScreenState extends ConsumerState<MazeNav3DScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               decoration: BoxDecoration(
-                color: DesignSystem.primary.withValues(alpha: 0.15),
+                color: DesignSystem.accent(context).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
               ),
               child: Text(
                 'Exit Found: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -291,7 +291,7 @@ class _MazeNav3DScreenState extends ConsumerState<MazeNav3DScreen> {
 
                                 Color tileColor;
                                 if (isPlayer) {
-                                  tileColor = DesignSystem.primary;
+                                  tileColor = DesignSystem.accent(context);
                                 } else if (cell == 1) {
                                   tileColor = isDark ? Colors.white10 : Colors.black12;
                                 } else if (cell == 2) {
@@ -305,14 +305,14 @@ class _MazeNav3DScreenState extends ConsumerState<MazeNav3DScreen> {
                                     color: tileColor,
                                     borderRadius: BorderRadius.circular(2),
                                     border: isPlayer
-                                        ? Border.all(color: Colors.white, width: 1.5)
+                                        ? Border.all(color: DesignSystem.onAccent(context), width: 1.5)
                                         : null,
                                   ),
                                   child: isPlayer
                                       ? Center(
                                           child: Transform.rotate(
                                             angle: _facing * pi / 2,
-                                            child: const Icon(Icons.navigation_rounded, size: 12, color: Colors.white),
+                                            child: Icon(Icons.navigation_rounded, size: 12, color: DesignSystem.onAccent(context)),
                                           ),
                                         )
                                       : null,
@@ -355,8 +355,8 @@ class _MazeNav3DScreenState extends ConsumerState<MazeNav3DScreen> {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: primary ? DesignSystem.primary : (isDark ? DesignSystem.darkSurface : Colors.white),
-          foregroundColor: primary ? Colors.white : (isDark ? Colors.white : Colors.black87),
+          backgroundColor: primary ? DesignSystem.accent(context) : (isDark ? DesignSystem.darkSurface : Colors.white),
+          foregroundColor: primary ? DesignSystem.onAccent(context) : (isDark ? Colors.white : Colors.black87),
           elevation: 2,
           side: BorderSide(
             color: isDark ? DesignSystem.darkOutline : DesignSystem.outline,

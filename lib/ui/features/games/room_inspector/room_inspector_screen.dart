@@ -257,7 +257,7 @@ class _RoomInspectorScreenState extends ConsumerState<RoomInspectorScreen> {
                   ),
                   child: Text(
                     'Score: $_score / $_targetScore',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],

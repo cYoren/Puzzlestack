@@ -58,11 +58,11 @@ class _SimonSequenceScreenState extends ConsumerState<SimonSequenceScreen> {
                     children: [
                       Text(
                         state.isShowingSequence ? 'WATCH...' : 'YOUR TURN!', 
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 18, // Reduced from 24
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1.5,
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -71,7 +71,7 @@ class _SimonSequenceScreenState extends ConsumerState<SimonSequenceScreen> {
                         style: TextStyle(
                           fontSize: 12, // Reduced from 16
                           fontWeight: FontWeight.bold,
-                          color: colorScheme.outline.withValues(alpha: 0.5),
+                          color: colorScheme.onSurface.withValues(alpha: 0.6),
                         ),
                       ),
                     ],
@@ -83,11 +83,17 @@ class _SimonSequenceScreenState extends ConsumerState<SimonSequenceScreen> {
               const Spacer(),
               TangibleButton(
                 onTap: state.isShowingSequence ? () {} : () => ref.read(simonSequenceProvider.notifier).reset(),
-                color: state.isShowingSequence ? colorScheme.outline.withValues(alpha: 0.5) : DesignSystem.primary,
+                color: state.isShowingSequence ? colorScheme.outline.withValues(alpha: 0.5) : DesignSystem.accent(context),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                child: const Text(
+                child: Text(
                   'RESTART',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Colors.white),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                    color: state.isShowingSequence
+                        ? Colors.white
+                        : DesignSystem.onAccent(context),
+                  ),
                 ),
               ),
               const SizedBox(height: DesignSystem.spaceLG),
@@ -137,7 +143,7 @@ class _SimonSequenceScreenState extends ConsumerState<SimonSequenceScreen> {
                     ? Center(
                         child: Icon(
                           isFailed ? Icons.close_rounded : Icons.flash_on_rounded, 
-                          color: Colors.white, 
+                          color: DesignSystem.onColor(tileColor), 
                           size: 24
                         )
                       )

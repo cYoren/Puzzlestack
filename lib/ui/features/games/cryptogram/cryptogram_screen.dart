@@ -154,7 +154,7 @@ class _CryptogramScreenState extends ConsumerState<CryptogramScreen> {
                           assigned ?? '_',
                           style: TextStyle(
                             fontWeight: FontWeight.w900,
-                            color: assigned != null ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
+                            color: assigned != null ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
                           ),
                         ),
                       ),
@@ -171,7 +171,7 @@ class _CryptogramScreenState extends ConsumerState<CryptogramScreen> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w900,
-                          color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface,
+                          color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),

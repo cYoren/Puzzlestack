@@ -163,7 +163,7 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
               depth: isRed ? 1.0 : 3.0,
               child: Center(
                 child: isTapped
-                    ? const Icon(Icons.check_rounded, color: DesignSystem.primary, size: 24)
+                    ? Icon(Icons.check_rounded, color: DesignSystem.accent(context), size: 24)
                     : null,
               ),
             );
@@ -264,7 +264,7 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statLength, '${state.currentLength}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

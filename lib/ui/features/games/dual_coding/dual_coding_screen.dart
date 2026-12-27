@@ -102,7 +102,7 @@ class _DualCodingScreenState extends ConsumerState<DualCodingScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildStatCard('SCORE', '${state.score} PTS', DesignSystem.primary),
+                _buildStatCard('SCORE', '${state.score} PTS', DesignSystem.accent(context)),
                 _buildStatCard('ROUND', '${state.history.length}', DesignSystem.accentAmber),
               ],
             ),

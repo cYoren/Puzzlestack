@@ -107,7 +107,7 @@ class RadicalRootsScreen extends ConsumerWidget {
           const SizedBox(width: DesignSystem.spaceMD),
           Expanded(
               child: _buildStatCard(
-                  context, l10n.radicalRootsBest, state.bestScore.toString(), DesignSystem.primary)),
+                  context, l10n.radicalRootsBest, state.bestScore.toString(), DesignSystem.accent(context))),
         ],
       ),
     );
@@ -166,7 +166,7 @@ class RadicalRootsScreen extends ConsumerWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.psychology_rounded, size: 80, color: DesignSystem.primary),
+        Icon(Icons.psychology_rounded, size: 80, color: DesignSystem.accent(context)),
         const SizedBox(height: DesignSystem.spaceLG),
         Text(
           l10n.radicalRootsSeconds,
@@ -256,8 +256,8 @@ class RadicalRootsScreen extends ConsumerWidget {
                       child: FittedBox(
                         child: Text(
                           option.toString(),
-                          style: const TextStyle(
-                            color: DesignSystem.primary,
+                          style: TextStyle(
+                            color: DesignSystem.accent(context),
                             fontWeight: FontWeight.w900,
                             fontSize: 24,
                           ),

@@ -143,7 +143,7 @@ class _GrammarPoliceScreenState extends ConsumerState<GrammarPoliceScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildStatCard('SCORE', state.score.toString(), DesignSystem.primary),
+        _buildStatCard('SCORE', state.score.toString(), DesignSystem.accent(context)),
       ],
     );
   }

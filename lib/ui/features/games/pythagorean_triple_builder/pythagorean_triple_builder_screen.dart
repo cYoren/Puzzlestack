@@ -161,16 +161,16 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
           color: colorScheme.surface,
           child: Row(
             children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 '$_score / $targetScore',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -230,7 +230,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
         color: isMissing ? DesignSystem.primary.withValues(alpha: 0.15) : colorScheme.surface,
         borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
         border: Border.all(
-          color: isMissing ? DesignSystem.primary : colorScheme.outline.withValues(alpha: 0.4),
+          color: isMissing ? DesignSystem.accent(context) : colorScheme.outline.withValues(alpha: 0.4),
           width: isMissing ? 2.5 : 1,
         ),
       ),
@@ -242,7 +242,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
               fontFamily: 'Geist',
               fontSize: 10,
               fontWeight: FontWeight.bold,
-              color: isMissing ? DesignSystem.primary : colorScheme.onSurface.withValues(alpha: 0.6),
+              color: isMissing ? DesignSystem.accent(context) : colorScheme.onSurface.withValues(alpha: 0.6),
             ),
           ),
           const SizedBox(height: 4),
@@ -252,7 +252,7 @@ class _PythagoreanTripleBuilderScreenState extends ConsumerState<PythagoreanTrip
               fontFamily: 'Bebas Neue',
               fontSize: 32,
               fontWeight: FontWeight.w900,
-              color: isMissing ? DesignSystem.primary : colorScheme.onSurface,
+              color: isMissing ? DesignSystem.accent(context) : colorScheme.onSurface,
             ),
           ),
         ],

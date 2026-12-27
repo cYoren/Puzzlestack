@@ -159,7 +159,7 @@ class _AlphabetSudokuScreenState extends ConsumerState<AlphabetSudokuScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.w900,
                             fontSize: 18,
-                            color: isCompleted ? Colors.white : DesignSystem.primary,
+                            color: isCompleted ? Colors.white : DesignSystem.accent(context),
                           ),
                         ),
                       ),
@@ -298,7 +298,7 @@ class AlphabetSudokuCell extends ConsumerWidget {
                 color: hasConflict
                     ? DesignSystem.error
                     : isSelected
-                        ? DesignSystem.primary
+                        ? DesignSystem.accent(context)
                         : isSameDigit
                             ? DesignSystem.accentAmber
                             : isInitial

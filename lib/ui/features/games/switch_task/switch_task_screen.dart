@@ -186,7 +186,7 @@ class _SwitchTaskScreenState extends ConsumerState<SwitchTaskScreen> {
           _buildStat(
               l10n.statTime,
               '${state.timeLeft}s',
-              state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary,
+              state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context),
               isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

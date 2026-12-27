@@ -250,7 +250,7 @@ class _GokigenNanameScreenState extends ConsumerState<GokigenNanameScreen> {
                             child: CustomPaint(
                               painter: _DiagonalPainter(
                                 state: _board[r][c].state,
-                                color: DesignSystem.primary,
+                                color: DesignSystem.accent(context),
                               ),
                             ),
                           ),

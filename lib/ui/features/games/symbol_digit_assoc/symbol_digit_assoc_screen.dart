@@ -225,7 +225,7 @@ class _SymbolDigitAssocScreenState extends ConsumerState<SymbolDigitAssocScreen>
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -296,7 +296,7 @@ class _SymbolDigitAssocScreenState extends ConsumerState<SymbolDigitAssocScreen>
                   borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                   border: Border.all(
                     color: active
-                        ? DesignSystem.primary
+                        ? DesignSystem.accent(context)
                         : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                     width: active ? 2 : 1,
                   ),

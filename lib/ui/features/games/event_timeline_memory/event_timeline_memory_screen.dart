@@ -241,7 +241,7 @@ class _EventTimelineMemoryScreenState extends ConsumerState<EventTimelineMemoryS
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: isDark ? Colors.white : DesignSystem.primary,
+                            color: isDark ? Colors.white : DesignSystem.accent(context),
                           ),
                         ),
                       ),
@@ -339,7 +339,7 @@ class _EventTimelineMemoryScreenState extends ConsumerState<EventTimelineMemoryS
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                       side: BorderSide(
                         color: placed != null
-                            ? DesignSystem.primary
+                            ? DesignSystem.accent(context)
                             : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                         width: placed != null ? 2 : 1,
                       ),

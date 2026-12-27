@@ -92,9 +92,9 @@ class _GoNoGoScreenState extends ConsumerState<GoNoGoScreen> {
                     color: colorScheme.surface,
                     child: Text(
                       '${l10n.score.toUpperCase()}: ${state.score}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w900,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                       ),
                     ),
                   ),

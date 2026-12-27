@@ -227,7 +227,7 @@ class _ShadowPivotScreenState extends ConsumerState<ShadowPivotScreen> {
                           final option = state.options[index];
                           final isSelected = state.selectedIndex == index;
                           
-                          Color activeColor = DesignSystem.primary;
+                          Color activeColor = DesignSystem.accent(context);
                           Color cardColor = theme.colorScheme.surface;
                           Color shadow = theme.colorScheme.outline;
 
@@ -237,8 +237,8 @@ class _ShadowPivotScreenState extends ConsumerState<ShadowPivotScreen> {
                               shadow = theme.colorScheme.error;
                               activeColor = theme.colorScheme.error;
                             } else {
-                              cardColor = DesignSystem.primary.withValues(alpha: 0.15);
-                              shadow = DesignSystem.primary;
+                              cardColor = DesignSystem.accent(context).withValues(alpha: 0.15);
+                              shadow = DesignSystem.accent(context);
                             }
                           }
 
@@ -266,7 +266,7 @@ class _ShadowPivotScreenState extends ConsumerState<ShadowPivotScreen> {
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                                     decoration: BoxDecoration(
                                       color: isSelected
-                                          ? (state.isFailed ? theme.colorScheme.error : DesignSystem.primary)
+                                          ? (state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context))
                                           : theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
                                       borderRadius: BorderRadius.circular(DesignSystem.radiusXS),
                                     ),
@@ -275,7 +275,7 @@ class _ShadowPivotScreenState extends ConsumerState<ShadowPivotScreen> {
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w900,
-                                        color: isSelected ? Colors.white : theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                                        color: isSelected ? DesignSystem.onColor(state.isFailed ? theme.colorScheme.error : DesignSystem.accent(context)) : theme.colorScheme.onSurface.withValues(alpha: 0.7),
                                       ),
                                     ),
                                   ),
@@ -445,7 +445,7 @@ class ShadowPivotPainter extends CustomPainter {
             Point3D(0, 0, -1),
           ];
 
-          const baseColor = DesignSystem.primary;
+          final baseColor = colorScheme.primary;
 
           for (int f = 0; f < 6; f++) {
             final normal = faceNormals[f];

@@ -130,7 +130,7 @@ class MultipleObjectTrackingScreen extends ConsumerWidget {
       return Text(
         l10n.statMatches,
         style: TextStyle(
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
           fontWeight: FontWeight.w900,
           letterSpacing: 1,
         ),
@@ -141,7 +141,7 @@ class MultipleObjectTrackingScreen extends ConsumerWidget {
       return Text(
         l10n.phaseWatchCarefully,
         style: TextStyle(
-          color: DesignSystem.primary.withValues(alpha: 0.7),
+          color: DesignSystem.accent(context).withValues(alpha: 0.7),
           fontWeight: FontWeight.w900,
           letterSpacing: 1,
         ),

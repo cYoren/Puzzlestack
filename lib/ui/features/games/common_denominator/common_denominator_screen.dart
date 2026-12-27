@@ -105,10 +105,10 @@ class _CommonDenominatorScreenState extends ConsumerState<CommonDenominatorScree
                           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
                           child: Text(
                             state.currentInput.isEmpty ? '?' : state.currentInput,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 36,
                               fontWeight: FontWeight.bold,
-                              color: DesignSystem.primary,
+                              color: DesignSystem.accent(context),
                             ),
                           ),
                         ),

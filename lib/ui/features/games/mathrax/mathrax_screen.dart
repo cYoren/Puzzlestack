@@ -72,7 +72,7 @@ class MathraxScreen extends ConsumerWidget {
         GameStat(
           label: l10n.mathraxFilled.toUpperCase(),
           value: '${state.written}/${state.n * state.n}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
         GameStat(
           label: l10n.mathraxDepth.toUpperCase(),

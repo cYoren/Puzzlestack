@@ -117,12 +117,12 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
         ),
       );
     }
-    return const Text(
+    return Text(
       'IS THIS OLD OR NEW?',
       style: TextStyle(
         letterSpacing: 1.5,
         fontWeight: FontWeight.w800,
-        color: DesignSystem.primary,
+        color: DesignSystem.accent(context),
         fontSize: 16,
       ),
     );
@@ -210,7 +210,7 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statSeenPool, '${state.seenCards.length}', DesignSystem.gameIndigo, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

@@ -137,7 +137,7 @@ class _OddRotationScreenState extends ConsumerState<OddRotationScreen> {
                                   child: Icon(
                                     state.shape, 
                                     size: 48, 
-                                    color: isSelected ? Colors.white : DesignSystem.primary
+                                    color: isSelected ? Colors.white : DesignSystem.accent(context)
                                   ),
                                 ),
                               ),

@@ -102,7 +102,7 @@ class _SDMTScreenState extends ConsumerState<SDMTScreen> {
           children: state.symbolKey.entries.map((entry) {
             return Column(
               children: [
-                Icon(entry.key, size: 24, color: DesignSystem.primary),
+                Icon(entry.key, size: 24, color: DesignSystem.accent(context)),
                 SizedBox(height: 4),
                 Container(
                   width: 30,
@@ -189,7 +189,7 @@ class _SDMTScreenState extends ConsumerState<SDMTScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],
       ),

@@ -193,7 +193,7 @@ class _CardCountingMemoryScreenState extends ConsumerState<CardCountingMemoryScr
               ),
               const SizedBox(height: 45),
               if (_phase == 'idle') ...[
-                const Icon(Icons.style_rounded, size: 80, color: DesignSystem.primary),
+                Icon(Icons.style_rounded, size: 80, color: DesignSystem.accent(context)),
                 const SizedBox(height: 24),
                 ElevatedButton(
                   onPressed: _startGame,

@@ -193,13 +193,13 @@ class _DigitSwapEqScreenState extends ConsumerState<DigitSwapEqScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   decoration: BoxDecoration(
-                    color: DesignSystem.primary.withValues(alpha: 0.15),
+                    color: DesignSystem.accent(context).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                   ),
                   child: Text(
                     'Score: $_score / $_targetScore',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           fontWeight: FontWeight.bold,
                         ),
                   ),

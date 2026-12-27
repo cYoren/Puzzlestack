@@ -171,16 +171,16 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(          children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 'ACCURACY: $_score',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -198,18 +198,18 @@ class _StroopNumberSizeScreenState extends ConsumerState<StroopNumberSizeScreen>
       decoration: BoxDecoration(
         color: DesignSystem.primary.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
-        border: Border.all(color: DesignSystem.primary, width: 1.5),
+        border: Border.all(color: DesignSystem.accent(context), width: 1.5),
       ),
       child: Center(
         child: Text(
           text,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Bebas Neue',
             fontSize: 20,
             fontWeight: FontWeight.bold,
             letterSpacing: 1.2,
-            color: DesignSystem.primary,
+            color: DesignSystem.accent(context),
           ),
         ),
       ),

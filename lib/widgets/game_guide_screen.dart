@@ -147,7 +147,7 @@ class GameGuideScreen extends StatelessWidget {
                               child: Text(
                                 'PLAY',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: DesignSystem.onAccent(context),
                                   fontWeight: FontWeight.w900,
                                   letterSpacing: 1.2,
                                   fontSize: DesignSystem.fontSizeMD,

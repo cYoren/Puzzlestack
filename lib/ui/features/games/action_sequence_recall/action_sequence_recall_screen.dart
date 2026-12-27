@@ -229,7 +229,7 @@ class _ActionSequenceRecallScreenState extends ConsumerState<ActionSequenceRecal
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: _activeVisualAction.isNotEmpty
-                              ? DesignSystem.primary
+                              ? DesignSystem.accent(context)
                               : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                           width: _activeVisualAction.isNotEmpty ? 4 : 2,
                         ),
@@ -258,7 +258,7 @@ class _ActionSequenceRecallScreenState extends ConsumerState<ActionSequenceRecal
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: _activeVisualAction.isNotEmpty
-                                    ? DesignSystem.primary
+                                    ? DesignSystem.accent(context)
                                     : (isDark ? Colors.white30 : Colors.black38),
                                 letterSpacing: 1.5,
                               ),

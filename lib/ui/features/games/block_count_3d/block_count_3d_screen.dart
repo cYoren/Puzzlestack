@@ -244,14 +244,14 @@ class _BlockCount3DScreenState extends ConsumerState<BlockCount3DScreen> {
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                                 borderSide: BorderSide(
-                                  color: DesignSystem.primary.withValues(alpha: 0.6),
+                                  color: DesignSystem.accent(context).withValues(alpha: 0.6),
                                   width: 2.0,
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                                 borderSide: BorderSide(
-                                  color: DesignSystem.primary,
+                                  color: DesignSystem.accent(context),
                                   width: 2.0,
                                 ),
                               ),
@@ -485,7 +485,7 @@ class IsometricBlocksPainter extends CustomPainter {
           ];
 
           // Indigo base color for blocks
-          const baseColor = DesignSystem.primary;
+          final baseColor = colorScheme.primary;
 
           for (int f = 0; f < 6; f++) {
             final normal = faceNormals[f];

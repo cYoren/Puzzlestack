@@ -176,7 +176,7 @@ class _LogicalSyllogismsScreenState extends ConsumerState<LogicalSyllogismsScree
       style: TextStyle(
         fontSize: isConclusion ? 22 : 18,
         fontWeight: isConclusion ? FontWeight.w900 : FontWeight.w500,
-        color: isConclusion ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface,
+        color: isConclusion ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface,
       ),
     );
   }

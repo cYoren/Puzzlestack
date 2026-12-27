@@ -80,7 +80,7 @@ class _GroceryListScreenState extends ConsumerState<GroceryListScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildStat(l10n.score.toUpperCase(), '${state.score}', DesignSystem.primary),
+                _buildStat(l10n.score.toUpperCase(), '${state.score}', DesignSystem.accent(context)),
                 _buildStat(l10n.trials.toUpperCase(), '${state.trial}/10', DesignSystem.accentBerry),
               ],
             ),
@@ -171,10 +171,10 @@ class _GroceryListScreenState extends ConsumerState<GroceryListScreen> {
                       child: Text(
                         state.testItem!['item']!,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 36,
                           fontWeight: FontWeight.w900,
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           letterSpacing: 1.5,
                         ),
                       ),

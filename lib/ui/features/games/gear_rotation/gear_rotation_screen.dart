@@ -192,13 +192,13 @@ class _GearRotationScreenState extends ConsumerState<GearRotationScreen>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: DesignSystem.primary.withValues(alpha: 0.1),
+                    color: DesignSystem.accent(context).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                   ),
                   child: Text(
                     '$_score / $_targetScore',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           fontWeight: FontWeight.bold,
                         ),
                   ),

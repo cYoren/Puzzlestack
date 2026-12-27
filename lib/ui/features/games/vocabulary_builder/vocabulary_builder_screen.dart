@@ -89,7 +89,7 @@ class _VocabularyBuilderScreenState extends ConsumerState<VocabularyBuilderScree
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _buildStatCard('SCORE', state.score.toString(), DesignSystem.primary),
+        _buildStatCard('SCORE', state.score.toString(), DesignSystem.accent(context)),
         _buildStatCard('TIME', '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.secondary),
       ],
     );

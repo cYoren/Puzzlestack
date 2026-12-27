@@ -89,9 +89,9 @@ class _DividedAttentionScreenState extends ConsumerState<DividedAttentionScreen>
                   color: colorScheme.surface,
                   child: Text(
                     l10n.dividedAttentionScore(state.score),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w900,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),

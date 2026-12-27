@@ -112,11 +112,11 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
                             style: TextStyle(
                               fontSize: 24, 
                               fontWeight: FontWeight.w900,
-                              color: state.isInvalidGuess ? DesignSystem.error : DesignSystem.primary,
+                              color: state.isInvalidGuess ? DesignSystem.error : DesignSystem.accent(context),
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Icon(state.unitIcon, size: 24, color: DesignSystem.primary),
+                          Icon(state.unitIcon, size: 24, color: DesignSystem.accent(context)),
                         ],
                       ),
                     ),
@@ -209,7 +209,7 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
         icons.add(
           Padding(
             padding: const EdgeInsets.all(1.0),
-            child: Icon(icon, size: 16, color: DesignSystem.primary),
+            child: Icon(icon, size: 16, color: DesignSystem.accent(context)),
           ),
         );
       }
@@ -233,7 +233,7 @@ class _BalanceScaleScreenState extends ConsumerState<BalanceScaleScreen> {
           ),
         ),
         const SizedBox(width: 2),
-        Icon(unitIcon, size: 16, color: DesignSystem.primary.withValues(alpha: 0.5)),
+        Icon(unitIcon, size: 16, color: DesignSystem.accent(context).withValues(alpha: 0.5)),
       ],
     );
   }

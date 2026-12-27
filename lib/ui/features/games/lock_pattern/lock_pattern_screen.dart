@@ -166,7 +166,7 @@ class _LockPatternScreenState extends ConsumerState<LockPatternScreen> {
                               child: CustomPaint(
                                 painter: _PatternPainter(
                                   pattern: state.currentGuess,
-                                  color: DesignSystem.primary,
+                                  color: DesignSystem.accent(context),
                                   dotColor: colorScheme.onSurface
                                       .withValues(alpha: 0.1),
                                 ),
@@ -184,7 +184,7 @@ class _LockPatternScreenState extends ConsumerState<LockPatternScreen> {
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
                       color: state.currentGuess.length == state.patternLength
-                          ? DesignSystem.primary
+                          ? DesignSystem.accent(context)
                           : colorScheme.onSurface.withValues(alpha: 0.7),
                       letterSpacing: 1.0,
                     ),
@@ -227,7 +227,7 @@ class _LockPatternScreenState extends ConsumerState<LockPatternScreen> {
               shape: BoxShape.circle,
               color: isUsed
                   ? colorScheme.onSurface.withValues(alpha: 0.2)
-                  : DesignSystem.primary,
+                  : DesignSystem.accent(context),
               border: Border.all(
                   color: colorScheme.onSurface.withValues(alpha: 0.1),
                   width: 1),

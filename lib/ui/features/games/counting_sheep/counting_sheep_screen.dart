@@ -160,7 +160,7 @@ class _CountingSheepScreenState extends ConsumerState<CountingSheepScreen> {
                 keyboardType: TextInputType.number,
                 textAlign: TextAlign.center,
                 autofocus: true,
-                style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: DesignSystem.primary),
+                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
                 decoration: const InputDecoration(
                   border: InputBorder.none,
                   hintText: '0',

@@ -83,7 +83,7 @@ class _DoubleNBackScreenState extends ConsumerState<DoubleNBackScreen> {
           children: [
             Text(
               l10n.doubleNBackScore(state.score),
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: DesignSystem.primary),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
             ),
             const SizedBox(height: DesignSystem.spaceLG),
             Expanded(
@@ -181,7 +181,7 @@ class _DoubleNBackScreenState extends ConsumerState<DoubleNBackScreen> {
                 color: isActive ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                 border: Border.all(
-                  color: isActive ? DesignSystem.primary : Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
+                  color: isActive ? DesignSystem.accent(context) : Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
                   width: 2,
                 ),
               ),

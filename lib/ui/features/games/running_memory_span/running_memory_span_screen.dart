@@ -150,10 +150,10 @@ class _RunningMemorySpanScreenState extends ConsumerState<RunningMemorySpanScree
         child: state.currentCharacter.isNotEmpty
             ? Text(
                 state.currentCharacter,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 128,
                   fontWeight: FontWeight.w900,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               )
             : const SizedBox(),
@@ -227,7 +227,7 @@ class _RunningMemorySpanScreenState extends ConsumerState<RunningMemorySpanScree
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.timeLeft.toUpperCase(), '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.timeLeft.toUpperCase(), '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.runningSpanNItems.toUpperCase(), '${state.recallCount}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.score.toUpperCase(), '${state.score}', DesignSystem.success, isSmall),
         ],

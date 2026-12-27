@@ -394,7 +394,7 @@ class _DualTaskMemoryScreenState extends ConsumerState<DualTaskMemoryScreen> {
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                       border: Border.all(
                         color: isSelected
-                            ? DesignSystem.primary
+                            ? DesignSystem.accent(context)
                             : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                         width: isSelected ? 2 : 1,
                       ),
@@ -405,7 +405,7 @@ class _DualTaskMemoryScreenState extends ConsumerState<DualTaskMemoryScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: isSelected ? DesignSystem.primary : null,
+                        color: isSelected ? DesignSystem.accent(context) : null,
                       ),
                     ),
                   ),

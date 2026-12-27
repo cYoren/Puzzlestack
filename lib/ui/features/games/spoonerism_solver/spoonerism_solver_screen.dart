@@ -83,7 +83,7 @@ class _SpoonerismSolverScreenState extends ConsumerState<SpoonerismSolverScreen>
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return LayoutBuilder(
@@ -98,16 +98,16 @@ class _SpoonerismSolverScreenState extends ConsumerState<SpoonerismSolverScreen>
                       padding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG),
                       child: TangibleContainer(
                         padding: const EdgeInsets.all(24),
-                        color: DesignSystem.gameIndigo,
-                        shadowColor: const Color(0xFF4338CA),
+                        color: DesignSystem.accent(context),
+                        shadowColor: DesignSystem.primaryShadow,
                         child: Center(
                           child: Text(
                             state.spoonerism.toUpperCase(),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.w900,
-                              color: Colors.white,
+                              color: DesignSystem.onAccent(context),
                             ),
                           ),
                         ),

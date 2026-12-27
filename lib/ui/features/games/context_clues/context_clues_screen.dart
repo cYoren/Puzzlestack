@@ -229,7 +229,7 @@ class ContextCluesScreen extends ConsumerWidget {
 
   Widget _buildInstruction(ContextCluesState state, BuildContext context) {
     String text = 'CHOOSE THE WORD THAT FITS';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
 
     if (state.status == ContextCluesStatus.success || state.status == ContextCluesStatus.completed) {
       text = 'EXCELLENT CONTEXTUAL MATCH!';

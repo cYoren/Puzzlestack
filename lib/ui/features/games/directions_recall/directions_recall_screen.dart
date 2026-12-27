@@ -290,7 +290,7 @@ class _DirectionsRecallScreenState extends ConsumerState<DirectionsRecallScreen>
                             borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                             border: Border.all(
                               color: isSelected
-                                  ? DesignSystem.primary
+                                  ? DesignSystem.accent(context)
                                   : (isStart ? Colors.green : (isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.1))),
                               width: isSelected || isStart ? 2.5 : 1.0,
                             ),
@@ -307,7 +307,7 @@ class _DirectionsRecallScreenState extends ConsumerState<DirectionsRecallScreen>
                                 ),
                               )
                               : (isSelected
-                                  ? const Icon(Icons.location_on_rounded, size: 28, color: DesignSystem.primary)
+                                  ? Icon(Icons.location_on_rounded, size: 28, color: DesignSystem.accent(context))
                                   : null),
                         ),
                       );

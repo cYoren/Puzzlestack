@@ -71,7 +71,7 @@ class _SumPyramidScreenState extends ConsumerState<SumPyramidScreen> {
         textStyle = TextStyle(
           fontWeight: FontWeight.w900,
           fontSize: blockSize * 0.35,
-          color: Colors.white,
+          color: colorScheme.onPrimary,
         );
       } else if (isWrong) {
         blockColor = colorScheme.error.withValues(alpha: 0.1);

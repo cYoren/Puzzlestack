@@ -97,10 +97,10 @@ class _DefinitionDashScreenState extends ConsumerState<DefinitionDashScreen> {
                             child: Text(
                               state.puzzle!.word.toUpperCase(),
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 36,
                                 fontWeight: FontWeight.w900,
-                                color: Colors.white,
+                                color: DesignSystem.onColor(DesignSystem.gamePurple),
                                 letterSpacing: 4,
                               ),
                             ),
@@ -127,7 +127,7 @@ class _DefinitionDashScreenState extends ConsumerState<DefinitionDashScreen> {
                             padding: const EdgeInsets.only(bottom: DesignSystem.spaceSM),
                             child: TangibleButton(
                               onTap: () => notifier.selectOption(option),
-                              color: buttonColor,
+                              color: buttonColor ?? colorScheme.surface,
                               width: double.infinity,
                               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
                               child: Center(
@@ -137,7 +137,7 @@ class _DefinitionDashScreenState extends ConsumerState<DefinitionDashScreen> {
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w700,
-                                      color: buttonColor != null ? Colors.white : colorScheme.onSurface,
+                                      color: buttonColor != null ? DesignSystem.onColor(buttonColor) : colorScheme.onSurface,
                                     ),
                                   ),
                                 ),

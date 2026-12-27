@@ -76,7 +76,7 @@ class _PalindromeBuilderScreenState extends ConsumerState<PalindromeBuilderScree
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return LayoutBuilder(
@@ -96,10 +96,10 @@ class _PalindromeBuilderScreenState extends ConsumerState<PalindromeBuilderScree
                         child: Center(
                           child: Text(
                             state.display.toUpperCase(),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 32,
                               fontWeight: FontWeight.w900,
-                              color: Colors.white,
+                              color: DesignSystem.onColor(DesignSystem.gameAmber),
                               letterSpacing: 4,
                             ),
                           ),
@@ -182,11 +182,11 @@ class _PalindromeBuilderScreenState extends ConsumerState<PalindromeBuilderScree
                               color: DesignSystem.gameAmber,
                               shadowColor: const Color(0xFFB45309),
                               padding: const EdgeInsets.symmetric(vertical: 16),
-                              child: const Center(
+                              child: Center(
                                 child: Text(
                                   'SUBMIT',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: DesignSystem.onColor(DesignSystem.gameAmber),
                                     fontWeight: FontWeight.w900,
                                     fontSize: 18,
                                   ),

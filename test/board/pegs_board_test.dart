@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -149,6 +150,79 @@ void main() {
   });
 
   group('paint', () {
+    test('a peg draws a visible disc in light and dark', () async {
+      final puzzle = engine.generate(
+        difficulty: PegsDifficulty.easy,
+        random: Random(8),
+      );
+      final board = PegsBoard(
+        state: PegsState(
+          puzzle: puzzle,
+          grid: puzzle.start,
+          difficulty: PegsDifficulty.easy,
+        ),
+      );
+      final int pegIndex = puzzle.start.indexOf(PegCell.peg);
+      final int row = pegIndex ~/ puzzle.cols;
+      final int col = pegIndex % puzzle.cols;
+      const double side = 400;
+      const List<PuzzlePalette> palettes = <PuzzlePalette>[
+        PuzzlePalette(
+          bed: Color(0xFFF8FAFC),
+          surface: Color(0xFFFFFFFF),
+          ink: Color(0xFF0F172A),
+          muted: Color(0xFF64748B),
+          primary: Color(0xFF4338CA),
+          error: Color(0xFFEF4444),
+          success: Color(0xFF10B981),
+          outline: Color(0xFFCBD5E1),
+          structure: Color(0xFF2A2A33),
+          line: Color(0xFFC3C8D2),
+        ),
+        PuzzlePalette(
+          bed: Color(0xFF08080A),
+          surface: Color(0xFF141416),
+          ink: Color(0xFFF1EFE7),
+          muted: Color(0xFF9C988C),
+          primary: Color(0xFF9C97FF),
+          error: Color(0xFFEF4444),
+          success: Color(0xFF10B981),
+          outline: Color(0xFF26262A),
+          structure: Color(0xFF7C7C8A),
+          line: Color(0xFF3E3E4A),
+        ),
+      ];
+      for (final palette in palettes) {
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder);
+        final surface = PuzzleCanvas(
+          canvas: canvas,
+          size: const Size(side, side),
+          palette: palette,
+        );
+        board.paint(surface, board.state);
+        final image =
+            await recorder.endRecording().toImage(side.toInt(), side.toInt());
+        final data =
+            (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+        final centre = board.cellCenter(row, col);
+        final x = (centre.dx * side).round().clamp(0, side.toInt() - 1);
+        final y = (centre.dy * side).round().clamp(0, side.toInt() - 1);
+        final int index = (y * side.toInt() + x) * 4;
+        final Color pixel = Color.fromARGB(
+          data.getUint8(index + 3),
+          data.getUint8(index),
+          data.getUint8(index + 1),
+          data.getUint8(index + 2),
+        );
+        expect(
+          pixel,
+          palette.primary,
+          reason: 'the peg centre should be the live colour, not the cell',
+        );
+      }
+    });
+
     testWidgets('drawing a board raises nothing', (tester) async {
       final puzzle = engine.generate(random: Random(8));
       final board = PegsBoard(

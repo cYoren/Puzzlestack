@@ -211,7 +211,7 @@ class _PercentageShoppingScreenState extends ConsumerState<PercentageShoppingScr
               CircleAvatar(
                 radius: 40,
                 backgroundColor: DesignSystem.primary.withValues(alpha: 0.1),
-                child: Icon(_itemIcon, size: 40, color: DesignSystem.primary),
+                child: Icon(_itemIcon, size: 40, color: DesignSystem.accent(context)),
               ),
               const SizedBox(height: 16),
               Text(

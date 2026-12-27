@@ -204,10 +204,10 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
     } else if (state.phase == ReadingSpanPhase.showingLetter && state.highlightedLetter.isNotEmpty) {
       return Text(
         state.highlightedLetter,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 120,
           fontWeight: FontWeight.w900,
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
       );
     } else if (state.phase == ReadingSpanPhase.recalling) {
@@ -282,7 +282,7 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.readingSpanLength, '${state.currentLength}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

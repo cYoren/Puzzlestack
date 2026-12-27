@@ -155,7 +155,7 @@ class AssociativePairsScreen extends ConsumerWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildStatCard('LEVEL', '${state.currentLevel}/5', DesignSystem.accentAmber, context),
-        _buildStatCard('PAIRS', '${state.pairs.length}', DesignSystem.primary, context),
+        _buildStatCard('PAIRS', '${state.pairs.length}', DesignSystem.accent(context), context),
         if (state.status == AssociativeStatus.questioning)
           _buildStatCard(
               'PROGRESS',

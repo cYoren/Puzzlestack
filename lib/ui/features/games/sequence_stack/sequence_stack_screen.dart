@@ -235,7 +235,7 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
               ),
               const SizedBox(height: 30),
               if (_phase == 'idle') ...[
-                const Icon(Icons.layers_rounded, size: 80, color: DesignSystem.primary),
+                Icon(Icons.layers_rounded, size: 80, color: DesignSystem.accent(context)),
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: _startOperations,

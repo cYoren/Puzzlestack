@@ -72,7 +72,7 @@ class AscentScreen extends ConsumerWidget {
         GameStat(
           label: l10n.ascentNext.toUpperCase(),
           value: '${state.nextNumber}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
         GameStat(
           label: l10n.ascentDepth.toUpperCase(),

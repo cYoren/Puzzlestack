@@ -230,10 +230,10 @@ class _FibonacciMergeScreenState extends ConsumerState<FibonacciMergeScreen> {
           ),
           Text(
             score.toString(), 
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w900, 
-              color: DesignSystem.primary
+              color: DesignSystem.accent(context)
             )
           ),
         ],
@@ -336,7 +336,7 @@ class _AnimatedTileState extends State<_AnimatedTile> with SingleTickerProviderS
               style: TextStyle(
                 fontSize: _getFontSize(tile.value),
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: _getTileTextColor(context, tile.value),
               ),
             ),
           ),
@@ -351,9 +351,14 @@ class _AnimatedTileState extends State<_AnimatedTile> with SingleTickerProviderS
     return 16;
   }
 
+  Color _getTileTextColor(BuildContext context, int value) {
+    if (value <= 3) return DesignSystem.onAccent(context);
+    return Colors.white;
+  }
+
   Color _getTileColor(BuildContext context, int value) {
-    if (value <= 2) return DesignSystem.primary.withValues(alpha: 0.6);
-    if (value <= 3) return DesignSystem.primary;
+    if (value <= 2) return DesignSystem.accent(context).withValues(alpha: 0.6);
+    if (value <= 3) return DesignSystem.accent(context);
     if (value <= 5) return DesignSystem.accentEmerald.withValues(alpha: 0.7);
     if (value <= 8) return DesignSystem.accentEmerald;
     if (value <= 13) return DesignSystem.accentAmber.withValues(alpha: 0.7);

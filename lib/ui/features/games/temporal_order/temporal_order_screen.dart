@@ -148,7 +148,7 @@ class TemporalOrderScreen extends ConsumerWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildStatCard('LEVEL', '${state.currentLevel}/5', DesignSystem.accentAmber, context),
-        _buildStatCard('ROUND', '${state.currentRound}/3', DesignSystem.primary, context),
+        _buildStatCard('ROUND', '${state.currentRound}/3', DesignSystem.accent(context), context),
         _buildStatCard('SEQUENCE', '${state.sequence.length} ICONS', DesignSystem.accentTeal, context),
       ],
     );

@@ -284,8 +284,8 @@ class _VectorGridAlignmentScreenState extends ConsumerState<VectorGridAlignmentS
           Expanded(
             child: SliderTheme(
               data: SliderThemeData(
-                activeTrackColor: DesignSystem.primary,
-                thumbColor: DesignSystem.primary,
+                activeTrackColor: DesignSystem.accent(context),
+                thumbColor: DesignSystem.accent(context),
                 trackHeight: 3,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
               ),

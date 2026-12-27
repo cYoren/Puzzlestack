@@ -275,9 +275,9 @@ class _FindWordScreenState extends ConsumerState<FindWordScreen>
         break;
       default:
         if (isSpecialKey) {
-          color = DesignSystem.primary;
+          color = DesignSystem.accent(context);
           shadowColor = DesignSystem.primaryShadow;
-          textColor = Colors.white;
+          textColor = DesignSystem.onAccent(context);
         }
         break;
     }

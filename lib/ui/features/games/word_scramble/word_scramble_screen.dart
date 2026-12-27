@@ -72,7 +72,7 @@ class _WordScrambleScreenState extends ConsumerState<WordScrambleScreen> {
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return Column(
@@ -125,7 +125,7 @@ class _WordScrambleScreenState extends ConsumerState<WordScrambleScreen> {
                                   border: Border.all(
                                     color: state.isInvalidGuess 
                                         ? DesignSystem.error 
-                                        : (letter.isNotEmpty ? DesignSystem.primary : colorScheme.outline.withValues(alpha: 0.5)),
+                                        : (letter.isNotEmpty ? DesignSystem.accent(context) : colorScheme.outline.withValues(alpha: 0.5)),
                                     width: 2,
                                   ),
                                 ),
@@ -175,10 +175,10 @@ class _WordScrambleScreenState extends ConsumerState<WordScrambleScreen> {
                                     child: FittedBox(
                                       child: Text(
                                         letter.toUpperCase(),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontWeight: FontWeight.w900,
                                           fontSize: 18,
-                                          color: DesignSystem.primary,
+                                          color: DesignSystem.accent(context),
                                         ),
                                       ),
                                     ),

@@ -228,7 +228,7 @@ class _TargetNumberScreenState extends ConsumerState<TargetNumberScreen> {
                 child: Text(
                   '= ${state.currentResult!.toStringAsFixed(state.currentResult! % 1 == 0 ? 0 : 2)}',
                   style: TextStyle(
-                    color: isWrong ? DesignSystem.error : DesignSystem.primary,
+                    color: isWrong ? DesignSystem.error : DesignSystem.accent(context),
                     fontWeight: FontWeight.w800,
                     fontSize: 18,
                   ),

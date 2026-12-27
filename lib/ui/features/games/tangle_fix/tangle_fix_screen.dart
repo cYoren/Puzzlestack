@@ -91,6 +91,7 @@ class _TangleFixScreenState extends ConsumerState<TangleFixScreen> {
                 draggingNodeId: state.draggingNodeId,
                 isSolved: state.isSolved,
                 onSurfaceColor: Theme.of(context).colorScheme.onSurface,
+                primaryColor: DesignSystem.accent(context),
               ),
               size: Size.infinite,
             ),
@@ -108,6 +109,7 @@ class TanglePainter extends CustomPainter {
   final String? draggingNodeId;
   final bool isSolved;
   final Color onSurfaceColor;
+  final Color primaryColor;
 
   TanglePainter({
     required this.nodes,
@@ -116,6 +118,7 @@ class TanglePainter extends CustomPainter {
     this.draggingNodeId,
     required this.isSolved,
     required this.onSurfaceColor,
+    required this.primaryColor,
   });
 
   @override
@@ -140,7 +143,7 @@ class TanglePainter extends CustomPainter {
         edgePaint.color = DesignSystem.error.withValues(alpha: 0.8);
         edgePaint.strokeWidth = 4.5;
       } else {
-        edgePaint.color = DesignSystem.primary.withValues(alpha: 0.4);
+        edgePaint.color = primaryColor.withValues(alpha: 0.4);
         edgePaint.strokeWidth = 3.5;
       }
       

@@ -81,10 +81,10 @@ class MathPathScreen extends ConsumerWidget {
         const SizedBox(height: DesignSystem.spaceXS),
         Text(
           '${state.level.targetSum}',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 36,
             fontWeight: FontWeight.w900,
-            color: DesignSystem.primary,
+            color: DesignSystem.accent(context),
           ),
         ),
         const SizedBox(height: DesignSystem.spaceSM),
@@ -92,7 +92,7 @@ class MathPathScreen extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
           color: state.currentSum > state.level.targetSum 
               ? DesignSystem.accentBerry.withValues(alpha: 0.1) 
-              : DesignSystem.primary.withValues(alpha: 0.05),
+              : DesignSystem.accent(context).withValues(alpha: 0.08),
           radius: DesignSystem.radiusFull,
           depth: 2,
           child: Text(
@@ -100,7 +100,7 @@ class MathPathScreen extends ConsumerWidget {
             style: TextStyle(
               color: state.currentSum > state.level.targetSum 
                   ? DesignSystem.accentBerry 
-                  : DesignSystem.primary,
+                  : DesignSystem.accent(context),
               fontWeight: FontWeight.w800,
               fontSize: 14,
             ),
@@ -138,7 +138,7 @@ class MathPathScreen extends ConsumerWidget {
                 radius: DesignSystem.radiusSM,
                 padding: const EdgeInsets.all(4.0),
                 color: isInPath 
-                    ? (isLast ? DesignSystem.primary : DesignSystem.primary.withValues(alpha: 0.3)) 
+                    ? (isLast ? DesignSystem.accent(context) : DesignSystem.accent(context).withValues(alpha: 0.3)) 
                     : Theme.of(context).colorScheme.surface,
                 onTap: () {
                   HapticFeedbackUtil.lightImpact();
@@ -149,7 +149,7 @@ class MathPathScreen extends ConsumerWidget {
                     child: Text(
                       '${state.level.grid[y][x]}',
                       style: TextStyle(
-                        color: isInPath && isLast ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                        color: isInPath && isLast ? DesignSystem.onAccent(context) : Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.w900,
                         fontSize: 20,
                       ),

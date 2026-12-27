@@ -189,7 +189,7 @@ class _BinaryScaleBalanceScreenState extends ConsumerState<BinaryScaleBalanceScr
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
-                          color: _currentWeight == _targetWeight ? Colors.green : DesignSystem.primary,
+                          color: _currentWeight == _targetWeight ? Colors.green : DesignSystem.accent(context),
                         ),
                       ),
                     ],
