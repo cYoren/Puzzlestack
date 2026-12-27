@@ -1270,57 +1270,70 @@ class _FeedCardState extends ConsumerState<_FeedCard>
             ],
           ),
           if (!compact) const SizedBox(height: 4),
-          Row(
+          // A swipe preview can be narrower than the viewport. Keep the
+          // puzzle controls and preference controls together at full size.
+          OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.center,
             children: [
-              _quietButton(
-                context,
-                icon: Icons.refresh_rounded,
-                tooltip: l10n?.restartPuzzle ?? 'Restart',
-                onTap: widget.onRestart,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _quietButton(
+                    context,
+                    icon: Icons.refresh_rounded,
+                    tooltip: l10n?.restartPuzzle ?? 'Restart',
+                    onTap: widget.onRestart,
+                  ),
+                  if (onHint != null)
+                    _quietButton(
+                      context,
+                      key: ValueKey<String>('feed_hint_${widget.game.id}'),
+                      icon: Icons.lightbulb_outline_rounded,
+                      tooltip: 'Hint',
+                      onTap: () => requestHint(context, ref, onHint),
+                    ),
+                  _quietButton(
+                    context,
+                    icon: Icons.help_outline_rounded,
+                    tooltip: l10n?.howToPlay ?? 'How to Play',
+                    onTap: widget.onGuide,
+                  ),
+                ],
               ),
-              if (onHint != null)
-                _quietButton(
-                  context,
-                  key: ValueKey<String>('feed_hint_${widget.game.id}'),
-                  icon: Icons.lightbulb_outline_rounded,
-                  tooltip: 'Hint',
-                  onTap: () => requestHint(context, ref, onHint),
-                ),
-              _quietButton(
-                context,
-                icon: Icons.help_outline_rounded,
-                tooltip: l10n?.howToPlay ?? 'How to Play',
-                onTap: widget.onGuide,
-              ),
-              const Spacer(),
-              _quietButton(
-                context,
-                icon: widget.liked
-                    ? Icons.favorite_rounded
-                    : Icons.favorite_border_rounded,
-                tooltip: widget.liked
-                    ? 'Remove from favourites'
-                    : 'Add to favourites',
-                onTap: widget.onLike,
-                tinted: widget.liked,
-              ),
-              _quietButton(
-                context,
-                key: ValueKey<String>('feed_dislike_${widget.game.id}'),
-                icon: widget.disliked
-                    ? Icons.thumb_down_rounded
-                    : Icons.thumb_down_off_alt_rounded,
-                tooltip: widget.disliked
-                    ? 'Undo less like this'
-                    : 'Less like this',
-                onTap: widget.onDislike,
-                ink: widget.disliked,
-              ),
-              _quietButton(
-                context,
-                icon: Icons.visibility_off_outlined,
-                tooltip: 'Hide from the deal',
-                onTap: widget.onBlock,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _quietButton(
+                    context,
+                    icon: widget.liked
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    tooltip: widget.liked
+                        ? 'Remove from favourites'
+                        : 'Add to favourites',
+                    onTap: widget.onLike,
+                    tinted: widget.liked,
+                  ),
+                  _quietButton(
+                    context,
+                    key: ValueKey<String>('feed_dislike_${widget.game.id}'),
+                    icon: widget.disliked
+                        ? Icons.thumb_down_rounded
+                        : Icons.thumb_down_off_alt_rounded,
+                    tooltip: widget.disliked
+                        ? 'Undo less like this'
+                        : 'Less like this',
+                    onTap: widget.onDislike,
+                    ink: widget.disliked,
+                  ),
+                  _quietButton(
+                    context,
+                    icon: Icons.visibility_off_outlined,
+                    tooltip: 'Hide from the deal',
+                    onTap: widget.onBlock,
+                  ),
+                ],
               ),
             ],
           ),

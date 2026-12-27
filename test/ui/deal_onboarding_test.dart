@@ -137,6 +137,26 @@ void main() {
     await Hive.close();
   });
 
+  testWidgets('narrow hint cards keep both groups of actions reachable', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(280, 740));
+    await tester.pumpWidget(
+      _app(
+        home: const FeedScreen(startGameId: 'futoshiki'),
+        store: _storeWith(const DealPreferences(onboardingCompleted: true)),
+      ),
+    );
+    await tester.pump();
+    final hint = tester.getRect(find.byTooltip('Hint'));
+    final hide = tester.getRect(find.byTooltip('Hide from the deal'));
+    expect(hide.top, greaterThanOrEqualTo(hint.bottom));
+    expect(hide.right, lessThanOrEqualTo(280));
+    expect(hide.size, const Size(44, 44));
+    expect(tester.takeException(), isNull);
+    await _teardown(tester);
+  });
+
   testWidgets('the opening goal wraps on a narrow phone', (tester) async {
     _sizeTo(tester, const Size(360, 740));
     await tester.pumpWidget(
