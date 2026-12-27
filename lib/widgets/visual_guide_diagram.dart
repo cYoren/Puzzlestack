@@ -138,29 +138,13 @@ const Map<String, GamePreviewKind> _visualMotifs = <String, GamePreviewKind>{
   'salad': GamePreviewKind.grid,
   'seismic': GamePreviewKind.grid,
   'map': GamePreviewKind.grid,
-  'cube': GamePreviewKind.grid,
-  'game_2048': GamePreviewKind.grid,
   // Maze.
   'classic_maze': GamePreviewKind.maze,
   'rotating_maze': GamePreviewKind.maze,
   'color_maze_nav': GamePreviewKind.maze,
   'path_finder': GamePreviewKind.maze,
-  'ascent': GamePreviewKind.maze,
-  // Path and pipe.
-  'pipes': GamePreviewKind.path,
-  'netslide': GamePreviewKind.path,
-  'yajilin': GamePreviewKind.path,
-  'masyu': GamePreviewKind.path,
-  'laser_link': GamePreviewKind.path,
-  'mirror_maze': GamePreviewKind.path,
-  'tangle_fix': GamePreviewKind.path,
   // Stack, sort and slide.
-  'color_flood': GamePreviewKind.stack,
-  'hue_sort': GamePreviewKind.stack,
-  'same_game': GamePreviewKind.stack,
   'tower_of_london': GamePreviewKind.stack,
-  'twiddle': GamePreviewKind.stack,
-  'slide_puzzle': GamePreviewKind.stack,
   // Shapes.
   'tangram': GamePreviewKind.shapes,
   'polyomino_tiling': GamePreviewKind.shapes,
@@ -181,11 +165,6 @@ const Map<GamePreviewKind, List<String>> _motifCaptions =
         'Start at one side and find the way out.',
         'Trace a route through open cells only.',
         'Reach the exit to solve the maze.',
-      ],
-      GamePreviewKind.path: <String>[
-        'The two ends need one connected trail.',
-        'Tap or drag along adjacent cells to link them.',
-        'Join the ends with one clean path.',
       ],
       GamePreviewKind.stack: <String>[
         'Look at the stacked pieces and open spaces.',
@@ -2339,9 +2318,6 @@ class _GuidePainter extends CustomPainter {
       case GamePreviewKind.maze:
         _motifMaze(p);
         return;
-      case GamePreviewKind.path:
-        _motifPath(p);
-        return;
       case GamePreviewKind.stack:
         _motifStack(p);
         return;
@@ -2467,64 +2443,6 @@ class _GuidePainter extends CustomPainter {
       }
       p.canvas.drawPath(full, p.strokePaint(p.ink, math.max(2, cell * 0.16)));
       p.circle(exit, cell * 0.28, fill: p.valid);
-      p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
-    }
-  }
-
-  void _motifPath(_GuidePen p) {
-    final Rect board = _squareArea(p, widthFactor: 0.66);
-    final double stepX = board.width / 3;
-    final double stepY = board.height / 3;
-    Offset pt(int r, int c) =>
-        Offset(board.left + c * stepX, board.top + r * stepY);
-
-    for (int r = 0; r < 4; r++) {
-      for (int c = 0; c < 4; c++) {
-        p.circle(pt(r, c), math.max(2.2, stepX * 0.055), fill: p.muted);
-      }
-    }
-
-    const List<List<int>> path = <List<int>>[
-      <int>[0, 0],
-      <int>[0, 1],
-      <int>[1, 1],
-      <int>[1, 2],
-      <int>[2, 2],
-      <int>[2, 3],
-      <int>[3, 3],
-    ];
-
-    Offset scaled(List<int> c) => pt(c[0], c[1]);
-
-    if (p.step == 0) {
-      p.circle(scaled(path.first), stepX * 0.18, stroke: p.signal, width: 2);
-      p.circle(scaled(path.last), stepX * 0.18, stroke: p.ink, width: 2);
-    } else if (p.step == 1) {
-      final Path partial = Path()
-        ..moveTo(scaled(path[0]).dx, scaled(path[0]).dy)
-        ..lineTo(scaled(path[1]).dx, scaled(path[1]).dy)
-        ..lineTo(scaled(path[2]).dx, scaled(path[2]).dy)
-        ..lineTo(scaled(path[3]).dx, scaled(path[3]).dy);
-      p.canvas.drawPath(
-        partial,
-        p.strokePaint(p.signal, math.max(2, stepX * 0.12)),
-      );
-      p.circle(scaled(path.first), stepX * 0.18, fill: p.signal);
-      p.circle(scaled(path[3]), stepX * 0.17, stroke: p.signal, width: 1.8);
-      p.circle(scaled(path.last), stepX * 0.18, stroke: p.ink, width: 2);
-    } else {
-      final Path full = Path();
-      for (int i = 0; i < path.length; i++) {
-        final Offset o = scaled(path[i]);
-        if (i == 0) {
-          full.moveTo(o.dx, o.dy);
-        } else {
-          full.lineTo(o.dx, o.dy);
-        }
-      }
-      p.canvas.drawPath(full, p.strokePaint(p.ink, math.max(2, stepX * 0.13)));
-      p.circle(scaled(path.first), stepX * 0.18, fill: p.valid);
-      p.circle(scaled(path.last), stepX * 0.18, fill: p.valid);
       p.check(Offset(board.right + 2, board.top + 2), 9, color: p.valid);
     }
   }

@@ -95,29 +95,13 @@ const List<String> _motifVisualGames = <String>[
   'salad',
   'seismic',
   'map',
-  'cube',
-  'game_2048',
   // Maze.
   'classic_maze',
   'rotating_maze',
   'color_maze_nav',
   'path_finder',
-  'ascent',
-  // Path and pipe.
-  'pipes',
-  'netslide',
-  'yajilin',
-  'masyu',
-  'laser_link',
-  'mirror_maze',
-  'tangle_fix',
   // Stack, sort and slide.
-  'color_flood',
-  'hue_sort',
-  'same_game',
   'tower_of_london',
-  'twiddle',
-  'slide_puzzle',
   // Shapes.
   'tangram',
   'polyomino_tiling',
@@ -152,6 +136,25 @@ const List<String> _nonVisualGames = <String>[
   'word_ladder_step',
 ];
 
+const List<String> _prunedMismatchedGames = <String>[
+  // Motif diagrams that contradicted the game's actual mechanic.
+  'game_2048',
+  'cube',
+  'color_flood',
+  'same_game',
+  'twiddle',
+  'slide_puzzle',
+  'hue_sort',
+  'yajilin',
+  'masyu',
+  'laser_link',
+  'mirror_maze',
+  'tangle_fix',
+  'pipes',
+  'netslide',
+  'ascent',
+];
+
 void main() {
   test('visual games are classified by one curated allowlist', () {
     for (final String id in _visualGames) {
@@ -171,6 +174,16 @@ void main() {
         isVisualGuideGame(id, guide!.category),
         isFalse,
         reason: '$id should stay text-only',
+      );
+    }
+
+    for (final String id in _prunedMismatchedGames) {
+      final GameGuide? guide = gameGuides[id];
+      expect(guide, isNotNull, reason: 'missing guide for $id');
+      expect(
+        isVisualGuideGame(id, guide!.category),
+        isFalse,
+        reason: '$id should stay text-only; its motif diagram mismatched play',
       );
     }
   });
