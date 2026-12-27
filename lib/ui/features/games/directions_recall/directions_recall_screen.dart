@@ -358,7 +358,7 @@ class _DirectionsRecallScreenState extends ConsumerState<DirectionsRecallScreen>
                     onPressed: _userSelection != null ? _onSubmit : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
-                      foregroundColor: Colors.white,
+                      foregroundColor: DesignSystem.onColor(Colors.green),
                       disabledBackgroundColor: Colors.grey[400]?.withValues(alpha: 0.2),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(DesignSystem.radiusMD),

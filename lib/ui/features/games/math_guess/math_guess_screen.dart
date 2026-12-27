@@ -430,7 +430,12 @@ class _MathGuessScreenState extends ConsumerState<MathGuessScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: state.currentInput.isEmpty
+                      ? DesignSystem.onColor(
+                          Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
+                          over: Theme.of(context).colorScheme.surface,
+                        )
+                      : DesignSystem.onColor(DesignSystem.accentEmerald),
                   letterSpacing: 1.5,
                 ),
               ),

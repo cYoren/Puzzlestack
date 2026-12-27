@@ -103,7 +103,7 @@ class _SternbergTaskScreenState extends ConsumerState<SternbergTaskScreen> {
                     child: TangibleButton(
                       onTap: () => notifier.answer(false),
                       color: DesignSystem.error,
-                      child: Text(l10n.no.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                      child: Text(l10n.no.toUpperCase(), style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900)),
                     ),
                   ),
                 ],

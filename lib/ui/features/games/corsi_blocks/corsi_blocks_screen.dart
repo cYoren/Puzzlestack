@@ -150,7 +150,7 @@ class _CorsiBlocksScreenState extends ConsumerState<CorsiBlocksScreen> {
                 depth: isHighlighted ? 1.0 : 3.0,
                 child: Center(
                   child: isHighlighted 
-                      ? const Icon(Icons.star_rounded, color: Colors.white, size: 32)
+                      ? Icon(Icons.star_rounded, color: DesignSystem.onColor(DesignSystem.accentAmber), size: 32)
                       : (isTapped ? Icon(Icons.check_rounded, color: DesignSystem.accent(context), size: 24) : null),
                 ),
               );

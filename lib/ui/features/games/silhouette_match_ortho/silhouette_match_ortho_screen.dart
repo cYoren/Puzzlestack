@@ -301,8 +301,12 @@ class _SilhouetteMatchOrthoScreenState extends ConsumerState<SilhouetteMatchOrth
                           child: Center(
                             child: Text(
                               state.isFailed ? 'FAILED (TAP RESET)' : 'SUBMIT RESPONSE',
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: DesignSystem.onColor(
+                                  state.selectedIndex == null
+                                      ? theme.colorScheme.outline
+                                      : (state.isFailed ? theme.colorScheme.error : DesignSystem.success),
+                                ),
                                 fontWeight: FontWeight.w900,
                               ),
                             ),

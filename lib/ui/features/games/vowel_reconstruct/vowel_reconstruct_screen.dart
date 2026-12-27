@@ -134,8 +134,8 @@ class _VowelReconstructScreenState extends ConsumerState<VowelReconstructScreen>
                             child: FittedBox(
                               child: Text(
                                 vowel,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: DesignSystem.onColor(DesignSystem.gameAmber),
                                   fontSize: 24,
                                   fontWeight: FontWeight.w900,
                                 ),

@@ -129,8 +129,8 @@ class _OxymoronHuntScreenState extends ConsumerState<OxymoronHuntScreen> {
                           fontWeight: FontWeight.w900,
                           color: isFound 
                               ? DesignSystem.gamePurple 
-                              : isSelected 
-                                  ? Colors.white 
+                              : isSelected
+                                  ? DesignSystem.onColor(DesignSystem.gamePurple)
                                   : colorScheme.onSurface,
                         ),
                       ),

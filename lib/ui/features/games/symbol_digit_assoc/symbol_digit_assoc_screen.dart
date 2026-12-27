@@ -394,7 +394,7 @@ class _SymbolDigitAssocScreenState extends ConsumerState<SymbolDigitAssocScreen>
                   onPressed: _userAnswers.contains(null) ? null : _checkAnswers,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: DesignSystem.gameGreen,
-                    foregroundColor: Colors.white,
+                    foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                     ),

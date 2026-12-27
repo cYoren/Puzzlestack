@@ -314,8 +314,12 @@ class _ShadowPivotScreenState extends ConsumerState<ShadowPivotScreen> {
                           child: Center(
                             child: Text(
                               state.isFailed ? AppLocalizations.of(context)!.gameOver : AppLocalizations.of(context)!.btnSubmit,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: DesignSystem.onColor(
+                                  state.selectedIndex == null
+                                      ? theme.colorScheme.outline
+                                      : (state.isFailed ? theme.colorScheme.error : DesignSystem.success),
+                                ),
                                 fontWeight: FontWeight.w900,
                               ),
                             ),

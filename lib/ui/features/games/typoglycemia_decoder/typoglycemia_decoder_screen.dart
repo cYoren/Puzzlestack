@@ -189,13 +189,13 @@ class _TypoglycemiaDecoderScreenState extends ConsumerState<TypoglycemiaDecoderS
                     children: [
                       Text(
                         AppLocalizations.of(context)!.phaseDecodeTheSentence.toUpperCase(),
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.2, fontSize: 13),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.gamePurple), fontWeight: FontWeight.bold, letterSpacing: 1.2, fontSize: 13),
                       ),
                       const SizedBox(height: 12),
                       Text(
                         scrambled,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600, height: 1.4),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.gamePurple), fontSize: 18, fontWeight: FontWeight.w600, height: 1.4),
                       ),
                     ],
                   ),

@@ -249,7 +249,7 @@ class _VectorGridAlignmentScreenState extends ConsumerState<VectorGridAlignmentS
                 onPressed: _checkAlignment,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: DesignSystem.gameGreen,
-                  foregroundColor: Colors.white,
+                  foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                   ),

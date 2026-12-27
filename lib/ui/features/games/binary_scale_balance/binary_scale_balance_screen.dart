@@ -252,7 +252,9 @@ class _BinaryScaleBalanceScreenState extends ConsumerState<BinaryScaleBalanceScr
                   onPressed: _onSubmit,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _currentWeight == _targetWeight ? Colors.green : DesignSystem.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: _currentWeight == _targetWeight
+                        ? DesignSystem.onColor(Colors.green)
+                        : DesignSystem.onColor(DesignSystem.primary),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                     ),

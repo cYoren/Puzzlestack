@@ -291,8 +291,12 @@ class _BlockCount3DScreenState extends ConsumerState<BlockCount3DScreen> {
                               child: Center(
                                 child: Text(
                                   l10n.blockCount3DSubmitGuess,
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: TextStyle(
+                                    color: DesignSystem.onColor(
+                                      state.currentGuess == null
+                                          ? theme.colorScheme.outline
+                                          : DesignSystem.success,
+                                    ),
                                     fontWeight: FontWeight.w900,
                                   ),
                                 ),

@@ -350,11 +350,11 @@ class _ClassicMazeScreenState extends ConsumerState<ClassicMazeScreen> {
                 color: DesignSystem.success,
                 shape: BoxShape.circle,
               ),
-              child: const Center(
+              child: Center(
                 child: FittedBox(
                   child: Icon(
                     Icons.flag_rounded,
-                    color: Colors.white,
+                    color: DesignSystem.onColor(DesignSystem.success),
                     size: 14,
                   ),
                 ),

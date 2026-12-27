@@ -178,7 +178,7 @@ class _OperationSpanScreenState extends ConsumerState<OperationSpanScreen> {
               child: TangibleButton(
                 onTap: () => notifier.answerMath(false),
                 color: DesignSystem.error,
-                child: Text(l10n.falseLabel.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                child: Text(l10n.falseLabel.toUpperCase(), style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900)),
               ),
             ),
           ],

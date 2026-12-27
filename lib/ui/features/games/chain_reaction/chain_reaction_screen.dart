@@ -189,9 +189,9 @@ class _ChainReactionScreenState extends ConsumerState<ChainReactionScreen> {
                     _controller.clear();
                   },
                   color: DesignSystem.gameGreen,
-                  child: const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Icon(Icons.add_rounded, color: Colors.white),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Icon(Icons.add_rounded, color: DesignSystem.onColor(DesignSystem.gameGreen)),
                   ),
                 ),
               ],

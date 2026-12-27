@@ -421,7 +421,7 @@ class _DualTaskMemoryScreenState extends ConsumerState<DualTaskMemoryScreen> {
               onPressed: _selectedRecallWords.length == 4 ? _checkRecall : null,
               style: ElevatedButton.styleFrom(
                 backgroundColor: DesignSystem.gameGreen,
-                foregroundColor: Colors.white,
+                foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                 ),

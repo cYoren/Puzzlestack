@@ -161,8 +161,8 @@ class _ConsonantReconstructScreenState extends ConsumerState<ConsonantReconstruc
                 child: FittedBox(
                   child: Text(
                     char,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: DesignSystem.onColor(DesignSystem.gamePurple),
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
                     ),

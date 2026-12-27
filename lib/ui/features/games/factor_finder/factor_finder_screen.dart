@@ -236,8 +236,8 @@ class _FactorFinderScreenState extends ConsumerState<FactorFinderScreen> {
                             buttonColor = DesignSystem.accentEmerald;
                             shadowColor = DesignSystem.accentEmerald.withValues(alpha: 0.7);
                             depth = 0.0;
-                            textStyle = const TextStyle(
-                              color: Colors.white,
+                            textStyle = TextStyle(
+                              color: DesignSystem.onColor(DesignSystem.accentEmerald),
                               fontWeight: FontWeight.w900,
                               fontSize: 22,
                             );
@@ -245,8 +245,8 @@ class _FactorFinderScreenState extends ConsumerState<FactorFinderScreen> {
                             buttonColor = colorScheme.error;
                             shadowColor = colorScheme.error.withValues(alpha: 0.7);
                             depth = 2.0;
-                            textStyle = const TextStyle(
-                              color: Colors.white,
+                            textStyle = TextStyle(
+                              color: DesignSystem.onColor(colorScheme.error),
                               fontWeight: FontWeight.w900,
                               fontSize: 22,
                             );

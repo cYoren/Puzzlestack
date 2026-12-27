@@ -129,8 +129,8 @@ class _EtymologyOriginScreenState extends ConsumerState<EtymologyOriginScreen> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w900,
                                   fontSize: 16,
-                                  color: (state.isGameOver && (isCorrect || isSelected)) 
-                                      ? Colors.white 
+                                  color: (state.isGameOver && (isCorrect || isSelected))
+                                      ? DesignSystem.onColor(btnColor)
                                       : colorScheme.onSurface,
                                 ),
                               ),

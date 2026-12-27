@@ -132,7 +132,7 @@ class _LetterCancellationScreenState extends ConsumerState<LetterCancellationScr
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w900,
-                          color: isFound ? Colors.white : colorScheme.onSurface,
+                          color: isFound ? DesignSystem.onColor(DesignSystem.success) : colorScheme.onSurface,
                         ),
                       ),
                     ),

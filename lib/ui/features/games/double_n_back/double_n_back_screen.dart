@@ -117,7 +117,7 @@ class _DoubleNBackScreenState extends ConsumerState<DoubleNBackScreen> {
                           fontWeight: FontWeight.w900,
                           fontSize: 12,
                           color: state.positionMatchPressed
-                              ? Colors.white
+                              ? DesignSystem.onColor(DesignSystem.success)
                               : colorScheme.onSurface,
                         ),
                       ),
@@ -139,7 +139,7 @@ class _DoubleNBackScreenState extends ConsumerState<DoubleNBackScreen> {
                           fontWeight: FontWeight.w900,
                           fontSize: 12,
                           color: state.letterMatchPressed
-                              ? Colors.white
+                              ? DesignSystem.onColor(DesignSystem.success)
                               : colorScheme.onSurface,
                         ),
                       ),

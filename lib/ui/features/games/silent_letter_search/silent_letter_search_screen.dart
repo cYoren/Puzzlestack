@@ -120,11 +120,11 @@ class _SilentLetterSearchScreenState extends ConsumerState<SilentLetterSearchScr
                         shadowColor: const Color(0xFF166534),
                         depth: 4,
                         padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'SUBMIT',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: DesignSystem.onColor(DesignSystem.gameGreen),
                               fontWeight: FontWeight.w900,
                               fontSize: 18,
                               letterSpacing: 1.2,

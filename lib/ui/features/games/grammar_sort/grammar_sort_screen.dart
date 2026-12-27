@@ -144,12 +144,12 @@ class _GrammarSortScreenState extends ConsumerState<GrammarSortScreen> {
                         onTap: () => notifier.sortWord(PartOfSpeech.noun),
                         color: DesignSystem.gameBlue,
                         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-                        child: const Center(
+                        child: Center(
                           child: FittedBox(
                             child: Text(
                               'NOUN',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: DesignSystem.onColor(DesignSystem.gameBlue),
                                 fontSize: 20,
                                 fontWeight: FontWeight.w900,
                               ),
@@ -168,12 +168,12 @@ class _GrammarSortScreenState extends ConsumerState<GrammarSortScreen> {
                         onTap: () => notifier.sortWord(PartOfSpeech.verb),
                         color: DesignSystem.gameGreen,
                         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-                        child: const Center(
+                        child: Center(
                           child: FittedBox(
                             child: Text(
                               'VERB',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: DesignSystem.onColor(DesignSystem.gameGreen),
                                 fontSize: 20,
                                 fontWeight: FontWeight.w900,
                               ),
@@ -188,12 +188,12 @@ class _GrammarSortScreenState extends ConsumerState<GrammarSortScreen> {
                         onTap: () => notifier.sortWord(PartOfSpeech.adjective),
                         color: DesignSystem.gamePurple,
                         padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-                        child: const Center(
+                        child: Center(
                           child: FittedBox(
                             child: Text(
                               'ADJECTIVE',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: DesignSystem.onColor(DesignSystem.gamePurple),
                                 fontSize: 20,
                                 fontWeight: FontWeight.w900,
                               ),

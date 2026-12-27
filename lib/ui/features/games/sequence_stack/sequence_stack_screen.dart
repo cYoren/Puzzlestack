@@ -343,7 +343,7 @@ class _SequenceStackScreenState extends ConsumerState<SequenceStackScreen> {
                     onPressed: _onSubmit,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
-                      foregroundColor: Colors.white,
+                      foregroundColor: DesignSystem.onColor(Colors.green),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(DesignSystem.radiusMD)),
                     ),
                     child: Text(AppLocalizations.of(context)!.btnSubmitStack, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),

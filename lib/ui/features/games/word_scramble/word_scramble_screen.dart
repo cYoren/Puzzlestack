@@ -90,8 +90,8 @@ class _WordScrambleScreenState extends ConsumerState<WordScrambleScreen> {
                           child: FittedBox(
                             child: Text(
                               state.scrambledWord.toUpperCase(),
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: DesignSystem.onColor(DesignSystem.accentAmber),
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 6,

@@ -359,7 +359,9 @@ class _StoryBuilderScreenState extends ConsumerState<StoryBuilderScreen> {
             onTap: () => _onSentenceTapped(sentence),
             leading: CircleAvatar(
               backgroundColor: isCorrectlyPlaced ? DesignSystem.gameGreen : Colors.grey,
-              foregroundColor: Colors.white,
+              foregroundColor: DesignSystem.onColor(
+                isCorrectlyPlaced ? DesignSystem.gameGreen : Colors.grey,
+              ),
               child: Text(isCorrectlyPlaced ? '${correctIndex + 1}' : '?'),
             ),
             title: Text(

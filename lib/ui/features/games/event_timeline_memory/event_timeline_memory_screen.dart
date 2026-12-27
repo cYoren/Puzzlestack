@@ -488,7 +488,7 @@ class _EventTimelineMemoryScreenState extends ConsumerState<EventTimelineMemoryS
             onPressed: _placedEvents.contains(null) ? null : _checkTimeline,
             style: ElevatedButton.styleFrom(
               backgroundColor: DesignSystem.gameGreen,
-              foregroundColor: Colors.white,
+              foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
               ),

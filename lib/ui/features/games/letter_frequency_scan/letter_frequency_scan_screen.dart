@@ -90,10 +90,10 @@ class LetterFrequencyScanScreen extends ConsumerWidget {
                         ),
                         child: Text(
                           state.targetLetter,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.w900,
-                            color: Colors.white,
+                            color: DesignSystem.onColor(DesignSystem.gamePurple),
                           ),
                         ),
                       ),
@@ -141,11 +141,11 @@ class LetterFrequencyScanScreen extends ConsumerWidget {
               shadowColor: const Color(0xFF6B21A8),
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'SUBMIT',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: DesignSystem.onColor(DesignSystem.gamePurple),
                     fontWeight: FontWeight.w900,
                     fontSize: 18,
                     letterSpacing: 2,
