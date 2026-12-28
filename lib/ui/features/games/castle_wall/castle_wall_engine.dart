@@ -49,8 +49,7 @@ import 'dart:math';
 const int kCastleWallSize = 5;
 
 /// Segments between orthogonal neighbours on the shipped board.
-const int kCastleWallEdgeCount =
-    2 * kCastleWallSize * (kCastleWallSize - 1);
+const int kCastleWallEdgeCount = 2 * kCastleWallSize * (kCastleWallSize - 1);
 
 /// What the player has noted about a cell. Three states, three values:
 /// unmarked is not outside, or a dealt board would look decided.
@@ -61,10 +60,10 @@ const int kCastleWallOutside = 2;
 /// The mark one tap on [mark] produces: unmarked, inside, outside,
 /// unmarked.
 int nextCastleWallMark(int mark) => switch (mark) {
-      kCastleWallUnmarked => kCastleWallInside,
-      kCastleWallInside => kCastleWallOutside,
-      _ => kCastleWallUnmarked,
-    };
+  kCastleWallUnmarked => kCastleWallInside,
+  kCastleWallInside => kCastleWallOutside,
+  _ => kCastleWallUnmarked,
+};
 
 /// Clue colour: white inside the loop, black outside, grey either.
 enum CastleWallColour { white, black, grey }
@@ -75,25 +74,25 @@ enum CastleWallDir { north, east, south, west }
 
 extension CastleWallDirGeometry on CastleWallDir {
   int get dr => switch (this) {
-        CastleWallDir.north => -1,
-        CastleWallDir.east => 0,
-        CastleWallDir.south => 1,
-        CastleWallDir.west => 0,
-      };
+    CastleWallDir.north => -1,
+    CastleWallDir.east => 0,
+    CastleWallDir.south => 1,
+    CastleWallDir.west => 0,
+  };
 
   int get dc => switch (this) {
-        CastleWallDir.north => 0,
-        CastleWallDir.east => 1,
-        CastleWallDir.south => 0,
-        CastleWallDir.west => -1,
-      };
+    CastleWallDir.north => 0,
+    CastleWallDir.east => 1,
+    CastleWallDir.south => 0,
+    CastleWallDir.west => -1,
+  };
 
   CastleWallDir get opposite => switch (this) {
-        CastleWallDir.north => CastleWallDir.south,
-        CastleWallDir.east => CastleWallDir.west,
-        CastleWallDir.south => CastleWallDir.north,
-        CastleWallDir.west => CastleWallDir.east,
-      };
+    CastleWallDir.north => CastleWallDir.south,
+    CastleWallDir.east => CastleWallDir.west,
+    CastleWallDir.south => CastleWallDir.north,
+    CastleWallDir.west => CastleWallDir.east,
+  };
 
   String get label => name;
 }
@@ -103,8 +102,8 @@ extension CastleWallDirGeometry on CastleWallDir {
 /// clue always carries an arrow.
 class CastleWallClue {
   CastleWallClue({required this.colour, this.arrow, this.number})
-      : assert((arrow == null) == (number == null)),
-        assert(colour != CastleWallColour.grey || arrow != null);
+    : assert((arrow == null) == (number == null)),
+      assert(colour != CastleWallColour.grey || arrow != null);
 
   final CastleWallColour colour;
   final CastleWallDir? arrow;
@@ -118,10 +117,10 @@ class CastleWallClue {
   CastleWallClue withoutArrow() => CastleWallClue(colour: colour);
 
   CastleWallClue asGrey() => CastleWallClue(
-        colour: CastleWallColour.grey,
-        arrow: arrow,
-        number: number,
-      );
+    colour: CastleWallColour.grey,
+    arrow: arrow,
+    number: number,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -134,9 +133,8 @@ class CastleWallClue {
   int get hashCode => Object.hash(colour, arrow, number);
 
   @override
-  String toString() => hasArrow
-      ? '${colour.name} ${number}${arrow!.name}'
-      : colour.name;
+  String toString() =>
+      hasArrow ? '${colour.name} $number${arrow!.name}' : colour.name;
 }
 
 /// The segment joining two neighbouring cells, or -1 when they are not
@@ -261,14 +259,10 @@ int _arrowMask(int cell, CastleWallDir dir) {
     final rb = b ~/ n;
     final cb = b % n;
     final counts = switch (dir) {
-      CastleWallDir.east =>
-        ra == row && rb == row && min(ca, cb) >= col,
-      CastleWallDir.west =>
-        ra == row && rb == row && max(ca, cb) <= col,
-      CastleWallDir.south =>
-        ca == col && cb == col && min(ra, rb) >= row,
-      CastleWallDir.north =>
-        ca == col && cb == col && max(ra, rb) <= row,
+      CastleWallDir.east => ra == row && rb == row && min(ca, cb) >= col,
+      CastleWallDir.west => ra == row && rb == row && max(ca, cb) <= col,
+      CastleWallDir.south => ca == col && cb == col && min(ra, rb) >= row,
+      CastleWallDir.north => ca == col && cb == col && max(ra, rb) <= row,
     };
     if (counts) mask |= 1 << edge;
   }
@@ -324,10 +318,10 @@ class CastleWallPuzzle {
     required Map<int, CastleWallClue> clues,
     required this.solutionEdges,
     this.rounds = 0,
-  })  : clues = Map<int, CastleWallClue>.unmodifiable(clues),
-        loopCells = _loopOrder(solutionEdges) ?? const [],
-        solutionMasks = _masksOf(solutionEdges),
-        inside = _insideOf(solutionEdges);
+  }) : clues = Map<int, CastleWallClue>.unmodifiable(clues),
+       loopCells = _loopOrder(solutionEdges) ?? const [],
+       solutionMasks = _masksOf(solutionEdges),
+       inside = _insideOf(solutionEdges);
 
   /// Clue cells. The loop never enters these.
   final Map<int, CastleWallClue> clues;
@@ -417,19 +411,16 @@ class CastleWallPuzzle {
   }
 
   /// The wall the player starts with: nothing drawn.
-  List<bool> initialEdges() =>
-      List<bool>.filled(kCastleWallEdgeCount, false);
+  List<bool> initialEdges() => List<bool>.filled(kCastleWallEdgeCount, false);
 
   /// The notes the player starts with: nothing marked.
-  List<int> initialMarks() =>
-      List<int>.filled(cellCount, kCastleWallUnmarked);
+  List<int> initialMarks() => List<int>.filled(cellCount, kCastleWallUnmarked);
 
   /// True when [edgeMask] is a legal answer to the printed clues: one
   /// closed loop, never through a clue cell, white clues inside, black
   /// clues outside, every arrow count met. This checks the rule, not
   /// equality with [solutionEdges]; uniqueness makes the two the same.
-  bool isLegal(int edgeMask) =>
-      CastleWallEngine.isLegalClues(clues, edgeMask);
+  bool isLegal(int edgeMask) => CastleWallEngine.isLegalClues(clues, edgeMask);
 
   /// True when the player's drawn segments finish the board. Marks are
   /// notes and play no part.
@@ -468,8 +459,7 @@ class CastleWallPropagation {
   final bool consistent;
 
   bool get complete =>
-      consistent &&
-      (inMask | outMask) == (1 << kCastleWallEdgeCount) - 1;
+      consistent && (inMask | outMask) == (1 << kCastleWallEdgeCount) - 1;
 
   int get decidedEdges => _popcount(inMask | outMask);
 }
@@ -537,8 +527,7 @@ class CastleWallEngine {
       if (clue.isWhite && !_insideByPolygon(order, cell)) return false;
       if (clue.isBlack && _insideByPolygon(order, cell)) return false;
       if (clue.hasArrow &&
-          _popcount(edgeMask & _arrowMask(cell, clue.arrow!)) !=
-              clue.number) {
+          _popcount(edgeMask & _arrowMask(cell, clue.arrow!)) != clue.number) {
         return false;
       }
     }
@@ -715,11 +704,11 @@ class CastleWallEngine {
             if (!members.contains(cell)) setOff(cell);
           }
         } else {
-          final otherWork = compCells.length > 1 ||
+          final otherWork =
+              compCells.length > 1 ||
               [
                 for (var cell = 0; cell < n * n; cell++)
-                  if (onM & (1 << cell) != 0 && !comp.containsKey(cell))
-                    cell,
+                  if (onM & (1 << cell) != 0 && !comp.containsKey(cell)) cell,
               ].isNotEmpty;
           if (otherWork) {
             for (var e = 0; e < kCastleWallEdgeCount; e++) {
@@ -820,8 +809,7 @@ class CastleWallEngine {
           if (!connectedWithout(-1)) return done(rounds, false);
           final forced = [
             for (final cell in possible)
-              if (onM & (1 << cell) == 0 && !connectedWithout(cell))
-                cell,
+              if (onM & (1 << cell) == 0 && !connectedWithout(cell)) cell,
           ];
           if (forced.isNotEmpty) {
             for (final cell in forced) {
@@ -891,11 +879,19 @@ class CastleWallEngine {
       }
       final choice = _branchEdge(state);
       if (choice < 0) return;
-      search(state.inMask | (1 << choice), state.outMask, state.onMask,
-          state.offMask);
+      search(
+        state.inMask | (1 << choice),
+        state.outMask,
+        state.onMask,
+        state.offMask,
+      );
       if (solutions.length >= limit) return;
-      search(state.inMask, state.outMask | (1 << choice), state.onMask,
-          state.offMask);
+      search(
+        state.inMask,
+        state.outMask | (1 << choice),
+        state.onMask,
+        state.offMask,
+      );
     }
 
     search(0, 0, 0, 0);
@@ -1003,9 +999,7 @@ class CastleWallEngine {
       final cell = rng.nextInt(n * n);
       if (whites.contains(cell) || blacks.contains(cell)) continue;
       final nearWhite = whites.any(
-        (w) =>
-            (cell ~/ n - w ~/ n).abs() <= 1 &&
-            (cell % n - w % n).abs() <= 1,
+        (w) => (cell ~/ n - w ~/ n).abs() <= 1 && (cell % n - w % n).abs() <= 1,
       );
       if (nearWhite) continue;
       blacks.add(cell);
@@ -1162,11 +1156,7 @@ class CastleWallEngine {
   /// Tap a cell centre: cycle the inside/outside note. Clue cells
   /// already say where they end up, so they take no note. Returns null
   /// when the tap does nothing.
-  List<int>? applyTapCell(
-    CastleWallPuzzle puzzle,
-    List<int> marks,
-    int cell,
-  ) {
+  List<int>? applyTapCell(CastleWallPuzzle puzzle, List<int> marks, int cell) {
     if (cell < 0 || cell >= puzzle.cellCount) return null;
     if (puzzle.isClue(cell)) return null;
     final next = [...marks];
@@ -1179,10 +1169,7 @@ class CastleWallEngine {
   /// segment propagation proves empty, lifted for them. Read off the
   /// propagator, not the stored answer. Drawing is hinted before
   /// lifting: laying wall is the move the player came for.
-  ({int edge, bool drawn})? hint(
-    CastleWallPuzzle puzzle,
-    List<bool> edges,
-  ) {
+  ({int edge, bool drawn})? hint(CastleWallPuzzle puzzle, List<bool> edges) {
     final result = solve(puzzle);
     ({int edge, bool drawn})? lift;
     for (var edge = 0; edge < kCastleWallEdgeCount; edge++) {
@@ -1197,10 +1184,7 @@ class CastleWallEngine {
   }
 
   /// Applies a hint segment.
-  List<bool> applyHint(
-    List<bool> edges,
-    ({int edge, bool drawn}) found,
-  ) {
+  List<bool> applyHint(List<bool> edges, ({int edge, bool drawn}) found) {
     final next = [...edges];
     next[found.edge] = found.drawn;
     return next;
@@ -1208,7 +1192,7 @@ class CastleWallEngine {
 
   /// The finished wall.
   List<bool> solvedEdges(CastleWallPuzzle puzzle) => [
-        for (var edge = 0; edge < kCastleWallEdgeCount; edge++)
-          puzzle.solutionEdges & (1 << edge) != 0,
-      ];
+    for (var edge = 0; edge < kCastleWallEdgeCount; edge++)
+      puzzle.solutionEdges & (1 << edge) != 0,
+  ];
 }

@@ -41,7 +41,8 @@ final class CastleWallNotifierProvider
   }
 }
 
-String _$castleWallNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$castleWallNotifierHash() =>
+    r'4bd1c1752968f9d22c970d11836f1b562a0e14aa';
 
 abstract class _$CastleWallNotifier extends $Notifier<CastleWallState> {
   CastleWallState build();

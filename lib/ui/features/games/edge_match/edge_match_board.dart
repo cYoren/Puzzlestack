@@ -49,9 +49,9 @@ class EdgeMatchBoard extends GridBoard<EdgeMatchState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (var row = 0; row < state.size; row++)
-          for (var col = 0; col < cols; col++) cell(row, col),
-      ];
+    for (var row = 0; row < state.size; row++)
+      for (var col = 0; col < cols; col++) cell(row, col),
+  ];
 
   bool _isBoardRow(int row) => row < state.size;
 

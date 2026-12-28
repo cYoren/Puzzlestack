@@ -33,10 +33,10 @@ const int kYinYangWhite = 2;
 
 /// The mark one tap on [mark] produces: unknown, black, white, unknown.
 int nextYinYangMark(int mark) => switch (mark) {
-      kYinYangUnknown => kYinYangBlack,
-      kYinYangBlack => kYinYangWhite,
-      _ => kYinYangUnknown,
-    };
+  kYinYangUnknown => kYinYangBlack,
+  kYinYangBlack => kYinYangWhite,
+  _ => kYinYangUnknown,
+};
 
 /// Maps a solution cell to the player vocabulary.
 int yinYangMarkOfSolution(bool isBlack) =>
@@ -46,8 +46,8 @@ int yinYangMarkOfSolution(bool isBlack) =>
 /// shading that satisfies them.
 class YinYangPuzzle {
   YinYangPuzzle({required this.givens, required this.solution})
-      : assert(givens.length == kYinYangCells),
-        assert(solution.length == kYinYangCells);
+    : assert(givens.length == kYinYangCells),
+      assert(solution.length == kYinYangCells);
 
   /// Per cell: [kYinYangBlack] or [kYinYangWhite] when given,
   /// [kYinYangUnknown] when the player decides.
@@ -62,8 +62,7 @@ class YinYangPuzzle {
 
   int get cellCount => kYinYangCells;
 
-  int get givenCount =>
-      givens.where((mark) => mark != kYinYangUnknown).length;
+  int get givenCount => givens.where((mark) => mark != kYinYangUnknown).length;
 
   int get blackGivenCount =>
       givens.where((mark) => mark == kYinYangBlack).length;
@@ -172,8 +171,7 @@ class YinYangPropagation {
   bool get solved =>
       consistent && marks.every((mark) => mark != kYinYangUnknown);
 
-  int get decided =>
-      marks.where((mark) => mark != kYinYangUnknown).length;
+  int get decided => marks.where((mark) => mark != kYinYangUnknown).length;
 }
 
 class YinYangEngine {
@@ -210,8 +208,7 @@ class YinYangEngine {
           white |= 1 << cell;
         }
       }
-      final completed =
-          _count(black, white, cap: 1, rng: rng, strong: true);
+      final completed = _count(black, white, cap: 1, rng: rng, strong: true);
       if (completed.count == 0) continue;
       final solution = completed.solution!;
       if (!_validFull(solution)) continue;
@@ -376,14 +373,18 @@ class YinYangEngine {
           }
         }
       }
-      // Enclosed unknown components.
+      // Enclosed unknown components. A component walled in by one colour
+      // cannot hold the other colour, because that colour would be cut
+      // off from its placed cells outside. That needs the other colour
+      // to have a placed cell at all: with none placed yet, the whole
+      // other region may still lie inside the component.
       for (final component in _components(unknown)) {
         final adjacent = _expand(component) & ~component;
         final touchesBlack = adjacent & black != 0;
         final touchesWhite = adjacent & white != 0;
-        if (touchesBlack && !touchesWhite) {
+        if (touchesBlack && !touchesWhite && white != 0) {
           newBlack |= component;
-        } else if (touchesWhite && !touchesBlack) {
+        } else if (touchesWhite && !touchesBlack && black != 0) {
           newWhite |= component;
         }
       }
@@ -657,8 +658,7 @@ class YinYangEngine {
     return components;
   }
 
-  bool _connected(int mask) =>
-      mask != 0 && _flood(mask, mask & -mask) == mask;
+  bool _connected(int mask) => mask != 0 && _flood(mask, mask & -mask) == mask;
 
   int _popcount(int mask) {
     var count = 0;

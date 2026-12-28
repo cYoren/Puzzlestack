@@ -74,8 +74,8 @@ class PalisadePuzzle {
     required this.clues,
     required this.solutionWalls,
     required this.solutionOwner,
-  })  : assert(clues.length == size.cellCount),
-        assert(solutionOwner.length == size.cellCount);
+  }) : assert(clues.length == size.cellCount),
+       assert(solutionOwner.length == size.cellCount);
 
   final PalisadeSize size;
 
@@ -164,8 +164,7 @@ class PalisadePuzzle {
 
   /// Walls around [cell] in the player's walls, outer border included.
   int wallsAround(List<bool> walls, int cell) =>
-      outerWalls(cell) +
-      cellEdges[cell].where((edge) => walls[edge]).length;
+      outerWalls(cell) + cellEdges[cell].where((edge) => walls[edge]).length;
 
   /// True when the player's wall count around a clue already matches
   /// it. Feedback on the player's own walls only, so it leaks nothing.
@@ -426,10 +425,10 @@ class PalisadeEngine {
     var rounds = 0;
 
     PalisadePropagation done(bool consistent) => PalisadePropagation(
-          marks: marks,
-          consistent: consistent,
-          rounds: rounds,
-        );
+      marks: marks,
+      consistent: consistent,
+      rounds: rounds,
+    );
 
     // Components of cells joined by edges whose mark is in [want].
     (List<int>, List<List<int>>) components(Set<int> want) {
@@ -446,8 +445,7 @@ class PalisadeEngine {
           cells.add(cell);
           for (final edge in cellEdges[cell]) {
             if (!want.contains(marks[edge])) continue;
-            final other =
-                edges[edge].a == cell ? edges[edge].b : edges[edge].a;
+            final other = edges[edge].a == cell ? edges[edge].b : edges[edge].a;
             if (comp[other] < 0) {
               comp[other] = id;
               stack.add(other);
@@ -631,8 +629,9 @@ class PalisadeEngine {
             final edge = probe.edgeIndexBetween(a, b);
             if (edge != null) ids.add(edge);
           }
-          final walls =
-              ids.where((edge) => marks[edge] == kPalisadeWall).length;
+          final walls = ids
+              .where((edge) => marks[edge] == kPalisadeWall)
+              .length;
           final unknown = [
             for (final edge in ids)
               if (marks[edge] == kPalisadeUnknown) edge,
@@ -689,9 +688,7 @@ class PalisadeEngine {
           if (result.marks[edge] == kPalisadeUnknown) edge,
       ];
       if (unknown.isEmpty) {
-        final walls = [
-          for (final mark in result.marks) mark == kPalisadeWall,
-        ];
+        final walls = [for (final mark in result.marks) mark == kPalisadeWall];
         if (puzzle.isSolvedWalls(walls)) solutions.add(walls);
         return;
       }

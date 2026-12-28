@@ -41,7 +41,7 @@ final class EdgeMatchNotifierProvider
   }
 }
 
-String _$edgeMatchNotifierHash() => r'ff92d2c1e8e2584f5128c8e0f2a81b781efcd96a';
+String _$edgeMatchNotifierHash() => r'7beb0957d91f8b75fed7ba827339226f9c7cbd98';
 
 abstract class _$EdgeMatchNotifier extends $Notifier<EdgeMatchState> {
   EdgeMatchState build();

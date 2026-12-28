@@ -8,9 +8,9 @@ import 'package:puzzle/ui/features/games/yin_yang/yin_yang_provider.dart';
 const engine = YinYangEngine();
 
 YinYangPuzzle handPuzzle(List<int> givens) => YinYangPuzzle(
-      givens: givens,
-      solution: List<bool>.filled(kYinYangCells, false),
-    );
+  givens: givens,
+  solution: List<bool>.filled(kYinYangCells, false),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -20,19 +20,30 @@ void main() {
       final rng = Random(3);
       for (var i = 0; i < 10; i++) {
         final puzzle = engine.generate(random: rng);
-        expect(engine.countSolutions(puzzle, limit: 2), 1,
-            reason: '#$i must have one answer');
-        expect(puzzle.blackShare, inInclusiveRange(0.30, 0.70),
-            reason: '#$i black share');
-        expect(puzzle.givenCount, inInclusiveRange(5, 14),
-            reason: '#$i givens');
+        expect(
+          engine.countSolutions(puzzle, limit: 2),
+          1,
+          reason: '#$i must have one answer',
+        );
+        expect(
+          puzzle.blackShare,
+          inInclusiveRange(0.30, 0.70),
+          reason: '#$i black share',
+        );
+        expect(
+          puzzle.givenCount,
+          inInclusiveRange(5, 14),
+          reason: '#$i givens',
+        );
       }
     });
 
     test('the exact counter can find a second answer when one exists', () {
       // No givens at all: many shadings fit, so a counter that always
       // says one would be caught here.
-      final puzzle = handPuzzle(List<int>.filled(kYinYangCells, kYinYangUnknown));
+      final puzzle = handPuzzle(
+        List<int>.filled(kYinYangCells, kYinYangUnknown),
+      );
       expect(engine.countSolutions(puzzle, limit: 2), 2);
     });
 
@@ -52,8 +63,11 @@ void main() {
         final puzzle = engine.generate(random: rng);
         final result = engine.propagate(puzzle);
         expect(result.consistent, isTrue, reason: '#$i');
-        expect(result.solved, isTrue,
-            reason: '#$i needs a guess, so it cannot ship');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '#$i needs a guess, so it cannot ship',
+        );
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
           expect(
             result.marks[cell],
@@ -80,9 +94,7 @@ void main() {
       final puzzle = engine.generate(random: Random(6));
       expect(puzzle.isSolvedMarks([...puzzle.givens]), isFalse);
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kYinYangWhite),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kYinYangWhite)),
         isFalse,
       );
       // The answer with one given flipped breaks the givens.
@@ -90,13 +102,16 @@ void main() {
         for (final isBlack in puzzle.solution) yinYangMarkOfSolution(isBlack),
       ];
       final given = puzzle.givens.indexWhere((mark) => mark != kYinYangUnknown);
-      flipped[given] =
-          flipped[given] == kYinYangBlack ? kYinYangWhite : kYinYangBlack;
+      flipped[given] = flipped[given] == kYinYangBlack
+          ? kYinYangWhite
+          : kYinYangBlack;
       expect(puzzle.isSolvedMarks(flipped), isFalse);
     });
 
     test('a monochromatic 2x2 block is not a solve, and is reported', () {
-      final puzzle = handPuzzle(List<int>.filled(kYinYangCells, kYinYangUnknown));
+      final puzzle = handPuzzle(
+        List<int>.filled(kYinYangCells, kYinYangUnknown),
+      );
       final marks = List<int>.filled(kYinYangCells, kYinYangWhite);
       for (final cell in [0, 1, kYinYangCols, kYinYangCols + 1]) {
         marks[cell] = kYinYangBlack;
@@ -111,7 +126,9 @@ void main() {
     test('disconnected colours are not a solve, even with no 2x2 block', () {
       // A checkerboard has no monochromatic 2x2, but each colour is
       // 18 separate cells, not one shape.
-      final puzzle = handPuzzle(List<int>.filled(kYinYangCells, kYinYangUnknown));
+      final puzzle = handPuzzle(
+        List<int>.filled(kYinYangCells, kYinYangUnknown),
+      );
       final marks = [
         for (var row = 0; row < kYinYangRows; row++)
           for (var col = 0; col < kYinYangCols; col++)
@@ -129,12 +146,12 @@ void main() {
         final puzzle = engine.generate(random: rng);
         final found = engine.hint(puzzle, [...puzzle.givens]);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(puzzle.isGiven(found!.cell), isFalse,
-            reason: 'a hint is never about a given cell');
         expect(
-          found.value,
-          yinYangMarkOfSolution(puzzle.solution[found.cell]),
+          puzzle.isGiven(found!.cell),
+          isFalse,
+          reason: 'a hint is never about a given cell',
         );
+        expect(found.value, yinYangMarkOfSolution(puzzle.solution[found.cell]));
       }
     });
 
@@ -155,8 +172,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(yinYangProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
     test('given cells are locked against taps', () {
@@ -164,16 +184,20 @@ void main() {
       addTearDown(container.dispose);
       final notifier = container.read(yinYangProvider.notifier);
       final start = container.read(yinYangProvider);
-      final given =
-          start.puzzle.givens.indexWhere((mark) => mark != kYinYangUnknown);
+      final given = start.puzzle.givens.indexWhere(
+        (mark) => mark != kYinYangUnknown,
+      );
       expect(given, greaterThanOrEqualTo(0));
 
       notifier.cycle(given);
       final after = container.read(yinYangProvider);
       expect(after.marks[given], start.puzzle.givens[given]);
       expect(after.decided, start.decided);
-      expect(notifier.canUndo, isFalse,
-          reason: 'a locked tap pushes no history');
+      expect(
+        notifier.canUndo,
+        isFalse,
+        reason: 'a locked tap pushes no history',
+      );
     });
 
     test('a board can be finished through the ordinary tap input', () {
@@ -209,8 +233,7 @@ void main() {
       notifier.cycle(free[0]);
       expect(container.read(yinYangProvider).marks[free[0]], kYinYangBlack);
       notifier.undo();
-      expect(
-          container.read(yinYangProvider).marks[free[0]], kYinYangUnknown);
+      expect(container.read(yinYangProvider).marks[free[0]], kYinYangUnknown);
 
       notifier.cycle(free[1]);
       notifier.cycle(free[2]);
@@ -222,8 +245,10 @@ void main() {
       expect(restarted.isSolved, isFalse);
       // Restart itself is undoable.
       notifier.undo();
-      expect(container.read(yinYangProvider).decided,
-          start.puzzle.givenCount + 2);
+      expect(
+        container.read(yinYangProvider).decided,
+        start.puzzle.givenCount + 2,
+      );
     });
 
     test('solve drops the answer and undo takes it back', () {

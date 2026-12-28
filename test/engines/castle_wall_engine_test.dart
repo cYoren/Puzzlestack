@@ -17,8 +17,11 @@ void main() {
         expect(puzzle.rows, kCastleWallSize, reason: '#$i');
         expect(puzzle.cols, kCastleWallSize, reason: '#$i');
         expect(puzzle.isLegal(puzzle.solutionEdges), isTrue, reason: '#$i');
-        expect(puzzle.loopCells.toSet().length, puzzle.loopLength,
-            reason: '#$i loop revisits a cell');
+        expect(
+          puzzle.loopCells.toSet().length,
+          puzzle.loopLength,
+          reason: '#$i loop revisits a cell',
+        );
         // Consecutive loop cells are neighbours joined by a segment,
         // and the loop closes back to its start.
         for (var step = 0; step < puzzle.loopLength; step++) {
@@ -26,8 +29,11 @@ void main() {
           final b = puzzle.loopCells[(step + 1) % puzzle.loopLength];
           final edge = castleWallEdgeId(a, b);
           expect(edge, greaterThanOrEqualTo(0), reason: '#$i step $step');
-          expect(puzzle.solutionEdges & (1 << edge), isNot(0),
-              reason: '#$i step $step');
+          expect(
+            puzzle.solutionEdges & (1 << edge),
+            isNot(0),
+            reason: '#$i step $step',
+          );
         }
         // Degree 0 off the loop, 2 on it, and clue cells never on it.
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
@@ -52,8 +58,11 @@ void main() {
         final puzzle = engine.generate(random: rng);
         final result = engine.solve(puzzle, limit: 2);
         expect(result.solutions.length, 1, reason: '#$i one wall');
-        expect(result.solutions.single, puzzle.solutionEdges,
-            reason: '#$i the one answer is the dealt wall');
+        expect(
+          result.solutions.single,
+          puzzle.solutionEdges,
+          reason: '#$i the one answer is the dealt wall',
+        );
       }
     });
 
@@ -62,8 +71,11 @@ void main() {
       for (var i = 0; i < 8; i++) {
         final puzzle = engine.generate(random: rng);
         final result = engine.solve(puzzle);
-        expect(result.propagationSolved, isTrue,
-            reason: '#$i needs a guess, so it cannot ship');
+        expect(
+          result.propagationSolved,
+          isTrue,
+          reason: '#$i needs a guess, so it cannot ship',
+        );
         expect(result.provedIn, puzzle.solutionEdges, reason: '#$i');
         expect(result.provedIn & result.provedOut, 0, reason: '#$i');
         expect(
@@ -125,16 +137,18 @@ void main() {
           continue;
         }
         final edge = castleWallEdgeId(clueCell, puzzle.cell(row, col));
-        expect(engine.applyToggleEdge(puzzle, edges, edge), isNull,
-            reason: 'segment into a clue cell');
+        expect(
+          engine.applyToggleEdge(puzzle, edges, edge),
+          isNull,
+          reason: 'segment into a clue cell',
+        );
         expect(
           engine.applyDraw(puzzle, edges, clueCell, puzzle.cell(row, col)),
           isNull,
         );
       }
       // Non-neighbours cannot be dragged between.
-      expect(engine.applyDraw(puzzle, edges, 0, puzzle.cellCount - 1),
-          isNull);
+      expect(engine.applyDraw(puzzle, edges, 0, puzzle.cellCount - 1), isNull);
     });
 
     test('the wall never branches: no third segment at a cell', () {
@@ -162,8 +176,11 @@ void main() {
         }
         final edge = castleWallEdgeId(corner, puzzle.cell(row, col));
         if (answerEdges.contains(edge)) continue;
-        expect(engine.applyToggleEdge(puzzle, edges, edge), isNull,
-            reason: 'third segment at cell $corner');
+        expect(
+          engine.applyToggleEdge(puzzle, edges, edge),
+          isNull,
+          reason: 'third segment at cell $corner',
+        );
       }
     });
 
@@ -222,13 +239,19 @@ void main() {
       final first = engine.hint(puzzle, edges);
       expect(first, isNotNull, reason: 'a fair board always has a step');
       expect(first!.drawn, isTrue);
-      expect(puzzle.solutionEdges & (1 << first.edge), isNot(0),
-          reason: 'the hinted segment is in the one answer');
+      expect(
+        puzzle.solutionEdges & (1 << first.edge),
+        isNot(0),
+        reason: 'the hinted segment is in the one answer',
+      );
       edges = engine.applyHint(edges, first);
       final second = engine.hint(puzzle, edges);
       expect(second, isNotNull);
-      expect(second!.edge, isNot(first.edge),
-          reason: 'a second hint is about a different segment');
+      expect(
+        second!.edge,
+        isNot(first.edge),
+        reason: 'a second hint is about a different segment',
+      );
       // Hinting to the end finishes the board through proved segments.
       var guard = 0;
       while (!puzzle.isSolvedEdges(edges) && guard++ < 100) {
@@ -237,8 +260,11 @@ void main() {
         edges = engine.applyHint(edges, found!);
       }
       expect(puzzle.isSolvedEdges(edges), isTrue);
-      expect(engine.hint(puzzle, edges), isNull,
-          reason: 'nothing left to hint on a finished wall');
+      expect(
+        engine.hint(puzzle, edges),
+        isNull,
+        reason: 'nothing left to hint on a finished wall',
+      );
     });
 
     test('the hint lifts a wrong segment eventually', () {
@@ -268,8 +294,7 @@ void main() {
       expect(puzzle.isSolvedEdges(edges), isTrue);
     });
 
-    test('the board offers segment taps, cell taps and neighbour drags',
-        () {
+    test('the board offers segment taps, cell taps and neighbour drags', () {
       final puzzle = engine.generate(random: Random(61));
       final state = CastleWallState(
         puzzle: puzzle,
@@ -289,11 +314,15 @@ void main() {
       // cell: tap edge for wall, tap centre for the note.
       final segment = engine.solvedEdges(puzzle).indexWhere((e) => e);
       final segmentBounds = board.boundsOf(CastleWallBoard.edgeRef(segment))!;
-      expect(board.hitTest(segmentBounds.center),
-          CastleWallBoard.edgeRef(segment));
+      expect(
+        board.hitTest(segmentBounds.center),
+        CastleWallBoard.edgeRef(segment),
+      );
       final loopCell = puzzle.loopCells.first;
-      final cellRef =
-          board.cell(puzzle.rowOf(loopCell), puzzle.colOf(loopCell));
+      final cellRef = board.cell(
+        puzzle.rowOf(loopCell),
+        puzzle.colOf(loopCell),
+      );
       expect(board.hitTest(board.boundsOf(cellRef)!.center), cellRef);
       // Tap moves: segment toggles wall, plain cell cycles the note,
       // clue cell does nothing.
@@ -313,21 +342,23 @@ void main() {
       expect(moves, isNotEmpty);
       for (final move in moves) {
         expect(move.target, isNotNull);
-        final distance = (move.source.a - move.target!.a).abs() +
+        final distance =
+            (move.source.a - move.target!.a).abs() +
             (move.source.b - move.target!.b).abs();
         expect(distance, 1, reason: 'drags go to a neighbour only');
       }
       // Semantics teach the arrow rule, not the Yajilin one.
       expect(board.semanticsDetails, contains('never enters a clue'));
       expect(board.semanticsDetails, contains('not cells it sees'));
-      expect(board.describeTap(CastleWallBoard.edgeRef(segment)),
-          'lay wall segment');
+      expect(
+        board.describeTap(CastleWallBoard.edgeRef(segment)),
+        'lay wall segment',
+      );
     });
   });
 
   group('CastleWallNotifier', () {
-    test('hint applies, undo restores, restart resets, solve finishes',
-        () {
+    test('hint applies, undo restores, restart resets, solve finishes', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(castleWallProvider.notifier);
@@ -339,12 +370,12 @@ void main() {
       notifier.hint();
       final hinted = container.read(castleWallProvider);
       expect(hinted.hintEdge, isNotNull);
-      expect(hinted.edges[hinted.hintEdge!], isTrue,
-          reason: 'the hint draws the proved segment');
       expect(
-        hinted.puzzle.solutionEdges & (1 << hinted.hintEdge!),
-        isNot(0),
+        hinted.edges[hinted.hintEdge!],
+        isTrue,
+        reason: 'the hint draws the proved segment',
       );
+      expect(hinted.puzzle.solutionEdges & (1 << hinted.hintEdge!), isNot(0));
       expect(hinted.canUndo, isTrue);
 
       notifier.undo();
@@ -386,15 +417,9 @@ void main() {
       expect(container.read(castleWallProvider).laid, 1);
 
       notifier.tapCell(a);
-      expect(
-        container.read(castleWallProvider).marks[a],
-        kCastleWallInside,
-      );
+      expect(container.read(castleWallProvider).marks[a], kCastleWallInside);
       notifier.tapCell(a);
-      expect(
-        container.read(castleWallProvider).marks[a],
-        kCastleWallOutside,
-      );
+      expect(container.read(castleWallProvider).marks[a], kCastleWallOutside);
       // Undo walks back through note, note, drag.
       notifier.undo();
       notifier.undo();

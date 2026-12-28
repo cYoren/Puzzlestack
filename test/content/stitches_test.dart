@@ -72,21 +72,33 @@ void main() {
               }
             }
           }
-          expect(reached, hasLength(cells.length),
-              reason: '${size.name} #$i region $region is split');
+          expect(
+            reached,
+            hasLength(cells.length),
+            reason: '${size.name} #$i region $region is split',
+          );
         }
         // The answer itself: one stitch per pair, one hole per cell,
         // and the clues are its hole counts.
         final partner = puzzle.solutionPartner;
-        expect(puzzle.isSolvedPartner(partner), isTrue,
-            reason: '${size.name} #$i answer must solve its own board');
+        expect(
+          puzzle.isSolvedPartner(partner),
+          isTrue,
+          reason: '${size.name} #$i answer must solve its own board',
+        );
         for (var row = 0; row < puzzle.rows; row++) {
-          expect(puzzle.rowHoles(partner, row), puzzle.rowClues[row],
-              reason: '${size.name} #$i row $row');
+          expect(
+            puzzle.rowHoles(partner, row),
+            puzzle.rowClues[row],
+            reason: '${size.name} #$i row $row',
+          );
         }
         for (var col = 0; col < puzzle.cols; col++) {
-          expect(puzzle.colHoles(partner, col), puzzle.colClues[col],
-              reason: '${size.name} #$i col $col');
+          expect(
+            puzzle.colHoles(partner, col),
+            puzzle.colClues[col],
+            reason: '${size.name} #$i col $col',
+          );
         }
         final holes = partner.where((other) => other != -1).length;
         expect(holes, 2 * puzzle.stitchCount, reason: size.name);
@@ -101,10 +113,16 @@ void main() {
         final puzzle = engine.generate(size, random: rng);
         // The exact solver re-derives the answer from the clues alone.
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one sewing');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one sewing',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -116,8 +134,11 @@ void main() {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle);
         expect(result.consistent, isTrue, reason: '${size.name} #$i');
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
         expect(
           [for (final edge in result.placed) edge!],
           puzzle.solution,

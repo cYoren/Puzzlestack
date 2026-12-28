@@ -165,12 +165,7 @@ class StitchesBoard extends GridBoard<StitchesState> {
           canvas.line(rect.topLeft, rect.topRight, color: border, width: 2.4);
         }
         if (col == 0 || _region(row, col - 1) != region) {
-          canvas.line(
-            rect.topLeft,
-            rect.bottomLeft,
-            color: border,
-            width: 2.4,
-          );
+          canvas.line(rect.topLeft, rect.bottomLeft, color: border, width: 2.4);
         }
         if (row == rows - 1) {
           canvas.line(
@@ -209,8 +204,7 @@ class StitchesBoard extends GridBoard<StitchesState> {
       }
       final rect = cellRect(cell ~/ cols, cell % cols);
       final otherRect = cellRect(other ~/ cols, other % cols);
-      final color =
-          conflicts.contains(cell) ? palette.error : palette.primary;
+      final color = conflicts.contains(cell) ? palette.error : palette.primary;
       canvas.line(
         rect.center,
         otherRect.center,
@@ -219,11 +213,7 @@ class StitchesBoard extends GridBoard<StitchesState> {
       );
       for (final end in [rect, otherRect]) {
         canvas.dot(end.center, canvas.radiusFor(end, 0.16), color: color);
-        canvas.dot(
-          end.center,
-          canvas.radiusFor(end, 0.07),
-          color: palette.bed,
-        );
+        canvas.dot(end.center, canvas.radiusFor(end, 0.07), color: palette.bed);
       }
       final hint = state.hintEdge;
       if (hint != null && hint.a == cell && hint.b == other) {
@@ -240,8 +230,8 @@ class StitchesBoard extends GridBoard<StitchesState> {
     Color clueColor(int holes, int clue) => holes == clue
         ? palette.success
         : holes > clue
-            ? palette.error
-            : palette.muted;
+        ? palette.error
+        : palette.muted;
 
     for (var row = 0; row < rows; row++) {
       final rect = cellRect(row, 0);

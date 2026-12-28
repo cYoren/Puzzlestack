@@ -30,8 +30,11 @@ void main() {
         final puzzle = engine.generate(random: rng);
         // The exact solver re-derives the answer from the tile set
         // alone, with no stored solution to lean on.
-        expect(engine.countSolutions(puzzle.tiles, limit: 2), 1,
-            reason: 'board #$i must have one answer');
+        expect(
+          engine.countSolutions(puzzle.tiles, limit: 2),
+          1,
+          reason: 'board #$i must have one answer',
+        );
       }
     });
 
@@ -39,15 +42,20 @@ void main() {
       final rng = Random(3);
       for (var i = 0; i < 8; i++) {
         final puzzle = engine.generate(random: rng);
-        expect(puzzle.solution.toSet().length, 9,
-            reason: 'board #$i uses each tile once');
-        expect(engine.isSolved(puzzle, puzzle.solution), isTrue,
-            reason: 'board #$i');
+        expect(
+          puzzle.solution.toSet().length,
+          9,
+          reason: 'board #$i uses each tile once',
+        );
+        expect(
+          engine.isSolved(puzzle, puzzle.solution),
+          isTrue,
+          reason: 'board #$i',
+        );
       }
     });
 
-    test('a mismatched placement is forbidden, a matching one allowed',
-        () {
+    test('a mismatched placement is forbidden, a matching one allowed', () {
       // Place the answer tile for cell 0, then read cell 1 against
       // it: the tile that belongs there may enter, a tile whose left
       // edge disagrees may not.
@@ -66,17 +74,25 @@ void main() {
         for (var tile = 0; tile < puzzle.tiles.length; tile++) {
           if (tile == puzzle.solution[0]) continue;
           if (puzzle.tiles[tile].left == wanted) continue;
-          expect(engine.canPlace(puzzle, placements, tile, 1), isFalse,
-              reason: 'board #$i tile $tile left edge disagrees');
-          expect(engine.legalCells(puzzle, placements, tile),
-              isNot(contains(1)),
-              reason: 'board #$i: a forbidden cell is never offered');
+          expect(
+            engine.canPlace(puzzle, placements, tile, 1),
+            isFalse,
+            reason: 'board #$i tile $tile left edge disagrees',
+          );
+          expect(
+            engine.legalCells(puzzle, placements, tile),
+            isNot(contains(1)),
+            reason: 'board #$i: a forbidden cell is never offered',
+          );
           checked++;
           break;
         }
       }
-      expect(checked, greaterThan(0),
-          reason: 'the test must actually meet a mismatch');
+      expect(
+        checked,
+        greaterThan(0),
+        reason: 'the test must actually meet a mismatch',
+      );
     });
 
     test('an occupied cell and a placed tile both refuse placement', () {
@@ -93,32 +109,48 @@ void main() {
         isFalse,
         reason: 'that tile is already on the board, not in the tray',
       );
-      expect(engine.canPlace(puzzle, placements, puzzle.solution[0], -1),
-          isFalse);
       expect(
-          engine.canPlace(
-              puzzle, placements, puzzle.solution[0], puzzle.cellCount),
-          isFalse);
+        engine.canPlace(puzzle, placements, puzzle.solution[0], -1),
+        isFalse,
+      );
+      expect(
+        engine.canPlace(
+          puzzle,
+          placements,
+          puzzle.solution[0],
+          puzzle.cellCount,
+        ),
+        isFalse,
+      );
     });
 
     test('an empty cell, a repeated tile and a mismatch all fail', () {
       final puzzle = engine.generate(random: Random(6));
-      final empty = [...puzzle.solution];
+      final empty = <int?>[...puzzle.solution];
       empty[0] = null;
-      expect(engine.isSolved(puzzle, empty), isFalse,
-          reason: 'a cell with no tile is not solved');
-      final repeated = [...puzzle.solution];
+      expect(
+        engine.isSolved(puzzle, empty),
+        isFalse,
+        reason: 'a cell with no tile is not solved',
+      );
+      final repeated = <int?>[...puzzle.solution];
       repeated[0] = repeated[1];
-      expect(engine.isSolved(puzzle, repeated), isFalse,
-          reason: 'one tile cannot sit in two cells');
+      expect(
+        engine.isSolved(puzzle, repeated),
+        isFalse,
+        reason: 'one tile cannot sit in two cells',
+      );
       // Swap two answer tiles: uniqueness means the result cannot
       // also satisfy every edge, whichever pair is swapped.
       final swapped = [...puzzle.solution];
       final first = swapped[0];
       swapped[0] = swapped[8];
       swapped[8] = first;
-      expect(engine.isSolved(puzzle, swapped), isFalse,
-          reason: 'a second full placement would break uniqueness');
+      expect(
+        engine.isSolved(puzzle, swapped),
+        isFalse,
+        reason: 'a second full placement would break uniqueness',
+      );
     });
 
     test('the hint proves a placement the answer agrees with', () {
@@ -128,10 +160,16 @@ void main() {
         final empty = List<int?>.filled(puzzle.cellCount, null);
         final found = engine.hint(puzzle, empty);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(found!.tile, puzzle.solution[found.cell],
-            reason: 'board #$i: the hint must be true of the one answer');
-        expect(engine.hint(puzzle, puzzle.solution), isNull,
-            reason: 'nothing left to prove on a finished board');
+        expect(
+          found!.tile,
+          puzzle.solution[found.cell],
+          reason: 'board #$i: the hint must be true of the one answer',
+        );
+        expect(
+          engine.hint(puzzle, puzzle.solution),
+          isNull,
+          reason: 'nothing left to prove on a finished board',
+        );
       }
     });
 
@@ -154,8 +192,11 @@ void main() {
       notifier.tapTrayTile(tile);
       expect(container.read(edgeMatchProvider).selectedTile, tile);
       notifier.tapTrayTile(tile);
-      expect(container.read(edgeMatchProvider).selectedTile, isNull,
-          reason: 'tapping the picked-up tile puts it down');
+      expect(
+        container.read(edgeMatchProvider).selectedTile,
+        isNull,
+        reason: 'tapping the picked-up tile puts it down',
+      );
 
       notifier.tapTrayTile(tile);
       notifier.tapBoardCell(0);
@@ -165,8 +206,7 @@ void main() {
       expect(state.selectedTile, isNull);
     });
 
-    test('a mismatched tap is forbidden and keeps the tile picked up',
-        () {
+    test('a mismatched tap is forbidden and keeps the tile picked up', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(edgeMatchProvider.notifier);
@@ -192,13 +232,22 @@ void main() {
       notifier.tapTrayTile(mismatched!);
       notifier.tapBoardCell(1);
       state = container.read(edgeMatchProvider);
-      expect(state.placements[1], isNull,
-          reason: 'the mismatched tile must not land');
+      expect(
+        state.placements[1],
+        isNull,
+        reason: 'the mismatched tile must not land',
+      );
       expect(state.placedTiles, 1);
-      expect(state.selectedTile, mismatched,
-          reason: 'a forbidden tap does not drop the tile');
-      expect(notifier.placeTile(mismatched, 1), isFalse,
-          reason: 'the drag path is forbidden the same way');
+      expect(
+        state.selectedTile,
+        mismatched,
+        reason: 'a forbidden tap does not drop the tile',
+      );
+      expect(
+        notifier.placeTile(mismatched, 1),
+        isFalse,
+        reason: 'the drag path is forbidden the same way',
+      );
     });
 
     test('tapping a placed tile returns it to the tray', () {
@@ -213,13 +262,14 @@ void main() {
       final state = container.read(edgeMatchProvider);
       expect(state.placements[4], isNull);
       expect(state.placedTiles, 0);
-      expect(state.puzzle.cellOf(state.placements, start.puzzle.solution[4]),
-          isNull,
-          reason: 'the tile is back in its tray slot');
+      expect(
+        state.puzzle.cellOf(state.placements, start.puzzle.solution[4]),
+        isNull,
+        reason: 'the tile is back in its tray slot',
+      );
     });
 
-    test('undo walks back one move at a time, restart clears the board',
-        () {
+    test('undo walks back one move at a time, restart clears the board', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(edgeMatchProvider.notifier);
@@ -235,16 +285,22 @@ void main() {
       notifier.undo();
       expect(container.read(edgeMatchProvider).placedTiles, 0);
       notifier.undo();
-      expect(container.read(edgeMatchProvider).placedTiles, 0,
-          reason: 'undo with no history is a no-op');
+      expect(
+        container.read(edgeMatchProvider).placedTiles,
+        0,
+        reason: 'undo with no history is a no-op',
+      );
 
       expect(notifier.placeTile(start.puzzle.solution[0], 0), isTrue);
       notifier.restart();
       state = container.read(edgeMatchProvider);
       expect(state.placedTiles, 0);
       expect(state.isSolved, isFalse);
-      expect(state.puzzle, same(start.puzzle),
-          reason: 'restart keeps the same board');
+      expect(
+        state.puzzle,
+        same(start.puzzle),
+        reason: 'restart keeps the same board',
+      );
     });
 
     test('the hint is applied, not merely outlined, and finishes', () {
@@ -254,9 +310,11 @@ void main() {
       notifier.hint();
       var state = container.read(edgeMatchProvider);
       expect(state.hintCell, isNotNull);
-      expect(state.placements[state.hintCell!],
-          state.puzzle.solution[state.hintCell!],
-          reason: 'the proved placement must be written into the state');
+      expect(
+        state.placements[state.hintCell!],
+        state.puzzle.solution[state.hintCell!],
+        reason: 'the proved placement must be written into the state',
+      );
       // Hinting to the end finishes the board through the ordinary
       // path, evicting wrong tiles back to the tray as it goes.
       for (var i = 0; i < state.puzzle.cellCount; i++) {
@@ -275,8 +333,11 @@ void main() {
       final state = container.read(edgeMatchProvider);
       expect(state.isSolved, isTrue);
       notifier.tapBoardCell(0);
-      expect(container.read(edgeMatchProvider).placedTiles, 9,
-          reason: 'a solved board does not take moves');
+      expect(
+        container.read(edgeMatchProvider).placedTiles,
+        9,
+        reason: 'a solved board does not take moves',
+      );
     });
   });
 }

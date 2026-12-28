@@ -41,7 +41,7 @@ final class StitchesNotifierProvider
   }
 }
 
-String _$stitchesNotifierHash() => r'efe88154aed1cc2ed552af0173f24f36657813a1';
+String _$stitchesNotifierHash() => r'0211bf7520f9ff760d497f4ceb3c0017eede05d6';
 
 abstract class _$StitchesNotifier extends $Notifier<StitchesState> {
   StitchesState build();

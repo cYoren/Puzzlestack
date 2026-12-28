@@ -69,8 +69,8 @@ class PalisadeBoard extends GridBoard<PalisadeState> {
 
   @override
   List<ElementRef> get elements => [
-        for (var edge = 0; edge < puzzle.edgeCount; edge++) _elementOf(edge),
-      ];
+    for (var edge = 0; edge < puzzle.edgeCount; edge++) _elementOf(edge),
+  ];
 
   /// The segment an edge occupies, in normalised coordinates.
   (Offset, Offset) _segment(ElementRef element) {
@@ -127,13 +127,11 @@ class PalisadeBoard extends GridBoard<PalisadeState> {
       final lengthSquared = dx * dx + dy * dy;
       final t = lengthSquared == 0
           ? 0.0
-          : (((px - ax) * dx + (py - ay) * dy) / lengthSquared)
-              .clamp(0.0, 1.0);
+          : (((px - ax) * dx + (py - ay) * dy) / lengthSquared).clamp(0.0, 1.0);
       final nearestX = ax + t * dx;
       final nearestY = ay + t * dy;
       final distance = math.sqrt(
-        (px - nearestX) * (px - nearestX) +
-            (py - nearestY) * (py - nearestY),
+        (px - nearestX) * (px - nearestX) + (py - nearestY) * (py - nearestY),
       );
       if (distance < bestDistance) {
         bestDistance = distance;
@@ -186,7 +184,8 @@ class PalisadeBoard extends GridBoard<PalisadeState> {
         );
       }
     }
-    final head = 'wall off regions of ${puzzle.regionSize} cells; '
+    final head =
+        'wall off regions of ${puzzle.regionSize} cells; '
         'numbers count walls including the outer border';
     return clues.isEmpty ? head : '$head; clues: ${clues.join('; ')}';
   }
@@ -254,14 +253,25 @@ class PalisadeBoard extends GridBoard<PalisadeState> {
     final border = state.isSolved
         ? canvas.palette.success
         : canvas.palette.structure;
-    canvas.line(Offset(left, top), Offset(right, top),
-        color: border, width: 3);
-    canvas.line(Offset(left, bottom), Offset(right, bottom),
-        color: border, width: 3);
-    canvas.line(Offset(left, top), Offset(left, bottom),
-        color: border, width: 3);
-    canvas.line(Offset(right, top), Offset(right, bottom),
-        color: border, width: 3);
+    canvas.line(Offset(left, top), Offset(right, top), color: border, width: 3);
+    canvas.line(
+      Offset(left, bottom),
+      Offset(right, bottom),
+      color: border,
+      width: 3,
+    );
+    canvas.line(
+      Offset(left, top),
+      Offset(left, bottom),
+      color: border,
+      width: 3,
+    );
+    canvas.line(
+      Offset(right, top),
+      Offset(right, bottom),
+      color: border,
+      width: 3,
+    );
   }
 
   void _paintEdge(PuzzleCanvas canvas, ElementRef element) {
@@ -273,9 +283,7 @@ class PalisadeBoard extends GridBoard<PalisadeState> {
       canvas.line(
         from,
         to,
-        color: state.isSolved
-            ? canvas.palette.success
-            : canvas.palette.primary,
+        color: state.isSolved ? canvas.palette.success : canvas.palette.primary,
         width: 3,
       );
     } else {

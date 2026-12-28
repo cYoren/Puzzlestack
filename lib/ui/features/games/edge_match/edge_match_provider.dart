@@ -53,8 +53,7 @@ class EdgeMatchState extends PuzzleState {
       puzzle: puzzle,
       placements: placements ?? this.placements,
       history: history ?? this.history,
-      selectedTile:
-          clearSelected ? null : (selectedTile ?? this.selectedTile),
+      selectedTile: clearSelected ? null : (selectedTile ?? this.selectedTile),
       hintCell: clearHint ? null : (hintCell ?? this.hintCell),
       isSolved: isSolved ?? this.isSolved,
     );

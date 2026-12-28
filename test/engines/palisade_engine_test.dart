@@ -16,10 +16,16 @@ void main() {
       for (final size in PalisadeSize.values) {
         for (var i = 0; i < 5; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
-          expect(puzzle.clueCount, greaterThan(0),
-              reason: '${size.name} #$i clues');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
+          expect(
+            puzzle.clueCount,
+            greaterThan(0),
+            reason: '${size.name} #$i clues',
+          );
         }
       }
     });
@@ -49,10 +55,16 @@ void main() {
           final puzzle = engine.generate(size, random: rng);
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: '${size.name} #$i');
-          expect(result.solved, isTrue,
-              reason: '${size.name} #$i needs a guess, so it cannot ship');
-          expect(result.decided, puzzle.edgeCount,
-              reason: '${size.name} #$i every edge proved');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} #$i needs a guess, so it cannot ship',
+          );
+          expect(
+            result.decided,
+            puzzle.edgeCount,
+            reason: '${size.name} #$i every edge proved',
+          );
         }
       }
     });
@@ -65,8 +77,11 @@ void main() {
         if (clue == null) continue;
         expect(clue, puzzle.clueOfSolution(cell), reason: 'cell $cell');
         // A rim clue can never read below its outer walls.
-        expect(clue, greaterThanOrEqualTo(puzzle.outerWalls(cell)),
-            reason: 'cell $cell');
+        expect(
+          clue,
+          greaterThanOrEqualTo(puzzle.outerWalls(cell)),
+          reason: 'cell $cell',
+        );
       }
       expect(puzzle.outerWalls(0), 2, reason: 'corner counts two');
       expect(puzzle.outerWalls(4), 2, reason: 'corner counts two');
@@ -117,8 +132,11 @@ void main() {
         final found = engine.hint(puzzle, walls);
         expect(found, isNotNull, reason: 'a fair board always has a step');
         expect(found!.isWall, puzzle.solutionWalls[found.edge]);
-        expect(found.isWall, isTrue,
-            reason: 'from blank, the first proved step builds a wall');
+        expect(
+          found.isWall,
+          isTrue,
+          reason: 'from blank, the first proved step builds a wall',
+        );
       }
     });
 
@@ -139,8 +157,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(palisadeProvider);
-      expect(second.hintEdge, isNot(edge),
-          reason: 'a second hint is about a different edge');
+      expect(
+        second.hintEdge,
+        isNot(edge),
+        reason: 'a second hint is about a different edge',
+      );
       expect(
         second.walls[second.hintEdge!],
         second.puzzle.solutionWalls[second.hintEdge!],

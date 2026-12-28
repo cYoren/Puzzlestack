@@ -103,11 +103,7 @@ class CastleWallNotifier extends _$CastleWallNotifier {
     );
   }
 
-  void _commit({
-    List<bool>? edges,
-    List<int>? marks,
-    int? hintEdge,
-  }) {
+  void _commit({List<bool>? edges, List<int>? marks, int? hintEdge}) {
     final nextEdges = edges ?? state.edges;
     final history = [
       ...state.history,
@@ -163,10 +159,7 @@ class CastleWallNotifier extends _$CastleWallNotifier {
     if (state.isSolved) return;
     final found = _engine.hint(state.puzzle, state.edges);
     if (found == null) return;
-    _commit(
-      edges: _engine.applyHint(state.edges, found),
-      hintEdge: found.edge,
-    );
+    _commit(edges: _engine.applyHint(state.edges, found), hintEdge: found.edge);
   }
 
   /// Drops the answer. Provider only: no button ships this, because a

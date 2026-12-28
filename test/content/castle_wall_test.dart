@@ -67,11 +67,17 @@ void main() {
     for (var i = 0; i < 8; i++) {
       final puzzle = engine.generate(random: rng);
       final result = engine.solve(puzzle, limit: 2);
-      expect(result.solutions.length, 1,
-          reason: '#$i must have exactly one wall');
+      expect(
+        result.solutions.length,
+        1,
+        reason: '#$i must have exactly one wall',
+      );
       expect(result.solutions.single, puzzle.solutionEdges, reason: '#$i');
-      expect(result.propagationSolved, isTrue,
-          reason: '#$i must finish by deduction alone');
+      expect(
+        result.propagationSolved,
+        isTrue,
+        reason: '#$i must finish by deduction alone',
+      );
       expect(result.provedIn, puzzle.solutionEdges, reason: '#$i');
     }
   });
@@ -85,16 +91,25 @@ void main() {
       final puzzle = engine.generate(random: rng);
       for (final entry in puzzle.clues.entries) {
         final removed = {...puzzle.clues}..remove(entry.key);
-        expect(engine.propagate(removed).complete, isFalse,
-            reason: '#$i removing clue at ${entry.key}');
+        expect(
+          engine.propagate(removed).complete,
+          isFalse,
+          reason: '#$i removing clue at ${entry.key}',
+        );
         final clue = entry.value;
         if (clue.hasArrow && !clue.isGrey) {
           final dropped = {...puzzle.clues, entry.key: clue.withoutArrow()};
-          expect(engine.propagate(dropped).complete, isFalse,
-              reason: '#$i dropping arrow at ${entry.key}');
+          expect(
+            engine.propagate(dropped).complete,
+            isFalse,
+            reason: '#$i dropping arrow at ${entry.key}',
+          );
           final greyed = {...puzzle.clues, entry.key: clue.asGrey()};
-          expect(engine.propagate(greyed).complete, isFalse,
-              reason: '#$i greying clue at ${entry.key}');
+          expect(
+            engine.propagate(greyed).complete,
+            isFalse,
+            reason: '#$i greying clue at ${entry.key}',
+          );
         }
       }
     }
@@ -116,7 +131,8 @@ void main() {
       var mask = 0;
       for (var i = 0; i < ring.length; i++) {
         final a = ring[i].$1 * kCastleWallSize + ring[i].$2;
-        final b = ring[(i + 1) % ring.length].$1 * kCastleWallSize +
+        final b =
+            ring[(i + 1) % ring.length].$1 * kCastleWallSize +
             ring[(i + 1) % ring.length].$2;
         mask |= 1 << castleWallEdgeId(a, b);
       }
@@ -149,8 +165,11 @@ void main() {
           number: 2,
         ),
       });
-      expect(onLoop.isLegal(onLoop.solutionEdges), isFalse,
-          reason: 'the loop enters this clue cell');
+      expect(
+        onLoop.isLegal(onLoop.solutionEdges),
+        isFalse,
+        reason: 'the loop enters this clue cell',
+      );
     });
 
     test('an arrow counts collinear wall past other clues', () {

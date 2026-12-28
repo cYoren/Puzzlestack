@@ -16,10 +16,16 @@ void main() {
       for (final size in StitchesSize.values) {
         for (var i = 0; i < 6; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
-          expect(puzzle.stitchCount, greaterThanOrEqualTo(6),
-              reason: '${size.name} #$i stitch count');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
+          expect(
+            puzzle.stitchCount,
+            greaterThanOrEqualTo(6),
+            reason: '${size.name} #$i stitch count',
+          );
         }
       }
     });
@@ -60,8 +66,11 @@ void main() {
           final puzzle = engine.generate(size, random: rng);
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: '${size.name} #$i');
-          expect(result.solved, isTrue,
-              reason: '${size.name} #$i needs a guess, so it cannot ship');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} #$i needs a guess, so it cannot ship',
+          );
         }
       }
     });
@@ -88,8 +97,11 @@ void main() {
           if (puzzle.colOf(cell) > 0) cell - 1,
           if (puzzle.colOf(cell) + 1 < puzzle.cols) cell + 1,
         ].firstWhere((other) => other != placed[cell]);
-        expect(engine.toggle(puzzle, placed, cell, neighbour), isNull,
-            reason: 'cell $cell already holds a hole');
+        expect(
+          engine.toggle(puzzle, placed, cell, neighbour),
+          isNull,
+          reason: 'cell $cell already holds a hole',
+        );
       }
 
       // Not neighbours, no stitch: far cells and diagonals alike.
@@ -108,8 +120,11 @@ void main() {
           break;
         }
       }
-      expect(inside, greaterThanOrEqualTo(0),
-          reason: 'a 6-region 5x5 always has a same-region border');
+      expect(
+        inside,
+        greaterThanOrEqualTo(0),
+        reason: 'a 6-region 5x5 always has a same-region border',
+      );
       final blank = List<int>.filled(puzzle.cellCount, -1);
       final placed = engine.toggle(puzzle, blank, inside, inside + 1)!;
       expect(puzzle.conflictCells(placed), containsAll([inside, inside + 1]));
@@ -177,15 +192,21 @@ void main() {
       final first = container.read(stitchesProvider);
       final edge = first.hintEdge;
       expect(edge, isNotNull);
-      expect(first.partner[edge!.a], edge.b,
-          reason: 'the hint must place the proved stitch');
+      expect(
+        first.partner[edge!.a],
+        edge.b,
+        reason: 'the hint must place the proved stitch',
+      );
       expect(first.partner[edge.b], edge.a);
       expect(first.puzzle.solution, contains(edge));
 
       notifier.hint();
       final second = container.read(stitchesProvider);
-      expect(second.hintEdge, isNot(edge),
-          reason: 'a second hint is about a different stitch');
+      expect(
+        second.hintEdge,
+        isNot(edge),
+        reason: 'a second hint is about a different stitch',
+      );
       expect(second.placed, 2);
     });
 
@@ -216,8 +237,11 @@ void main() {
       notifier.tap(edge.a);
       expect(container.read(stitchesProvider).selectedCell, edge.a);
       notifier.tap(edge.a);
-      expect(container.read(stitchesProvider).selectedCell, isNull,
-          reason: 'tapping the picked cell puts it down');
+      expect(
+        container.read(stitchesProvider).selectedCell,
+        isNull,
+        reason: 'tapping the picked cell puts it down',
+      );
 
       notifier.tap(edge.a);
       notifier.tap(edge.b);

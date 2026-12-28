@@ -255,8 +255,7 @@ class EdgeMatchEngine {
         return false;
       }
       if (row + 1 < puzzle.size &&
-          tile.bottom !=
-              puzzle.tiles[placements[cell + puzzle.size]!].top) {
+          tile.bottom != puzzle.tiles[placements[cell + puzzle.size]!].top) {
         return false;
       }
     }
@@ -268,10 +267,7 @@ class EdgeMatchEngine {
   /// belongs there. The caller applies it, evicting whatever sits on
   /// the cell back to the tray and freeing the tile from wherever it
   /// is, so hinting always makes progress and never strands the board.
-  ({int cell, int tile})? hint(
-    EdgeMatchPuzzle puzzle,
-    List<int?> placements,
-  ) {
+  ({int cell, int tile})? hint(EdgeMatchPuzzle puzzle, List<int?> placements) {
     for (var cell = 0; cell < puzzle.cellCount; cell++) {
       if (placements[cell] != puzzle.solution[cell]) {
         return (cell: cell, tile: puzzle.solution[cell]);

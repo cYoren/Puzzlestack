@@ -67,11 +67,11 @@ class StitchesPuzzle {
     required this.rowClues,
     required this.colClues,
     required this.solution,
-  })  : assert(regionOf.length == size.cellCount),
-        assert(rowClues.length == size.rows),
-        assert(colClues.length == size.cols),
-        pairs = _derivePairs(size, regionOf),
-        assert(solution.length == _derivePairs(size, regionOf).length);
+  }) : assert(regionOf.length == size.cellCount),
+       assert(rowClues.length == size.rows),
+       assert(colClues.length == size.cols),
+       pairs = _derivePairs(size, regionOf),
+       assert(solution.length == _derivePairs(size, regionOf).length);
 
   final StitchesSize size;
 
@@ -190,14 +190,27 @@ class StitchesPuzzle {
   /// Judged on the player's own marks only, so it leaks nothing.
   Set<int> conflictCells(List<int> partner) {
     final conflicts = <int>{};
-    final seenPairs = <int>{};
+    // The first stitch seen for each region pair, so a second stitch
+    // flags both: neither one is the "right" one from the marks alone.
+    final firstOfPair = <int, int>{};
     for (var cell = 0; cell < cellCount; cell++) {
       final other = partner[cell];
       if (other == -1 || cell > other) continue;
       final pair = pairIndexOf(cell, other);
-      if (pair == -1 || !seenPairs.add(pair)) {
+      if (pair == -1) {
         conflicts.add(cell);
         conflicts.add(other);
+        continue;
+      }
+      final first = firstOfPair[pair];
+      if (first == null) {
+        firstOfPair[pair] = cell;
+      } else {
+        conflicts
+          ..add(cell)
+          ..add(other)
+          ..add(first)
+          ..add(partner[first]);
       }
     }
     for (var row = 0; row < rows; row++) {
@@ -315,10 +328,7 @@ class StitchesEngine {
       if (!_sameEdges(answers.single, solution)) continue;
       final result = propagate(puzzle);
       if (!result.solved) continue;
-      if (!_sameEdges(
-        [for (final edge in result.placed) edge!],
-        solution,
-      )) {
+      if (!_sameEdges([for (final edge in result.placed) edge!], solution)) {
         continue;
       }
       return puzzle;
@@ -423,18 +433,17 @@ class StitchesEngine {
   StitchesPropagation propagate(StitchesPuzzle puzzle) {
     final pairs = puzzle.pairs;
     final candidates = <Set<int>>[
-      for (final pair in pairs)
-        {for (var i = 0; i < pair.edges.length; i++) i},
+      for (final pair in pairs) {for (var i = 0; i < pair.edges.length; i++) i},
     ];
     final placed = List<StitchEdge?>.filled(pairs.length, null);
     final used = List<bool>.filled(puzzle.cellCount, false);
     var rounds = 0;
 
     StitchesPropagation done(bool consistent) => StitchesPropagation(
-          placed: placed,
-          consistent: consistent,
-          rounds: rounds,
-        );
+      placed: placed,
+      consistent: consistent,
+      rounds: rounds,
+    );
 
     while (true) {
       rounds++;
@@ -575,12 +584,7 @@ class StitchesEngine {
   /// allowed and painted as a conflict, because forbidding it would do
   /// the player's reasoning for them. Lifting a stitch is the same
   /// toggle backwards.
-  List<int>? toggle(
-    StitchesPuzzle puzzle,
-    List<int> partner,
-    int a,
-    int b,
-  ) {
+  List<int>? toggle(StitchesPuzzle puzzle, List<int> partner, int a, int b) {
     if (a < 0 || a >= puzzle.cellCount) return null;
     if (b < 0 || b >= puzzle.cellCount) return null;
     if (!puzzle.areNeighbours(a, b)) return null;

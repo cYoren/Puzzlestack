@@ -53,8 +53,7 @@ class StitchesState extends PuzzleState {
       partner: partner ?? this.partner,
       size: size,
       isSolved: isSolved ?? this.isSolved,
-      selectedCell:
-          clearSelected ? null : (selectedCell ?? this.selectedCell),
+      selectedCell: clearSelected ? null : (selectedCell ?? this.selectedCell),
       hintEdge: clearHint ? null : (hintEdge ?? this.hintEdge),
     );
   }
@@ -72,10 +71,10 @@ class StitchesNotifier extends _$StitchesNotifier {
   StitchesState build() => _newPuzzle(StitchesSize.small);
 
   StitchesState _newPuzzle(StitchesSize size) => StitchesState(
-        puzzle: _engine.generate(size),
-        partner: List<int>.filled(size.cellCount, -1),
-        size: size,
-      );
+    puzzle: _engine.generate(size),
+    partner: List<int>.filled(size.cellCount, -1),
+    size: size,
+  );
 
   bool get canUndo => _history.isNotEmpty;
 

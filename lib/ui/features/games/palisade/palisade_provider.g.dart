@@ -41,7 +41,7 @@ final class PalisadeNotifierProvider
   }
 }
 
-String _$palisadeNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$palisadeNotifierHash() => r'9fdd51a1f6425ef38c30438bd82a3c700ec7ef74';
 
 abstract class _$PalisadeNotifier extends $Notifier<PalisadeState> {
   PalisadeState build();

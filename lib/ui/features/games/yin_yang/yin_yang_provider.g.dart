@@ -41,7 +41,7 @@ final class YinYangNotifierProvider
   }
 }
 
-String _$yinYangNotifierHash() => r'efe88154aed1cc2ed552af0173f24f36657813a1';
+String _$yinYangNotifierHash() => r'33ddb4ff820892adc0ad2620b9b51417978b6319';
 
 abstract class _$YinYangNotifier extends $Notifier<YinYangState> {
   YinYangState build();

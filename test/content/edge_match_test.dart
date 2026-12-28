@@ -27,8 +27,11 @@ void main() {
     expect(puzzle.solution.length, 9);
     for (final tile in puzzle.tiles) {
       for (final edge in tile.edges) {
-        expect(edge, inInclusiveRange(1, EdgeMatchEngine.palette),
-            reason: 'every edge number comes from the palette');
+        expect(
+          edge,
+          inInclusiveRange(1, EdgeMatchEngine.palette),
+          reason: 'every edge number comes from the palette',
+        );
       }
     }
   });
@@ -37,8 +40,11 @@ void main() {
     final rng = Random(12);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.countSolutions(puzzle.tiles, limit: 2), 1,
-          reason: 'board #$i must have exactly one placement');
+      expect(
+        engine.countSolutions(puzzle.tiles, limit: 2),
+        1,
+        reason: 'board #$i must have exactly one placement',
+      );
     }
   });
 
@@ -47,28 +53,41 @@ void main() {
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
       // The answer uses every tile once.
-      expect(puzzle.solution.toSet().length, puzzle.tiles.length,
-          reason: 'board #$i');
+      expect(
+        puzzle.solution.toSet().length,
+        puzzle.tiles.length,
+        reason: 'board #$i',
+      );
       // The tray is shuffled, not dealt already solved.
-      expect(puzzle.solution, isNot(List<int>.generate(9, (cell) => cell)),
-          reason: 'board #$i');
+      expect(
+        puzzle.solution,
+        isNot(List<int>.generate(9, (cell) => cell)),
+        reason: 'board #$i',
+      );
       // The answer obeys the rule the player is told: every touching
       // pair of edges shows the same number.
-      expect(engine.isSolved(puzzle, puzzle.solution), isTrue,
-          reason: 'board #$i');
+      expect(
+        engine.isSolved(puzzle, puzzle.solution),
+        isTrue,
+        reason: 'board #$i',
+      );
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
         final tile = puzzle.tiles[puzzle.solution[cell]];
         final row = cell ~/ puzzle.size;
         final col = cell % puzzle.size;
         if (col + 1 < puzzle.size) {
-          expect(tile.right,
-              puzzle.tiles[puzzle.solution[cell + 1]].left,
-              reason: 'board #$i cell $cell right edge');
+          expect(
+            tile.right,
+            puzzle.tiles[puzzle.solution[cell + 1]].left,
+            reason: 'board #$i cell $cell right edge',
+          );
         }
         if (row + 1 < puzzle.size) {
-          expect(tile.bottom,
-              puzzle.tiles[puzzle.solution[cell + puzzle.size]].top,
-              reason: 'board #$i cell $cell bottom edge');
+          expect(
+            tile.bottom,
+            puzzle.tiles[puzzle.solution[cell + puzzle.size]].top,
+            reason: 'board #$i cell $cell bottom edge',
+          );
         }
       }
     }

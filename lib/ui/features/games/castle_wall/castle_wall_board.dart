@@ -55,16 +55,15 @@ class CastleWallBoard extends GridBoard<CastleWallState> {
   /// so a segment wins where its trimmed bounds overlap a cell.
   @override
   List<ElementRef> get elements => [
-        ...cells,
-        for (var edge = 0; edge < kCastleWallEdgeCount; edge++)
-          edgeRef(edge),
-      ];
+    ...cells,
+    for (var edge = 0; edge < kCastleWallEdgeCount; edge++) edgeRef(edge),
+  ];
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (final cell in state.puzzle.loopCells)
-          cell(cell ~/ cols, cell % cols),
-      ];
+    for (final index in state.puzzle.loopCells)
+      cell(index ~/ cols, index % cols),
+  ];
 
   int _index(ElementRef element) => element.a * cols + element.b;
 
@@ -200,9 +199,7 @@ class CastleWallBoard extends GridBoard<CastleWallState> {
   String? describeTap(ElementRef element) {
     if (tapMove(element) == null) return null;
     if (_isEdge(element)) {
-      return state.edges[element.a]
-          ? 'lift wall segment'
-          : 'lay wall segment';
+      return state.edges[element.a] ? 'lift wall segment' : 'lay wall segment';
     }
     return switch (state.marks[_index(element)]) {
       kCastleWallUnmarked => 'mark inside',
@@ -212,12 +209,7 @@ class CastleWallBoard extends GridBoard<CastleWallState> {
   }
 
   @override
-  void paintCell(
-    PuzzleCanvas canvas,
-    CastleWallState state,
-    int row,
-    int col,
-  ) {
+  void paintCell(PuzzleCanvas canvas, CastleWallState state, int row, int col) {
     final marks = PuzzleMarks(canvas, fraction: 0.92);
     final index = row * cols + col;
     final rect = cellRect(row, col);
@@ -277,11 +269,7 @@ class CastleWallBoard extends GridBoard<CastleWallState> {
       if (clue.isWhite) {
         marks.ringMark(rect, role: MarkRole.ink, size: 0.34, weight: 2.5);
       } else {
-        canvas.dot(
-          rect.center,
-          canvas.radiusFor(rect, 0.10),
-          color: ink,
-        );
+        canvas.dot(rect.center, canvas.radiusFor(rect, 0.10), color: ink);
       }
       return;
     }
@@ -325,9 +313,7 @@ class CastleWallBoard extends GridBoard<CastleWallState> {
     canvas.line(
       _centre(a),
       _centre(b),
-      color: state.isSolved
-          ? canvas.palette.success
-          : canvas.palette.primary,
+      color: state.isSolved ? canvas.palette.success : canvas.palette.primary,
       width: width,
     );
   }
@@ -354,9 +340,7 @@ class CastleWallBoard extends GridBoard<CastleWallState> {
       canvas.dot(
         _centre(cellIndex),
         canvas.radiusFor(cellRect(0, 0), 0.10),
-        color: state.isSolved
-            ? canvas.palette.success
-            : canvas.palette.primary,
+        color: state.isSolved ? canvas.palette.success : canvas.palette.primary,
       );
     }
     final hintEdge = state.hintEdge;

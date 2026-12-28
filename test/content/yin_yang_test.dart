@@ -64,10 +64,16 @@ void main() {
       // with cheap propagation plus branching: no border arc, no
       // connectivity forcing, so the strong tier cannot bless itself.
       final answers = engine.exactSolutions(puzzle, limit: 2);
-      expect(answers, hasLength(1),
-          reason: '#$i must have exactly one shading');
-      expect(answers.single, puzzle.solution,
-          reason: '#$i unique answer is the dealt one');
+      expect(
+        answers,
+        hasLength(1),
+        reason: '#$i must have exactly one shading',
+      );
+      expect(
+        answers.single,
+        puzzle.solution,
+        reason: '#$i unique answer is the dealt one',
+      );
     }
   });
 
@@ -77,8 +83,11 @@ void main() {
       final puzzle = engine.generate(random: rng);
       final result = engine.propagate(puzzle);
       expect(result.consistent, isTrue, reason: '#$i');
-      expect(result.solved, isTrue,
-          reason: '#$i needs a guess, so it cannot ship');
+      expect(
+        result.solved,
+        isTrue,
+        reason: '#$i needs a guess, so it cannot ship',
+      );
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
         expect(
           result.marks[cell],

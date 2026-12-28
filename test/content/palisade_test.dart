@@ -66,8 +66,7 @@ void main() {
     expect(puzzle.isSolvedWalls(walls), isTrue);
   });
 
-  test('every dealt clue is the wall count of its cell, border included',
-      () {
+  test('every dealt clue is the wall count of its cell, border included', () {
     final rng = Random(41);
     for (final size in PalisadeSize.values) {
       for (var i = 0; i < 4; i++) {
@@ -90,8 +89,11 @@ void main() {
             }
           }
           expect(clue, walls, reason: '${size.name} #$i cell $cell');
-          expect(clue, puzzle.clueOfSolution(cell),
-              reason: '${size.name} #$i cell $cell');
+          expect(
+            clue,
+            puzzle.clueOfSolution(cell),
+            reason: '${size.name} #$i cell $cell',
+          );
         }
       }
     }
@@ -104,10 +106,16 @@ void main() {
         final puzzle = engine.generate(size, random: rng);
         // The exact solver re-derives the answer from the clues alone.
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one partition');
-        expect(answers.single, puzzle.solutionWalls,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one partition',
+        );
+        expect(
+          answers.single,
+          puzzle.solutionWalls,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -118,12 +126,17 @@ void main() {
       for (var i = 0; i < 4; i++) {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle);
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
         for (var edge = 0; edge < puzzle.edgeCount; edge++) {
-          expect(result.marks[edge],
-              palisadeMarkOfSolution(puzzle.solutionWalls[edge]),
-              reason: '${size.name} #$i edge $edge');
+          expect(
+            result.marks[edge],
+            palisadeMarkOfSolution(puzzle.solutionWalls[edge]),
+            reason: '${size.name} #$i edge $edge',
+          );
         }
       }
     }

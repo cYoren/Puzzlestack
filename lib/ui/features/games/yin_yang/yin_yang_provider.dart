@@ -31,8 +31,7 @@ class YinYangState extends PuzzleState {
 
   int get cols => puzzle.cols;
 
-  int get decided =>
-      marks.where((mark) => mark != kYinYangUnknown).length;
+  int get decided => marks.where((mark) => mark != kYinYangUnknown).length;
 
   YinYangState copyWith({
     List<int>? marks,
