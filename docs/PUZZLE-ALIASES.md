@@ -4,7 +4,7 @@ Status: current, checked 2026-12-26. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 184 visible games (103 Deck, 81 Library)
+Coverage: all 189 visible games (103 Deck, 86 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -58,7 +58,7 @@ Black Box, Mosaic, Net, Palisade, Tracks, Undead.
 | Pattern | in_app | `nonogram` (Nonogram) | nonogram, picross, griddlers, paint by numbers, hanjie |  |
 | Pearl | in_app | `masyu` (Masyu Loop) | masyu, pearl |  |
 | Pegs | in_app | `pegs` (Pegs) | peg solitaire |  |
-| Range | in_app | `kurodoko` (Kurodoko) | kurodoko, kuromasu | Engine header already says this. Range = Kurodoko = Kuromasu. |
+| Range | in_app | `kurodoko` (Kurodoko) | kurodoko, kuromasu | Engine header already says this. Range = Kurodoko = Kuromasu. Cave (`cave`) is a Library variant: walls may touch and must reach the edge. |
 | Rectangles | in_app | `shikaku` (Shikaku) | shikaku, divide by boxes |  |
 | Same Game | in_app | `same_game` (Same Game) | clickomania, samegame |  |
 | Signpost | in_app | `signpost` (Signpost) | sign post |  |
@@ -91,7 +91,7 @@ Black Box, Mosaic, Net, Palisade, Tracks, Undead.
 | Seismic | in_app | `seismic` (Ripple Effect) | ripple effect, seismic |  |
 | Spokes | absent | - | spokes | Not in app. Check rules before pitching. |
 | Sticks | absent | - | sticks | Not in app. Check rules before pitching. |
-| Subsets | absent | - | subsets | Not in app. Check rules before pitching. |
+| Subsets | in_app | `subsets` (Subsets) | subsets, subset link | All 16 subsets once, horseshoe iff comparable, no sign means incomparable. |
 
 ## Nikoli, classic and brand names
 
@@ -126,18 +126,18 @@ Brand names stay out of app titles: use the app name in the third column.
 | Aqre | absent | - | aqre |  |
 | Country Road | absent | - | country road | Loop through regions, counts per region. |
 | Castle Wall | absent | - | castle wall | Loop, clues inside/outside. |
-| Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
+| Cave | variant | `cave` (Cave) | bag, corral | Variant of Kurodoko (`kurodoko`), Library only. Same sightline count including the clue cell, but walls may touch and every wall group must reach the edge, unlike Kurodoko; no 2x2 checkerboard. |
 | Chocona | absent | - | chocona | Shade rectangles, region counts. |
 | Creek | absent | - | creek | Corner clues, shade land, one river. |
 | Stitches | absent | - | stitches | Join touching regions with one stitch each. |
 | Tetravex | absent | - | tetravex, edge matching tiles |  |
 | Atomix | absent | - | atomix, katomic | Slide atoms to form molecule. |
-| Hexalate | absent | - | hexalate | Rotate hex tiles, touching colours match. |
+| Hexalate | in_app | `hex_match` (Hex Match) | hexalate, hex match, hex_match | Rotate-only hex tiles, touching sides match. Ships as Hex Match. |
 | Sokoban | absent | - | sokoban, push boxes, boxoban | Brand check, app name would be Push Boxes. |
 | Witness Line Panels | absent | - | line panels, witness panels | Brand check, never call it after the source game. |
-| ARC Rule Grids | absent | - | arc, rule grids, arc-agi |  |
+| ARC Rule Grids | in_app | `rule_grids` (Rule Grids) | rule grids, rule_grids | Curated before-and-after grid tasks. Descriptive name in app, Library only. |
 | Linjat | absent | - | linjat | Cover dots with lines of given length. |
-| Chess Mate in One | absent | - | mate in one, chess puzzle, lichess puzzle |  |
+| Chess Mate in One | in_app | `mate_in_one` (Mate in One) | mate in one, chess mate, mate in 1 | White to move, one mating move. Library only. |
 
 ## Every other visible game
 

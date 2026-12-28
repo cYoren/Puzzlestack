@@ -55,7 +55,7 @@ class GameProfile {
   final ArchiveReason? reason;
 }
 
-/// 323 games: 139 archive, 103 deck, 81 library.
+/// 328 games: 139 archive, 103 deck, 86 library.
 const Map<String, GameProfile> gameProfiles = {
   'ab_reversal_oddball': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'abcd': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -92,6 +92,7 @@ const Map<String, GameProfile> gameProfiles = {
   'calculation_sprint': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
   'card_counting_memory': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'category_fluency': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
+  'cave': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'chain_reaction': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
   'chalk_and_talk': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.brokenConcept),
   'change_blindness': GameProfile(tier: GameTier.deck, kind: CardKind.snap, origin: GameOrigin.lab),
@@ -177,6 +178,7 @@ const Map<String, GameProfile> gameProfiles = {
   'graph_coordinate_plot': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.worksheet, reason: ArchiveReason.noGame),
   'grid_displacement': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'grocery_list': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
+  'hex_match': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'heyawake': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'hitori': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'homophone_hunt': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
@@ -204,6 +206,7 @@ const Map<String, GameProfile> gameProfiles = {
   'mandala_recall': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'map': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'masyu': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'mate_in_one': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'math_guess': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'math_maze': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'math_path': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -284,6 +287,7 @@ const Map<String, GameProfile> gameProfiles = {
   'rome': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'room_inspector': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'rotating_maze': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'rule_grids': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'rule_switcher': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'running_memory_span': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'salad': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -325,6 +329,7 @@ const Map<String, GameProfile> gameProfiles = {
   'stroop_number_size': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'stroop_test': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'subitizing_rush': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
+  'subsets': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'sudoku': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'sum_pyramid': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'sum_snake': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),

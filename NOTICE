@@ -43,3 +43,29 @@ to be distributed through the App Store as well as through channels whose terms
 do not conflict with the licence. That permission was given by email in November
 2026 and is held by the Puzzlestack authors. The GPL-3.0 terms above still govern
 the source code itself.
+
+
+Rule Grids format attribution
+-----------------------------
+
+The Rule Grids game uses a before-and-after colour grid format inspired
+by the public ARC-AGI task collections:
+
+  fchollet/ARC-AGI
+  arcprize/ARC-AGI-2
+
+Those collections are distributed under the Apache License, Version 2.0.
+A copy of that licence is available at:
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+No task, grid or other data from those collections is included in
+Puzzlestack. Every Rule Grids task was authored for Puzzlestack: the
+rules and input grids are original to this project, and every output
+grid was computed from the stated rule. This notice is attribution for
+the format inspiration, given in the spirit of the Apache License,
+Version 2.0. It is not a claim that Puzzlestack contains, is endorsed
+by, or is affiliated with ARC-AGI or the ARC Prize.
+
+The name Rule Grids is descriptive. No ARC or ARC-AGI branding is used
+in the app.

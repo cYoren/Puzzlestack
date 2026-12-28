@@ -195,6 +195,11 @@ import '../ui/features/games/yajilin/yajilin_metadata.dart';
 import '../ui/features/games/polyomino_tiling/polyomino_tiling_metadata.dart';
 
 import '../ui/features/games/conundrum_anagram/conundrum_anagram_metadata.dart';
+import '../ui/features/games/cave/cave_metadata.dart';
+import '../ui/features/games/subsets/subsets_metadata.dart';
+import '../ui/features/games/hex_match/hex_match_metadata.dart';
+import '../ui/features/games/mate_in_one/mate_in_one_metadata.dart';
+import '../ui/features/games/rule_grids/rule_grids_metadata.dart';
 
 List<GameMetadata>? _cachedGames;
 
@@ -386,5 +391,10 @@ List<GameMetadata> _buildGameList() {
     netslideMetadata,
     signpostMetadata,
     twiddleMetadata,
+    caveMetadata,
+    subsetsMetadata,
+    hexMatchMetadata,
+    mateInOneMetadata,
+    ruleGridsMetadata,
   ];
 }

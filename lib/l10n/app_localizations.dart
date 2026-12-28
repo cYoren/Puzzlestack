@@ -11858,3 +11858,50 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'that was used.',
   );
 }
+
+/// Wave 5 Library-only keys. Keys exist in app_en.arb. Replace this
+/// extension with generated getters after flutter gen-l10n.
+extension Wave5Localizations on AppLocalizations {
+  String get caveTitle => "Cave";
+  String get caveSubtitle => "Variant of Kurodoko: walls must reach the edge.";
+  String get caveDecided => "Decided";
+  String get caveWinTitle => "ONE CAVE!";
+  String get caveWinMessage => "Every number sees its cave, and every wall reaches the edge.";
+  String get subsetsTitle => "Subsets";
+  String get subsetsSubtitle => "Place all 16 subsets. A horseshoe opens toward the bigger set.";
+  String get subsetsPlaced => "Placed";
+  String get subsetsEmpty => "Empty";
+  String get subsetsClear => "Clear";
+  String get subsetsWinTitle => "ALL 16 SETS!";
+  String get subsetsWinMessage => "Every subset placed, every sign obeyed.";
+  String get hexMatchTitle => "Hex Match";
+  String get hexMatchSubtitle => "Rotate hexagon tiles so touching sides match.";
+  String get hexMatchMatched => "Matched";
+  String get hexMatchClockwise => "Clockwise";
+  String get hexMatchCounterclockwise => "Counterclockwise";
+  String get hexMatchWinTitle => "ALL SIDES MATCH!";
+  String get hexMatchWinMessage => "Every touching pair shows the same number.";
+  String get mateInOneTitle => "Mate in One";
+  String get mateInOneSubtitle => "White to move. Mate in one.";
+  String get mateInOneAttempts => "Attempts";
+  String get mateInOneStatus => "Status";
+  String get mateInOneWhiteToMove => "White to move";
+  String get mateInOneNotCheck => "Not check";
+  String get mateInOneCheckNotMate => "Check, not mate";
+  String get mateInOneIllegal => "Not a legal move";
+  String get mateInOnePromoteQueen => "Queen";
+  String get mateInOnePromoteRook => "Rook";
+  String get mateInOnePromoteBishop => "Bishop";
+  String get mateInOnePromoteKnight => "Knight";
+  String get mateInOneWinTitle => "CHECKMATE!";
+  String get mateInOneWinMessage => "One move, no escape. The black king is mated.";
+  String get ruleGridsTitle => "Rule Grids";
+  String get ruleGridsSubtitle => "Find the hidden rule. Paint the result.";
+  String get ruleGridsTask => "Task";
+  String get ruleGridsWrong => "Wrong";
+  String get ruleGridsCheck => "Check";
+  String get ruleGridsYourTurn => "Your turn";
+  String get ruleGridsPaint => "Paint it";
+  String get ruleGridsWinTitle => "RULE FOUND!";
+  String get ruleGridsWinMessage => "Exact, cell for cell. Next task on the shelf.";
+}
