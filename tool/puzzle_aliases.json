@@ -1,18 +1,21 @@
 {
   "version": 1,
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "rule": "Check this file before pitching or building any puzzle. in_app means the decision already exists under app_id. variant means the family exists, state the rule delta or do not build. absent means known canon, not original. A puzzle is original only if its decision is not in this file and not a twin of a Deck game. Renaming does not make a puzzle original.",
   "entries": [
     {
       "canonical": "Black Box",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "black_box",
+      "app_title": "Black Box",
       "aliases": [
         "blackbox"
       ],
       "source": "tatham",
-      "note": "Hidden balls, beams hit/reflect/exit. No app equivalent."
+      "note": "Hidden balls, beams hit/reflect/exit. Library first, teaching gated.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Bridges",
@@ -259,9 +262,9 @@
     },
     {
       "canonical": "Mosaic",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "mosaic",
+      "app_title": "Mosaic",
       "aliases": [
         "mosaic"
       ],
@@ -280,7 +283,10 @@
         "pipe rotation"
       ],
       "source": "tatham",
-      "note": "Rotate tiles to reconnect network. Ships as Reconnect, no pipes art. Pipes in app is Numberlink, not this."
+      "note": "Rotate tiles to reconnect network. Ships as Reconnect, no pipes art. Pipes in app is Numberlink, not this.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Netslide",
@@ -298,9 +304,9 @@
     },
     {
       "canonical": "Palisade",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "palisade",
+      "app_title": "Palisade",
       "aliases": [
         "palisade"
       ],
@@ -504,9 +510,9 @@
     },
     {
       "canonical": "Tracks",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "tracks",
+      "app_title": "Tracks",
       "aliases": [
         "tracks",
         "railway track",
@@ -531,16 +537,19 @@
     },
     {
       "canonical": "Undead",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "undead",
+      "app_title": "Undead",
       "aliases": [
         "undead",
         "haunted mirror maze",
         "ghosts vampires zombies"
       ],
       "source": "tatham",
-      "note": "Mirrors, ghosts/vampires/zombies visibility counts."
+      "note": "Mirrors, ghosts/vampires/zombies visibility counts. Library first, teaching gated.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Unequal",
@@ -749,18 +758,25 @@
         "spokes"
       ],
       "source": "unreleased",
-      "note": "Hubs, sockets as givens, degree numbers, one network."
+      "note": "Hubs, sockets as givens, degree numbers, one network.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Sticks",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "stick_counts",
+      "app_title": "Stick Counts",
       "aliases": [
-        "sticks"
+        "sticks",
+        "tatebo-yokobo"
       ],
       "source": "unreleased",
-      "note": "Not in app. Check rules before pitching."
+      "note": "White number is stick length, black number counts stick ends pointing in. Library first, teaching gated.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Subsets",
@@ -1098,9 +1114,9 @@
     },
     {
       "canonical": "Aquarium",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "aquarium",
+      "app_title": "Aquarium",
       "aliases": [
         "aquarium",
         "water tanks"
@@ -1110,9 +1126,9 @@
     },
     {
       "canonical": "Suguru",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "suguru",
+      "app_title": "Suguru",
       "aliases": [
         "suguru",
         "tectonic"
@@ -1122,9 +1138,9 @@
     },
     {
       "canonical": "Yin-Yang",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "yin_yang",
+      "app_title": "Yin-Yang",
       "aliases": [
         "yin yang",
         "yin-yang"
@@ -1134,36 +1150,45 @@
     },
     {
       "canonical": "LITS",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "lits",
+      "app_title": "LITS",
       "aliases": [
         "lits"
       ],
       "source": "nikoli",
-      "note": "Shade tetrominoes, no 2x2, connected."
+      "note": "Shade one L, I, T or S tetromino per region, connected, no 2x2, same shapes never touch side by side. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Shakashaka",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "shakashaka",
+      "app_title": "Shakashaka",
       "aliases": [
         "shakashaka"
       ],
       "source": "nikoli",
-      "note": "Place triangles, white regions rectangular."
+      "note": "Place triangles, white regions rectangular. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Aqre",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "aqre",
+      "app_title": "Aqre",
       "aliases": [
         "aqre"
       ],
       "source": "nikoli",
-      "note": ""
+      "note": "One connected shaded group, region counts, no four in a row of either colour. Eric Fox, 2020. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Country Road",
@@ -1174,13 +1199,16 @@
         "country road"
       ],
       "source": "nikoli",
-      "note": "Loop through regions, counts per region."
+      "note": "Loop through regions, counts per region.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Castle Wall",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "castle_wall",
+      "app_title": "Castle Wall",
       "aliases": [
         "castle wall"
       ],
@@ -1209,24 +1237,30 @@
         "chocona"
       ],
       "source": "nikoli",
-      "note": "Shade rectangles, region counts shaded cells. Generator fix passed Dec 27 2026."
+      "note": "Shade rectangles, region counts shaded cells. Generator fix passed Dec 27 2026.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Creek",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "creek",
+      "app_title": "Creek",
       "aliases": [
         "creek"
       ],
       "source": "nikoli",
-      "note": "Corner clues, shade land, one river."
+      "note": "Corner clues count touching black cells. White connects, black is free, 2x2 black allowed. Not Nurikabe. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Stitches",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "stitches",
+      "app_title": "Stitches",
       "aliases": [
         "stitches"
       ],
@@ -1235,12 +1269,13 @@
     },
     {
       "canonical": "Tetravex",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "edge_match",
+      "app_title": "Edge Match",
       "aliases": [
         "tetravex",
-        "edge matching tiles"
+        "edge matching tiles",
+        "edge match"
       ],
       "source": "gnome",
       "note": ""
@@ -1255,7 +1290,10 @@
         "katomic"
       ],
       "source": "gnome/kde",
-      "note": "Slide atoms to form molecule. Ships as Molecule Slide."
+      "note": "Slide atoms to form molecule. Ships as Molecule Slide.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Hexalate",
@@ -1279,7 +1317,10 @@
         "boxoban"
       ],
       "source": "classic",
-      "note": "Push boxes onto targets, deadlock warning. Ships as Push Boxes."
+      "note": "Push boxes onto targets, deadlock warning. Ships as Push Boxes.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Witness Line Panels",
@@ -1291,7 +1332,10 @@
         "witness panels"
       ],
       "source": "classic",
-      "note": "One line separates black and white squares, dots visited, broken edges. Ships as Line Panel, own look."
+      "note": "One line separates black and white squares, dots visited, broken edges. Ships as Line Panel, own look.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "ARC Rule Grids",
@@ -1308,9 +1352,9 @@
     },
     {
       "canonical": "Linjat",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "linjat",
+      "app_title": "Linjat",
       "aliases": [
         "linjat"
       ],
@@ -2983,9 +3027,9 @@
     }
   ],
   "coverage": {
-    "visible_games": 184,
+    "visible_games": 208,
     "deck": 103,
-    "library": 81,
-    "visible_ids_covered": 184
+    "library": 105,
+    "visible_ids_covered": 208
   }
 }

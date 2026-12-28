@@ -308,6 +308,13 @@ class L10nGameHelpers {
     'stroop_number_size': (l) => l.stroopNumberSizeTitle,
     'word_ladder_step': (l) => l.wordLadderStepTitle,
     'corsi_backward_span': (l) => l.corsiBackwardSpanTitle,
+    'black_box': (l) => l.blackBoxTitle,
+    'undead': (l) => l.undeadTitle,
+    'creek': (l) => l.creekTitle,
+    'aqre': (l) => l.aqreTitle,
+    'lits': (l) => l.litsTitle,
+    'shakashaka': (l) => l.shakashakaTitle,
+    'stick_counts': (l) => l.stickCountsTitle,
   };
 
   static final Map<String, String Function(AppLocalizations)> _subtitleMap = {
@@ -615,6 +622,13 @@ class L10nGameHelpers {
     'stroop_number_size': (l) => l.stroopNumberSizeSubtitle,
     'word_ladder_step': (l) => l.wordLadderStepSubtitle,
     'corsi_backward_span': (l) => l.corsiBackwardSpanSubtitle,
+    'black_box': (l) => l.blackBoxSubtitle,
+    'undead': (l) => l.undeadSubtitle,
+    'creek': (l) => l.creekSubtitle,
+    'aqre': (l) => l.aqreSubtitle,
+    'lits': (l) => l.litsSubtitle,
+    'shakashaka': (l) => l.shakashakaSubtitle,
+    'stick_counts': (l) => l.stickCountsSubtitle,
   };
 
   static String getGameTitle(BuildContext context, String gameId) {

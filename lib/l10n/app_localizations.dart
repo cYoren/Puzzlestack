@@ -3149,6 +3149,456 @@ abstract class AppLocalizations {
   /// **'Every count met, no two identical letters touching.'**
   String get abcdWinMessage;
 
+  /// No description provided for @aquariumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aquarium'**
+  String get aquariumTitle;
+
+  /// No description provided for @aquariumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill each tank to match the row and column counts.'**
+  String get aquariumSubtitle;
+
+  /// No description provided for @aquariumFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get aquariumFilled;
+
+  /// No description provided for @aquariumWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TANKS FULL!'**
+  String get aquariumWinTitle;
+
+  /// No description provided for @aquariumWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every tank level matches the counts.'**
+  String get aquariumWinMessage;
+
+  /// No description provided for @mosaicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosaic'**
+  String get mosaicTitle;
+
+  /// No description provided for @mosaicSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade cells so each number counts its black neighbours.'**
+  String get mosaicSubtitle;
+
+  /// No description provided for @mosaicDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get mosaicDecided;
+
+  /// No description provided for @mosaicWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PICTURE COMPLETE!'**
+  String get mosaicWinTitle;
+
+  /// No description provided for @mosaicWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every number counts its black neighbours.'**
+  String get mosaicWinMessage;
+
+  /// No description provided for @tracksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracks'**
+  String get tracksTitle;
+
+  /// No description provided for @tracksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay one track from A to B matching the counts.'**
+  String get tracksSubtitle;
+
+  /// No description provided for @tracksLaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Track cells'**
+  String get tracksLaid;
+
+  /// No description provided for @tracksWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TRACK LAID!'**
+  String get tracksWinTitle;
+
+  /// No description provided for @tracksWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'One track from A to B, counts met.'**
+  String get tracksWinMessage;
+
+  /// No description provided for @suguruTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suguru'**
+  String get suguruTitle;
+
+  /// No description provided for @suguruSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill each region. Equal numbers never touch.'**
+  String get suguruSubtitle;
+
+  /// No description provided for @suguruFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get suguruFilled;
+
+  /// No description provided for @suguruWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'REGIONS FILLED!'**
+  String get suguruWinTitle;
+
+  /// No description provided for @suguruWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every region complete, no equal neighbours.'**
+  String get suguruWinMessage;
+
+  /// No description provided for @linjatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linjat'**
+  String get linjatTitle;
+
+  /// No description provided for @linjatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow each number into a line. Cover every dot.'**
+  String get linjatSubtitle;
+
+  /// No description provided for @linjatCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots covered'**
+  String get linjatCovered;
+
+  /// No description provided for @linjatWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EVERY DOT COVERED!'**
+  String get linjatWinTitle;
+
+  /// No description provided for @linjatWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Each line is exactly its number long.'**
+  String get linjatWinMessage;
+
+  /// No description provided for @blackBoxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Black Box'**
+  String get blackBoxTitle;
+
+  /// No description provided for @blackBoxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire beams in. Find the hidden balls.'**
+  String get blackBoxSubtitle;
+
+  /// No description provided for @blackBoxTeaching.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching'**
+  String get blackBoxTeaching;
+
+  /// No description provided for @blackBoxEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy, 3 balls'**
+  String get blackBoxEasy;
+
+  /// No description provided for @blackBoxStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard, 4 balls'**
+  String get blackBoxStandard;
+
+  /// No description provided for @blackBoxBeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Beams'**
+  String get blackBoxBeams;
+
+  /// No description provided for @blackBoxBalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Balls'**
+  String get blackBoxBalls;
+
+  /// No description provided for @blackBoxSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get blackBoxSubmit;
+
+  /// No description provided for @blackBoxWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong'**
+  String get blackBoxWrong;
+
+  /// No description provided for @blackBoxWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'BOX OPEN!'**
+  String get blackBoxWinTitle;
+
+  /// No description provided for @blackBoxWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every hidden ball found.'**
+  String get blackBoxWinMessage;
+
+  /// No description provided for @blackBoxScoreGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold: 8 beams or fewer.'**
+  String get blackBoxScoreGold;
+
+  /// No description provided for @blackBoxScoreSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver: 11 beams or fewer.'**
+  String get blackBoxScoreSilver;
+
+  /// No description provided for @blackBoxScoreBronze.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze. Fewer beams next time.'**
+  String get blackBoxScoreBronze;
+
+  /// No description provided for @blackBoxTeachStraight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the ringed side. Watch the beam go straight.'**
+  String get blackBoxTeachStraight;
+
+  /// No description provided for @blackBoxTeachHit.
+  ///
+  /// In en, this message translates to:
+  /// **'Now fire at the ball. A direct beam is absorbed.'**
+  String get blackBoxTeachHit;
+
+  /// No description provided for @blackBoxTeachBend.
+  ///
+  /// In en, this message translates to:
+  /// **'Now beside the ball. A ball beside the path pushes the beam away.'**
+  String get blackBoxTeachBend;
+
+  /// No description provided for @blackBoxTeachReflect.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the ringed side. Cornered by two balls, the beam bounces back.'**
+  String get blackBoxTeachReflect;
+
+  /// No description provided for @blackBoxTeachDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'A ball by the door sends it straight back out.'**
+  String get blackBoxTeachDoor;
+
+  /// No description provided for @blackBoxTeachHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Now the balls are hidden. Fire beams, mark balls, then check.'**
+  String get blackBoxTeachHidden;
+
+  /// No description provided for @undeadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Undead'**
+  String get undeadTitle;
+
+  /// No description provided for @undeadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghosts hide direct. Vampires hide in mirrors.'**
+  String get undeadSubtitle;
+
+  /// No description provided for @undeadGhosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghosts'**
+  String get undeadGhosts;
+
+  /// No description provided for @undeadVampires.
+  ///
+  /// In en, this message translates to:
+  /// **'Vampires'**
+  String get undeadVampires;
+
+  /// No description provided for @undeadZombies.
+  ///
+  /// In en, this message translates to:
+  /// **'Zombies'**
+  String get undeadZombies;
+
+  /// No description provided for @undeadWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL MONSTERS PLACED!'**
+  String get undeadWinTitle;
+
+  /// No description provided for @undeadWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every sight line counts its visible monsters.'**
+  String get undeadWinMessage;
+
+  /// No description provided for @creekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creek'**
+  String get creekTitle;
+
+  /// No description provided for @creekSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade cells so each corner number counts them.'**
+  String get creekSubtitle;
+
+  /// No description provided for @creekDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get creekDecided;
+
+  /// No description provided for @creekWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ONE CREEK!'**
+  String get creekWinTitle;
+
+  /// No description provided for @creekWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every corner counts its black cells, and the white creek runs as one.'**
+  String get creekWinMessage;
+
+  /// No description provided for @aqreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aqre'**
+  String get aqreTitle;
+
+  /// No description provided for @aqreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One shaded group. Never four in a row of either colour.'**
+  String get aqreSubtitle;
+
+  /// No description provided for @aqreDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get aqreDecided;
+
+  /// No description provided for @aqreWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NO FOUR IN A ROW!'**
+  String get aqreWinTitle;
+
+  /// No description provided for @aqreWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'One connected group, every count met, no four in a row.'**
+  String get aqreWinMessage;
+
+  /// No description provided for @litsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LITS'**
+  String get litsTitle;
+
+  /// No description provided for @litsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade one tetromino in every region.'**
+  String get litsSubtitle;
+
+  /// No description provided for @litsShaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaded'**
+  String get litsShaded;
+
+  /// No description provided for @litsWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ONE GROUP!'**
+  String get litsWinTitle;
+
+  /// No description provided for @litsWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every region holds its tetromino.'**
+  String get litsWinMessage;
+
+  /// No description provided for @shakashakaDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get shakashakaDecided;
+
+  /// No description provided for @shakashakaWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RECTANGLES COMPLETE!'**
+  String get shakashakaWinTitle;
+
+  /// No description provided for @shakashakaWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every white area is a rectangle.'**
+  String get shakashakaWinMessage;
+
+  /// No description provided for @stickCountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stick Counts'**
+  String get stickCountsTitle;
+
+  /// No description provided for @stickCountsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'White number: stick length. Black number: ends pointing in.'**
+  String get stickCountsSubtitle;
+
+  /// No description provided for @stickCountsDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get stickCountsDecided;
+
+  /// No description provided for @stickCountsWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'STICKS LAID!'**
+  String get stickCountsWinTitle;
+
+  /// No description provided for @stickCountsWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every length and every end count matches.'**
+  String get stickCountsWinMessage;
+
   /// No description provided for @boatsTitle.
   ///
   /// In en, this message translates to:
@@ -7586,13 +8036,13 @@ abstract class AppLocalizations {
   /// No description provided for @shakashakaTitle.
   ///
   /// In en, this message translates to:
-  /// **'Shakashaka Rects'**
+  /// **'Shakashaka'**
   String get shakashakaTitle;
 
   /// No description provided for @shakashakaSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Place triangular tiles to form rectangular white areas.'**
+  /// **'Place triangles so white areas are rectangles.'**
   String get shakashakaSubtitle;
 
   /// No description provided for @litsTetrisTitle.
@@ -11758,6 +12208,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore purchase'**
   String get plusRestore;
+
+  /// No description provided for @palisadeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palisade'**
+  String get palisadeTitle;
+
+  /// No description provided for @palisadeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall off regions of five. Numbers count a cell\'s walls.'**
+  String get palisadeSubtitle;
+
+  /// No description provided for @palisadeRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions'**
+  String get palisadeRegions;
+
+  /// No description provided for @palisadeWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'REGIONS WALLED!'**
+  String get palisadeWinTitle;
+
+  /// No description provided for @palisadeWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every region holds five cells, every number counts its walls.'**
+  String get palisadeWinMessage;
+
+  /// No description provided for @yinYangTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yin-Yang'**
+  String get yinYangTitle;
+
+  /// No description provided for @yinYangSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade so each colour is one connected shape. No 2x2 block.'**
+  String get yinYangSubtitle;
+
+  /// No description provided for @yinYangDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get yinYangDecided;
+
+  /// No description provided for @yinYangWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TWO SHAPES, ONE BOARD!'**
+  String get yinYangWinTitle;
+
+  /// No description provided for @yinYangWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Each colour is one connected shape, and no 2x2 block.'**
+  String get yinYangWinMessage;
+
+  /// No description provided for @edgeMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge Match'**
+  String get edgeMatchTitle;
+
+  /// No description provided for @edgeMatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match every touching number.'**
+  String get edgeMatchSubtitle;
+
+  /// No description provided for @edgeMatchPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiles placed'**
+  String get edgeMatchPlaced;
+
+  /// No description provided for @edgeMatchWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EVERY EDGE MATCHES!'**
+  String get edgeMatchWinTitle;
+
+  /// No description provided for @edgeMatchWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every touching pair shows the same number.'**
+  String get edgeMatchWinMessage;
+
+  /// No description provided for @castleWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Castle Wall'**
+  String get castleWallTitle;
+
+  /// No description provided for @castleWallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall in the white clues. Keep black clues out.'**
+  String get castleWallSubtitle;
+
+  /// No description provided for @castleWallSegments.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall segments'**
+  String get castleWallSegments;
+
+  /// No description provided for @castleWallWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WALL CLOSED!'**
+  String get castleWallWinTitle;
+
+  /// No description provided for @castleWallWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'White clues inside, black clues outside, arrows counted.'**
+  String get castleWallWinMessage;
+
+  /// No description provided for @stitchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitches'**
+  String get stitchesTitle;
+
+  /// No description provided for @stitchesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One stitch between neighbouring regions'**
+  String get stitchesSubtitle;
+
+  /// No description provided for @stitchesPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitched'**
+  String get stitchesPlaced;
+
+  /// No description provided for @stitchesWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sewn up'**
+  String get stitchesWinTitle;
+
+  /// No description provided for @stitchesWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every neighbouring pair of regions is stitched.'**
+  String get stitchesWinMessage;
 }
 
 class _AppLocalizationsDelegate

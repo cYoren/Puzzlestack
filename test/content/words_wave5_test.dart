@@ -35,6 +35,8 @@ String _camel(String snake) {
           .join();
 }
 
+const Set<String> _acronymTitles = {'LITS'};
+
 bool _isAllCaps(String text) {
   final letters = text.replaceAll(RegExp(r'[^A-Za-z]'), '');
   return letters.isNotEmpty && letters == letters.toUpperCase();
@@ -54,11 +56,15 @@ void main() {
         final String? title = arb['${base}Title'] as String?;
         final String? subtitle = arb['${base}Subtitle'] as String?;
         if (title != null) {
-          expect(
-            _isAllCaps(title),
-            isFalse,
-            reason: '$gameId title shouts in ALL CAPS: $title',
-          );
+          // A canon name that is itself an acronym is spelled as its
+          // inventors spell it, not shouted: LITS is L, I, T and S.
+          if (!_acronymTitles.contains(title)) {
+            expect(
+              _isAllCaps(title),
+              isFalse,
+              reason: '$gameId title shouts in ALL CAPS: $title',
+            );
+          }
           final String lower = title.toLowerCase();
           for (final String slop in _labWords) {
             expect(

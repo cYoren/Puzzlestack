@@ -764,7 +764,7 @@ const Map<String, GameGuide> gameGuides = {
     ],
     strategies: [
       "Do not move your eyes. Keep a soft focus on the exact spot where the characters appear.",
-      "Beware of the 'attentional blink'—a split second after spotting the first number, your brain might miss the second one if it appears too quickly. Force yourself to stay alert.",
+      "Beware of the 'attentional blink': a split second after spotting the first number, your brain might miss the second one if it appears too quickly. Force yourself to stay alert.",
       "Say the first number out loud the moment you see it to free up your visual attention for the second number.",
     ],
   ),
@@ -2975,7 +2975,7 @@ const Map<String, GameGuide> gameGuides = {
       "Step 4: Select the item that belongs there from the options.",
     ],
     strategies: [
-      "Make your mental associations weird or funny—they are easier to remember.",
+      "Make your mental associations weird or funny: they are easier to remember.",
       "Visualize walking through the room in a specific path.",
     ],
   ),
@@ -5005,6 +5005,211 @@ const Map<String, GameGuide> gameGuides = {
       "Column and row clues cross, so a letter forced in a row very often fixes a cell in a column too. Sweep both directions each time you place one.",
     ],
   ),
+  "aquarium": GameGuide(
+    title: "Aquarium",
+    category: "LOGIC",
+    objective: "Fill each tank to one level so row and column counts match.",
+    controls:
+        "Tap a tank to raise or lower its water level. Tap again to cycle.",
+    walkthrough: [
+      "Step 1: Read counts outside grid. A 0 means no filled cells in that line.",
+      "Step 2: A tank fills from its bottom, same row cells in a tank fill together.",
+      "Step 3: Set tanks whose level is forced by a count.",
+      "Step 4: Finish when every row and column count is met.",
+    ],
+    strategies: [
+      "A tank level that makes a clue unreachable is impossible.",
+      "Partly filled tanks give the strongest clues.",
+    ],
+  ),
+  "mosaic": GameGuide(
+    title: "Mosaic",
+    category: "LOGIC",
+    objective: "Shade cells so each number counts its black neighbours.",
+    controls: "Tap a cell to cycle black, white, untouched.",
+    walkthrough: [
+      "Step 1: A number counts black cells in the 3 by 3 block around it, including itself.",
+      "Step 2: A 0 forces its whole block white. A full count forces black.",
+      "Step 3: Compare overlapping clues to force the difference.",
+      "Step 4: Decide every cell.",
+    ],
+    strategies: [
+      "Count includes the clue cell itself.",
+      "Two clues sharing cells bound blacks in the shared part.",
+    ],
+  ),
+  "tracks": GameGuide(
+    title: "Tracks",
+    category: "LOGIC",
+    objective: "Lay one track from A to B matching the counts.",
+    controls:
+        "Drag from a cell to a neighbour to lay a segment. Tap a cell to mark it empty, tap a piece to erase it.",
+    walkthrough: [
+      "Step 1: Given pieces are fixed. Counts say track cells per row and column.",
+      "Step 2: Track enters at A and leaves at B, one path, no branches.",
+      "Step 3: A zero count line holds no track.",
+      "Step 4: Connect every piece into the single track.",
+    ],
+    strategies: [
+      "Parallel track cells may touch without linking, shape matters.",
+      "A line whose count is met holds no more track.",
+    ],
+  ),
+  "suguru": GameGuide(
+    title: "Suguru",
+    category: "LOGIC",
+    objective: "Fill each region 1 to its size. Equal numbers never touch.",
+    controls: "Tap a cell to cycle numbers up to its region size.",
+    walkthrough: [
+      "Step 1: Each region holds 1 to its size once.",
+      "Step 2: Equal numbers never touch, not even diagonally.",
+      "Step 3: Place forced numbers first.",
+      "Step 4: Fill every cell.",
+    ],
+    strategies: [
+      "Diagonals count.",
+      "Every region needs a 1, and no two 1s may touch, even diagonally.",
+    ],
+  ),
+  "linjat": GameGuide(
+    title: "Linjat",
+    category: "LOGIC",
+    objective: "Grow each number into a line that long. Cover every dot.",
+    controls: "Tap a number to cycle its line placement.",
+    walkthrough: [
+      "Step 1: Each number grows one straight line of exactly that length, counting its own cell.",
+      "Step 2: The number need not sit at an end.",
+      "Step 3: Lines never cross or share cells.",
+      "Step 4: Cover every dot.",
+    ],
+    strategies: [
+      "A dot only one line can cover forces that line.",
+      "Long lines have few placements near edges.",
+    ],
+  ),
+  "black_box": GameGuide(
+    title: "Black Box",
+    category: "LOGIC",
+    objective: "Fire beams in. Find the hidden balls.",
+    controls:
+        "Tap a side segment to fire a beam. Tap a cell to cycle ball, empty dot, clear. Check when every ball is marked.",
+    walkthrough: [
+      "Step 1: Teaching stage 1, one visible ball. Fire the ringed sides in order: a straight miss, a hit, then a bend. A ball beside the path pushes the beam away.",
+      "Step 2: Teaching stage 2, two visible balls. Cornered by two balls, the beam bounces back. A ball by the door sends it straight back out.",
+      "Step 3: Teaching stage 3, balls hidden on 4x4. Fire beams, read the markers, mark the balls, then check.",
+      "Step 4: Easy is 5x5 with 3 balls, Standard is 5x5 with 4. Same letters mark a beam entry and exit pair. A burst is a hit, a U-turn is a reflection.",
+      "Step 5: There is no beam limit. Gold is 8 beams or fewer, silver 11 or fewer. A wrong check costs one beam.",
+    ],
+    strategies: [
+      "A bend means a ball sits diagonally beside the turn, on the side the beam turned away from.",
+      "A hit means a ball is somewhere on that line, before any bend could reach it.",
+      "Mark known-empty dots as you rule cells out. The hint only writes a ball the fired beams have proved.",
+    ],
+  ),
+  "undead": GameGuide(
+    title: "Undead",
+    category: "LOGIC",
+    objective: "Ghosts hide direct. Vampires hide in mirrors.",
+    controls:
+        "Tap a cell to cycle ghost, vampire, zombie, empty. Mirrors are given.",
+    walkthrough: [
+      "Step 1: Follow a number's sight line. It bends at every mirror.",
+      "Step 2: Before the first mirror only vampires and zombies show. After it only ghosts and zombies show.",
+      "Step 3: A line that passes a monster twice counts it twice.",
+      "Step 4: Place every monster so each number and each total matches.",
+    ],
+    strategies: [
+      "A 0 on a line with no mirror bans vampires and zombies from the whole line.",
+      "Zombies show everywhere, so they are the safest count to track first.",
+      "Watch the totals row: a type that reaches its total is banned from every empty cell.",
+    ],
+  ),
+  "creek": GameGuide(
+    title: "Creek",
+    category: "LOGIC",
+    objective: "Shade cells so each corner number counts them.",
+    controls: "Tap a cell to cycle black, white, untouched.",
+    walkthrough: [
+      "Step 1: A number sits on a corner where cells meet and counts the black cells touching that corner.",
+      "Step 2: A 0 forces every touching cell white. A full count, 4 inside, 2 on an edge, 1 at a board corner, forces them black.",
+      "Step 3: Compare two neighbouring corners: they share two cells, and the difference between their counts fixes the rest.",
+      "Step 4: Keep every white cell in one creek. Black cells may sit apart and may form a 2 by 2 block.",
+      "Step 5: Decide every cell. A badge dims when its count is met and turns red when it is passed.",
+    ],
+    strategies: [
+      "A corner clue on the board edge touches only two cells, and a board-corner clue touches one, so those decide fastest.",
+      "When a count is met, every other cell touching that corner is white.",
+      "Never shade the last bridge between two white areas: the creek must stay one network.",
+      "Black has no connection rule here. Separate black islands and 2 by 2 blocks are legal.",
+    ],
+  ),
+  "aqre": GameGuide(
+    title: "Aqre",
+    category: "LOGIC",
+    objective: "One shaded group. Never four in a row of either colour.",
+    controls: "Tap a cell to cycle shaded, white, untouched.",
+    walkthrough: [
+      "Step 1: A number counts the shaded cells in its whole region. The numbered cell may itself be shaded.",
+      "Step 2: Three shaded in a row forces the next cell white. Three white in a row forces the next cell shaded.",
+      "Step 3: All shaded cells form one connected group, so a cell cut off by white cells stays white, and a bridge cell must shade.",
+      "Step 4: Decide every cell.",
+    ],
+    strategies: [
+      "Empty space is constrained too: never leave four white in a row.",
+      "A region whose count is met whites the rest of the region.",
+    ],
+  ),
+  "lits": GameGuide(
+    title: "LITS",
+    category: "LOGIC",
+    objective: "Shade one tetromino in every region.",
+    controls: "Tap a cell to cycle shaded, empty, untouched.",
+    walkthrough: [
+      "Step 1: Shade exactly one L, I, T or S tetromino in each outlined region. A region of 4 cells is already decided.",
+      "Step 2: All shaded cells join into one group, and no 2 by 2 block is fully shaded.",
+      "Step 3: Two tetrominoes of the same shape never touch side by side. Mirror images count as the same shape, so S and Z are one shape.",
+      "Step 4: Diagonal touching is fine. Finish when every region holds its tetromino.",
+    ],
+    strategies: [
+      "A finished region turns colour, a broken rule turns red.",
+      "If a shape would touch its twin, one of them is wrong.",
+    ],
+  ),
+  "shakashaka": GameGuide(
+    title: "Shakashaka",
+    category: "LOGIC",
+    objective: "Place triangles so white areas are rectangles.",
+    controls:
+        "Tap a white cell to select it, then tap a picker triangle. Tap the selected cell again to cycle.",
+    walkthrough: [
+      "Step 1: Black cells are given. A number counts triangles in the cells beside it, up, down, left and right, any way round.",
+      "Step 2: Every white cell stays empty or holds one black triangle filling half the cell, right angle in one corner.",
+      "Step 3: The white space left over must split into rectangles and squares. Tilted ones count: a diamond is a square turned 45 degrees.",
+      "Step 4: Decide every white cell. A number dims when all its neighbours are decided and its count matches.",
+    ],
+    strategies: [
+      "A 0 bans triangles from every cell beside it.",
+      "Two triangles can meet to make a straight white edge or the corner of a rectangle.",
+      "If a white area would gain a notch or a point, one of its triangles is wrong.",
+    ],
+  ),
+  "stick_counts": GameGuide(
+    title: "Stick Counts",
+    category: "LOGIC",
+    objective:
+        "Lay sticks so white numbers match lengths and black numbers count ends.",
+    controls: "Tap a white cell to cycle horizontal, vertical, blank.",
+    walkthrough: [
+      "Step 1: Every white cell holds one stick segment, horizontal or vertical. Same-direction neighbours join into one stick.",
+      "Step 2: A number on a white cell is the length of its whole stick. One stick carries at most one number.",
+      "Step 3: A number on a black cell counts stick ends pointing into it. Side neighbours count when horizontal, top and bottom neighbours count when vertical.",
+      "Step 4: Decide every white cell. White means length, black means ends.",
+    ],
+    strategies: [
+      "A white 1 stands alone: its neighbours cannot run its way.",
+      "A black 0 forbids every end pointing in, so side neighbours go vertical and top and bottom neighbours go horizontal.",
+    ],
+  ),
   "boats": GameGuide(
     title: "Boats",
     category: "LOGIC",
@@ -6060,6 +6265,94 @@ const Map<String, GameGuide> gameGuides = {
     strategies: [
       "Count cells, not rectangles: one room can hold parts of two rectangles.",
       "A shaded group must fill its bounding box. A white cell inside the box breaks it.",
+      ],
+    ),
+
+  "palisade": GameGuide(
+    title: "Palisade",
+    category: "LOGIC",
+    objective:
+        "Wall off regions of five cells. Each number counts walls around its cell, outer border included.",
+    controls: "Tap an edge to build or remove a wall.",
+    walkthrough: [
+      "Step 1: Every region holds exactly five cells.",
+      "Step 2: A corner number starts at 2, the outer border counts.",
+      "Step 3: A satisfied number opens its remaining edges.",
+      "Step 4: Close every region at five.",
+    ],
+    strategies: [
+      "Regions never exceed five cells.",
+      "Walls never leave a region split in two.",
+    ],
+  ),
+  "yin_yang": GameGuide(
+    title: "Yin-Yang",
+    category: "LOGIC",
+    objective:
+        "Shade cells black or white so each colour is one connected shape and no 2 by 2 block is one colour.",
+    controls: "Tap a cell to cycle black, white, untouched.",
+    walkthrough: [
+      "Step 1: Given cells are fixed.",
+      "Step 2: Three of one colour in a 2 by 2 block forces the fourth.",
+      "Step 3: Keep each colour connected, never strand a pocket.",
+      "Step 4: Decide every cell.",
+    ],
+    strategies: [
+      "Border colours form two arcs.",
+      "A colour cut in two can never reconnect.",
+    ],
+  ),
+  "edge_match": GameGuide(
+    title: "Edge Match",
+    category: "LOGIC",
+    objective: "Place every tile so touching edges match numbers.",
+    controls:
+        "Tap a tray tile then tap a cell, or drag it. Tap a placed tile to return it.",
+    walkthrough: [
+      "Step 1: Tiles never rotate.",
+      "Step 2: A mismatched placement is refused.",
+      "Step 3: Rare numbers narrow where a tile can go.",
+      "Step 4: Fill the board, every edge matching.",
+    ],
+    strategies: [
+      "Start from the rarest edge number.",
+      "Return a tile freely, nothing is locked.",
+    ],
+  ),
+  "castle_wall": GameGuide(
+    title: "Castle Wall",
+    category: "LOGIC",
+    objective:
+        "Draw one loop walling in white clues and keeping black clues out. Arrows count wall segments running parallel in that direction.",
+    controls:
+        "Tap an edge to lay or lift wall. Tap a cell to note inside or outside.",
+    walkthrough: [
+      "Step 1: The loop never enters a clue cell.",
+      "Step 2: White inside, black outside, grey either.",
+      "Step 3: An arrow counts collinear wall segments past other clues, perpendicular wall does not count.",
+      "Step 4: Close one loop.",
+    ],
+    strategies: [
+      "This is not Yajilin: arrows count wall, not cells seen.",
+      "The loop turns at every visited cell, never branches.",
+    ],
+  ),
+  "stitches": GameGuide(
+    title: "Stitches",
+    category: "LOGIC",
+    objective:
+        "Stitch each pair of neighbouring regions once. Numbers count holes in the row or column.",
+    controls:
+        "Drag from a cell to a neighbour to lay or lift a stitch, or tap both cells.",
+    walkthrough: [
+      "Step 1: Regions touching at a corner need no stitch.",
+      "Step 2: Each cell holds at most one hole.",
+      "Step 3: Row and column numbers count holes exactly.",
+      "Step 4: Stitch every neighbouring pair once.",
+    ],
+    strategies: [
+      "A full row or column takes no more holes.",
+      "A pair already stitched needs no second stitch.",
     ],
   ),
 };

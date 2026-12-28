@@ -1,10 +1,10 @@
 # Puzzle aliases: one decision, many names
 
-Status: current, checked 2026-12-26. Owner: name ambiguity. Machine copy:
+Status: current, checked 2026-12-27. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 184 visible games (103 Deck, 81 Library)
+Coverage: all 208 visible games (103 Deck, 105 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -29,12 +29,12 @@ listed five unported Tatham puzzles and missed Net for the same reason.
 
 ## Simon Tatham's Portable Puzzle Collection: all 40
 
-30 in app as the same decision, 4 as a variant, 6 absent:
-Black Box, Mosaic, Net, Palisade, Tracks, Undead.
+36 in app as the same decision, 4 as a variant, none absent.
+Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box and Undead in Wave 3, 2026-12-27; Net in Wave 4 as Reconnect.
 
 | Canonical | Status | In app as | Also called | Note |
 | --- | --- | --- | --- | --- |
-| Black Box | absent | - | blackbox | Hidden balls, beams hit/reflect/exit. No app equivalent. |
+| Black Box | in_app | `black_box` (Black Box) | blackbox | Hidden balls, beams hit/reflect/exit. Library first, teaching gated. |
 | Bridges | in_app | `bridges` (Bridges) | hashiwokakero, hashi, islands |  |
 | Cube | in_app | `cube` (Cube) | rolling cube | Roll cube, swap bottom face colour, collect blue. |
 | Dominosa | in_app | `dominosa` (Dominosa) | domino placement |  |
@@ -51,10 +51,10 @@ Black Box, Mosaic, Net, Palisade, Tracks, Undead.
 | Magnets | in_app | `magnets` (Magnets) | magneti, magnetic |  |
 | Map | in_app | `map` (Four Colours) | map colouring, map coloring, four colours, four colors |  |
 | Mines | in_app | `minesweeper` (Minesweeper) | minesweeper |  |
-| Mosaic | absent | - | mosaic | Clue counts black cells in 3x3 block. |
+| Mosaic | in_app | `mosaic` | mosaic | Clue counts black cells in 3x3 block. |
 | Net | in_app | `reconnect` (Reconnect) | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Ships as Reconnect. Pipes in app is NOT this, see Numberlink. |
 | Netslide | in_app | `netslide` (Netslide) | net slide | Slide rows/columns to reconnect network. |
-| Palisade | absent | - | palisade | Divide into equal areas, clue counts border edges. |
+| Palisade | in_app | `palisade` (Palisade) | palisade | Divide into equal areas, clue counts border edges. |
 | Pattern | in_app | `nonogram` (Nonogram) | nonogram, picross, griddlers, paint by numbers, hanjie |  |
 | Pearl | in_app | `masyu` (Masyu Loop) | masyu, pearl |  |
 | Pegs | in_app | `pegs` (Pegs) | peg solitaire |  |
@@ -68,9 +68,9 @@ Black Box, Mosaic, Net, Palisade, Tracks, Undead.
 | Solo | in_app | `sudoku` (Sudoku) | sudoku, number place |  |
 | Tents | in_app | `tents_and_trees` (Tents & Trees) | tents and trees, tents |  |
 | Towers | in_app | `skyscrapers` (Skyscrapers) | skyscrapers, towers |  |
-| Tracks | absent | - | tracks, railway track, train tracks | One track A to B, row/column counts. |
+| Tracks | in_app | `tracks` | tracks, railway track, train tracks | One track A to B, row/column counts. |
 | Twiddle | in_app | `twiddle` (Twiddle) | twiddle | Rotate 2x2 blocks to order. |
-| Undead | absent | - | undead, haunted mirror maze, ghosts vampires zombies | Mirrors, ghosts/vampires/zombies visibility counts. |
+| Undead | in_app | `undead` (Undead) | undead, haunted mirror maze, ghosts vampires zombies | Mirrors, ghosts/vampires/zombies visibility counts. Library first, teaching gated. |
 | Unequal | in_app | `futoshiki` (Futoshiki) | futoshiki, hutosiki, unequal |  |
 | Unruly | in_app | `binary_puzzle` (Binary Puzzle) | binairo, takuzu, binary puzzle, unruly |  |
 | Untangle | in_app | `tangle_fix` (Tangle Fix) | untangle, planarity |  |
@@ -90,7 +90,7 @@ Black Box, Mosaic, Net, Palisade, Tracks, Undead.
 | Salad | in_app | `salad` (Salad) | salad, abc end view variant | Border first-letter clues with holes. |
 | Seismic | in_app | `seismic` (Ripple Effect) | ripple effect, seismic |  |
 | Spokes | in_app | `spokes` (Spokes) | spokes | Hubs, sockets as givens, degree numbers, one network. |
-| Sticks | absent | - | sticks | Not in app. Check rules before pitching. |
+| Sticks | in_app | `stick_counts` (Stick Counts) | sticks, tatebo-yokobo | White number is stick length, black number counts stick ends pointing in. Library first, teaching gated. |
 | Subsets | absent | - | subsets | Not in app. Check rules before pitching. |
 
 ## Nikoli, classic and brand names
@@ -118,25 +118,25 @@ Brand names stay out of app titles: use the app name in the third column.
 | Cryptoquote | in_app | `cryptogram` (Cryptogram) | cryptogram, cryptoquote, substitution cipher |  |
 | Simon | in_app | `simon_sequence` (Sequence) | simon says, sequence memory |  |
 | Einstein Riddle | in_app | `einstein_riddle` (House Logic) | zebra puzzle, einstein riddle, house logic |  |
-| Aquarium | absent | - | aquarium, water tanks | Tanks, water level, row/column counts. |
-| Suguru | absent | - | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
-| Yin-Yang | absent | - | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
-| LITS | absent | - | lits | Shade tetrominoes, no 2x2, connected. |
-| Shakashaka | absent | - | shakashaka | Place triangles, white regions rectangular. |
-| Aqre | absent | - | aqre |  |
+| Aquarium | in_app | `aquarium` | aquarium, water tanks | Tanks, water level, row/column counts. |
+| Suguru | in_app | `suguru` | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
+| Yin-Yang | in_app | `yin_yang` (Yin-Yang) | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
+| LITS | in_app | `lits` (LITS) | lits | Shade one L, I, T or S tetromino per region, connected, no 2x2, same shapes never touch side by side. Library. |
+| Shakashaka | in_app | `shakashaka` (Shakashaka) | shakashaka | Place triangles, white regions rectangular. Library. |
+| Aqre | in_app | `aqre` (Aqre) | aqre | One connected shaded group, region counts, no four in a row of either colour. Eric Fox, 2020. Library. |
 | Country Road | in_app | `country_road` (Country Road) | country road | Loop through regions, counts per region. |
-| Castle Wall | absent | - | castle wall | Loop, clues inside/outside. |
+| Castle Wall | in_app | `castle_wall` (Castle Wall) | castle wall | Loop, clues inside/outside. |
 | Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
 | Chocona | in_app | `chocona` (Chocona) | chocona | Shade rectangles, region counts shaded cells. |
-| Creek | absent | - | creek | Corner clues, shade land, one river. |
-| Stitches | absent | - | stitches | Join touching regions with one stitch each. |
-| Tetravex | absent | - | tetravex, edge matching tiles |  |
+| Creek | in_app | `creek` (Creek) | creek | Corner clues count touching black cells. White connects, black is free, 2x2 black allowed. Not Nurikabe. Library. |
+| Stitches | in_app | `stitches` (Stitches) | stitches | Join touching regions with one stitch each. |
+| Tetravex | in_app | `edge_match` (Edge Match) | tetravex, edge matching tiles, edge match | Shipped as Edge Match. |
 | Atomix | in_app | `molecule_slide` (Molecule Slide) | atomix, katomic | Slide atoms to form molecule. Ships as Molecule Slide. |
 | Hexalate | absent | - | hexalate | Rotate hex tiles, touching colours match. |
 | Sokoban | in_app | `push_boxes` (Push Boxes) | sokoban, push boxes, boxoban | Push boxes onto targets. Ships as Push Boxes. |
 | Witness Line Panels | in_app | `line_panel` (Line Panel) | line panels, witness panels | One line separates black and white squares. Ships as Line Panel, own look. |
 | ARC Rule Grids | absent | - | arc, rule grids, arc-agi |  |
-| Linjat | absent | - | linjat | Cover dots with lines of given length. |
+| Linjat | in_app | `linjat` | linjat | Cover dots with lines of given length. |
 | Chess Mate in One | absent | - | mate in one, chess puzzle, lichess puzzle |  |
 
 ## Every other visible game

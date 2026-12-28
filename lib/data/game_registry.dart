@@ -112,6 +112,18 @@ import '../ui/features/games/slide_puzzle/slide_puzzle_metadata.dart';
 import '../ui/features/games/pipes/pipes_metadata.dart';
 import '../ui/features/games/block_escape/block_escape_metadata.dart';
 import '../ui/features/games/abcd/abcd_metadata.dart';
+import '../ui/features/games/aquarium/aquarium_metadata.dart';
+import '../ui/features/games/mosaic/mosaic_metadata.dart';
+import '../ui/features/games/tracks/tracks_metadata.dart';
+import '../ui/features/games/suguru/suguru_metadata.dart';
+import '../ui/features/games/linjat/linjat_metadata.dart';
+import '../ui/features/games/black_box/black_box_metadata.dart';
+import '../ui/features/games/undead/undead_metadata.dart';
+import '../ui/features/games/creek/creek_metadata.dart';
+import '../ui/features/games/aqre/aqre_metadata.dart';
+import '../ui/features/games/lits/lits_metadata.dart';
+import '../ui/features/games/shakashaka/shakashaka_metadata.dart';
+import '../ui/features/games/stick_counts/stick_counts_metadata.dart';
 import '../ui/features/games/boats/boats_metadata.dart';
 import '../ui/features/games/mathrax/mathrax_metadata.dart';
 import '../ui/features/games/salad/salad_metadata.dart';
@@ -202,6 +214,11 @@ import '../ui/features/games/push_boxes/push_boxes_metadata.dart';
 import '../ui/features/games/molecule_slide/molecule_slide_metadata.dart';
 import '../ui/features/games/line_panel/line_panel_metadata.dart';
 import '../ui/features/games/chocona/chocona_metadata.dart';
+import '../ui/features/games/palisade/palisade_metadata.dart';
+import '../ui/features/games/yin_yang/yin_yang_metadata.dart';
+import '../ui/features/games/edge_match/edge_match_metadata.dart';
+import '../ui/features/games/castle_wall/castle_wall_metadata.dart';
+import '../ui/features/games/stitches/stitches_metadata.dart';
 
 List<GameMetadata>? _cachedGames;
 
@@ -303,6 +320,18 @@ List<GameMetadata> _buildGameList() {
     pipesMetadata,
     blockEscapeMetadata,
     abcdMetadata,
+    aquariumMetadata,
+    mosaicMetadata,
+    tracksMetadata,
+    suguruMetadata,
+    linjatMetadata,
+    blackBoxMetadata,
+    undeadMetadata,
+    creekMetadata,
+    aqreMetadata,
+    litsMetadata,
+    shakashakaMetadata,
+    stickCountsMetadata,
     boatsMetadata,
     mathraxMetadata,
     saladMetadata,
@@ -400,5 +429,10 @@ List<GameMetadata> _buildGameList() {
     moleculeSlideMetadata,
     linePanelMetadata,
     choconaMetadata,
+    palisadeMetadata,
+    yinYangMetadata,
+    edgeMatchMetadata,
+    castleWallMetadata,
+    stitchesMetadata,
   ];
 }
