@@ -262,9 +262,9 @@
     },
     {
       "canonical": "Mosaic",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "mosaic",
+      "app_title": "Mosaic",
       "aliases": [
         "mosaic"
       ],
@@ -301,8 +301,8 @@
     },
     {
       "canonical": "Palisade",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "palisade",
       "app_title": null,
       "aliases": [
         "palisade"
@@ -507,9 +507,9 @@
     },
     {
       "canonical": "Tracks",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "tracks",
+      "app_title": "Tracks",
       "aliases": [
         "tracks",
         "railway track",
@@ -1108,9 +1108,9 @@
     },
     {
       "canonical": "Aquarium",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "aquarium",
+      "app_title": "Aquarium",
       "aliases": [
         "aquarium",
         "water tanks"
@@ -1120,9 +1120,9 @@
     },
     {
       "canonical": "Suguru",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "suguru",
+      "app_title": "Suguru",
       "aliases": [
         "suguru",
         "tectonic"
@@ -1132,8 +1132,8 @@
     },
     {
       "canonical": "Yin-Yang",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "yin_yang",
       "app_title": null,
       "aliases": [
         "yin yang",
@@ -1197,8 +1197,8 @@
     },
     {
       "canonical": "Castle Wall",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "castle_wall",
       "app_title": null,
       "aliases": [
         "castle wall"
@@ -1246,8 +1246,8 @@
     },
     {
       "canonical": "Stitches",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "stitches",
       "app_title": null,
       "aliases": [
         "stitches"
@@ -1257,12 +1257,13 @@
     },
     {
       "canonical": "Tetravex",
-      "status": "absent",
-      "app_id": null,
+      "status": "in_app",
+      "app_id": "edge_match",
       "app_title": null,
       "aliases": [
         "tetravex",
-        "edge matching tiles"
+        "edge matching tiles",
+        "edge match"
       ],
       "source": "gnome",
       "note": ""
@@ -1330,9 +1331,9 @@
     },
     {
       "canonical": "Linjat",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "linjat",
+      "app_title": "Linjat",
       "aliases": [
         "linjat"
       ],
@@ -3005,9 +3006,9 @@
     }
   ],
   "coverage": {
-    "visible_games": 191,
+    "visible_games": 201,
     "deck": 103,
-    "library": 88,
-    "visible_ids_covered": 191
+    "library": 98,
+    "visible_ids_covered": 201
   }
 }

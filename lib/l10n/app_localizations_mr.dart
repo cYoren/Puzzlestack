@@ -1692,6 +1692,83 @@ class AppLocalizationsMr extends AppLocalizations {
       'Every count met, no two identical letters touching.';
 
   @override
+  String get aquariumTitle => 'Aquarium';
+
+  @override
+  String get aquariumSubtitle =>
+      'Fill each tank to match the row and column counts.';
+
+  @override
+  String get aquariumFilled => 'Filled';
+
+  @override
+  String get aquariumWinTitle => 'TANKS FULL!';
+
+  @override
+  String get aquariumWinMessage => 'Every tank level matches the counts.';
+
+  @override
+  String get mosaicTitle => 'Mosaic';
+
+  @override
+  String get mosaicSubtitle =>
+      'Shade cells so each number counts its black neighbours.';
+
+  @override
+  String get mosaicDecided => 'Decided';
+
+  @override
+  String get mosaicWinTitle => 'PICTURE COMPLETE!';
+
+  @override
+  String get mosaicWinMessage => 'Every number counts its black neighbours.';
+
+  @override
+  String get tracksTitle => 'Tracks';
+
+  @override
+  String get tracksSubtitle => 'Lay one track from A to B matching the counts.';
+
+  @override
+  String get tracksLaid => 'Track cells';
+
+  @override
+  String get tracksWinTitle => 'TRACK LAID!';
+
+  @override
+  String get tracksWinMessage => 'One track from A to B, counts met.';
+
+  @override
+  String get suguruTitle => 'Suguru';
+
+  @override
+  String get suguruSubtitle => 'Fill each region. Equal numbers never touch.';
+
+  @override
+  String get suguruFilled => 'Filled';
+
+  @override
+  String get suguruWinTitle => 'REGIONS FILLED!';
+
+  @override
+  String get suguruWinMessage => 'Every region complete, no equal neighbours.';
+
+  @override
+  String get linjatTitle => 'Linjat';
+
+  @override
+  String get linjatSubtitle => 'Grow each number into a line. Cover every dot.';
+
+  @override
+  String get linjatCovered => 'Dots covered';
+
+  @override
+  String get linjatWinTitle => 'EVERY DOT COVERED!';
+
+  @override
+  String get linjatWinMessage => 'Each line is exactly its number long.';
+
+  @override
   String get blackBoxTitle => 'Black Box';
 
   @override
@@ -6837,4 +6914,87 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get plusRestore => 'खरेदी पुनर्स्थापित करा';
+
+  @override
+  String get palisadeTitle => 'Palisade';
+
+  @override
+  String get palisadeSubtitle =>
+      'Wall off regions of five. Numbers count a cell\'s walls.';
+
+  @override
+  String get palisadeRegions => 'Regions';
+
+  @override
+  String get palisadeWinTitle => 'REGIONS WALLED!';
+
+  @override
+  String get palisadeWinMessage =>
+      'Every region holds five cells, every number counts its walls.';
+
+  @override
+  String get yinYangTitle => 'Yin-Yang';
+
+  @override
+  String get yinYangSubtitle =>
+      'Shade so each colour is one connected shape. No 2x2 block.';
+
+  @override
+  String get yinYangDecided => 'Decided';
+
+  @override
+  String get yinYangWinTitle => 'TWO SHAPES, ONE BOARD!';
+
+  @override
+  String get yinYangWinMessage =>
+      'Each colour is one connected shape, and no 2x2 block.';
+
+  @override
+  String get edgeMatchTitle => 'Edge Match';
+
+  @override
+  String get edgeMatchSubtitle => 'Match every touching number.';
+
+  @override
+  String get edgeMatchPlaced => 'Tiles placed';
+
+  @override
+  String get edgeMatchWinTitle => 'EVERY EDGE MATCHES!';
+
+  @override
+  String get edgeMatchWinMessage =>
+      'Every touching pair shows the same number.';
+
+  @override
+  String get castleWallTitle => 'Castle Wall';
+
+  @override
+  String get castleWallSubtitle =>
+      'Wall in the white clues. Keep black clues out.';
+
+  @override
+  String get castleWallSegments => 'Wall segments';
+
+  @override
+  String get castleWallWinTitle => 'WALL CLOSED!';
+
+  @override
+  String get castleWallWinMessage =>
+      'White clues inside, black clues outside, arrows counted.';
+
+  @override
+  String get stitchesTitle => 'Stitches';
+
+  @override
+  String get stitchesSubtitle => 'One stitch between neighbouring regions';
+
+  @override
+  String get stitchesPlaced => 'Stitched';
+
+  @override
+  String get stitchesWinTitle => 'Sewn up';
+
+  @override
+  String get stitchesWinMessage =>
+      'Every neighbouring pair of regions is stitched.';
 }

@@ -4,7 +4,7 @@ Status: current, checked 2026-12-27. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 191 visible games (103 Deck, 88 Library)
+Coverage: all 201 visible games (103 Deck, 98 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -29,8 +29,8 @@ listed five unported Tatham puzzles and missed Net for the same reason.
 
 ## Simon Tatham's Portable Puzzle Collection: all 40
 
-32 in app as the same decision, 4 as a variant, 4 absent:
-Mosaic, Net, Palisade, Tracks. Black Box and Undead entered Library in Wave 3, 2026-12-27.
+35 in app as the same decision, 4 as a variant, 1 absent:
+Net. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box and Undead in Wave 3, 2026-12-27.
 
 | Canonical | Status | In app as | Also called | Note |
 | --- | --- | --- | --- | --- |
@@ -51,10 +51,10 @@ Mosaic, Net, Palisade, Tracks. Black Box and Undead entered Library in Wave 3, 2
 | Magnets | in_app | `magnets` (Magnets) | magneti, magnetic |  |
 | Map | in_app | `map` (Four Colours) | map colouring, map coloring, four colours, four colors |  |
 | Mines | in_app | `minesweeper` (Minesweeper) | minesweeper |  |
-| Mosaic | absent | - | mosaic | Clue counts black cells in 3x3 block. |
+| Mosaic | in_app | `mosaic` | mosaic | Clue counts black cells in 3x3 block. |
 | Net | absent | - | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Pipes in app is NOT this, see Numberlink. |
 | Netslide | in_app | `netslide` (Netslide) | net slide | Slide rows/columns to reconnect network. |
-| Palisade | absent | - | palisade | Divide into equal areas, clue counts border edges. |
+| Palisade | in_app | `palisade` | palisade | Divide into equal areas, clue counts border edges. |
 | Pattern | in_app | `nonogram` (Nonogram) | nonogram, picross, griddlers, paint by numbers, hanjie |  |
 | Pearl | in_app | `masyu` (Masyu Loop) | masyu, pearl |  |
 | Pegs | in_app | `pegs` (Pegs) | peg solitaire |  |
@@ -68,7 +68,7 @@ Mosaic, Net, Palisade, Tracks. Black Box and Undead entered Library in Wave 3, 2
 | Solo | in_app | `sudoku` (Sudoku) | sudoku, number place |  |
 | Tents | in_app | `tents_and_trees` (Tents & Trees) | tents and trees, tents |  |
 | Towers | in_app | `skyscrapers` (Skyscrapers) | skyscrapers, towers |  |
-| Tracks | absent | - | tracks, railway track, train tracks | One track A to B, row/column counts. |
+| Tracks | in_app | `tracks` | tracks, railway track, train tracks | One track A to B, row/column counts. |
 | Twiddle | in_app | `twiddle` (Twiddle) | twiddle | Rotate 2x2 blocks to order. |
 | Undead | in_app | `undead` (Undead) | undead, haunted mirror maze, ghosts vampires zombies | Mirrors, ghosts/vampires/zombies visibility counts. Library first, teaching gated. |
 | Unequal | in_app | `futoshiki` (Futoshiki) | futoshiki, hutosiki, unequal |  |
@@ -118,25 +118,25 @@ Brand names stay out of app titles: use the app name in the third column.
 | Cryptoquote | in_app | `cryptogram` (Cryptogram) | cryptogram, cryptoquote, substitution cipher |  |
 | Simon | in_app | `simon_sequence` (Sequence) | simon says, sequence memory |  |
 | Einstein Riddle | in_app | `einstein_riddle` (House Logic) | zebra puzzle, einstein riddle, house logic |  |
-| Aquarium | absent | - | aquarium, water tanks | Tanks, water level, row/column counts. |
-| Suguru | absent | - | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
-| Yin-Yang | absent | - | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
+| Aquarium | in_app | `aquarium` | aquarium, water tanks | Tanks, water level, row/column counts. |
+| Suguru | in_app | `suguru` | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
+| Yin-Yang | in_app | `yin_yang` | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
 | LITS | in_app | `lits` (LITS) | lits | Shade one L, I, T or S tetromino per region, connected, no 2x2, same shapes never touch side by side. Library. |
 | Shakashaka | in_app | `shakashaka` (Shakashaka) | shakashaka | Place triangles, white regions rectangular. Library. |
 | Aqre | in_app | `aqre` (Aqre) | aqre | One connected shaded group, region counts, no four in a row of either colour. Eric Fox, 2020. Library. |
 | Country Road | absent | - | country road | Loop through regions, counts per region. |
-| Castle Wall | absent | - | castle wall | Loop, clues inside/outside. |
+| Castle Wall | in_app | `castle_wall` | castle wall | Loop, clues inside/outside. |
 | Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
 | Chocona | absent | - | chocona | Shade rectangles, region counts. |
 | Creek | in_app | `creek` (Creek) | creek | Corner clues count touching black cells. White connects, black is free, 2x2 black allowed. Not Nurikabe. Library. |
-| Stitches | absent | - | stitches | Join touching regions with one stitch each. |
-| Tetravex | absent | - | tetravex, edge matching tiles |  |
+| Stitches | in_app | `stitches` | stitches | Join touching regions with one stitch each. |
+| Tetravex | in_app | `edge_match` | tetravex, edge matching tiles, edge match | Shipped as Edge Match. |
 | Atomix | absent | - | atomix, katomic | Slide atoms to form molecule. |
 | Hexalate | absent | - | hexalate | Rotate hex tiles, touching colours match. |
 | Sokoban | absent | - | sokoban, push boxes, boxoban | Brand check, app name would be Push Boxes. |
 | Witness Line Panels | absent | - | line panels, witness panels | Brand check, never call it after the source game. |
 | ARC Rule Grids | absent | - | arc, rule grids, arc-agi |  |
-| Linjat | absent | - | linjat | Cover dots with lines of given length. |
+| Linjat | in_app | `linjat` | linjat | Cover dots with lines of given length. |
 | Chess Mate in One | absent | - | mate in one, chess puzzle, lichess puzzle |  |
 
 ## Every other visible game
