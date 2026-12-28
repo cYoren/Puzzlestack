@@ -5005,6 +5005,88 @@ const Map<String, GameGuide> gameGuides = {
       "Column and row clues cross, so a letter forced in a row very often fixes a cell in a column too. Sweep both directions each time you place one.",
     ],
   ),
+  "aquarium": GameGuide(
+    title: "Aquarium",
+    category: "LOGIC",
+    objective: "Fill each tank to one level so row and column counts match.",
+    controls:
+        "Tap a tank to raise or lower its water level. Tap again to cycle.",
+    walkthrough: [
+      "Step 1: Read counts outside grid. A 0 means no filled cells in that line.",
+      "Step 2: A tank fills from its bottom, same row cells in a tank fill together.",
+      "Step 3: Set tanks whose level is forced by a count.",
+      "Step 4: Finish when every row and column count is met.",
+    ],
+    strategies: [
+      "A tank level that makes a clue unreachable is impossible.",
+      "Partly filled tanks give the strongest clues.",
+    ],
+  ),
+  "mosaic": GameGuide(
+    title: "Mosaic",
+    category: "LOGIC",
+    objective: "Shade cells so each number counts its black neighbours.",
+    controls: "Tap a cell to cycle black, white, untouched.",
+    walkthrough: [
+      "Step 1: A number counts black cells in the 3 by 3 block around it, including itself.",
+      "Step 2: A 0 forces its whole block white. A full count forces black.",
+      "Step 3: Compare overlapping clues to force the difference.",
+      "Step 4: Decide every cell.",
+    ],
+    strategies: [
+      "Count includes the clue cell itself.",
+      "Two clues sharing cells bound blacks in the shared part.",
+    ],
+  ),
+  "tracks": GameGuide(
+    title: "Tracks",
+    category: "LOGIC",
+    objective: "Lay one track from A to B matching the counts.",
+    controls:
+        "Drag from a cell to a neighbour to lay a segment. Tap a cell to mark it empty, tap a piece to erase it.",
+    walkthrough: [
+      "Step 1: Given pieces are fixed. Counts say track cells per row and column.",
+      "Step 2: Track enters at A and leaves at B, one path, no branches.",
+      "Step 3: A zero count line holds no track.",
+      "Step 4: Connect every piece into the single track.",
+    ],
+    strategies: [
+      "Parallel track cells may touch without linking, shape matters.",
+      "A line whose count is met holds no more track.",
+    ],
+  ),
+  "suguru": GameGuide(
+    title: "Suguru",
+    category: "LOGIC",
+    objective: "Fill each region 1 to its size. Equal numbers never touch.",
+    controls: "Tap a cell to cycle numbers up to its region size.",
+    walkthrough: [
+      "Step 1: Each region holds 1 to its size once.",
+      "Step 2: Equal numbers never touch, not even diagonally.",
+      "Step 3: Place forced numbers first.",
+      "Step 4: Fill every cell.",
+    ],
+    strategies: [
+      "Diagonals count.",
+      "Every region needs a 1, and no two 1s may touch, even diagonally.",
+    ],
+  ),
+  "linjat": GameGuide(
+    title: "Linjat",
+    category: "LOGIC",
+    objective: "Grow each number into a line that long. Cover every dot.",
+    controls: "Tap a number to cycle its line placement.",
+    walkthrough: [
+      "Step 1: Each number grows one straight line of exactly that length, counting its own cell.",
+      "Step 2: The number need not sit at an end.",
+      "Step 3: Lines never cross or share cells.",
+      "Step 4: Cover every dot.",
+    ],
+    strategies: [
+      "A dot only one line can cover forces that line.",
+      "Long lines have few placements near edges.",
+    ],
+  ),
   "boats": GameGuide(
     title: "Boats",
     category: "LOGIC",

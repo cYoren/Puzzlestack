@@ -1700,6 +1700,83 @@ class AppLocalizationsTe extends AppLocalizations {
       'Every count met, no two identical letters touching.';
 
   @override
+  String get aquariumTitle => 'Aquarium';
+
+  @override
+  String get aquariumSubtitle =>
+      'Fill each tank to match the row and column counts.';
+
+  @override
+  String get aquariumFilled => 'Filled';
+
+  @override
+  String get aquariumWinTitle => 'TANKS FULL!';
+
+  @override
+  String get aquariumWinMessage => 'Every tank level matches the counts.';
+
+  @override
+  String get mosaicTitle => 'Mosaic';
+
+  @override
+  String get mosaicSubtitle =>
+      'Shade cells so each number counts its black neighbours.';
+
+  @override
+  String get mosaicDecided => 'Decided';
+
+  @override
+  String get mosaicWinTitle => 'PICTURE COMPLETE!';
+
+  @override
+  String get mosaicWinMessage => 'Every number counts its black neighbours.';
+
+  @override
+  String get tracksTitle => 'Tracks';
+
+  @override
+  String get tracksSubtitle => 'Lay one track from A to B matching the counts.';
+
+  @override
+  String get tracksLaid => 'Track cells';
+
+  @override
+  String get tracksWinTitle => 'TRACK LAID!';
+
+  @override
+  String get tracksWinMessage => 'One track from A to B, counts met.';
+
+  @override
+  String get suguruTitle => 'Suguru';
+
+  @override
+  String get suguruSubtitle => 'Fill each region. Equal numbers never touch.';
+
+  @override
+  String get suguruFilled => 'Filled';
+
+  @override
+  String get suguruWinTitle => 'REGIONS FILLED!';
+
+  @override
+  String get suguruWinMessage => 'Every region complete, no equal neighbours.';
+
+  @override
+  String get linjatTitle => 'Linjat';
+
+  @override
+  String get linjatSubtitle => 'Grow each number into a line. Cover every dot.';
+
+  @override
+  String get linjatCovered => 'Dots covered';
+
+  @override
+  String get linjatWinTitle => 'EVERY DOT COVERED!';
+
+  @override
+  String get linjatWinMessage => 'Each line is exactly its number long.';
+
+  @override
   String get boatsTitle => 'Boats';
 
   @override

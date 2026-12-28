@@ -259,9 +259,9 @@
     },
     {
       "canonical": "Mosaic",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "mosaic",
+      "app_title": "Mosaic",
       "aliases": [
         "mosaic"
       ],
@@ -504,9 +504,9 @@
     },
     {
       "canonical": "Tracks",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "tracks",
+      "app_title": "Tracks",
       "aliases": [
         "tracks",
         "railway track",
@@ -1098,9 +1098,9 @@
     },
     {
       "canonical": "Aquarium",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "aquarium",
+      "app_title": "Aquarium",
       "aliases": [
         "aquarium",
         "water tanks"
@@ -1110,9 +1110,9 @@
     },
     {
       "canonical": "Suguru",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "suguru",
+      "app_title": "Suguru",
       "aliases": [
         "suguru",
         "tectonic"
@@ -1308,9 +1308,9 @@
     },
     {
       "canonical": "Linjat",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "linjat",
+      "app_title": "Linjat",
       "aliases": [
         "linjat"
       ],
@@ -2983,9 +2983,9 @@
     }
   ],
   "coverage": {
-    "visible_games": 184,
+    "visible_games": 189,
     "deck": 103,
-    "library": 81,
-    "visible_ids_covered": 184
+    "library": 86,
+    "visible_ids_covered": 189
   }
 }

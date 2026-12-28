@@ -1,6 +1,6 @@
 {
   "generatedFrom": "docs/CATALOG.md, lib/data/game_guides.dart, lib/l10n/app_en.arb",
-  "count": 184,
+  "count": 189,
   "games": [
     {
       "id": "change_blindness",
@@ -71,7 +71,7 @@
       "title": "Shell Game",
       "subtitle": "Track the hidden ball while the cups swap places.",
       "category": "attention",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Keep your eye on the container hiding the target object as they are rapidly shuffled.",
       "controls": "Tap the container you believe holds the target object once they stop moving.",
       "walkthrough": [
@@ -127,6 +127,26 @@
         "Start with the highest numbers ('4' or '3') as they often have limited or forced placement options.",
         "If a '0' block is on the grid, you know no bulbs can be placed adjacent to it.",
         "Look for isolated cells that can only be illuminated by a bulb placed in that exact spot or row/column."
+      ]
+    },
+    {
+      "id": "aquarium",
+      "slug": "aquarium",
+      "title": "Aquarium",
+      "subtitle": "Fill each tank to match the row and column counts.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Fill each tank to one level so row and column counts match.",
+      "controls": "Tap a tank to raise or lower its water level. Tap again to cycle.",
+      "walkthrough": [
+        "Step 1: Read counts outside grid. A 0 means no filled cells in that line.",
+        "Step 2: A tank fills from its bottom, same row cells in a tank fill together.",
+        "Step 3: Set tanks whose level is forced by a count.",
+        "Step 4: Finish when every row and column count is met."
+      ],
+      "strategies": [
+        "A tank level that makes a clue unreachable is impossible.",
+        "Partly filled tanks give the strongest clues."
       ]
     },
     {
@@ -564,7 +584,7 @@
       "title": "Kakurasu Sums",
       "subtitle": "Shade cells to meet weighted row/col index sums.",
       "category": "logic",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Shade cells in a grid so that the sum of the weights of the shaded cells matches the target sums for each row and column.",
       "controls": "Tap a cell to toggle its shaded state.",
       "walkthrough": [
@@ -660,6 +680,26 @@
       "strategies": [
         "Try solving row by row, turning off all lights in the current row by clicking the row below it.",
         "Use patterns to solve the final row if you get stuck."
+      ]
+    },
+    {
+      "id": "linjat",
+      "slug": "linjat",
+      "title": "Linjat",
+      "subtitle": "Grow each number into a line. Cover every dot.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Grow each number into a line that long. Cover every dot.",
+      "controls": "Tap a number to cycle its line placement.",
+      "walkthrough": [
+        "Step 1: Each number grows one straight line of exactly that length, counting its own cell.",
+        "Step 2: The number need not sit at an end.",
+        "Step 3: Lines never cross or share cells.",
+        "Step 4: Cover every dot."
+      ],
+      "strategies": [
+        "A dot only one line can cover forces that line.",
+        "Long lines have few placements near edges."
       ]
     },
     {
@@ -791,7 +831,7 @@
       "title": "Minesweeper",
       "subtitle": "Identify all the mines without triggering them.",
       "category": "logic",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Clear the board without detonating any hidden mines, using numbered clues that indicate adjacent mines.",
       "controls": "Tap a tile to reveal it. Long-press to flag a suspected mine.",
       "walkthrough": [
@@ -803,6 +843,26 @@
       "strategies": [
         "If a '1' touches only one unrevealed tile, that tile MUST be a mine.",
         "Once you've flagged the correct number of mines around a number, all its other adjacent tiles are safe."
+      ]
+    },
+    {
+      "id": "mosaic",
+      "slug": "mosaic",
+      "title": "Mosaic",
+      "subtitle": "Shade cells so each number counts its black neighbours.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Shade cells so each number counts its black neighbours.",
+      "controls": "Tap a cell to cycle black, white, untouched.",
+      "walkthrough": [
+        "Step 1: A number counts black cells in the 3 by 3 block around it, including itself.",
+        "Step 2: A 0 forces its whole block white. A full count forces black.",
+        "Step 3: Compare overlapping clues to force the difference.",
+        "Step 4: Decide every cell."
+      ],
+      "strategies": [
+        "Count includes the clue cell itself.",
+        "Two clues sharing cells bound blacks in the shared part."
       ]
     },
     {
@@ -1214,6 +1274,26 @@
       ]
     },
     {
+      "id": "suguru",
+      "slug": "suguru",
+      "title": "Suguru",
+      "subtitle": "Fill each region. Equal numbers never touch.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Fill each region 1 to its size. Equal numbers never touch.",
+      "controls": "Tap a cell to cycle numbers up to its region size.",
+      "walkthrough": [
+        "Step 1: Each region holds 1 to its size once.",
+        "Step 2: Equal numbers never touch, not even diagonally.",
+        "Step 3: Place forced numbers first.",
+        "Step 4: Fill every cell."
+      ],
+      "strategies": [
+        "Diagonals count.",
+        "Every region needs a 1, and no two 1s may touch, even diagonally."
+      ]
+    },
+    {
       "id": "symbol_logic",
       "slug": "symbol-logic",
       "title": "Symbol Logic",
@@ -1279,7 +1359,7 @@
       "title": "Tenner Grid",
       "subtitle": "Fill rows with digits 0-9 matching column totals.",
       "category": "logic",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Fill the grid so that each row contains the digits 0-9 exactly once, each column's sum matches the target number below it, and no adjacent cells (even diagonally) contain the same digit.",
       "controls": "Tap an empty cell on the grid to select it, then tap a number from the keypad below to fill it in.",
       "walkthrough": [
@@ -1331,6 +1411,26 @@
       "strategies": [
         "Plan your moves backwards from the target configuration to figure out which bead needs to be placed first.",
         "Use the smallest peg (capacity 1) as a temporary holding spot to access beads underneath."
+      ]
+    },
+    {
+      "id": "tracks",
+      "slug": "tracks",
+      "title": "Tracks",
+      "subtitle": "Lay one track from A to B matching the counts.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Lay one track from A to B matching the counts.",
+      "controls": "Drag from a cell to a neighbour to lay a segment. Tap a cell to mark it empty, tap a piece to erase it.",
+      "walkthrough": [
+        "Step 1: Given pieces are fixed. Counts say track cells per row and column.",
+        "Step 2: Track enters at A and leaves at B, one path, no branches.",
+        "Step 3: A zero count line holds no track.",
+        "Step 4: Connect every piece into the single track."
+      ],
+      "strategies": [
+        "Parallel track cells may touch without linking, shape matters.",
+        "A line whose count is met holds no more track."
       ]
     },
     {
@@ -1507,7 +1607,7 @@
       "title": "Balance Scale",
       "subtitle": "Find the missing weight that balances the scales.",
       "category": "math",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Deduce the numerical weight of a target item based on visual balance scale equations.",
       "controls": "Use the virtual number pad to type your calculated answer, then tap the checkmark submit button.",
       "walkthrough": [
@@ -1657,7 +1757,7 @@
       "title": "Countdown Math",
       "subtitle": "Combine the given numbers to hit the target.",
       "category": "math",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Use the provided numbers and basic arithmetic operators to reach a target number before time runs out.",
       "controls": "Tap numbers and operators to build your equation.",
       "walkthrough": [
@@ -1886,7 +1986,7 @@
       "title": "Magic Square",
       "subtitle": "Every row, column and diagonal must sum to",
       "category": "math",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Fill the grid with numbers so that every row, column, and diagonal adds up to the same target sum.",
       "controls": "Tap an empty cell and select a number to place it.",
       "walkthrough": [
@@ -2133,18 +2233,18 @@
       "subtitle": "Swipe LEFT for PRIME | Swipe RIGHT for COMPOSITE",
       "category": "math",
       "tier": "library",
-      "objective": "Identify and select all the prime numbers from a grid before the timer runs out.",
-      "controls": "Tap the numbers you believe are prime to collect them.",
+      "objective": "Sort each number as prime or composite. Ten right answers win; one wrong answer ends the run.",
+      "controls": "Swipe the card left if the number is prime, right if it is composite.",
       "walkthrough": [
-        "Step 1: Scan the grid of numbers presented.",
-        "Step 2: Identify numbers that are only divisible by 1 and themselves.",
-        "Step 3: Tap them quickly to score points.",
-        "Step 4: Avoid tapping composite numbers, which will result in a penalty."
+        "Step 1: Read the number on the card.",
+        "Step 2: Decide whether it is prime (divisible only by 1 and itself) or composite.",
+        "Step 3: Swipe left for prime, right for composite.",
+        "Step 4: Each right answer deals a new card, and the numbers grow as your score rises. Reach 10 to win."
       ],
       "strategies": [
-        "Memorize the prime numbers up to 100 for speed.",
-        "Quickly eliminate even numbers (except 2) and numbers ending in 5.",
-        "Check divisibility by 3 (sum of digits) to quickly rule out composites."
+        "Memorize the primes up to 100; later cards go up to about 200.",
+        "Quickly rule out even numbers (except 2) and numbers ending in 5.",
+        "Check divisibility by 3 (sum of digits) and by 7 for numbers that look prime, like 91 = 7 × 13."
       ]
     },
     {
@@ -2485,7 +2585,7 @@
       "title": "Cube Net Fold",
       "subtitle": "Pick the 3D cube that folds from the flat net.",
       "category": "spatial",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Identify which 3D cube configuration matches the unfolded 2D net shown.",
       "controls": "Tap on the correct 3D cube option (A, B, or C) at the bottom of the screen, then tap SUBMIT CHOICE.",
       "walkthrough": [
@@ -2629,7 +2729,7 @@
       "title": "Mental Rotation",
       "subtitle": "Are these shapes the same, just rotated?",
       "category": "spatial",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Determine if two 3D shapes are identical but rotated, or mirror images.",
       "controls": "Tap 'Match' or 'Different' based on your spatial visualization.",
       "walkthrough": [
@@ -2837,7 +2937,7 @@
       "title": "Rotating Maze",
       "subtitle": "Turn the maze so gravity rolls the ball out.",
       "category": "spatial",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Navigate a ball through a maze to the exit by rotating the entire maze structure.",
       "controls": "Tap the left or right rotation buttons (or drag) to tilt the maze.",
       "walkthrough": [
@@ -3151,7 +3251,7 @@
       "title": "Conundrum",
       "subtitle": "Unscramble all nine letters into one word.",
       "category": "word",
-      "tier": "deck",
+      "tier": "library",
       "objective": "Unscramble all 9 letter tiles into a single valid English word.",
       "controls": "Tap letter tiles in order to spell the word; tap BACKSPACE to undo.",
       "walkthrough": [
@@ -3691,7 +3791,7 @@
       "title": "Word Connections",
       "subtitle": "Group 16 words into four categories of four.",
       "category": "word",
-      "tier": "deck",
+      "tier": "library",
       "objective": "The objective is to group a 16-word grid into four categories of four related words each, within a limited number of tries.",
       "controls": "Tap to select or deselect exactly 4 words from the grid. Once 4 are selected, tap the 'Submit Group' button that appears at the bottom.",
       "walkthrough": [

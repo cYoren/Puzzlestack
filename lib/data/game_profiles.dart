@@ -55,7 +55,7 @@ class GameProfile {
   final ArchiveReason? reason;
 }
 
-/// 323 games: 139 archive, 103 deck, 81 library.
+/// 328 games: 139 archive, 103 deck, 86 library.
 const Map<String, GameProfile> gameProfiles = {
   'ab_reversal_oddball': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'abcd': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -67,6 +67,7 @@ const Map<String, GameProfile> gameProfiles = {
   'alphabet_sudoku': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.puzzle, family: 'sudoku', reason: ArchiveReason.twin),
   'anagram_definition': GameProfile(tier: GameTier.library, kind: CardKind.word, origin: GameOrigin.quiz),
   'angle_finder': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
+  'aquarium': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'area_perimeter_match': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
   'arithmetic_chain': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'ascent': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -197,6 +198,7 @@ const Map<String, GameProfile> gameProfiles = {
   'letter_grid_swapper': GameProfile(tier: GameTier.deck, kind: CardKind.word, origin: GameOrigin.puzzle),
   'lighthouses': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'lights_out': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'linjat': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'lock_pattern': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'logical_syllogisms': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'magic_squares': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
@@ -227,6 +229,7 @@ const Map<String, GameProfile> gameProfiles = {
   'modular_clock_arithmetic': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.worksheet, family: 'modulo_clock', reason: ArchiveReason.twin),
   'modulo_clock': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.worksheet),
   'modulo_path': GameProfile(tier: GameTier.archive, kind: CardKind.think, origin: GameOrigin.worksheet, family: 'modulo_clock', reason: ArchiveReason.twin),
+  'mosaic': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'multi_track_counter': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'multiple_object_tracking': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'n_back': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
@@ -326,6 +329,7 @@ const Map<String, GameProfile> gameProfiles = {
   'stroop_test': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'subitizing_rush': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'sudoku': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'suguru': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'sum_pyramid': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'sum_snake': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'switch_task': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
@@ -347,6 +351,7 @@ const Map<String, GameProfile> gameProfiles = {
   'topology': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'tower_of_london': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
   'trace_path': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
+  'tracks': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'trail_making': GameProfile(tier: GameTier.archive, kind: CardKind.snap, origin: GameOrigin.lab, reason: ArchiveReason.noGame),
   'triplets_logic': GameProfile(tier: GameTier.library, kind: CardKind.think, origin: GameOrigin.puzzle),
   'twiddle': GameProfile(tier: GameTier.deck, kind: CardKind.think, origin: GameOrigin.puzzle),
