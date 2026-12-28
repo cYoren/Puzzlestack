@@ -203,7 +203,7 @@ class _TennerGridScreenState extends ConsumerState<TennerGridScreen> {
                   ),
                   child: Text(
                     'Score: $_score / $_targetScore',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],
@@ -250,7 +250,7 @@ class _TennerGridScreenState extends ConsumerState<TennerGridScreen> {
                                           : Colors.transparent),
                                   border: Border.all(
                                     color: isSelected
-                                        ? DesignSystem.primary
+                                        ? DesignSystem.accent(context)
                                         : (isDark ? Colors.white24 : Colors.black12),
                                     width: isSelected ? 2 : 1,
                                   ),
@@ -287,7 +287,7 @@ class _TennerGridScreenState extends ConsumerState<TennerGridScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: DesignSystem.primary,
+                                color: DesignSystem.accent(context),
                               ),
                             ),
                           ),

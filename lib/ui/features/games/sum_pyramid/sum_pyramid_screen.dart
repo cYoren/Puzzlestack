@@ -71,7 +71,7 @@ class _SumPyramidScreenState extends ConsumerState<SumPyramidScreen> {
         textStyle = TextStyle(
           fontWeight: FontWeight.w900,
           fontSize: blockSize * 0.35,
-          color: Colors.white,
+          color: colorScheme.onPrimary,
         );
       } else if (isWrong) {
         blockColor = colorScheme.error.withValues(alpha: 0.1);
@@ -142,10 +142,10 @@ class _SumPyramidScreenState extends ConsumerState<SumPyramidScreen> {
     if (label == '✓') {
       color = DesignSystem.accentEmerald;
       shadowColor = DesignSystem.accentEmerald.withValues(alpha: 0.7);
-      style = const TextStyle(
+      style = TextStyle(
         fontWeight: FontWeight.w900,
         fontSize: 20,
-        color: Colors.white,
+        color: DesignSystem.onColor(DesignSystem.accentEmerald),
       );
     } else if (label == '⌫' || label == 'C') {
       color = colorScheme.outline.withValues(alpha: 0.5);

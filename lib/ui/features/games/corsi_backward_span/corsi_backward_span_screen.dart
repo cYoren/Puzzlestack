@@ -216,16 +216,16 @@ class _CorsiBackwardSpanScreenState extends ConsumerState<CorsiBackwardSpanScree
           color: colorScheme.surface,
           child: Row(
             children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 '$_score / $targetScore',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -254,7 +254,7 @@ class _CorsiBackwardSpanScreenState extends ConsumerState<CorsiBackwardSpanScree
             fontFamily: 'Geist',
             fontSize: 11,
             fontWeight: FontWeight.w800,
-            color: _isDemonstrating ? colorScheme.onSurface.withValues(alpha: 0.6) : DesignSystem.primary,
+            color: _isDemonstrating ? colorScheme.onSurface.withValues(alpha: 0.6) : DesignSystem.accent(context),
             letterSpacing: 0.5,
           ),
         ),

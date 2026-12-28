@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../ui/core/preview/game_preview.dart';
+import 'game_preview.dart';
 import '../utils/design_system.dart';
 import 'deck.dart';
 

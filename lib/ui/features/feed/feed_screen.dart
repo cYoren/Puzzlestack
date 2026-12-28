@@ -1,16 +1,22 @@
 import 'dart:async';
+import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/deal_preferences.dart';
 import '../../../data/game_categories.dart';
 import '../../../data/game_guides.dart';
 import '../../../data/game_metadata.dart';
 import '../../../data/game_profiles.dart';
 import '../../../data/game_registry.dart';
+import '../../../data/models/user_data.dart';
+import '../../../data/repositories/game_stats_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/daily_five_providers.dart';
+import '../../../providers/deal_preferences_provider.dart';
 import '../../../providers/game_stats_provider.dart';
 import '../../../providers/pick_providers.dart';
 import '../../../providers/user_providers.dart';
@@ -23,6 +29,7 @@ import '../../core/assist/hint_request.dart';
 import '../../core/juice/game_scope.dart';
 import '../daily/daily_five_screen.dart';
 import 'deal_order.dart';
+import 'deal_tuner_card.dart';
 import 'feed_deck.dart';
 import 'feed_session.dart';
 import 'short_card_fit.dart';
@@ -70,6 +77,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   late final AnimationController _reveal;
 
   int _index = 0;
+  bool _pinDismissed = false;
   double _drag = 0;
 
   static const double _slop = 22;
@@ -81,12 +89,15 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   double _slot = 1;
 
   final Map<int, int> _restartEpochs = <int, int>{};
-  final Map<String, int> _quickSkips = <String, int>{};
   final Set<String> _seenThisSession = <String>{};
-  int _cardsSeenCount = 0;
+  int _sessionAdvances = 0;
   DateTime _cardShownAt = DateTime.now();
   bool _currentCardSolved = false;
   String _localeCode = 'en';
+  bool _showingOnboarding = false;
+  Set<PuzzleTaste> _pendingOnboardingTastes = const <PuzzleTaste>{};
+  DifficultyPreference _pendingOnboardingDifficulty =
+      DifficultyPreference.balanced;
 
   @override
   void initState() {
@@ -98,16 +109,17 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
       value: 1,
     );
 
-    _settle = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 320),
-      lowerBound: -1.2,
-      upperBound: 1.2,
-    )
-      ..addListener(() => setState(() => _drag = _settle.value * _slot))
-      ..addStatusListener((status) {
-        if (status == AnimationStatus.completed) _commit();
-      });
+    _settle =
+        AnimationController(
+            vsync: this,
+            duration: const Duration(milliseconds: 320),
+            lowerBound: -1.2,
+            upperBound: 1.2,
+          )
+          ..addListener(() => setState(() => _drag = _settle.value * _slot))
+          ..addStatusListener((status) {
+            if (status == AnimationStatus.completed) _commit();
+          });
 
     _session = FeedSession(
       next: _next,
@@ -131,16 +143,44 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     if (_deckInstance == null) {
       _localeCode = resolvedLocale;
       final DealHistory initialHistory = _buildHistory(localeCode: _localeCode);
+      _pinDismissed = initialHistory.blocked.contains(widget.startGameId);
       _deckInstance = FeedDeck(
         categoryId: widget.categoryId,
-        hidden: initialHistory.blocked,
         history: initialHistory,
         includeFirstTen:
             widget.startGameId == null && widget.categoryId == null,
         pinnedFirstId: widget.startGameId,
         seedStore: SeedHistoryStore(ref.read(pickStoreProvider)),
       );
-      _seenThisSession.add(_gameAt(0).id);
+      final DealPreferences prefs = ref.read(dealPreferencesProvider);
+      final userData = ref.read(userDataProvider);
+      final stats = ref.read(gameStatsProvider);
+      final bool hasPriorHistory =
+          (userData.totalSolved ?? 0) > 0 ||
+          stats.isNotEmpty ||
+          GameStatsRepository.instance.hasAnySeen ||
+          (userData.favoriteGameIds?.isNotEmpty ?? false) ||
+          (userData.hiddenGameIds?.isNotEmpty ?? false) ||
+          prefs.cardsSeen > 0;
+      if (!prefs.onboardingCompleted && hasPriorHistory) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            unawaited(
+              ref
+                  .read(dealPreferencesProvider.notifier)
+                  .markOnboardingCompleted(),
+            );
+          }
+        });
+      } else if (!prefs.onboardingCompleted &&
+          !widget.isRoute &&
+          widget.startGameId == null &&
+          widget.categoryId == null) {
+        _showingOnboarding = true;
+      }
+      if (!_showingOnboarding) {
+        _seenThisSession.add(_gameAt(0).id);
+      }
       return;
     }
     if (resolvedLocale != _localeCode) {
@@ -175,23 +215,41 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   DealHistory _buildHistory({String? localeCode}) {
     final userData = ref.read(userDataProvider);
     final stats = ref.read(gameStatsProvider);
+    final prefs = ref.read(dealPreferencesProvider);
     final Set<String> solvedIds = <String>{
       for (final entry in stats.entries)
         if (entry.value.solves > 0) entry.key,
     };
+    final int totalSolved = userData.totalSolved ?? 0;
     return DealHistory(
       blocked: (userData.hiddenGameIds ?? const <String>[]).toSet(),
       liked: (userData.favoriteGameIds ?? const <String>[]).toSet(),
       solved: solvedIds,
-      quickSkips: Map<String, int>.unmodifiable(_quickSkips),
+      quickSkips: prefs.quickSkips,
       seen: <String>{...solvedIds, ..._seenThisSession},
-      cardsSeen: (userData.totalSolved ?? 0) + _cardsSeenCount,
+      cardsSeen: max(prefs.cardsSeen, totalSolved + _sessionAdvances),
       localeCode: localeCode ?? _localeCode,
+      disliked: prefs.dislikedGameIds,
+      preferredTastes: prefs.preferredTastes,
+      difficulty: prefs.difficulty,
+      solveCounts: <String, int>{
+        for (final entry in stats.entries)
+          if (entry.value.solves > 0) entry.key: entry.value.solves,
+      },
+    );
+  }
+
+  void _syncDeck({int? keepThroughIndex, bool reweightFuture = true}) {
+    if (_deckInstance == null) return;
+    _deck.updateHistory(
+      _buildHistory(),
+      keepThroughIndex: keepThroughIndex ?? _index,
+      reweightFuture: reweightFuture,
     );
   }
 
   GameMetadata _gameAt(int index) {
-    if (index == 0 && widget.startGameId != null) {
+    if (index == 0 && !_pinDismissed && widget.startGameId != null) {
       final GameMetadata? pinned = GameFeed.find(widget.startGameId!);
       if (pinned != null) return pinned;
     }
@@ -262,17 +320,58 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     }
   }
 
+  void _finishOnboarding({
+    required Set<PuzzleTaste> tastes,
+    required DifficultyPreference difficulty,
+    required bool skipped,
+  }) {
+    final DealPreferencesNotifier notifier = ref.read(
+      dealPreferencesProvider.notifier,
+    );
+    if (skipped) {
+      unawaited(notifier.skipOnboarding());
+    } else {
+      unawaited(
+        notifier.completeOnboarding(
+          preferredTastes: tastes,
+          difficulty: difficulty,
+        ),
+      );
+    }
+    _deck.updateHistory(
+      _buildHistory(),
+      keepThroughIndex: -1,
+      reweightFuture: true,
+    );
+    setState(() {
+      _showingOnboarding = false;
+      _drag = 0;
+      _cardShownAt = DateTime.now();
+      _currentCardSolved = false;
+    });
+    _settle.stop();
+    _settle.value = 0;
+    _seenThisSession.add(_gameAt(0).id);
+    _reveal.forward(from: 0);
+  }
+
   void _commit() {
     final bool forward = _drag >= _slot * 0.5;
     final bool backward = _drag <= -_slot * 0.5 && _index > 0;
 
     if (forward) {
-      final GameMetadata leaving = _gameAt(_index);
-      if (!_currentCardSolved &&
-          DateTime.now().difference(_cardShownAt).inSeconds < 5) {
-        _quickSkips[leaving.id] = (_quickSkips[leaving.id] ?? 0) + 1;
+      if (_showingOnboarding) {
+        _finishOnboarding(
+          tastes: _pendingOnboardingTastes,
+          difficulty: _pendingOnboardingDifficulty,
+          skipped: false,
+        );
+        return;
       }
-      _cardsSeenCount += 1;
+      final GameMetadata leaving = _gameAt(_index);
+      final bool isQuickSkip =
+          !_currentCardSolved &&
+          DateTime.now().difference(_cardShownAt).inSeconds < 5;
       HapticFeedbackUtil.selectionClick();
       setState(() {
         _index += 1;
@@ -280,8 +379,14 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
         _cardShownAt = DateTime.now();
         _currentCardSolved = false;
       });
+      _sessionAdvances += 1;
+      final DealPreferencesNotifier notifier = ref.read(
+        dealPreferencesProvider.notifier,
+      );
+      unawaited(notifier.recordCardSeen());
+      if (isQuickSkip) unawaited(notifier.recordQuickSkip(leaving.id));
       _seenThisSession.add(_gameAt(_index).id);
-      _deck.updateHistory(_buildHistory());
+      _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
       _settle.value = 0;
       _reveal.forward(from: 0);
     } else if (backward) {
@@ -329,6 +434,31 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     );
   }
 
+  void _onLiveDragUpdate(DragUpdateDetails details) {
+    if (_chromeGesture) return;
+    _settle.stop();
+    _travelled += details.delta.dy;
+    if (!_armed) {
+      if (_travelled.abs() < _slop) return;
+      _armed = true;
+      setState(() {
+        _drag = (-_travelled).clamp(-_slot * 1.2, _slot * 1.2);
+      });
+      return;
+    }
+    setState(() {
+      _drag = (_drag - details.delta.dy).clamp(-_slot * 1.2, _slot * 1.2);
+    });
+  }
+
+  void _onLiveDragEnd(DragEndDetails details) {
+    if (_chromeGesture) return;
+    final double travelled = _travelled;
+    _travelled = 0;
+    _armed = false;
+    _release(velocity: details.primaryVelocity ?? 0, travelled: travelled);
+  }
+
   void _restart(int index) {
     if (!mounted) return;
     HapticFeedbackUtil.mediumImpact();
@@ -337,35 +467,56 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   }
 
   bool _isLiked(GameMetadata game) => ref.watch(
-        userDataProvider
-            .select((d) => (d.favoriteGameIds ?? const []).contains(game.id)),
-      );
+    userDataProvider.select(
+      (d) => (d.favoriteGameIds ?? const []).contains(game.id),
+    ),
+  );
+
+  bool _isDisliked(GameMetadata game) => ref.watch(
+    dealPreferencesProvider.select((p) => p.dislikedGameIds.contains(game.id)),
+  );
 
   void _toggleLike(GameMetadata game) {
     HapticFeedbackUtil.lightImpact();
+    if (ref.read(dealPreferencesProvider).dislikedGameIds.contains(game.id)) {
+      unawaited(
+        ref.read(dealPreferencesProvider.notifier).clearDislike(game.id),
+      );
+    }
     ref.read(userDataProvider.notifier).toggleFavorite(game.id);
-    _deck.updateHistory(_buildHistory());
+  }
+
+  void _toggleDislike(GameMetadata game) {
+    HapticFeedbackUtil.lightImpact();
+    final bool liked =
+        (ref.read(userDataProvider).favoriteGameIds ?? const <String>[])
+            .contains(game.id);
+    if (liked) {
+      ref.read(userDataProvider.notifier).toggleFavorite(game.id);
+    }
+    unawaited(
+      ref.read(dealPreferencesProvider.notifier).toggleDislike(game.id),
+    );
   }
 
   void _block(GameMetadata game) {
     final l10n = AppLocalizations.of(context);
     HapticFeedbackUtil.mediumImpact();
-    ref.read(userDataProvider.notifier).toggleHideGame(game.id);
-    _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
+    ref.read(userDataProvider.notifier).setGameHidden(game.id, value: true);
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(24, 0, 24, 88),
+          margin: const EdgeInsets.fromLTRB(24, 0, 24, 148),
           content: Text(l10n?.gameHidden ?? 'Hidden from the deal'),
           action: SnackBarAction(
             label: l10n?.undo ?? 'Undo',
             onPressed: () {
+              if (!mounted) return;
               ref
                   .read(userDataProvider.notifier)
-                  .toggleHideGame(game.id);
-              _deck.updateHistory(_buildHistory(), keepThroughIndex: _index);
+                  .setGameHidden(game.id, value: false);
             },
           ),
           duration: const Duration(seconds: 4),
@@ -408,6 +559,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     required double advance,
     bool live = false,
     bool fromAbove = false,
+    bool forceBack = false,
   }) {
     if (index < 0) return const SizedBox.shrink();
 
@@ -419,7 +571,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     final double scale = live ? 1 - 0.02 * a : 1.0;
     final double wash = live ? 0.45 * a : 0.16 * (1 - a);
 
-    final bool faceUp = live || a > 0.35;
+    final bool faceUp = !forceBack && (live || a > 0.35);
     final GameMetadata game = _gameAt(index);
 
     final Widget content = faceUp
@@ -436,6 +588,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
             onGuide: () => _openGuide(context, game),
             liked: _isLiked(game),
             onLike: () => _toggleLike(game),
+            disliked: _isDisliked(game),
+            onDislike: () => _toggleDislike(game),
             onBlock: () => _block(game),
             onChromeDragUpdate: live ? _onChromeDragUpdate : null,
             onChromeDragEnd: live ? _onChromeDragEnd : null,
@@ -457,38 +611,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
               ..scaleByDouble(scale, scale, 1.0, 1.0),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onVerticalDragUpdate: live
-                  ? (details) {
-                      if (_chromeGesture) return;
-                      _settle.stop();
-                      _travelled += details.delta.dy;
-                      if (!_armed) {
-                        if (_travelled.abs() < _slop) return;
-                        _armed = true;
-                        setState(() {
-                          _drag =
-                              (-_travelled).clamp(-_slot * 1.2, _slot * 1.2);
-                        });
-                        return;
-                      }
-                      setState(() {
-                        _drag = (_drag - details.delta.dy)
-                            .clamp(-_slot * 1.2, _slot * 1.2);
-                      });
-                    }
-                  : null,
-              onVerticalDragEnd: live
-                  ? (details) {
-                      if (_chromeGesture) return;
-                      final double travelled = _travelled;
-                      _travelled = 0;
-                      _armed = false;
-                      _release(
-                        velocity: details.primaryVelocity ?? 0,
-                        travelled: travelled,
-                      );
-                    }
-                  : null,
+              onVerticalDragUpdate: live ? _onLiveDragUpdate : null,
+              onVerticalDragEnd: live ? _onLiveDragEnd : null,
               child: Stack(
                 children: [
                   Positioned.fill(child: content),
@@ -509,29 +633,109 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     );
   }
 
+  Widget _onboardingCard(BuildContext context, {required double advance}) {
+    final double a = advance.clamp(0.0, 1.0);
+    final double drop = -_drag;
+    final double rotation = -0.014 * a;
+    final double scale = 1 - 0.02 * a;
+    final bool supportsWordCards = _localeCode.toLowerCase().startsWith('en');
+
+    return Positioned.fill(
+      key: const ValueKey('slot_onboarding'),
+      child: Transform(
+        alignment: Alignment.center,
+        transform: Matrix4.identity()
+          ..setEntry(3, 2, 0.0015)
+          ..translateByDouble(0.0, drop, 0.0, 1.0)
+          ..rotateZ(rotation)
+          ..scaleByDouble(scale, scale, 1.0, 1.0),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onVerticalDragUpdate: _onLiveDragUpdate,
+          onVerticalDragEnd: _onLiveDragEnd,
+          child: DealTunerCard(
+            supportsWordCards: supportsWordCards,
+            dragWash: 0.45 * a,
+            onConfirm: (tastes, difficulty) => _finishOnboarding(
+              tastes: tastes,
+              difficulty: difficulty,
+              skipped: false,
+            ),
+            onSkip: () => _finishOnboarding(
+              tastes: _pendingOnboardingTastes,
+              difficulty: _pendingOnboardingDifficulty,
+              skipped: true,
+            ),
+            onSelectionChanged: (tastes, difficulty) {
+              _pendingOnboardingTastes = tastes;
+              _pendingOnboardingDifficulty = difficulty;
+            },
+            onChromeDragUpdate: _onChromeDragUpdate,
+            onChromeDragEnd: _onChromeDragEnd,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final Color bed = DesignSystem.paperOf(context);
-    final int dailyStreak =
-        ref.watch(dailyFiveProvider.select((s) => s.streak));
-    final bool dailyDone =
-        ref.watch(dailyFiveProvider.select((s) => s.today.isComplete));
+    final int dailyStreak = ref.watch(
+      dailyFiveProvider.select((s) => s.streak),
+    );
+    final bool dailyDone = ref.watch(
+      dailyFiveProvider.select((s) => s.today.isComplete),
+    );
+
+    ref.listen<DealPreferences>(dealPreferencesProvider, (previous, next) {
+      if (_deckInstance == null || _showingOnboarding) return;
+      final bool orderChanged =
+          previous == null ||
+          !setEquals(previous.preferredTastes, next.preferredTastes) ||
+          previous.difficulty != next.difficulty ||
+          !setEquals(previous.dislikedGameIds, next.dislikedGameIds) ||
+          !mapEquals(previous.quickSkips, next.quickSkips);
+      if (!orderChanged) return;
+      _syncDeck();
+    });
+    ref.listen<UserData>(userDataProvider, (previous, next) {
+      if (_deckInstance == null || _showingOnboarding) return;
+      if (!listEquals(previous?.hiddenGameIds, next.hiddenGameIds)) {
+        final current = _gameAt(_index).id;
+        final dismiss = next.hiddenGameIds?.contains(current) ?? false;
+        setState(() {
+          // Replace this slot so Back cannot resurrect a hidden card.
+          // Undo restores eligibility without interrupting the new board.
+          if (dismiss) {
+            if (_index == 0) _pinDismissed = true;
+            _currentCardSolved = false;
+            _cardShownAt = DateTime.now();
+          }
+          _syncDeck(keepThroughIndex: dismiss ? _index - 1 : _index);
+          if (dismiss) _seenThisSession.add(_gameAt(_index).id);
+        });
+      } else if (!listEquals(previous?.favoriteGameIds, next.favoriteGameIds)) {
+        _syncDeck();
+      }
+    });
 
     return Scaffold(
       backgroundColor: bed,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          _slot = (constraints.maxHeight -
-                  MediaQuery.paddingOf(context).top -
-                  kToolbarHeight -
-                  22)
-              .clamp(1.0, 10000.0);
+          _slot =
+              (constraints.maxHeight -
+                      MediaQuery.paddingOf(context).top -
+                      kToolbarHeight -
+                      22)
+                  .clamp(1.0, 10000.0);
           final double progress = (_drag / _slot).clamp(-1.0, 1.0);
           final bool forward = progress >= 0;
 
           return Listener(
             onPointerSignal: (event) {
-              if (_settle.isAnimating) return;
+              if (_settle.isAnimating || _showingOnboarding) return;
               if (event is! PointerScrollEvent) return;
               if (event.scrollDelta.dy > 0) {
                 _animateTo(_slot);
@@ -541,7 +745,23 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
             },
             child: Stack(
               children: [
-                if (forward) ...[
+                if (_showingOnboarding) ...[
+                  _card(
+                    context,
+                    index: 1,
+                    depth: 2,
+                    advance: progress,
+                    forceBack: true,
+                  ),
+                  _card(
+                    context,
+                    index: 0,
+                    depth: 1,
+                    advance: progress,
+                    forceBack: true,
+                  ),
+                  _onboardingCard(context, advance: progress),
+                ] else if (forward) ...[
                   _card(
                     context,
                     index: _index + 2,
@@ -554,7 +774,14 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
                     depth: 1,
                     advance: progress,
                   ),
-                ] else
+                  _card(
+                    context,
+                    index: _index,
+                    depth: 0,
+                    advance: progress,
+                    live: true,
+                  ),
+                ] else ...[
                   _card(
                     context,
                     index: _index - 1,
@@ -562,13 +789,14 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
                     advance: -progress,
                     fromAbove: true,
                   ),
-                _card(
-                  context,
-                  index: _index,
-                  depth: 0,
-                  advance: progress,
-                  live: true,
-                ),
+                  _card(
+                    context,
+                    index: _index,
+                    depth: 0,
+                    advance: progress,
+                    live: true,
+                  ),
+                ],
                 Positioned(
                   top: 0,
                   left: 0,
@@ -686,6 +914,8 @@ class _FeedCard extends ConsumerStatefulWidget {
     required this.onGuide,
     required this.liked,
     required this.onLike,
+    required this.disliked,
+    required this.onDislike,
     required this.onBlock,
     this.onChromeDragUpdate,
     this.onChromeDragEnd,
@@ -699,6 +929,8 @@ class _FeedCard extends ConsumerStatefulWidget {
   final VoidCallback onRestart;
   final bool liked;
   final VoidCallback onLike;
+  final bool disliked;
+  final VoidCallback onDislike;
   final VoidCallback onBlock;
   final VoidCallback onGuide;
   final GestureDragUpdateCallback? onChromeDragUpdate;
@@ -918,8 +1150,10 @@ class _FeedCardState extends ConsumerState<_FeedCard>
               Container(
                 width: 6,
                 height: 6,
-                decoration:
-                    BoxDecoration(color: accent, shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                  color: accent,
+                  shape: BoxShape.circle,
+                ),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -966,7 +1200,7 @@ class _FeedCardState extends ConsumerState<_FeedCard>
             Text(
               goal,
               key: ValueKey<String>('feed_goal_${widget.game.id}'),
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: DesignSystem.fontSizeXS,
@@ -990,14 +1224,16 @@ class _FeedCardState extends ConsumerState<_FeedCard>
     final l10n = AppLocalizations.of(context);
     final bool compact = MediaQuery.sizeOf(context).height < 760;
     final bool narrow = MediaQuery.sizeOf(context).width < 360;
+    // A preview is inset further than the live card while swiping.
+    final bool insetPreview = !widget.live && narrow;
     final bool veryNarrow = MediaQuery.sizeOf(context).width <= 320;
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        narrow ? 12 : 18,
-        compact ? 8 : 12,
-        narrow ? 8 : 12,
-        compact ? 6 : 10,
+        insetPreview ? 0 : (veryNarrow ? 10 : (narrow ? 12 : 18)),
+        compact ? 4 : 8,
+        insetPreview ? 0 : (narrow ? 8 : 12),
+        compact ? 2 : 6,
       ),
       decoration: BoxDecoration(
         border: Border(
@@ -1007,73 +1243,98 @@ class _FeedCardState extends ConsumerState<_FeedCard>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: Text(
-              widget.game.titleGetter(context),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'Bebas Neue',
-                fontSize: veryNarrow
-                    ? DesignSystem.fontSizeLG
-                    : compact
-                        ? DesignSystem.fontSize2XL
-                        : DesignSystem.fontSize3XL,
-                height: 0.95,
-                letterSpacing: 0.4,
-                color: colors.onSurface,
-              ),
-            ),
-          ),
-          SizedBox(height: compact ? 4 : 8),
           Row(
             children: [
-              _quietButton(
-                context,
-                icon: Icons.refresh_rounded,
-                tooltip: l10n?.restartPuzzle ?? 'Restart',
-                onTap: widget.onRestart,
-                narrow: narrow,
-              ),
-              if (onHint != null)
-                _quietButton(
-                  context,
-                  key: ValueKey<String>('feed_hint_${widget.game.id}'),
-                  icon: Icons.lightbulb_outline_rounded,
-                  tooltip: 'Hint',
-                  onTap: () => requestHint(context, ref, onHint),
-                  narrow: narrow,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: Text(
+                    widget.game.titleGetter(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Bebas Neue',
+                      fontSize: veryNarrow
+                          ? DesignSystem.fontSizeLG
+                          : compact
+                          ? DesignSystem.fontSize2XL
+                          : DesignSystem.fontSize3XL,
+                      height: 0.95,
+                      letterSpacing: 0.4,
+                      color: colors.onSurface,
+                    ),
+                  ),
                 ),
-              _quietButton(
-                context,
-                icon: Icons.help_outline_rounded,
-                tooltip: l10n?.howToPlay ?? 'How to Play',
-                onTap: widget.onGuide,
-                narrow: narrow,
               ),
-              const Spacer(),
-              _quietButton(
-                context,
-                icon: widget.liked
-                    ? Icons.favorite_rounded
-                    : Icons.favorite_border_rounded,
-                tooltip: widget.liked
-                    ? 'Remove from favourites'
-                    : 'Add to favourites',
-                onTap: widget.onLike,
-                tinted: widget.liked,
-                narrow: narrow,
+              _nextButton(context, accent, l10n),
+            ],
+          ),
+          if (!compact) const SizedBox(height: 4),
+          // A swipe preview can be narrower than the viewport. Keep the
+          // puzzle controls and preference controls together at full size.
+          OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.center,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _quietButton(
+                    context,
+                    icon: Icons.refresh_rounded,
+                    tooltip: l10n?.restartPuzzle ?? 'Restart',
+                    onTap: widget.onRestart,
+                  ),
+                  if (onHint != null)
+                    _quietButton(
+                      context,
+                      key: ValueKey<String>('feed_hint_${widget.game.id}'),
+                      icon: Icons.lightbulb_outline_rounded,
+                      tooltip: 'Hint',
+                      onTap: () => requestHint(context, ref, onHint),
+                    ),
+                  _quietButton(
+                    context,
+                    icon: Icons.help_outline_rounded,
+                    tooltip: l10n?.howToPlay ?? 'How to Play',
+                    onTap: widget.onGuide,
+                  ),
+                ],
               ),
-              _quietButton(
-                context,
-                icon: Icons.visibility_off_outlined,
-                tooltip: 'Hide from the deal',
-                onTap: widget.onBlock,
-                narrow: narrow,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _quietButton(
+                    context,
+                    icon: widget.liked
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    tooltip: widget.liked
+                        ? 'Remove from favourites'
+                        : 'Add to favourites',
+                    onTap: widget.onLike,
+                    tinted: widget.liked,
+                  ),
+                  _quietButton(
+                    context,
+                    key: ValueKey<String>('feed_dislike_${widget.game.id}'),
+                    icon: widget.disliked
+                        ? Icons.thumb_down_rounded
+                        : Icons.thumb_down_off_alt_rounded,
+                    tooltip: widget.disliked
+                        ? 'Undo less like this'
+                        : 'Less like this',
+                    onTap: widget.onDislike,
+                    ink: widget.disliked,
+                  ),
+                  _quietButton(
+                    context,
+                    icon: Icons.visibility_off_outlined,
+                    tooltip: 'Hide from the deal',
+                    onTap: widget.onBlock,
+                  ),
+                ],
               ),
-              const SizedBox(width: 4),
-              Flexible(child: _nextButton(context, accent, l10n)),
             ],
           ),
         ],
@@ -1088,10 +1349,11 @@ class _FeedCardState extends ConsumerState<_FeedCard>
     required String tooltip,
     required VoidCallback onTap,
     bool tinted = false,
-    bool narrow = false,
+    bool ink = false,
   }) {
     final Color muted = DesignSystem.muted(context);
     final Color accent = DesignSystem.accent(context);
+    final Color onSurface = Theme.of(context).colorScheme.onSurface;
     return Tooltip(
       key: key,
       message: tooltip,
@@ -1099,16 +1361,24 @@ class _FeedCardState extends ConsumerState<_FeedCard>
         onTap: onTap,
         radius: 22,
         child: SizedBox(
-          width: narrow ? 32 : 36,
+          width: 44,
           height: 44,
-          child: Icon(icon, size: 20, color: tinted ? accent : muted),
+          child: Icon(
+            icon,
+            size: 20,
+            color: ink ? onSurface : (tinted ? accent : muted),
+          ),
         ),
       ),
     );
   }
 
   Widget _nextButton(
-      BuildContext context, Color accent, AppLocalizations? l10n) {
+    BuildContext context,
+    Color accent,
+    AppLocalizations? l10n,
+  ) {
+    final bool veryNarrow = MediaQuery.sizeOf(context).width <= 320;
     return Semantics(
       button: true,
       label: l10n?.nextPuzzle ?? 'Next puzzle',
@@ -1116,8 +1386,12 @@ class _FeedCardState extends ConsumerState<_FeedCard>
         onTap: widget.onNext,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          height: 40,
-          padding: const EdgeInsets.only(left: 14, right: 8),
+          width: veryNarrow ? 80 : 94,
+          height: 44,
+          padding: EdgeInsets.only(
+            left: veryNarrow ? 10 : 14,
+            right: veryNarrow ? 6 : 8,
+          ),
           decoration: BoxDecoration(
             color: accent,
             borderRadius: BorderRadius.circular(DesignSystem.radiusFull),

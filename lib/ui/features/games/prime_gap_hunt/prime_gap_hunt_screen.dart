@@ -161,16 +161,16 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
           color: colorScheme.surface,
           child: Row(
             children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 '$_score / $targetScore',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -208,7 +208,7 @@ class _PrimeGapHuntScreenState extends ConsumerState<PrimeGapHuntScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   children: [
-                    const Icon(Icons.compare_arrows_rounded, size: 32, color: DesignSystem.primary),
+                    Icon(Icons.compare_arrows_rounded, size: 32, color: DesignSystem.accent(context)),
                     Text(
                       'GAP: ?',
                       style: TextStyle(

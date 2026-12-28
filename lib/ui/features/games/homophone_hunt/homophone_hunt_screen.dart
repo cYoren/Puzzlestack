@@ -126,8 +126,8 @@ class _HomophoneHuntScreenState extends ConsumerState<HomophoneHuntScreen> {
                         child: FittedBox(
                           child: Text(
                             option,
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: DesignSystem.onColor(buttonColor ?? DesignSystem.gameBlue),
                               fontSize: 20,
                               fontWeight: FontWeight.w900,
                             ),

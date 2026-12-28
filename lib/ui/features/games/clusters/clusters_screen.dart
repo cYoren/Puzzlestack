@@ -72,7 +72,7 @@ class ClustersScreen extends ConsumerWidget {
         GameStat(
           label: l10n.clustersDots.toUpperCase(),
           value: '${state.puzzle.clueCount()}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
         GameStat(
           label: l10n.clustersDepth.toUpperCase(),

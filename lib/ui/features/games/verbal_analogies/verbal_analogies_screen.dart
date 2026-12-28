@@ -120,10 +120,7 @@ class _VerbalAnalogiesScreenState extends ConsumerState<VerbalAnalogiesScreen> {
                             : null,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: buttonColor,
-                          foregroundColor: isSelected ||
-                                  (state.selectedOption != null && isCorrect)
-                              ? Colors.white
-                              : colorScheme.onSurface,
+                          foregroundColor: DesignSystem.onColor(buttonColor, over: colorScheme.surface),
                           side: BorderSide(
                             color: isSelected
                                 ? Colors.transparent

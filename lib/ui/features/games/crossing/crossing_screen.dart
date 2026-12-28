@@ -69,7 +69,7 @@ class CrossingScreen extends ConsumerWidget {
         GameStat(
           label: l10n.crossingPlaced.toUpperCase(),
           value: '${state.satisfied.length}/${state.puzzle.numbers.length}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
       ],
       board: PuzzleBoardView<CrossingState>(

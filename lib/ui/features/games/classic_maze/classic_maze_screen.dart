@@ -130,7 +130,7 @@ class _ClassicMazeScreenState extends ConsumerState<ClassicMazeScreen> {
         Tooltip(
           message: state.autoMoveEnabled ? 'Auto-move: ON' : 'Auto-move: OFF',
           child: TangibleButton(
-            color: state.autoMoveEnabled ? DesignSystem.primary : theme.colorScheme.surface,
+            color: state.autoMoveEnabled ? DesignSystem.accent(context) : theme.colorScheme.surface,
             shadowColor: theme.colorScheme.outline,
             onTap: () {
               HapticFeedbackUtil.mediumImpact();
@@ -139,7 +139,9 @@ class _ClassicMazeScreenState extends ConsumerState<ClassicMazeScreen> {
             padding: const EdgeInsets.all(12),
             child: Icon(
               Icons.bolt_rounded,
-              color: state.autoMoveEnabled ? Colors.white : theme.colorScheme.onSurface,
+              color: state.autoMoveEnabled
+                  ? DesignSystem.onAccent(context)
+                  : theme.colorScheme.onSurface,
               size: 20,
             ),
           ),
@@ -269,7 +271,7 @@ class _ClassicMazeScreenState extends ConsumerState<ClassicMazeScreen> {
             children: [
               Icon(
                 Icons.directions_run_rounded,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
                 size: 16,
               ),
               const SizedBox(width: 8),
@@ -286,7 +288,7 @@ class _ClassicMazeScreenState extends ConsumerState<ClassicMazeScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -326,14 +328,14 @@ class _ClassicMazeScreenState extends ConsumerState<ClassicMazeScreen> {
           if (isVisited)
             Container(
               decoration: BoxDecoration(
-                color: DesignSystem.primary.withValues(alpha: 0.15),
+                color: DesignSystem.accent(context).withValues(alpha: 0.15),
               ),
               child: Center(
                 child: Container(
                   width: 5,
                   height: 5,
-                  decoration: const BoxDecoration(
-                    color: DesignSystem.primary,
+                  decoration: BoxDecoration(
+                    color: DesignSystem.accent(context),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -348,11 +350,11 @@ class _ClassicMazeScreenState extends ConsumerState<ClassicMazeScreen> {
                 color: DesignSystem.success,
                 shape: BoxShape.circle,
               ),
-              child: const Center(
+              child: Center(
                 child: FittedBox(
                   child: Icon(
                     Icons.flag_rounded,
-                    color: Colors.white,
+                    color: DesignSystem.onColor(DesignSystem.success),
                     size: 14,
                   ),
                 ),

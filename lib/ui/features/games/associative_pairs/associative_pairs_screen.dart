@@ -155,7 +155,7 @@ class AssociativePairsScreen extends ConsumerWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildStatCard('LEVEL', '${state.currentLevel}/5', DesignSystem.accentAmber, context),
-        _buildStatCard('PAIRS', '${state.pairs.length}', DesignSystem.primary, context),
+        _buildStatCard('PAIRS', '${state.pairs.length}', DesignSystem.accent(context), context),
         if (state.status == AssociativeStatus.questioning)
           _buildStatCard(
               'PROGRESS',
@@ -410,9 +410,7 @@ class AssociativePairsScreen extends ConsumerWidget {
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w900,
-                                    color: state.selectedOption != null
-                                        ? Colors.white
-                                        : Theme.of(context).colorScheme.onSurface,
+                                    color: DesignSystem.onColor(btnColor, over: Theme.of(context).colorScheme.surface),
                                   ),
                                 ),
                               ],
@@ -420,9 +418,7 @@ class AssociativePairsScreen extends ConsumerWidget {
                           )
                         : Icon(
                             _getShapeIcon(option as AssocShape),
-                            color: state.selectedOption != null
-                                ? Colors.white
-                                : Theme.of(context).colorScheme.onSurface,
+                            color: DesignSystem.onColor(btnColor, over: Theme.of(context).colorScheme.surface),
                             size: 32,
                           ),
                   ),
@@ -446,7 +442,7 @@ class AssociativePairsScreen extends ConsumerWidget {
         break;
       case AssociativeStatus.questioning:
         text = 'TAP THE MATCHING TRAIT';
-        color = DesignSystem.primary;
+        color = DesignSystem.accent(context);
         break;
       case AssociativeStatus.success:
       case AssociativeStatus.completed:

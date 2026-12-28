@@ -162,7 +162,7 @@ class _DivisibilityDashScreenState extends ConsumerState<DivisibilityDashScreen>
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w900,
-                color: isSelected ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                color: isSelected ? DesignSystem.onColor(DesignSystem.accentEmerald) : Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),

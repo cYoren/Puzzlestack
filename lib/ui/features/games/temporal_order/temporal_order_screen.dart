@@ -34,7 +34,7 @@ class TemporalOrderScreen extends ConsumerWidget {
 
   static const List<Color> colorsList = [
     DesignSystem.accentAmber,
-    DesignSystem.primary,
+    DesignSystem.gameIndigo,
     DesignSystem.accentTeal,
     DesignSystem.accentBerry,
     Colors.deepOrangeAccent,
@@ -148,7 +148,7 @@ class TemporalOrderScreen extends ConsumerWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildStatCard('LEVEL', '${state.currentLevel}/5', DesignSystem.accentAmber, context),
-        _buildStatCard('ROUND', '${state.currentRound}/3', DesignSystem.primary, context),
+        _buildStatCard('ROUND', '${state.currentRound}/3', DesignSystem.accent(context), context),
         _buildStatCard('SEQUENCE', '${state.sequence.length} ICONS', DesignSystem.accentTeal, context),
       ],
     );
@@ -309,7 +309,7 @@ Widget _buildOptionCard(WidgetRef ref, TemporalOrderState state, int item, Build
         child: Icon(
           icon,
           color: (state.status == TemporalOrderStatus.success || state.status == TemporalOrderStatus.failure)
-              ? Colors.white
+              ? DesignSystem.onColor(cardColor, over: Theme.of(context).colorScheme.surface)
               : color,
           size: 48,
         ),
@@ -329,7 +329,7 @@ Widget _buildInstruction(TemporalOrderState state, BuildContext context) {
       break;
     case TemporalOrderStatus.questioning:
       text = 'DETERMINE WHICH ITEM CAME FIRST/LAST';
-      color = DesignSystem.primary;
+      color = DesignSystem.accent(context);
       break;
     case TemporalOrderStatus.success:
     case TemporalOrderStatus.completed:

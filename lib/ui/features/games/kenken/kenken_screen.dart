@@ -147,7 +147,7 @@ class _KenKenScreenState extends ConsumerState<KenKenScreen> {
                                     style: TextStyle(
                                       fontSize: 24,
                                       fontWeight: FontWeight.w900,
-                                      color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface,
+                                      color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface,
                                     ),
                                   ),
                                 ),

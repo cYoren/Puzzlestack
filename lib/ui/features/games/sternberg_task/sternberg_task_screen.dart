@@ -80,7 +80,7 @@ class _SternbergTaskScreenState extends ConsumerState<SternbergTaskScreen> {
           children: [
             Text(
               '${l10n.score}: ${state.score}',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: DesignSystem.primary),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
             ),
             const SizedBox(height: DesignSystem.spaceLG),
             Expanded(
@@ -95,7 +95,7 @@ class _SternbergTaskScreenState extends ConsumerState<SternbergTaskScreen> {
                     child: TangibleButton(
                       onTap: () => notifier.answer(true),
                       color: DesignSystem.success,
-                      child: Text(l10n.yes.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                      child: Text(l10n.yes.toUpperCase(), style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900)),
                     ),
                   ),
                   const SizedBox(width: DesignSystem.spaceMD),
@@ -103,7 +103,7 @@ class _SternbergTaskScreenState extends ConsumerState<SternbergTaskScreen> {
                     child: TangibleButton(
                       onTap: () => notifier.answer(false),
                       color: DesignSystem.error,
-                      child: Text(l10n.no.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                      child: Text(l10n.no.toUpperCase(), style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900)),
                     ),
                   ),
                 ],
@@ -130,7 +130,7 @@ class _SternbergTaskScreenState extends ConsumerState<SternbergTaskScreen> {
     } else if (state.phase == SternbergPhase.probe) {
       return Text(
         state.probe,
-        style: const TextStyle(fontSize: 80, fontWeight: FontWeight.w900, color: DesignSystem.primary),
+        style: TextStyle(fontSize: 80, fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
       );
     } else {
       return Icon(

@@ -569,10 +569,10 @@ class PlusSettingsRow extends ConsumerWidget {
     final PlusState state = ref.watch(plusProvider);
     final Color muted = DesignSystem.muted(context);
 
-    return SizedBox(
-      height: 64,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 64),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         child: Row(
           children: [
             Icon(Icons.workspace_premium_outlined, size: 20, color: muted),
@@ -580,10 +580,13 @@ class PlusSettingsRow extends ConsumerWidget {
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Puzzlestack Plus',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: DesignSystem.fontSizeMD,
                       fontWeight: FontWeight.w500,
@@ -594,6 +597,8 @@ class PlusSettingsRow extends ConsumerWidget {
                     state.ownsPlus
                         ? 'Owned: unlimited picks, hints, and Daily Five archive'
                         : '$freePicksPerDay free picks and hints a day',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: DesignSystem.fontSize2XS,
                       color: muted,

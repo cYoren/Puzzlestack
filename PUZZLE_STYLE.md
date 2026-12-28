@@ -136,13 +136,15 @@ Colour means state, never decoration:
 | State | Colour |
 | --- | --- |
 | Given clue | `ink` / `darkInk` |
-| User mark | `primary` `#4338CA` |
+| User mark | `accent(context)` `#4338CA` light / `#9C97FF` dark |
 | Conflict | `error` `#EF4444`, 12% fill + 1.5 stroke |
 | Solved | `success` `#10B981` |
 | Empty cell | `surface` white / `#1E1E1E` |
 | Board bed | `background` `#F8FAFC` / `#121212` |
 
 Dark mode is AMOLED: board bed is true black, cells `#1E1E1E`, no white text on white fills.
+`PuzzlePalette.of(context)` resolves `primary` to the theme live colour, and shared buttons
+use `DesignSystem.onColor(fill)` so dark indigo never lands on the dark card.
 
 ## 4. Motion
 

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzle/data/game_categories.dart';
 import 'package:puzzle/data/game_metadata.dart';
-import 'package:puzzle/ui/core/preview/game_preview.dart';
+import 'package:puzzle/widgets/game_preview.dart';
 import 'package:puzzle/utils/design_system.dart';
 
 /// Renders every game's preview onto one image, so the motifs can be reviewed

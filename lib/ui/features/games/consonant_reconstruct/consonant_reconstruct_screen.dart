@@ -131,9 +131,9 @@ class _ConsonantReconstructScreenState extends ConsumerState<ConsonantReconstruc
                   color: DesignSystem.error,
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: const Center(
+                  child: Center(
                     child: FittedBox(
-                      child: Icon(Icons.backspace_rounded, color: Colors.white),
+                      child: Icon(Icons.backspace_rounded, color: DesignSystem.onColor(DesignSystem.error)),
                     ),
                   ),
                 ),
@@ -161,8 +161,8 @@ class _ConsonantReconstructScreenState extends ConsumerState<ConsonantReconstruc
                 child: FittedBox(
                   child: Text(
                     char,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: DesignSystem.onColor(DesignSystem.gamePurple),
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
                     ),

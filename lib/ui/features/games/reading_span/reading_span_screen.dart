@@ -106,7 +106,7 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
   Widget _buildPhaseIndicator(ReadingSpanState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == ReadingSpanPhase.showingSentence) {
       text = l10n.readingSpanTrueFalse;
       color = DesignSystem.accentAmber;
@@ -167,10 +167,10 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
                     },
                     color: DesignSystem.error,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         'FALSE',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
                   ),
@@ -184,10 +184,10 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
                     },
                     color: DesignSystem.success,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         'TRUE',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
                   ),
@@ -204,10 +204,10 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
     } else if (state.phase == ReadingSpanPhase.showingLetter && state.highlightedLetter.isNotEmpty) {
       return Text(
         state.highlightedLetter,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 120,
           fontWeight: FontWeight.w900,
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
       );
     } else if (state.phase == ReadingSpanPhase.recalling) {
@@ -282,7 +282,7 @@ class _ReadingSpanScreenState extends ConsumerState<ReadingSpanScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.readingSpanLength, '${state.currentLength}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

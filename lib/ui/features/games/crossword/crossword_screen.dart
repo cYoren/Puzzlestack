@@ -162,7 +162,7 @@ class CrosswordCellWidget extends ConsumerWidget {
               : (isInCurrentWord ? DesignSystem.primary.withValues(alpha: 0.05) : Theme.of(context).colorScheme.surface),
           border: Border.all(
             color: isSelected 
-              ? DesignSystem.primary 
+              ? DesignSystem.accent(context) 
               : Theme.of(context).colorScheme.outline.withValues(alpha: 0.5).withValues(alpha: 0.5), 
             width: 0.5
           ),
@@ -191,7 +191,7 @@ class CrosswordCellWidget extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,
-                      color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface,
+                      color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -290,9 +290,9 @@ extension _CrosswordScreenControls on _CrosswordScreenState {
               clue.toUpperCase(),
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w900,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
                 fontSize: 11,
                 letterSpacing: 0.5,
                 height: 1.3,
@@ -351,7 +351,7 @@ extension _CrosswordScreenControls on _CrosswordScreenState {
             height: 40, // Reduced from 48
             alignment: Alignment.center,
             child: label == 'DEL'
-                ? Icon(Icons.backspace_rounded, size: 16, color: Colors.white)
+                ? Icon(Icons.backspace_rounded, size: 16, color: DesignSystem.onColor(DesignSystem.accentBerry))
                 : Text(
                     label,
                     style: TextStyle(

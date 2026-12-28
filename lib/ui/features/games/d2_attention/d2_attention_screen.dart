@@ -93,7 +93,7 @@ class D2AttentionScreen extends ConsumerWidget {
                       radius: DesignSystem.radiusSM,
                       child: Text(
                         'SCORE: ${state.score}',
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: DesignSystem.primary),
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: DesignSystem.accent(context)),
                       ),
                     ),
                   ],
@@ -176,11 +176,11 @@ class D2AttentionScreen extends ConsumerWidget {
   ) {
     final colorScheme = Theme.of(context).colorScheme;
     final resolvedColor = isSelected
-        ? DesignSystem.primary
+        ? DesignSystem.accent(context)
         : (isDark ? const Color(0xFF262626) : const Color(0xFFF8FAFC));
     final resolvedShadow = isSelected ? DesignSystem.primaryShadow : colorScheme.outlineVariant;
-    final textColor = isSelected ? Colors.white : colorScheme.onSurface;
-    final dashColor = isSelected ? Colors.white : colorScheme.onSurface.withValues(alpha: 0.7);
+    final textColor = isSelected ? DesignSystem.onAccent(context) : colorScheme.onSurface;
+    final dashColor = isSelected ? DesignSystem.onAccent(context) : colorScheme.onSurface.withValues(alpha: 0.7);
 
     return GestureDetector(
       onTap: () {

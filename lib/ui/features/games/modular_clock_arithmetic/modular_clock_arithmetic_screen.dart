@@ -176,16 +176,16 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(          children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 '$_score / $targetScore',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -238,7 +238,7 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
                 width: 4,
                 height: 55,
                 decoration: BoxDecoration(
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -248,9 +248,9 @@ class _ModularClockArithmeticScreenState extends ConsumerState<ModularClockArith
           Container(
             width: 12,
             height: 12,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: DesignSystem.primary,
+              color: DesignSystem.accent(context),
             ),
           ),
         ],

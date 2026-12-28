@@ -230,7 +230,7 @@ class _DirectionsRecallScreenState extends ConsumerState<DirectionsRecallScreen>
                     child: Text(
                       '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            color: DesignSystem.primary,
+                            color: DesignSystem.accent(context),
                             fontWeight: FontWeight.bold,
                           ),
                     ),
@@ -290,7 +290,7 @@ class _DirectionsRecallScreenState extends ConsumerState<DirectionsRecallScreen>
                             borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                             border: Border.all(
                               color: isSelected
-                                  ? DesignSystem.primary
+                                  ? DesignSystem.accent(context)
                                   : (isStart ? Colors.green : (isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.1))),
                               width: isSelected || isStart ? 2.5 : 1.0,
                             ),
@@ -307,7 +307,7 @@ class _DirectionsRecallScreenState extends ConsumerState<DirectionsRecallScreen>
                                 ),
                               )
                               : (isSelected
-                                  ? const Icon(Icons.location_on_rounded, size: 28, color: DesignSystem.primary)
+                                  ? Icon(Icons.location_on_rounded, size: 28, color: DesignSystem.accent(context))
                                   : null),
                         ),
                       );
@@ -358,7 +358,7 @@ class _DirectionsRecallScreenState extends ConsumerState<DirectionsRecallScreen>
                     onPressed: _userSelection != null ? _onSubmit : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
-                      foregroundColor: Colors.white,
+                      foregroundColor: DesignSystem.onColor(Colors.green),
                       disabledBackgroundColor: Colors.grey[400]?.withValues(alpha: 0.2),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(DesignSystem.radiusMD),

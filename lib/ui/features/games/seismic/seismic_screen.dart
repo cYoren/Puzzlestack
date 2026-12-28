@@ -74,7 +74,7 @@ class SeismicScreen extends ConsumerWidget {
         GameStat(
           label: l10n.seismicClues.toUpperCase(),
           value: '${state.puzzle.givenCount()}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
         GameStat(
           label: l10n.seismicDepth.toUpperCase(),

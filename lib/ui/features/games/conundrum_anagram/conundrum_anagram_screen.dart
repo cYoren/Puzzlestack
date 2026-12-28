@@ -183,16 +183,16 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
           color: colorScheme.surface,
           child: Row(
             children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 '$_score / $targetScore',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -242,18 +242,18 @@ class _ConundrumAnagramScreenState extends ConsumerState<ConundrumAnagramScreen>
                     color: hasLetter ? DesignSystem.primary.withValues(alpha: 0.15) : colorScheme.surface,
                     borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                     border: Border.all(
-                      color: hasLetter ? DesignSystem.primary : colorScheme.outline.withValues(alpha: 0.3),
+                      color: hasLetter ? DesignSystem.accent(context) : colorScheme.outline.withValues(alpha: 0.3),
                       width: 1.5,
                     ),
                   ),
                   child: Center(
                     child: Text(
                       letter,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Bebas Neue',
                         fontSize: 26,
                         fontWeight: FontWeight.w900,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                       ),
                     ),
                   ),

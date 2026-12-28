@@ -101,7 +101,7 @@ class _SoptScreenState extends ConsumerState<SoptScreen> {
   Widget _buildPhaseIndicator(SoptState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = l10n.soptChooseNovel;
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.lastRoundCorrect == true) {
       text = l10n.soptGreatJob;
       color = DesignSystem.success;
@@ -172,7 +172,7 @@ class _SoptScreenState extends ConsumerState<SoptScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statGrid, '${state.gridSize}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

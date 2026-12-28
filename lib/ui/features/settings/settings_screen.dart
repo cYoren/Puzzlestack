@@ -6,7 +6,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 
 import '../../../core/posthog.dart';
+import '../../../data/deal_preferences.dart';
 import '../../../data/game_registry.dart';
+import '../../../providers/deal_preferences_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../providers/theme_provider.dart';
 
@@ -14,6 +16,7 @@ import '../../../providers/user_providers.dart';
 import '../../../utils/design_system.dart';
 import '../../../utils/l10n_game_helpers.dart';
 import '../../../widgets/deck.dart';
+import '../feed/deal_tuner_card.dart';
 import '../plus/plus_sheet.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -69,6 +72,11 @@ class SettingsScreen extends ConsumerWidget {
     final visibleHiddenIds = hiddenIds.where(releaseIds.contains).toList();
     final currentLocale = ref.watch(localeProvider);
     final l10n = AppLocalizations.of(context)!;
+    final prefs = ref.watch(dealPreferencesProvider);
+    final bool supportsWordCards =
+        (Localizations.maybeLocaleOf(context)?.languageCode ?? 'en')
+            .toLowerCase()
+            .startsWith('en');
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -132,6 +140,12 @@ class SettingsScreen extends ConsumerWidget {
                             .setKeepScreenAwake(value),
                       ),
                       const SizedBox(height: DesignSystem.spaceSM),
+                      _buildDealPreferencesRow(
+                        context,
+                        prefs,
+                        supportsWordCards,
+                      ),
+                      const SizedBox(height: DesignSystem.spaceSM),
                       if (visibleHiddenIds.isNotEmpty) ...[
                         const SizedBox(height: DesignSystem.spaceSM),
                         _buildGroup(context, [
@@ -139,11 +153,7 @@ class SettingsScreen extends ConsumerWidget {
                             context,
                             '${l10n.hiddenGames} (${visibleHiddenIds.length})',
                             Icons.visibility_off_outlined,
-                            () => _showHiddenGamesDialog(
-                              context,
-                              ref,
-                              visibleHiddenIds,
-                            ),
+                            () => _showHiddenGamesDialog(context, releaseIds),
                           ),
                         ]),
                       ],
@@ -176,9 +186,8 @@ class SettingsScreen extends ConsumerWidget {
                           context,
                           'GitHub Sponsors',
                           Icons.volunteer_activism_outlined,
-                          () => _launchUrl(
-                            'https://github.com/sponsors/cYoren',
-                          ),
+                          () =>
+                              _launchUrl('https://github.com/sponsors/cYoren'),
                         ),
                         _buildRow(
                           context,
@@ -318,6 +327,69 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
+  Widget _buildDealPreferencesRow(
+    BuildContext context,
+    DealPreferences prefs,
+    bool supportsWordCards,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return DeckCard(
+      key: const ValueKey<String>('settings_deal_preferences'),
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+      onTap: () => showDealPreferencesSheet(
+        context,
+        supportsWordCards: supportsWordCards,
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.tune_rounded,
+            size: 20,
+            color: DesignSystem.muted(context),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Deal preferences',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: DesignSystem.fontSizeMD,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  dealPreferencesSummary(
+                    prefs,
+                    supportsWordCards: supportsWordCards,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: DesignSystem.fontSizeXS,
+                    height: 1.3,
+                    color: DesignSystem.muted(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            Icons.chevron_right_rounded,
+            size: 20,
+            color: DesignSystem.hairline(context),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// The one switch that governs `core/posthog.dart`. Off means this device
   /// sends nothing, from the moment it is flipped.
   Widget _buildUsageToggle(
@@ -381,9 +453,12 @@ class SettingsScreen extends ConsumerWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: DesignSystem.fontSizeMD,
@@ -393,6 +468,8 @@ class SettingsScreen extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: DesignSystem.fontSizeXS,
                     height: 1.3,
@@ -488,43 +565,57 @@ class SettingsScreen extends ConsumerWidget {
   /// every browse surface, so this row is the one way back.
   Future<void> _showHiddenGamesDialog(
     BuildContext context,
-    WidgetRef ref,
-    List<String> hiddenIds,
+    Set<String> releaseIds,
   ) async {
     await showDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Hidden games'),
-        content: SizedBox(
-          width: 320,
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: hiddenIds.length,
-            itemBuilder: (context, i) {
-              final id = hiddenIds[i];
-              return ListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(
-                  L10nGameHelpers.getGameTitle(context, id),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                trailing: IconButton(
-                  icon: const Icon(Icons.restore_rounded, size: 20),
-                  onPressed: () =>
-                      ref.read(userDataProvider.notifier).toggleHideGame(id),
-                ),
-              );
-            },
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Close'),
-          ),
-        ],
+      builder: (dialogContext) => Consumer(
+        builder: (context, ref, _) {
+          final hiddenIds =
+              (ref.watch(userDataProvider.select((s) => s.hiddenGameIds)) ??
+                      const <String>[])
+                  .where(releaseIds.contains)
+                  .toList();
+          return AlertDialog(
+            title: const Text('Hidden games'),
+            content: SizedBox(
+              width: 320,
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: hiddenIds.length,
+                itemBuilder: (context, i) {
+                  final id = hiddenIds[i];
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    title: Text(
+                      L10nGameHelpers.getGameTitle(context, id),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.restore_rounded, size: 20),
+                      onPressed: () {
+                        ref
+                            .read(userDataProvider.notifier)
+                            .setGameHidden(id, value: false);
+                        if (hiddenIds.length == 1) {
+                          Navigator.of(dialogContext).pop();
+                        }
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text('Close'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

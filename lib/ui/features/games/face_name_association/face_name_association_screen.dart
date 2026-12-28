@@ -129,7 +129,7 @@ class _FaceNameAssociationScreenState extends ConsumerState<FaceNameAssociationS
         LinearProgressIndicator(
           value: (state.currentTestIndex) / state.studyFaces.length,
           backgroundColor: Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
-          valueColor: const AlwaysStoppedAnimation<Color>(DesignSystem.primary),
+          valueColor: AlwaysStoppedAnimation<Color>(DesignSystem.accent(context)),
         ),
         SizedBox(height: DesignSystem.spaceXL),
         Expanded(

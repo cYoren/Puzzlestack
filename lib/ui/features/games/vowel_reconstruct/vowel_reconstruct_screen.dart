@@ -134,8 +134,8 @@ class _VowelReconstructScreenState extends ConsumerState<VowelReconstructScreen>
                             child: FittedBox(
                               child: Text(
                                 vowel,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: DesignSystem.onColor(DesignSystem.gameAmber),
                                   fontSize: 24,
                                   fontWeight: FontWeight.w900,
                                 ),
@@ -153,9 +153,9 @@ class _VowelReconstructScreenState extends ConsumerState<VowelReconstructScreen>
                   color: DesignSystem.error,
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: const Center(
+                  child: Center(
                     child: FittedBox(
-                      child: Icon(Icons.backspace_rounded, color: Colors.white),
+                      child: Icon(Icons.backspace_rounded, color: DesignSystem.onColor(DesignSystem.error)),
                     ),
                   ),
                 ),

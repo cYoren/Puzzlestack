@@ -260,7 +260,7 @@ class _KakurasuSumsScreenState extends ConsumerState<KakurasuSumsScreen> {
                   ),
                   child: Text(
                     '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],
@@ -312,7 +312,7 @@ class _KakurasuSumsScreenState extends ConsumerState<KakurasuSumsScreen> {
                                 alignment: Alignment.center,
                                 child: Text(
                                   '$c',
-                                  style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                                  style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                                 ),
                               );
                             }
@@ -324,7 +324,7 @@ class _KakurasuSumsScreenState extends ConsumerState<KakurasuSumsScreen> {
                                 alignment: Alignment.center,
                                 child: Text(
                                   '$r',
-                                  style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                                  style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                                 ),
                               );
                             }
@@ -403,7 +403,7 @@ class _KakurasuSumsScreenState extends ConsumerState<KakurasuSumsScreen> {
                                 margin: const EdgeInsets.all(2),
                                 decoration: BoxDecoration(
                                   color: isShaded
-                                      ? DesignSystem.primary
+                                      ? DesignSystem.accent(context)
                                       : (isDark ? Colors.white10 : Colors.grey[100]),
                                   borderRadius: BorderRadius.circular(DesignSystem.radiusXS),
                                   border: Border.all(
@@ -413,7 +413,7 @@ class _KakurasuSumsScreenState extends ConsumerState<KakurasuSumsScreen> {
                                 ),
                                 alignment: Alignment.center,
                                 child: isShaded
-                                    ? const Icon(Icons.check_circle_rounded, color: Colors.white, size: 16)
+                                    ? Icon(Icons.check_circle_rounded, color: DesignSystem.onAccent(context), size: 16)
                                     : null,
                               ),
                             );

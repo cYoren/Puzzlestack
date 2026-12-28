@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../data/deal_preferences.dart';
 import '../../../data/game_profiles.dart';
 import '../../../data/key_value_store.dart';
 
@@ -50,6 +51,10 @@ class DealHistory {
     this.seen = const <String>{},
     this.cardsSeen = 0,
     this.localeCode = 'en',
+    this.disliked = const <String>{},
+    this.preferredTastes = const <PuzzleTaste>{},
+    this.difficulty = DifficultyPreference.balanced,
+    this.solveCounts = const <String, int>{},
   });
 
   final Set<String> blocked;
@@ -61,6 +66,18 @@ class DealHistory {
   final Set<String> seen;
   final int cardsSeen;
   final String localeCode;
+
+  /// Games the player explicitly asked to see less of.
+  final Set<String> disliked;
+
+  /// Onboarding or Settings taste answers.
+  final Set<PuzzleTaste> preferredTastes;
+
+  /// How briskly the feed should step difficulty up.
+  final DifficultyPreference difficulty;
+
+  /// Total solves per game, for repeat-solve boosts.
+  final Map<String, int> solveCounts;
 
   bool get supportsWordCards => localeCode.toLowerCase().startsWith('en');
 }
@@ -123,27 +140,47 @@ List<String> eligibleDealPool(Iterable<String> deck, DealHistory history) {
   return deck.toList(growable: false);
 }
 
-/// Weight of [gameId] inside its [CardKind] (`docs/FEED.md` §4):
-/// - liked: x3
-/// - solved before and not quick-skipped: x1.5
-/// - skipped within 5s k times: x(0.5^k), floored at x0.1
-/// - never seen: x2 for first 100 cards, x1.2 after
+/// Combined weight of [gameId] inside its [CardKind] (`docs/FEED.md` §4):
+/// direct signals from [DealPreferenceModel.gameWeight], taste learning from
+/// other games in the same taste, and family learning from cousins.
 double dealWeightFor(String gameId, DealHistory history) {
-  double weight = 1.0;
-  if (history.liked.contains(gameId)) {
-    weight *= 3.0;
-  }
-  final int skips = history.quickSkips[gameId] ?? 0;
-  if (history.solved.contains(gameId) && skips == 0) {
-    weight *= 1.5;
-  }
-  if (skips > 0) {
-    weight *= max(0.1, pow(0.5, skips).toDouble());
-  }
-  if (!history.seen.contains(gameId)) {
-    weight *= history.cardsSeen < 100 ? 2.0 : 1.2;
-  }
-  return weight;
+  return DealPreferenceModel.totalWeight(
+    gameId: gameId,
+    liked: history.liked,
+    disliked: history.disliked,
+    blocked: history.blocked,
+    solved: history.solved,
+    quickSkips: history.quickSkips,
+    seen: history.seen,
+    cardsSeen: history.cardsSeen,
+    solveCounts: history.solveCounts,
+    preferredTastes: history.preferredTastes,
+    supportsWordCards: history.supportsWordCards,
+    familyOf: dealFamilyOf,
+  );
+}
+
+/// The 8-beat rhythm for this player's tastes and learned signals.
+List<CardKind> dealRhythmFor(DealHistory history) {
+  return DealPreferenceModel.rhythmForPreferences(
+    preferredTastes: history.preferredTastes,
+    supportsWordCards: history.supportsWordCards,
+    liked: history.liked,
+    disliked: history.disliked,
+    blocked: history.blocked,
+    quickSkips: history.quickSkips,
+  );
+}
+
+/// The first-ten hand tuned for this player's tastes and difficulty.
+List<String> firstTenFor(DealHistory history) {
+  return DealPreferenceModel.tuneFirstTen(
+    baseFirstTen: firstTenIds,
+    preferredTastes: history.preferredTastes,
+    supportsWordCards: history.supportsWordCards,
+    difficulty: history.difficulty,
+    familyOf: dealFamilyOf,
+  );
 }
 
 /// Pure deal-order generator (`docs/FEED.md`).
@@ -172,9 +209,10 @@ List<String> dealSequence({
   final List<String> out = <String>[];
   final List<String> trail = <String>[...recent];
   final int spacing = min(minRepeatSpacing, max(0, pool.length - 1));
+  final List<CardKind> rhythm = dealRhythmFor(history);
 
   if (includeFirstTen && history.cardsSeen == 0 && trail.isEmpty) {
-    for (final String id in firstTenIds) {
+    for (final String id in firstTenFor(history)) {
       if (out.length >= count) break;
       if (poolSet.contains(id)) {
         out.add(id);
@@ -196,8 +234,13 @@ List<String> dealSequence({
   }
 
   while (out.length < count) {
-    final int beat = (history.cardsSeen + trail.length) % dealRhythm.length;
-    final CardKind wanted = dealRhythm[beat];
+    final int beat = (history.cardsSeen + trail.length) % rhythm.length;
+    CardKind wanted = rhythm[beat];
+    if ((wanted == CardKind.word || wanted == CardKind.snap) &&
+        trail.isNotEmpty &&
+        cardKindOf(trail.last) == wanted) {
+      wanted = CardKind.think;
+    }
     final String pick = _pickNext(
       pool: pool,
       wantedKind: wanted,
@@ -310,15 +353,19 @@ String _weightedPick(
 }
 
 /// Orders one full pass of [pool] without duplicates while respecting the
-/// `Think Word Think Snap` rhythm, weights, family separation, and optional
-/// [leadingIds] (`firstTenIds` on a new player's first pass).
+/// player's rhythm, weights, family separation, and optional [leadingIds]
+/// (`firstTenIds` on a new player's first pass).
+///
+/// [startingBeat] offsets the 8-beat rhythm so a suffix re-ordered mid-pass
+/// stays aligned with the cards already dealt in that pass.
 List<T> orderPassByRhythm<T extends Object>({
   required List<T> pool,
   required String Function(T item) idOf,
   required DealHistory history,
   required Random random,
-  String? previousLastId,
+  List<String> recent = const <String>[],
   List<String> leadingIds = const <String>[],
+  int startingBeat = 0,
 }) {
   if (pool.length <= 1) return List<T>.from(pool);
   final Map<String, T> byId = <String, T>{
@@ -326,52 +373,76 @@ List<T> orderPassByRhythm<T extends Object>({
   };
   final Set<String> remaining = byId.keys.toSet();
   final List<T> ordered = <T>[];
-  String? lastId = previousLastId;
+  final List<CardKind> rhythm = dealRhythmFor(history);
+  final trail = List<String>.of(recent);
+
+  void deal(String id) {
+    remaining.remove(id);
+    ordered.add(byId[id]!);
+    trail.add(id);
+  }
+
+  final List<String> pendingLeading = <String>[];
+
+  bool guardAllows(String id, String? last) {
+    if (last == null) return true;
+    if (dealFamilyOf(id) == dealFamilyOf(last)) return false;
+    final CardKind kind = cardKindOf(id);
+    final CardKind lastKind = cardKindOf(last);
+    if ((kind == CardKind.word || kind == CardKind.snap) && kind == lastKind) {
+      return false;
+    }
+    return true;
+  }
+
+  String pickWithThinkFallback(CardKind wanted) => _pickNext(
+    pool: remaining.toList(growable: false),
+    wantedKind: wanted,
+    trail: trail,
+    spacing: recent.length,
+    history: history,
+    random: random,
+  );
 
   for (final String lead in leadingIds) {
-    if (remaining.remove(lead)) {
-      ordered.add(byId[lead]!);
-      lastId = lead;
+    if (remaining.contains(lead)) {
+      if (guardAllows(lead, trail.lastOrNull)) {
+        deal(lead);
+      } else {
+        pendingLeading.add(lead);
+      }
+    } else if (!history.supportsWordCards &&
+        cardKindOf(lead) == CardKind.word &&
+        remaining.isNotEmpty) {
+      final String substitute = pickWithThinkFallback(CardKind.think);
+      deal(substitute);
     }
   }
 
-  int beat = ordered.length;
+  int beat = startingBeat + ordered.length;
   while (remaining.isNotEmpty) {
-    final CardKind wanted = dealRhythm[beat % dealRhythm.length];
+    if (pendingLeading.isNotEmpty) {
+      final int pendingIndex = pendingLeading.indexWhere(
+        (String id) =>
+            remaining.contains(id) && guardAllows(id, trail.lastOrNull),
+      );
+      if (pendingIndex >= 0) {
+        final String id = pendingLeading.removeAt(pendingIndex);
+        deal(id);
+        beat++;
+        continue;
+      }
+    }
+    final lastId = trail.lastOrNull;
+    CardKind wanted = rhythm[beat % rhythm.length];
     beat++;
-    final String? lastFamily = lastId == null ? null : dealFamilyOf(lastId);
-
-    List<String> pickFrom(
-        {required CardKind? kind, required bool familyGuard}) {
-      return <String>[
-        for (final String id in remaining)
-          if ((kind == null || cardKindOf(id) == kind) &&
-              id != lastId &&
-              (!familyGuard ||
-                  lastFamily == null ||
-                  dealFamilyOf(id) != lastFamily))
-            id,
-      ];
+    if ((wanted == CardKind.word || wanted == CardKind.snap) &&
+        lastId != null &&
+        cardKindOf(lastId) == wanted) {
+      wanted = CardKind.think;
     }
-
-    List<String> candidates = pickFrom(kind: wanted, familyGuard: true);
-    if (candidates.isEmpty && wanted != CardKind.think) {
-      candidates = pickFrom(kind: CardKind.think, familyGuard: true);
-    }
-    if (candidates.isEmpty) {
-      candidates = pickFrom(kind: null, familyGuard: true);
-    }
-    if (candidates.isEmpty) {
-      candidates = pickFrom(kind: null, familyGuard: false);
-    }
-    if (candidates.isEmpty) {
-      candidates = remaining.toList();
-    }
-
-    final String chosen = _weightedPick(candidates, history, random);
-    remaining.remove(chosen);
-    ordered.add(byId[chosen]!);
-    lastId = chosen;
+    final String chosen = pickWithThinkFallback(wanted);
+    deal(chosen);
   }
 
   return ordered;

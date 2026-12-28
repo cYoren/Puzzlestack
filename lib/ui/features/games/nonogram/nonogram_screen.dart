@@ -216,11 +216,11 @@ class _NonogramScreenState extends ConsumerState<NonogramScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.square_rounded, color: !_isMarkMode ? Colors.white : Theme.of(context).colorScheme.onSurface),
+                  Icon(Icons.square_rounded, color: !_isMarkMode ? DesignSystem.onColor(DesignSystem.accentBerry) : Theme.of(context).colorScheme.onSurface),
                   const SizedBox(width: 8),
                   Text(
                     'FILL',
-                    style: TextStyle(color: !_isMarkMode ? Colors.white : Theme.of(context).colorScheme.onSurface),
+                    style: TextStyle(color: !_isMarkMode ? DesignSystem.onColor(DesignSystem.accentBerry) : Theme.of(context).colorScheme.onSurface),
                   ),
                 ],
               ),
@@ -238,11 +238,11 @@ class _NonogramScreenState extends ConsumerState<NonogramScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.close_rounded, color: _isMarkMode ? Colors.white : Theme.of(context).colorScheme.onSurface),
+                  Icon(Icons.close_rounded, color: _isMarkMode ? DesignSystem.onColor(DesignSystem.accentBerry) : Theme.of(context).colorScheme.onSurface),
                   const SizedBox(width: 8),
                   Text(
                     'MARK',
-                    style: TextStyle(color: _isMarkMode ? Colors.white : Theme.of(context).colorScheme.onSurface),
+                    style: TextStyle(color: _isMarkMode ? DesignSystem.onColor(DesignSystem.accentBerry) : Theme.of(context).colorScheme.onSurface),
                   ),
                 ],
               ),

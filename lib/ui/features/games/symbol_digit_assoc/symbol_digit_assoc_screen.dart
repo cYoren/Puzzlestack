@@ -174,7 +174,7 @@ class _SymbolDigitAssocScreenState extends ConsumerState<SymbolDigitAssocScreen>
               child: Text(
                 '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -225,7 +225,7 @@ class _SymbolDigitAssocScreenState extends ConsumerState<SymbolDigitAssocScreen>
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -296,7 +296,7 @@ class _SymbolDigitAssocScreenState extends ConsumerState<SymbolDigitAssocScreen>
                   borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                   border: Border.all(
                     color: active
-                        ? DesignSystem.primary
+                        ? DesignSystem.accent(context)
                         : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                     width: active ? 2 : 1,
                   ),
@@ -394,7 +394,7 @@ class _SymbolDigitAssocScreenState extends ConsumerState<SymbolDigitAssocScreen>
                   onPressed: _userAnswers.contains(null) ? null : _checkAnswers,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: DesignSystem.gameGreen,
-                    foregroundColor: Colors.white,
+                    foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                     ),

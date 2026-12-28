@@ -168,7 +168,7 @@ class PuzzlePalette {
       surface: scheme.surface,
       ink: scheme.onSurface,
       muted: scheme.onSurface.withValues(alpha: 0.55),
-      primary: DesignSystem.primary,
+      primary: DesignSystem.accent(context),
       error: DesignSystem.error,
       success: DesignSystem.success,
       outline: scheme.outline,

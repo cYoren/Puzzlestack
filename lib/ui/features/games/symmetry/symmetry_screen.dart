@@ -107,7 +107,7 @@ class _SymmetryScreenState extends ConsumerState<SymmetryScreen> {
                                             depth: isActive ? 0.0 : 1.0,
                                             radius: DesignSystem.radiusXS,
                                             color: isActive 
-                                              ? (isEditable ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7))
+                                              ? (isEditable ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface)
                                               : Theme.of(context).colorScheme.surface,
                                             onTap: () {
                                               if (isEditable) {
@@ -120,7 +120,7 @@ class _SymmetryScreenState extends ConsumerState<SymmetryScreen> {
                                                   child: FittedBox(
                                                     child: Icon(
                                                       Icons.circle, 
-                                                      color: Colors.white, 
+                                                      color: Theme.of(context).colorScheme.surface, 
                                                       size: isSmall ? 6 : 8
                                                     ),
                                                   ),

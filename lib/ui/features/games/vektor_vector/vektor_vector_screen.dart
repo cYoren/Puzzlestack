@@ -181,7 +181,7 @@ class _VektorVectorScreenState extends ConsumerState<VektorVectorScreen> {
                     '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),
@@ -399,7 +399,7 @@ class VectorGridPainter extends CustomPainter {
       ..color = Colors.white
       ..style = PaintingStyle.fill;
     final borderPaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = isDark ? DesignSystem.signalDark : DesignSystem.primary
       ..strokeWidth = 2.0
       ..style = PaintingStyle.stroke;
 

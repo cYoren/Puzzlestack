@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../data/game_categories.dart';
 import '../../../data/game_metadata.dart';
-import '../../core/preview/game_preview.dart';
+import '../../../widgets/game_preview.dart';
 
 /// Search across the whole registry by title or category. Returns the chosen game
 /// through [onSelected]; the caller handles navigation.

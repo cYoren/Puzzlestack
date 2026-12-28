@@ -83,7 +83,7 @@ class SoptNotifier extends _$SoptNotifier {
   ];
 
   static const List<Color> _availableColors = [
-    DesignSystem.primary,
+    DesignSystem.gameIndigo,
     DesignSystem.accentAmber,
     DesignSystem.accentBerry,
     DesignSystem.success,

@@ -192,7 +192,7 @@ class _EventTimelineMemoryScreenState extends ConsumerState<EventTimelineMemoryS
               child: Text(
                 'Score: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -241,7 +241,7 @@ class _EventTimelineMemoryScreenState extends ConsumerState<EventTimelineMemoryS
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: isDark ? Colors.white : DesignSystem.primary,
+                            color: isDark ? Colors.white : DesignSystem.accent(context),
                           ),
                         ),
                       ),
@@ -339,7 +339,7 @@ class _EventTimelineMemoryScreenState extends ConsumerState<EventTimelineMemoryS
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                       side: BorderSide(
                         color: placed != null
-                            ? DesignSystem.primary
+                            ? DesignSystem.accent(context)
                             : (isDark ? DesignSystem.darkOutline : DesignSystem.outline),
                         width: placed != null ? 2 : 1,
                       ),
@@ -488,7 +488,7 @@ class _EventTimelineMemoryScreenState extends ConsumerState<EventTimelineMemoryS
             onPressed: _placedEvents.contains(null) ? null : _checkTimeline,
             style: ElevatedButton.styleFrom(
               backgroundColor: DesignSystem.gameGreen,
-              foregroundColor: Colors.white,
+              foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
               ),

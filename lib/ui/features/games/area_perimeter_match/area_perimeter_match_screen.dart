@@ -213,7 +213,7 @@ class _AreaPerimeterMatchScreenState extends ConsumerState<AreaPerimeterMatchScr
                             decoration: BoxDecoration(
                               color: DesignSystem.primary.withValues(alpha: 0.3),
                               border: Border.all(
-                                color: DesignSystem.primary,
+                                color: DesignSystem.accent(context),
                                 width: 3,
                               ),
                               borderRadius: const BorderRadius.only(
@@ -223,10 +223,10 @@ class _AreaPerimeterMatchScreenState extends ConsumerState<AreaPerimeterMatchScr
                             alignment: Alignment.center,
                             child: Text(
                               '$_currentW × $_currentH',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: DesignSystem.primary,
+                                color: DesignSystem.accent(context),
                               ),
                             ),
                           ),

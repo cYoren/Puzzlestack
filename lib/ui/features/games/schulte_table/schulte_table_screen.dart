@@ -203,7 +203,7 @@ class SchulteTableScreen extends ConsumerWidget {
         Text(
           'FIND NUMBER: ${state.nextNumber}',
           style: TextStyle(
-            color: DesignSystem.primary,
+            color: DesignSystem.accent(context),
             letterSpacing: 2.0,
             fontSize: isSmall ? 16 : 18,
             fontWeight: FontWeight.w900,

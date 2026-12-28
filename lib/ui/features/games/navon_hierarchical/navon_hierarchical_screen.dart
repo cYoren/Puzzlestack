@@ -149,16 +149,16 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
           color: colorScheme.surface,
           child: Row(
             children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 '$_score / $targetScore',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -180,7 +180,7 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
             : DesignSystem.gameRose.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
         border: Border.all(
-          color: isGlobal ? DesignSystem.primary : DesignSystem.gameRose,
+          color: isGlobal ? DesignSystem.accent(context) : DesignSystem.gameRose,
           width: 1.5,
         ),
       ),
@@ -191,7 +191,7 @@ class _NavonHierarchicalScreenState extends ConsumerState<NavonHierarchicalScree
             fontFamily: 'Geist',
             fontSize: 13,
             fontWeight: FontWeight.w800,
-            color: isGlobal ? DesignSystem.primary : DesignSystem.gameRose,
+            color: isGlobal ? DesignSystem.accent(context) : DesignSystem.gameRose,
             letterSpacing: 0.8,
           ),
         ),

@@ -120,7 +120,7 @@ class _InterlockPuzzleScreenState extends ConsumerState<InterlockPuzzleScreen> {
                               ref.read(interlockPuzzleProvider.notifier).submitAnswer(true);
                             },
                             color: Colors.green,
-                            child: Text(AppLocalizations.of(context)!.btnYes, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            child: Text(AppLocalizations.of(context)!.btnYes, style: TextStyle(color: DesignSystem.onColor(Colors.green), fontWeight: FontWeight.bold)),
                           ),
                         ),
                         const SizedBox(width: 20),
@@ -131,7 +131,7 @@ class _InterlockPuzzleScreenState extends ConsumerState<InterlockPuzzleScreen> {
                               ref.read(interlockPuzzleProvider.notifier).submitAnswer(false);
                             },
                             color: Colors.red,
-                            child: Text(AppLocalizations.of(context)!.btnNo, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                            child: Text(AppLocalizations.of(context)!.btnNo, style: TextStyle(color: DesignSystem.onColor(Colors.red), fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ],

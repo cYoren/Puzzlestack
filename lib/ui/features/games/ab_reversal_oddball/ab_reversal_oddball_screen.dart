@@ -166,16 +166,16 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(          children: [
-              const Icon(Icons.stars_rounded, size: 18, color: DesignSystem.primary),
+              Icon(Icons.stars_rounded, size: 18, color: DesignSystem.accent(context)),
               const SizedBox(width: 6),
               Text(
                 'ACCURACY: $_score',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               ),
             ],
@@ -194,7 +194,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
         color: _ruleReversed ? DesignSystem.gameRose.withValues(alpha: 0.15) : DesignSystem.primary.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
         border: Border.all(
-          color: _ruleReversed ? DesignSystem.gameRose : DesignSystem.primary,
+          color: _ruleReversed ? DesignSystem.gameRose : DesignSystem.accent(context),
           width: 1.5,
         ),
       ),
@@ -206,7 +206,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
             fontSize: 20,
             fontWeight: FontWeight.bold,
             letterSpacing: 1.5,
-            color: _ruleReversed ? DesignSystem.gameRose : DesignSystem.primary,
+            color: _ruleReversed ? DesignSystem.gameRose : DesignSystem.accent(context),
           ),
         ),
       ),
@@ -228,7 +228,7 @@ class _ABReversalOddballScreenState extends ConsumerState<ABReversalOddballScree
         child: Icon(
           isA ? Icons.square_rounded : Icons.circle_rounded,
           size: 80,
-          color: isA ? DesignSystem.primary : DesignSystem.gameRose,
+          color: isA ? DesignSystem.accent(context) : DesignSystem.gameRose,
         ),
       ),
     );

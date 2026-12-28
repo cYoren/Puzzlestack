@@ -26,7 +26,7 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
   bool _isCompleted = false;
 
   final List<Color> _palette = [
-    DesignSystem.primary,
+    DesignSystem.gameBlue,
     DesignSystem.accentEmerald,
     DesignSystem.gameAmber,
     DesignSystem.gameRose,
@@ -173,7 +173,7 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
               _buildPieceTray(colorScheme),
               const SizedBox(height: DesignSystem.spaceMD),
               TangibleButton(
-                color: _selectedPieceId != null ? DesignSystem.primary : colorScheme.surface,
+                color: _selectedPieceId != null ? DesignSystem.accent(context) : colorScheme.surface,
                 width: double.infinity,
                 onTap: _selectedPieceId != null ? _rotateSelectedPiece : null,
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -183,7 +183,7 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
                     child: Row(                  mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.rotate_right_rounded,
-                          color: _selectedPieceId != null ? Colors.white : colorScheme.onSurface.withValues(alpha: 0.3)),
+                          color: _selectedPieceId != null ? DesignSystem.onAccent(context) : colorScheme.onSurface.withValues(alpha: 0.3)),
                       const SizedBox(width: 8),
                       Text(
                         'ROTATE SELECTED PIECE',
@@ -191,7 +191,7 @@ class _PolyominoTilingScreenState extends ConsumerState<PolyominoTilingScreen> {
                           fontFamily: 'Bebas Neue',
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
-                          color: _selectedPieceId != null ? Colors.white : colorScheme.onSurface.withValues(alpha: 0.3),
+                          color: _selectedPieceId != null ? DesignSystem.onAccent(context) : colorScheme.onSurface.withValues(alpha: 0.3),
                           letterSpacing: 1.5,
                         ),
                       ),

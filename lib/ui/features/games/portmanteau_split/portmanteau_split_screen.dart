@@ -107,10 +107,10 @@ class _PortmanteauSplitScreenState extends ConsumerState<PortmanteauSplitScreen>
                   fit: BoxFit.scaleDown,
                   child: Text(
                     state.puzzle!.portmanteau.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 36,
                       fontWeight: FontWeight.w900,
-                      color: DesignSystem.gameIndigo,
+                      color: DesignSystem.accent(context),
                       letterSpacing: 4,
                     ),
                   ),
@@ -136,7 +136,7 @@ class _PortmanteauSplitScreenState extends ConsumerState<PortmanteauSplitScreen>
                   
                   return TangibleButton(
                     onTap: () => notifier.selectWord(word),
-                    color: isSelected ? DesignSystem.gameIndigo : colorScheme.surface,
+                    color: isSelected ? DesignSystem.accent(context) : colorScheme.surface,
                     child: Center(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -145,7 +145,7 @@ class _PortmanteauSplitScreenState extends ConsumerState<PortmanteauSplitScreen>
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w900,
-                            color: isSelected ? Colors.white : colorScheme.onSurface,
+                            color: isSelected ? DesignSystem.onAccent(context) : colorScheme.onSurface,
                           ),
                         ),
                       ),

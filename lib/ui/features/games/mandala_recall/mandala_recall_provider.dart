@@ -64,7 +64,7 @@ class MandalaRecallNotifier extends _$MandalaRecallNotifier {
   Timer? _phaseTimer;
 
   static const List<Color> palette = [
-    DesignSystem.primary,      // 0: Pink/Red
+    DesignSystem.gameIndigo,      // 0: Pink/Red
     DesignSystem.accentAmber,   // 1: Amber
     DesignSystem.success,       // 2: Green
     DesignSystem.gameBlue,      // 3: Blue

@@ -105,7 +105,7 @@ class _MandalaRecallScreenState extends ConsumerState<MandalaRecallScreen> {
   Widget _buildPhaseIndicator(MandalaRecallState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == MandalaPhase.memorize) {
       text = l10n.phaseMemorizeTileColors;
       color = DesignSystem.accentAmber;
@@ -248,7 +248,7 @@ class _MandalaRecallScreenState extends ConsumerState<MandalaRecallScreen> {
             child: Center(
               child: Text(
                 l10n.btnSubmit,
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 0.5),
+                style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900, fontSize: 16, letterSpacing: 0.5),
               ),
             ),
           ),
@@ -272,7 +272,7 @@ class _MandalaRecallScreenState extends ConsumerState<MandalaRecallScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat('TILES', '${state.targetCellCount}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

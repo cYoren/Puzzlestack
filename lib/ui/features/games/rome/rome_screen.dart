@@ -68,7 +68,7 @@ class RomeScreen extends ConsumerWidget {
         GameStat(
           label: l10n.romeWritten.toUpperCase(),
           value: '${state.written}/${state.arrowCells}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
       ],
       board: PuzzleBoardView<RomeState>(

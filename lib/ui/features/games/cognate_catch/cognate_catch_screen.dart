@@ -125,16 +125,16 @@ class _CognateCatchScreenState extends ConsumerState<CognateCatchScreen> {
                           shadowColor: const Color(0xFF166534),
                           depth: 4,
                           padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
-                          child: const FittedBox(
+                          child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Column(
                               children: [
-                                Icon(Icons.check_circle_outline_rounded, color: Colors.white, size: 32),
+                                Icon(Icons.check_circle_outline_rounded, color: DesignSystem.onColor(DesignSystem.gameGreen), size: 32),
                                 SizedBox(height: 8),
                                 Text(
                                   'TRUE COGNATES',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: DesignSystem.onColor(DesignSystem.gameGreen),
                                     fontWeight: FontWeight.w900,
                                     fontSize: 18,
                                     letterSpacing: 1.2,
@@ -153,16 +153,16 @@ class _CognateCatchScreenState extends ConsumerState<CognateCatchScreen> {
                           shadowColor: const Color(0xFF991B1B),
                           depth: 4,
                           padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
-                          child: const FittedBox(
+                          child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Column(
                               children: [
-                                Icon(Icons.cancel_outlined, color: Colors.white, size: 32),
+                                Icon(Icons.cancel_outlined, color: DesignSystem.onColor(DesignSystem.error), size: 32),
                                 SizedBox(height: 8),
                                 Text(
                                   'FALSE FRIENDS',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: DesignSystem.onColor(DesignSystem.error),
                                     fontWeight: FontWeight.w900,
                                     fontSize: 18,
                                     letterSpacing: 1.2,

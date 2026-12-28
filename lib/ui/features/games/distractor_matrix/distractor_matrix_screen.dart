@@ -117,7 +117,7 @@ class DistractorMatrixScreen extends ConsumerWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildStatCard('LEVEL', '${state.currentLevel}/5', DesignSystem.accentAmber, context),
-        _buildStatCard('TILES', '${state.targetPattern.length}', DesignSystem.primary, context),
+        _buildStatCard('TILES', '${state.targetPattern.length}', DesignSystem.accent(context), context),
         _buildStatCard('STRIKES', '${state.mathStrikes}/3', DesignSystem.accentBerry, context),
       ],
     );
@@ -226,7 +226,7 @@ class DistractorMatrixScreen extends ConsumerWidget {
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
                           color: isCorrect != null && option == question.correctAnswer
-                              ? Colors.white
+                              ? DesignSystem.onColor(DesignSystem.accentEmerald)
                               : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
@@ -317,7 +317,7 @@ class DistractorMatrixScreen extends ConsumerWidget {
         break;
       case DistractorMatrixStatus.playing:
         text = 'SELECT THE MEMORIZED CELLS';
-        color = DesignSystem.primary;
+        color = DesignSystem.accent(context);
         break;
       case DistractorMatrixStatus.success:
       case DistractorMatrixStatus.completed:

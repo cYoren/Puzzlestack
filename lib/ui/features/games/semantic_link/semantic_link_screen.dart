@@ -114,10 +114,10 @@ class _SemanticLinkScreenState extends ConsumerState<SemanticLinkScreen> {
                 color: DesignSystem.primary.withValues(alpha: 0.1),
                 child: Text(
                   word.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
-                    color: DesignSystem.primary,
+                    color: DesignSystem.accent(context),
                   ),
                 ),
               )).toList(),

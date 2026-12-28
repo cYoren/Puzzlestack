@@ -98,7 +98,7 @@ class _ReverseStroopScreenState extends ConsumerState<ReverseStroopScreen> {
                       letterSpacing: 2,
                       fontWeight: FontWeight.w900,
                       color: stimulus.rule == StroopRule.text 
-                          ? DesignSystem.primary 
+                          ? DesignSystem.accent(context) 
                           : DesignSystem.secondary,
                       fontSize: isSmall ? 14 : 18,
                     ),
@@ -183,7 +183,7 @@ class _ReverseStroopScreenState extends ConsumerState<ReverseStroopScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],
       ),

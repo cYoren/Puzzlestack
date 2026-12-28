@@ -76,7 +76,7 @@ class BoatsScreen extends ConsumerWidget {
           label: l10n.boatsShipsFound.toUpperCase(),
           value:
               '${state.ships}/${state.puzzle.solution.where((v) => v == kBoatShip).length}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
         GameStat(
           label: l10n.tentsAndTreesDepth.toUpperCase(),
