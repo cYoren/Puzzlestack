@@ -2,7 +2,7 @@
 
 Status: current, classified 2026-12-24. Owner: tier verdict for every registry id. The registry code is the truth for which ids exist; this file owns the verdict per id. Counts elsewhere are snapshots and point here. Index: README.md in this folder.
 
-All 328 registry ids, each in exactly one list. Tiers and the checks behind them:
+All 333 registry ids, each in exactly one list. Tiers and the checks behind them:
 [PUZZLE-BAR.md](PUZZLE-BAR.md).
 
 **A pass, first made on 2026-11-14, extended on 2026-11-15 and on 2026-11-16, made from ids,
@@ -24,15 +24,15 @@ reflects the current tiers.
 
 | | Deck | Library | Archive: twin | Archive: other | Total |
 | --- | --- | --- | --- | --- | --- |
-| Logic | 41 | 26 | 1 | 0 | 68 |
+| Logic | 41 | 31 | 1 | 0 | 73 |
 | Math | 16 | 28 | 10 | 9 | 63 |
 | Memory | 1 | 0 | 0 | 53 | 54 |
 | Attention | 4 | 1 | 2 | 47 | 54 |
 | Word | 22 | 19 | 8 | 2 | 51 |
 | Spatial | 19 | 12 | 6 | 1 | 38 |
-| **All** | **103** | **86** | **27** | **112** | **328** |
+| **All** | **103** | **91** | **27** | **112** | **333** |
 
-Visible in the app after this pass: **189**. The other 139 are archived: hidden, tagged, still in
+Visible in the app after this pass: **194**. The other 139 are archived: hidden, tagged, still in
 the repo. The store copy takes its number from the visible registry, never from this file.
 
 ## Format
@@ -61,11 +61,11 @@ the app.
 
 Names: a game may be known by a Tatham, Nikoli or brand name that is not its
 id or title. [PUZZLE-ALIASES.md](PUZZLE-ALIASES.md) maps every such name to
-its id for all 189 visible games, and `tool/check_puzzle_alias.py` answers in
+its id for all 194 visible games, and `tool/check_puzzle_alias.py` answers in
 one command. Check it before adding a game, so a twin is not built under a
 second name.
 
-## Logic (68)
+## Logic (73)
 
 The strongest room and the core of the Deck. Nearly all are unique-solution puzzles from the
 Tatham and Nikoli canon.
@@ -79,10 +79,10 @@ tents_and_trees tower_of_london twiddle water_sort yajilin
 ```
 
 ```library
-abcd ascent boats bricks clusters crossing einstein_riddle kakurasu_sums lock_pattern
-logical_syllogisms mathrax matrix_reasoning minesweeper path_finder rome salad seismic
-symbol_logic tenner_grid triplets_logic wisconsin_card_sorting
-castle_wall edge_match palisade stitches yin_yang
+abcd aquarium ascent boats bricks castle_wall clusters crossing edge_match einstein_riddle
+kakurasu_sums linjat lock_pattern logical_syllogisms mathrax matrix_reasoning minesweeper
+mosaic palisade path_finder rome salad seismic stitches suguru symbol_logic tenner_grid tracks
+triplets_logic wisconsin_card_sorting yin_yang
 ```
 
 ```merge
@@ -93,6 +93,7 @@ sudoku <- alphabet_sudoku
 ```
 
 Notes
+- Wave 1 existing puzzles (2026-12-27): `aquarium`, `mosaic`, `tracks`, `suguru`, `linjat` enter Library, stress-tested in the puzzle shed, Deck promotion after cold plays. Existing canon, not original.
 - Wave 2 existing puzzles (2026-12-27): `palisade`, `yin_yang`, `edge_match`, `castle_wall`, `stitches` enter Library, stress-tested in the puzzle shed, Deck promotion after cold plays. Existing canon, not original. Edge Match is Tetravex under a descriptive name.
 - `kakurasu_sums`, `minesweeper`, and `tenner_grid` moved to Library after the 320dp Deal audit
   found overflows inside the card frame.

@@ -4,7 +4,7 @@ Status: current, checked 2026-12-26. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 184 visible games (103 Deck, 81 Library)
+Coverage: all 189 visible games (103 Deck, 86 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -29,8 +29,8 @@ listed five unported Tatham puzzles and missed Net for the same reason.
 
 ## Simon Tatham's Portable Puzzle Collection: all 40
 
-30 in app as the same decision, 4 as a variant, 6 absent:
-Black Box, Mosaic, Net, Tracks, Undead. Palisade entered Library in Wave 2, 2026-12-27.
+33 in app as the same decision, 4 as a variant, 3 absent:
+Black Box, Net, Undead. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, 2026-12-27.
 
 | Canonical | Status | In app as | Also called | Note |
 | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Black Box, Mosaic, Net, Tracks, Undead. Palisade entered Library in Wave 2, 2026
 | Magnets | in_app | `magnets` (Magnets) | magneti, magnetic |  |
 | Map | in_app | `map` (Four Colours) | map colouring, map coloring, four colours, four colors |  |
 | Mines | in_app | `minesweeper` (Minesweeper) | minesweeper |  |
-| Mosaic | absent | - | mosaic | Clue counts black cells in 3x3 block. |
+| Mosaic | in_app | `mosaic` | mosaic | Clue counts black cells in 3x3 block. |
 | Net | absent | - | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Pipes in app is NOT this, see Numberlink. |
 | Netslide | in_app | `netslide` (Netslide) | net slide | Slide rows/columns to reconnect network. |
 | Palisade | in_app | `palisade` | palisade | Divide into equal areas, clue counts border edges. |
@@ -68,7 +68,7 @@ Black Box, Mosaic, Net, Tracks, Undead. Palisade entered Library in Wave 2, 2026
 | Solo | in_app | `sudoku` (Sudoku) | sudoku, number place |  |
 | Tents | in_app | `tents_and_trees` (Tents & Trees) | tents and trees, tents |  |
 | Towers | in_app | `skyscrapers` (Skyscrapers) | skyscrapers, towers |  |
-| Tracks | absent | - | tracks, railway track, train tracks | One track A to B, row/column counts. |
+| Tracks | in_app | `tracks` | tracks, railway track, train tracks | One track A to B, row/column counts. |
 | Twiddle | in_app | `twiddle` (Twiddle) | twiddle | Rotate 2x2 blocks to order. |
 | Undead | absent | - | undead, haunted mirror maze, ghosts vampires zombies | Mirrors, ghosts/vampires/zombies visibility counts. |
 | Unequal | in_app | `futoshiki` (Futoshiki) | futoshiki, hutosiki, unequal |  |
@@ -118,8 +118,8 @@ Brand names stay out of app titles: use the app name in the third column.
 | Cryptoquote | in_app | `cryptogram` (Cryptogram) | cryptogram, cryptoquote, substitution cipher |  |
 | Simon | in_app | `simon_sequence` (Sequence) | simon says, sequence memory |  |
 | Einstein Riddle | in_app | `einstein_riddle` (House Logic) | zebra puzzle, einstein riddle, house logic |  |
-| Aquarium | absent | - | aquarium, water tanks | Tanks, water level, row/column counts. |
-| Suguru | absent | - | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
+| Aquarium | in_app | `aquarium` | aquarium, water tanks | Tanks, water level, row/column counts. |
+| Suguru | in_app | `suguru` | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
 | Yin-Yang | in_app | `yin_yang` | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
 | LITS | absent | - | lits | Shade tetrominoes, no 2x2, connected. |
 | Shakashaka | absent | - | shakashaka | Place triangles, white regions rectangular. |
@@ -136,7 +136,7 @@ Brand names stay out of app titles: use the app name in the third column.
 | Sokoban | absent | - | sokoban, push boxes, boxoban | Brand check, app name would be Push Boxes. |
 | Witness Line Panels | absent | - | line panels, witness panels | Brand check, never call it after the source game. |
 | ARC Rule Grids | absent | - | arc, rule grids, arc-agi |  |
-| Linjat | absent | - | linjat | Cover dots with lines of given length. |
+| Linjat | in_app | `linjat` | linjat | Cover dots with lines of given length. |
 | Chess Mate in One | absent | - | mate in one, chess puzzle, lichess puzzle |  |
 
 ## Every other visible game

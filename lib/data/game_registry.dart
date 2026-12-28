@@ -112,6 +112,11 @@ import '../ui/features/games/slide_puzzle/slide_puzzle_metadata.dart';
 import '../ui/features/games/pipes/pipes_metadata.dart';
 import '../ui/features/games/block_escape/block_escape_metadata.dart';
 import '../ui/features/games/abcd/abcd_metadata.dart';
+import '../ui/features/games/aquarium/aquarium_metadata.dart';
+import '../ui/features/games/mosaic/mosaic_metadata.dart';
+import '../ui/features/games/tracks/tracks_metadata.dart';
+import '../ui/features/games/suguru/suguru_metadata.dart';
+import '../ui/features/games/linjat/linjat_metadata.dart';
 import '../ui/features/games/boats/boats_metadata.dart';
 import '../ui/features/games/mathrax/mathrax_metadata.dart';
 import '../ui/features/games/salad/salad_metadata.dart';
@@ -301,6 +306,11 @@ List<GameMetadata> _buildGameList() {
     pipesMetadata,
     blockEscapeMetadata,
     abcdMetadata,
+    aquariumMetadata,
+    mosaicMetadata,
+    tracksMetadata,
+    suguruMetadata,
+    linjatMetadata,
     boatsMetadata,
     mathraxMetadata,
     saladMetadata,
