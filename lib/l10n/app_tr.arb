@@ -2082,7 +2082,7 @@
   "caveWinTitle": "ONE CAVE!",
   "caveWinMessage": "Every number sees its cave, and every wall reaches the edge.",
   "subsetsTitle": "Subsets",
-  "subsetsSubtitle": "Place all 16 subsets. A horseshoe opens toward the bigger set.",
+  "subsetsSubtitle": "Place all 16 subsets. Horseshoes open toward the bigger set.",
   "subsetsPlaced": "Placed",
   "subsetsEmpty": "Empty",
   "subsetsClear": "Clear",

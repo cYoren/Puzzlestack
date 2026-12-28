@@ -12638,7 +12638,7 @@ abstract class AppLocalizations {
   /// No description provided for @subsetsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Place all 16 subsets. A horseshoe opens toward the bigger set.'**
+  /// **'Place all 16 subsets. Horseshoes open toward the bigger set.'**
   String get subsetsSubtitle;
 
   /// No description provided for @subsetsPlaced.

@@ -1697,7 +1697,7 @@
       "id": "subsets",
       "slug": "subsets",
       "title": "Subsets",
-      "subtitle": "Place all 16 subsets. A horseshoe opens toward the bigger set.",
+      "subtitle": "Place all 16 subsets. Horseshoes open toward the bigger set.",
       "category": "logic",
       "tier": "library",
       "objective": "Place all 16 subsets of A, B, C and D, each once, so every sign holds.",

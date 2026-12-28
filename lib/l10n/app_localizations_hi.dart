@@ -7179,7 +7179,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get subsetsSubtitle =>
-      'Place all 16 subsets. A horseshoe opens toward the bigger set.';
+      'Place all 16 subsets. Horseshoes open toward the bigger set.';
 
   @override
   String get subsetsPlaced => 'Placed';
