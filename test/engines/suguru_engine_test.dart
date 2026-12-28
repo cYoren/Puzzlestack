@@ -17,18 +17,27 @@ void main() {
         final puzzle = engine.generate(random: rng);
         expect(puzzle.rows, 5, reason: '#$i feed size');
         expect(puzzle.cols, 5, reason: '#$i feed size');
-        expect(engine.isLegal(puzzle.regions, puzzle.solution), isTrue,
-            reason: '#$i solution must obey its own rule');
+        expect(
+          engine.isLegal(puzzle.regions, puzzle.solution),
+          isTrue,
+          reason: '#$i solution must obey its own rule',
+        );
         // Givens are on the board and agree with the answer.
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
           if (puzzle.isGiven(cell)) {
-            expect(puzzle.givens[cell], puzzle.solution[cell],
-                reason: '#$i given $cell');
+            expect(
+              puzzle.givens[cell],
+              puzzle.solution[cell],
+              reason: '#$i given $cell',
+            );
           }
         }
         expect(puzzle.givensCount, greaterThan(0), reason: '#$i');
-        expect(puzzle.givensCount, lessThan(puzzle.cellCount),
-            reason: '#$i must leave decisions to the player');
+        expect(
+          puzzle.givensCount,
+          lessThan(puzzle.cellCount),
+          reason: '#$i must leave decisions to the player',
+        );
       }
     });
 
@@ -37,11 +46,15 @@ void main() {
       for (var i = 0; i < 6; i++) {
         final puzzle = engine.generate(random: rng);
         for (final cells in puzzle.regionCells) {
-          expect(cells.length, inInclusiveRange(3, 5),
-              reason: '#$i region size');
+          expect(
+            cells.length,
+            inInclusiveRange(3, 5),
+            reason: '#$i region size',
+          );
           final values = {for (final cell in cells) puzzle.solution[cell]};
-          expect(values, {for (var v = 1; v <= cells.length; v++) v},
-              reason: '#$i region of ${cells.length}');
+          expect(values, {
+            for (var v = 1; v <= cells.length; v++) v,
+          }, reason: '#$i region of ${cells.length}');
         }
         expect(
           puzzle.regionSizes.fold(0, (a, b) => a + b),
@@ -64,8 +77,11 @@ void main() {
                 final r = row + dr;
                 final c = col + dc;
                 if (r < 0 || r >= 5 || c < 0 || c >= 5) continue;
-                expect(puzzle.solution[r * 5 + c], isNot(value),
-                    reason: '#$i ($row,$col) touches ($r,$c)');
+                expect(
+                  puzzle.solution[r * 5 + c],
+                  isNot(value),
+                  reason: '#$i ($row,$col) touches ($r,$c)',
+                );
               }
             }
           }
@@ -107,10 +123,16 @@ void main() {
       for (var i = 0; i < 8; i++) {
         final puzzle = engine.generate(random: rng);
         final propagated = engine.propagate(puzzle.regions, puzzle.givens);
-        expect(propagated, isNotNull,
-            reason: '#$i propagation stalls, so it cannot ship');
-        expect(propagated, puzzle.solution,
-            reason: '#$i propagation must land on the one answer');
+        expect(
+          propagated,
+          isNotNull,
+          reason: '#$i propagation stalls, so it cannot ship',
+        );
+        expect(
+          propagated,
+          puzzle.solution,
+          reason: '#$i propagation must land on the one answer',
+        );
         expect(engine.propagationSolves(puzzle), isTrue, reason: '#$i');
       }
     });
@@ -119,16 +141,22 @@ void main() {
       final puzzle = engine.generate(random: Random(6));
       expect(kSuguruEmpty, 0);
       expect(puzzle.solution.contains(kSuguruEmpty), isFalse);
-      expect(engine.isSolved(puzzle, [...puzzle.givens]), isFalse,
-          reason: 'the dealt board is not pre-solved');
+      expect(
+        engine.isSolved(puzzle, [...puzzle.givens]),
+        isFalse,
+        reason: 'the dealt board is not pre-solved',
+      );
       expect(engine.isSolved(puzzle, [...puzzle.solution]), isTrue);
     });
 
     test('conflicts come from own marks only, never the solution', () {
       final puzzle = engine.generate(random: Random(7));
       final marks = [...puzzle.givens];
-      expect(engine.conflicts(puzzle, marks), isEmpty,
-          reason: 'givens alone never conflict');
+      expect(
+        engine.conflicts(puzzle, marks),
+        isEmpty,
+        reason: 'givens alone never conflict',
+      );
 
       // A wrong digit that breaks no visible rule is not flagged: the
       // feedback must not leak the answer.
@@ -145,8 +173,11 @@ void main() {
           marks[cell] = kSuguruEmpty;
         }
       }
-      expect(placed, isNot(-1),
-          reason: 'some wrong digit should be visibly legal');
+      expect(
+        placed,
+        isNot(-1),
+        reason: 'some wrong digit should be visibly legal',
+      );
       expect(marks[placed], isNot(puzzle.solution[placed]));
 
       // Duplicating a given inside its region flags the player cell,
@@ -170,16 +201,24 @@ void main() {
       final first = container.read(suguruProvider);
       final cell = first.hintCell;
       expect(cell, isNotNull, reason: 'a fair board always has a step');
-      expect(first.marks[cell!], first.puzzle.solution[cell],
-          reason: 'the hint must write the proved digit');
+      expect(
+        first.marks[cell!],
+        first.puzzle.solution[cell],
+        reason: 'the hint must write the proved digit',
+      );
       expect(first.puzzle.isGiven(cell), isFalse);
 
       notifier.hint();
       final second = container.read(suguruProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
-      expect(second.marks[second.hintCell!],
-          second.puzzle.solution[second.hintCell!]);
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
+      expect(
+        second.marks[second.hintCell!],
+        second.puzzle.solution[second.hintCell!],
+      );
     });
 
     test('tap cycles 1 to region size then empty, givens never move', () {
@@ -199,8 +238,10 @@ void main() {
 
       final given = start.puzzle.givens.indexWhere((v) => v != kSuguruEmpty);
       notifier.cycle(given);
-      expect(container.read(suguruProvider).marks[given],
-          start.puzzle.givens[given]);
+      expect(
+        container.read(suguruProvider).marks[given],
+        start.puzzle.givens[given],
+      );
     });
 
     test('undo, restart and solve go through the ordinary path', () {

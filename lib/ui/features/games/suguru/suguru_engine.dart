@@ -117,11 +117,7 @@ class SuguruEngine {
       }
       if (!agrees) continue;
 
-      return SuguruPuzzle(
-        regions: regions,
-        givens: givens,
-        solution: solution,
-      );
+      return SuguruPuzzle(regions: regions, givens: givens, solution: solution);
     }
     throw StateError(
       'could not build a unique no-guess Suguru board in $attempts attempts',

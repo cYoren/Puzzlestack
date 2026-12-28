@@ -46,6 +46,7 @@ class TracksScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(tracksProvider);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
     final notifier = ref.read(tracksProvider.notifier);
 
     return BoardGameScaffold(
@@ -55,6 +56,13 @@ class TracksScreen extends ConsumerWidget {
         BoardGameActions(
           onHint: notifier.hint,
           onReset: notifier.newGame,
+          extra: [
+            IconButton(
+              icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
+              onPressed: state.canUndo ? notifier.undo : null,
+            ),
+          ],
         ),
       ],
       hud: [

@@ -110,9 +110,9 @@ class TracksPuzzle {
   /// The pieces the player starts with: the givens laid, the rest
   /// untouched.
   List<int> initialPieces() => [
-        for (var cell = 0; cell < cellCount; cell++)
-          givens[cell] ?? kTracksUntouched,
-      ];
+    for (var cell = 0; cell < cellCount; cell++)
+      givens[cell] ?? kTracksUntouched,
+  ];
 
   /// True when [masks] is a legal answer to the printed clues: counts
   /// match, givens hold, links match between neighbours, no piece points
@@ -145,7 +145,8 @@ class TracksPuzzle {
           // outside the mask.
           if (stub) return false;
         } else {
-          final back = masks[cell + _dr[dir] * size + _dc[dir]] &
+          final back =
+              masks[cell + _dr[dir] * size + _dc[dir]] &
               (1 << oppositeDir(dir));
           if (stub != (back != 0)) return false;
         }
@@ -188,9 +189,7 @@ class TracksPuzzle {
   /// marks the empty cells still wins.
   bool isSolvedPieces(List<int> pieces) {
     if (pieces.length != cellCount) return false;
-    return isLegal([
-      for (final piece in pieces) piece > 0 ? piece : 0,
-    ]);
+    return isLegal([for (final piece in pieces) piece > 0 ? piece : 0]);
   }
 }
 
@@ -264,14 +263,14 @@ class TracksEngine {
     final goal = path.last;
 
     TracksPuzzle build(Map<int, int> givens) => TracksPuzzle(
-          rowCounts: rowCounts,
-          colCounts: colCounts,
-          start: start,
-          goal: goal,
-          solution: solution,
-          path: path,
-          givens: givens,
-        );
+      rowCounts: rowCounts,
+      colCounts: colCounts,
+      start: start,
+      goal: goal,
+      solution: solution,
+      path: path,
+      givens: givens,
+    );
 
     bool proved(Map<int, int> givens) {
       final result = solveClues(
@@ -315,8 +314,7 @@ class TracksEngine {
       final startRow = rng.nextInt(n);
       final exits = [
         for (var row = 0; row < n; row++)
-          if (((row - startRow).abs() + (n - 1)) % 2 == (length - 1) % 2)
-            row,
+          if (((row - startRow).abs() + (n - 1)) % 2 == (length - 1) % 2) row,
       ];
       if (exits.isEmpty) continue;
       final goal = exits[rng.nextInt(exits.length)] * n + (n - 1);
@@ -452,13 +450,13 @@ class TracksEngine {
   }
 
   TracksSolveResult solve(TracksPuzzle puzzle, {int limit = 2}) => solveClues(
-        rowCounts: puzzle.rowCounts,
-        colCounts: puzzle.colCounts,
-        start: puzzle.start,
-        goal: puzzle.goal,
-        givens: puzzle.givens,
-        limit: limit,
-      );
+    rowCounts: puzzle.rowCounts,
+    colCounts: puzzle.colCounts,
+    start: puzzle.start,
+    goal: puzzle.goal,
+    givens: puzzle.givens,
+    limit: limit,
+  );
 
   int countSolutions(TracksPuzzle puzzle, {int limit = 2}) =>
       solve(puzzle, limit: limit).solutions.length;
@@ -775,7 +773,6 @@ class TracksEngine {
 
   /// The finished board in the player's vocabulary.
   List<int> solvedPieces(TracksPuzzle puzzle) => [
-        for (final mask in puzzle.solution)
-          mask == 0 ? kTracksBlank : mask,
-      ];
+    for (final mask in puzzle.solution) mask == 0 ? kTracksBlank : mask,
+  ];
 }

@@ -39,8 +39,7 @@ void main() {
     expect(puzzle.blockCells(0), contains(0));
   });
 
-  test('every dealt clue is the black count of its block, itself included',
-      () {
+  test('every dealt clue is the black count of its block, itself included', () {
     final rng = Random(41);
     for (final size in MosaicSize.values) {
       for (var i = 0; i < 4; i++) {
@@ -67,10 +66,16 @@ void main() {
         final puzzle = engine.generate(size, random: rng);
         // The exact solver re-derives the answer from the clues alone.
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one picture');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one picture',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -81,17 +86,28 @@ void main() {
       for (var i = 0; i < 4; i++) {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle);
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
-        expect(result.subsetUses, greaterThan(0),
-            reason: '${size.name} #$i never needed the subset step');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
+        expect(
+          result.subsetUses,
+          greaterThan(0),
+          reason: '${size.name} #$i never needed the subset step',
+        );
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
-          expect(result.marks[cell],
-              mosaicMarkOfSolution(puzzle.solution[cell]),
-              reason: '${size.name} #$i cell $cell');
+          expect(
+            result.marks[cell],
+            mosaicMarkOfSolution(puzzle.solution[cell]),
+            reason: '${size.name} #$i cell $cell',
+          );
         }
-        expect(engine.isBasicOnly(puzzle), isFalse,
-            reason: '${size.name} #$i is a basic-only board, not a feed deal');
+        expect(
+          engine.isBasicOnly(puzzle),
+          isFalse,
+          reason: '${size.name} #$i is a basic-only board, not a feed deal',
+        );
       }
     }
   });

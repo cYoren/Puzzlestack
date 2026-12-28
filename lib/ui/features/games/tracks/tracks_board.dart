@@ -48,9 +48,9 @@ class TracksBoard extends GridBoard<TracksState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (final cell in state.puzzle.path)
-          ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (final cell in state.puzzle.path)
+      ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   int _index(ElementRef element) => element.a * cols + element.b;
 
@@ -82,8 +82,7 @@ class TracksBoard extends GridBoard<TracksState> {
   @override
   PuzzleMove<TracksState>? tapMove(ElementRef element) {
     if (!isCell(element) || state.isSolved) return null;
-    if (_engine.applyTap(state.puzzle, state.pieces, _index(element)) ==
-        null) {
+    if (_engine.applyTap(state.puzzle, state.pieces, _index(element)) == null) {
       return null;
     }
     return PuzzleMove<TracksState>(
@@ -160,19 +159,14 @@ class TracksBoard extends GridBoard<TracksState> {
     );
 
     if (piece > 0) {
-      final color =
-          given ? canvas.palette.structure : canvas.palette.primary;
+      final color = given ? canvas.palette.structure : canvas.palette.primary;
       final width = rect.width * canvas.size.width * 0.20;
       for (var dir = 0; dir < 4; dir++) {
         if (piece & (1 << dir) != 0) {
           _segment(canvas, rect, dir, color, width);
         }
       }
-      canvas.dot(
-        rect.center,
-        canvas.radiusFor(rect, 0.11),
-        color: color,
-      );
+      canvas.dot(rect.center, canvas.radiusFor(rect, 0.11), color: color);
       if (given) {
         marks.ringMark(rect, role: MarkRole.muted, size: 0.34, weight: 1.6);
       }
@@ -242,23 +236,15 @@ class TracksBoard extends GridBoard<TracksState> {
       final count = puzzle.rowCounts[row];
       final laid = _rowLaid(row);
       final centre = Offset(rect.left - rect.width * 0.55, rect.center.dy);
-      canvas.dot(
-        centre,
-        canvas.radiusFor(rect, 0.30),
-        color: palette.bed,
-      );
+      canvas.dot(centre, canvas.radiusFor(rect, 0.30), color: palette.bed);
       canvas.text(
         '$count',
-        Rect.fromCenter(
-          center: centre,
-          width: rect.width,
-          height: rect.height,
-        ),
+        Rect.fromCenter(center: centre, width: rect.width, height: rect.height),
         color: laid == count
             ? palette.success
             : laid > count
-                ? palette.error
-                : palette.muted,
+            ? palette.error
+            : palette.muted,
         fontSize: fontSize,
         weight: FontWeight.w900,
       );
@@ -278,8 +264,8 @@ class TracksBoard extends GridBoard<TracksState> {
         color: laid == count
             ? palette.success
             : laid > count
-                ? palette.error
-                : palette.muted,
+            ? palette.error
+            : palette.muted,
         fontSize: fontSize,
         weight: FontWeight.w900,
       );

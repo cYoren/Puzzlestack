@@ -3149,6 +3149,156 @@ abstract class AppLocalizations {
   /// **'Every count met, no two identical letters touching.'**
   String get abcdWinMessage;
 
+  /// No description provided for @aquariumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aquarium'**
+  String get aquariumTitle;
+
+  /// No description provided for @aquariumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill each tank to match the row and column counts.'**
+  String get aquariumSubtitle;
+
+  /// No description provided for @aquariumFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get aquariumFilled;
+
+  /// No description provided for @aquariumWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TANKS FULL!'**
+  String get aquariumWinTitle;
+
+  /// No description provided for @aquariumWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every tank level matches the counts.'**
+  String get aquariumWinMessage;
+
+  /// No description provided for @mosaicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosaic'**
+  String get mosaicTitle;
+
+  /// No description provided for @mosaicSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade cells so each number counts its black neighbours.'**
+  String get mosaicSubtitle;
+
+  /// No description provided for @mosaicDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get mosaicDecided;
+
+  /// No description provided for @mosaicWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PICTURE COMPLETE!'**
+  String get mosaicWinTitle;
+
+  /// No description provided for @mosaicWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every number counts its black neighbours.'**
+  String get mosaicWinMessage;
+
+  /// No description provided for @tracksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracks'**
+  String get tracksTitle;
+
+  /// No description provided for @tracksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay one track from A to B matching the counts.'**
+  String get tracksSubtitle;
+
+  /// No description provided for @tracksLaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Track cells'**
+  String get tracksLaid;
+
+  /// No description provided for @tracksWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TRACK LAID!'**
+  String get tracksWinTitle;
+
+  /// No description provided for @tracksWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'One track from A to B, counts met.'**
+  String get tracksWinMessage;
+
+  /// No description provided for @suguruTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suguru'**
+  String get suguruTitle;
+
+  /// No description provided for @suguruSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill each region. Equal numbers never touch.'**
+  String get suguruSubtitle;
+
+  /// No description provided for @suguruFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled'**
+  String get suguruFilled;
+
+  /// No description provided for @suguruWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'REGIONS FILLED!'**
+  String get suguruWinTitle;
+
+  /// No description provided for @suguruWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every region complete, no equal neighbours.'**
+  String get suguruWinMessage;
+
+  /// No description provided for @linjatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linjat'**
+  String get linjatTitle;
+
+  /// No description provided for @linjatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow each number into a line. Cover every dot.'**
+  String get linjatSubtitle;
+
+  /// No description provided for @linjatCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots covered'**
+  String get linjatCovered;
+
+  /// No description provided for @linjatWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EVERY DOT COVERED!'**
+  String get linjatWinTitle;
+
+  /// No description provided for @linjatWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Each line is exactly its number long.'**
+  String get linjatWinMessage;
+
   /// No description provided for @boatsTitle.
   ///
   /// In en, this message translates to:
@@ -11857,34 +12007,4 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
-}
-
-/// Wave 1 keys, English until flutter gen-l10n is run in a Flutter checkout.
-/// Keys exist in app_en.arb. Replace this extension with generated getters then.
-extension Wave1Localizations on AppLocalizations {
-  String get aquariumTitle => "Aquarium";
-  String get aquariumSubtitle => "Fill each tank to match the row and column counts.";
-  String get aquariumFilled => "Filled";
-  String get aquariumWinTitle => "TANKS FULL!";
-  String get aquariumWinMessage => "Every tank level matches the counts.";
-  String get mosaicTitle => "Mosaic";
-  String get mosaicSubtitle => "Shade cells so each number counts its black neighbours.";
-  String get mosaicDecided => "Decided";
-  String get mosaicWinTitle => "PICTURE COMPLETE!";
-  String get mosaicWinMessage => "Every number counts its black neighbours.";
-  String get tracksTitle => "Tracks";
-  String get tracksSubtitle => "Lay one track from A to B matching the counts.";
-  String get tracksLaid => "Track cells";
-  String get tracksWinTitle => "TRACK LAID!";
-  String get tracksWinMessage => "One track from A to B, counts met.";
-  String get suguruTitle => "Suguru";
-  String get suguruSubtitle => "Fill each region. Equal numbers never touch.";
-  String get suguruFilled => "Filled";
-  String get suguruWinTitle => "REGIONS FILLED!";
-  String get suguruWinMessage => "Every region complete, no equal neighbours.";
-  String get linjatTitle => "Linjat";
-  String get linjatSubtitle => "Grow each number into a line. Cover every dot.";
-  String get linjatCovered => "Dots covered";
-  String get linjatWinTitle => "EVERY DOT COVERED!";
-  String get linjatWinMessage => "Each line is exactly its number long.";
 }

@@ -41,7 +41,7 @@ final class LinjatNotifierProvider
   }
 }
 
-String _$linjatNotifierHash() => r'ff92d2c1e8e2584f5128c8e0f2a81b781efcd96a';
+String _$linjatNotifierHash() => r'09bd22f1a0fef461257cb1ad588399f614d43d99';
 
 abstract class _$LinjatNotifier extends $Notifier<LinjatState> {
   LinjatState build();

@@ -35,14 +35,13 @@ const int kMosaicWhite = 2;
 
 /// The mark one tap on [mark] produces: unknown, black, white, unknown.
 int nextMosaicMark(int mark) => switch (mark) {
-      kMosaicUnknown => kMosaicBlack,
-      kMosaicBlack => kMosaicWhite,
-      _ => kMosaicUnknown,
-    };
+  kMosaicUnknown => kMosaicBlack,
+  kMosaicBlack => kMosaicWhite,
+  _ => kMosaicUnknown,
+};
 
 /// Maps a solution cell to the player vocabulary.
-int mosaicMarkOfSolution(bool isBlack) =>
-    isBlack ? kMosaicBlack : kMosaicWhite;
+int mosaicMarkOfSolution(bool isBlack) => isBlack ? kMosaicBlack : kMosaicWhite;
 
 /// A Mosaic board: the clues the player sees, and the one picture that
 /// satisfies them. A missing clue is null, never 0: 0 is a real clue that
@@ -52,8 +51,8 @@ class MosaicPuzzle {
     required this.size,
     required this.clues,
     required this.solution,
-  })  : assert(clues.length == size.cellCount),
-        assert(solution.length == size.cellCount);
+  }) : assert(clues.length == size.cellCount),
+       assert(solution.length == size.cellCount);
 
   final MosaicSize size;
 
@@ -143,8 +142,7 @@ class MosaicPropagation {
   bool get solved =>
       consistent && marks.every((mark) => mark != kMosaicUnknown);
 
-  int get decided =>
-      marks.where((mark) => mark != kMosaicUnknown).length;
+  int get decided => marks.where((mark) => mark != kMosaicUnknown).length;
 }
 
 class MosaicEngine {
@@ -159,11 +157,7 @@ class MosaicEngine {
   /// rules alone do not finish it (that pool is the easy tier, not the feed
   /// deal), and the exact solver counts exactly one answer. Anything else
   /// is thrown away and resampled rather than dealt unproved.
-  MosaicPuzzle generate(
-    MosaicSize size, {
-    Random? random,
-    int attempts = 200,
-  }) {
+  MosaicPuzzle generate(MosaicSize size, {Random? random, int attempts = 200}) {
     final rng = random ?? Random();
     for (var attempt = 0; attempt < attempts; attempt++) {
       final solution = _sampleTarget(size, rng);
@@ -183,8 +177,7 @@ class MosaicEngine {
           clues[cell] = null;
         }
       }
-      final puzzle =
-          MosaicPuzzle(size: size, clues: clues, solution: solution);
+      final puzzle = MosaicPuzzle(size: size, clues: clues, solution: solution);
       if (puzzle.fill < 0.30 || puzzle.fill > 0.70) continue;
       if (_propagate(size, clues, useSubset: false).solved) continue;
       if (!_propagate(size, clues, useSubset: true).solved) continue;
@@ -273,10 +266,7 @@ class MosaicEngine {
   /// Basic plus subset propagation over the puzzle's clues, from scratch.
   /// With [useSubset] false only single-clue forcing runs, which is how the
   /// generator (and the tests) tell a feed deal from a basic-only board.
-  MosaicPropagation propagate(
-    MosaicPuzzle puzzle, {
-    bool useSubset = true,
-  }) =>
+  MosaicPropagation propagate(MosaicPuzzle puzzle, {bool useSubset = true}) =>
       _propagate(puzzle.size, puzzle.clues, useSubset: useSubset);
 
   /// True when single-clue rules alone finish the board.
@@ -301,11 +291,11 @@ class MosaicEngine {
     var subsetUses = 0;
 
     MosaicPropagation done(bool consistent) => MosaicPropagation(
-          marks: marks,
-          consistent: consistent,
-          rounds: rounds,
-          subsetUses: subsetUses,
-        );
+      marks: marks,
+      consistent: consistent,
+      rounds: rounds,
+      subsetUses: subsetUses,
+    );
 
     while (true) {
       rounds++;
@@ -439,9 +429,7 @@ class MosaicEngine {
       if (!result.consistent) return;
       final unknown = result.marks.indexOf(kMosaicUnknown);
       if (unknown < 0) {
-        solutions.add([
-          for (final mark in result.marks) mark == kMosaicBlack,
-        ]);
+        solutions.add([for (final mark in result.marks) mark == kMosaicBlack]);
         return;
       }
       for (final value in const [kMosaicBlack, kMosaicWhite]) {

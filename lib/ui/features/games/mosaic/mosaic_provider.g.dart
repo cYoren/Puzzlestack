@@ -41,7 +41,7 @@ final class MosaicNotifierProvider
   }
 }
 
-String _$mosaicNotifierHash() => r'efe88154aed1cc2ed552af0173f24f36657813a1';
+String _$mosaicNotifierHash() => r'37e8792b6763cc52ca6efe26059452585e41159f';
 
 abstract class _$MosaicNotifier extends $Notifier<MosaicState> {
   MosaicState build();

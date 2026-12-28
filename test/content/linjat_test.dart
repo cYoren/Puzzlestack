@@ -23,8 +23,11 @@ void main() {
     final puzzle = engine.generate(random: Random(11));
     expect(puzzle.clues.length, LinjatEngine.lineCount);
     for (final clue in puzzle.clues) {
-      expect(clue.length, inInclusiveRange(2, 5),
-          reason: 'a line longer than 5 crowds a 6x6 board');
+      expect(
+        clue.length,
+        inInclusiveRange(2, 5),
+        reason: 'a line longer than 5 crowds a 6x6 board',
+      );
       expect(clue.row, inInclusiveRange(0, puzzle.rows - 1));
       expect(clue.col, inInclusiveRange(0, puzzle.cols - 1));
     }
@@ -34,8 +37,11 @@ void main() {
     final rng = Random(12);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.countSolutions(puzzle, limit: 2), 1,
-          reason: 'board #$i must have exactly one set of lines');
+      expect(
+        engine.countSolutions(puzzle, limit: 2),
+        1,
+        reason: 'board #$i must have exactly one set of lines',
+      );
     }
   });
 
@@ -43,8 +49,11 @@ void main() {
     final rng = Random(13);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.propagationSolution(puzzle), puzzle.solution,
-          reason: 'board #$i must fall to candidate elimination alone');
+      expect(
+        engine.propagationSolution(puzzle),
+        puzzle.solution,
+        reason: 'board #$i must fall to candidate elimination alone',
+      );
     }
   });
 
@@ -57,17 +66,26 @@ void main() {
         for (final clue in puzzle.clues) clue.cell(puzzle.cols),
       };
       expect(clueCells.length, puzzle.clues.length, reason: 'board #$i');
-      expect(puzzle.dots.toSet().intersection(clueCells), isEmpty,
-          reason: 'board #$i');
+      expect(
+        puzzle.dots.toSet().intersection(clueCells),
+        isEmpty,
+        reason: 'board #$i',
+      );
       // Dots are minimised, not stripped: a board with no dots left would
       // be a different, weaker puzzle.
       expect(puzzle.dots, isNotEmpty, reason: 'board #$i');
       // The answer obeys the rule the player is told: exact lengths, no
       // shared cells, every dot covered.
-      expect(engine.isSolved(puzzle, puzzle.solution), isTrue,
-          reason: 'board #$i');
-      expect(puzzle.coveredDots(puzzle.solution), puzzle.dots.length,
-          reason: 'board #$i');
+      expect(
+        engine.isSolved(puzzle, puzzle.solution),
+        isTrue,
+        reason: 'board #$i',
+      );
+      expect(
+        puzzle.coveredDots(puzzle.solution),
+        puzzle.dots.length,
+        reason: 'board #$i',
+      );
     }
   });
 

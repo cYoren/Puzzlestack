@@ -119,12 +119,7 @@ class AquariumBoard extends GridBoard<AquariumState> {
           canvas.line(rect.topLeft, rect.topRight, color: border, width: 2.4);
         }
         if (col == 0 || _tank(row, col - 1) != tank) {
-          canvas.line(
-            rect.topLeft,
-            rect.bottomLeft,
-            color: border,
-            width: 2.4,
-          );
+          canvas.line(rect.topLeft, rect.bottomLeft, color: border, width: 2.4);
         }
         if (row == rows - 1) {
           canvas.line(

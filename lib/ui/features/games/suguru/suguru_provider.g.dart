@@ -41,7 +41,7 @@ final class SuguruNotifierProvider
   }
 }
 
-String _$suguruNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$suguruNotifierHash() => r'382025982b37be7be3124079d9bdc5a1f6d53e95';
 
 abstract class _$SuguruNotifier extends $Notifier<SuguruState> {
   SuguruState build();

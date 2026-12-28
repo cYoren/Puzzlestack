@@ -32,8 +32,7 @@ class MosaicState extends PuzzleState {
 
   int get cols => puzzle.cols;
 
-  int get decided =>
-      marks.where((mark) => mark != kMosaicUnknown).length;
+  int get decided => marks.where((mark) => mark != kMosaicUnknown).length;
 
   MosaicState copyWith({
     List<int>? marks,
@@ -63,10 +62,10 @@ class MosaicNotifier extends _$MosaicNotifier {
   MosaicState build() => _newPuzzle(MosaicSize.small);
 
   MosaicState _newPuzzle(MosaicSize size) => MosaicState(
-        puzzle: _engine.generate(size),
-        marks: List<int>.filled(size.cellCount, kMosaicUnknown),
-        size: size,
-      );
+    puzzle: _engine.generate(size),
+    marks: List<int>.filled(size.cellCount, kMosaicUnknown),
+    size: size,
+  );
 
   bool get canUndo => _history.isNotEmpty;
 

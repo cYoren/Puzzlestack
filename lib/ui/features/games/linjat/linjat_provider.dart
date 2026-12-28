@@ -163,10 +163,9 @@ class LinjatNotifier extends _$LinjatNotifier {
   /// Drops the answer.
   void solve() {
     if (state.isSolved) return;
-    _apply(
-      [for (final placement in state.puzzle.solution) placement],
-      clearSelected: true,
-    );
+    _apply([
+      for (final placement in state.puzzle.solution) placement,
+    ], clearSelected: true);
   }
 
   void _apply(

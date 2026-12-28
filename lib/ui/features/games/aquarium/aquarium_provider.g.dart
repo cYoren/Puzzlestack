@@ -41,7 +41,7 @@ final class AquariumNotifierProvider
   }
 }
 
-String _$aquariumNotifierHash() => r'234670e48000968745b1fc00568907f26a09bc3a';
+String _$aquariumNotifierHash() => r'83f28ed4d36378639772060e266f23a5ba206ce7';
 
 abstract class _$AquariumNotifier extends $Notifier<AquariumState> {
   AquariumState build();

@@ -58,11 +58,8 @@ class LinjatScreen extends ConsumerWidget {
           extra: [
             IconButton(
               icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
               onPressed: state.history.isEmpty ? null : notifier.undo,
-            ),
-            IconButton(
-              icon: Icon(Icons.restart_alt_rounded, color: onSurface),
-              onPressed: notifier.restart,
             ),
           ],
         ),

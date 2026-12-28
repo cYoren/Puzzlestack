@@ -30,8 +30,11 @@ void main() {
         final cells = puzzle.tanks[tank];
         covered += cells.length;
         // No singleton tanks, none oversized: the quality filter.
-        expect(cells.length, inInclusiveRange(2, 7),
-            reason: '#$i tank $tank size');
+        expect(
+          cells.length,
+          inInclusiveRange(2, 7),
+          reason: '#$i tank $tank size',
+        );
         // Connected: a flood fill from one cell reaches the whole tank.
         final seen = <int>{cells.first};
         final queue = [cells.first];
@@ -51,8 +54,11 @@ void main() {
             }
           }
         }
-        expect(seen.length, cells.length,
-            reason: '#$i tank $tank must be one connected region');
+        expect(
+          seen.length,
+          cells.length,
+          reason: '#$i tank $tank must be one connected region',
+        );
       }
       expect(covered, puzzle.cellCount, reason: '#$i covers the grid');
     }
@@ -67,8 +73,11 @@ void main() {
       // and clues alone, capped at 2 so ambiguity is what it detects.
       final count = engine.countSolutions(puzzle, cap: 2);
       expect(count.solutions, 1, reason: '#$i must have exactly one answer');
-      expect(count.firstLevels, puzzle.solutionLevels,
-          reason: '#$i the one answer is the one the app holds');
+      expect(
+        count.firstLevels,
+        puzzle.solutionLevels,
+        reason: '#$i the one answer is the one the app holds',
+      );
     }
   });
 
@@ -82,8 +91,11 @@ void main() {
       final deduction = engine.deduce(puzzle);
       expect(deduction.solved, isTrue, reason: '#$i needs a guess');
       expect(deduction.levels, puzzle.solutionLevels, reason: '#$i');
-      expect(deduction.rounds, greaterThanOrEqualTo(2),
-          reason: '#$i falls in one pass, too easy to deal');
+      expect(
+        deduction.rounds,
+        greaterThanOrEqualTo(2),
+        reason: '#$i falls in one pass, too easy to deal',
+      );
     }
   });
 
@@ -99,8 +111,11 @@ void main() {
           partial++;
         }
       }
-      expect(partial, greaterThanOrEqualTo(3),
-          reason: '#$i partly filled tanks');
+      expect(
+        partial,
+        greaterThanOrEqualTo(3),
+        reason: '#$i partly filled tanks',
+      );
       var extreme = 0;
       for (final clue in [...puzzle.rowClues, ...puzzle.colClues]) {
         if (clue == 0 || clue == puzzle.size) extreme++;

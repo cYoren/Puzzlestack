@@ -23,15 +23,18 @@ void main() {
         expect(puzzle.colOf(puzzle.goal), kTracksSize - 1, reason: '#$i');
         expect(puzzle.path.first, puzzle.start, reason: '#$i');
         expect(puzzle.path.last, puzzle.goal, reason: '#$i');
-        expect(puzzle.path.toSet().length, kTracksLength,
-            reason: '#$i path revisits a cell');
+        expect(
+          puzzle.path.toSet().length,
+          kTracksLength,
+          reason: '#$i path revisits a cell',
+        );
         // Consecutive path cells are neighbours and link to each other.
         for (var step = 0; step + 1 < puzzle.path.length; step++) {
           final a = puzzle.path[step];
           final b = puzzle.path[step + 1];
           final distance =
               (puzzle.rowOf(a) - puzzle.rowOf(b)).abs() +
-                  (puzzle.colOf(a) - puzzle.colOf(b)).abs();
+              (puzzle.colOf(a) - puzzle.colOf(b)).abs();
           expect(distance, 1, reason: '#$i step $step');
         }
         // Endpoints hold one in-grid link, the rest of the track two,
@@ -75,10 +78,12 @@ void main() {
       for (var i = 0; i < 8; i++) {
         final puzzle = engine.generate(random: rng);
         final result = engine.solve(puzzle, limit: 2);
-        expect(result.solutions.length, 1,
-            reason: '#$i must have one track');
-        expect(result.solutions.single, puzzle.solution,
-            reason: '#$i the one answer is the dealt track');
+        expect(result.solutions.length, 1, reason: '#$i must have one track');
+        expect(
+          result.solutions.single,
+          puzzle.solution,
+          reason: '#$i the one answer is the dealt track',
+        );
       }
     });
 
@@ -87,11 +92,17 @@ void main() {
       for (var i = 0; i < 8; i++) {
         final puzzle = engine.generate(random: rng);
         final result = engine.solve(puzzle);
-        expect(result.propagationSolved, isTrue,
-            reason: '#$i needs a guess, so it cannot ship');
+        expect(
+          result.propagationSolved,
+          isTrue,
+          reason: '#$i needs a guess, so it cannot ship',
+        );
         expect(result.forcedCells, puzzle.cellCount, reason: '#$i');
-        expect(result.provedMasks, puzzle.solution,
-            reason: '#$i propagation proves the dealt track');
+        expect(
+          result.provedMasks,
+          puzzle.solution,
+          reason: '#$i propagation proves the dealt track',
+        );
       }
     });
 
@@ -99,21 +110,33 @@ void main() {
       final rng = Random(15);
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
-        expect(puzzle.givenCount, lessThanOrEqualTo(kTracksMaxGivens),
-            reason: '#$i');
+        expect(
+          puzzle.givenCount,
+          lessThanOrEqualTo(kTracksMaxGivens),
+          reason: '#$i',
+        );
         for (final entry in puzzle.givens.entries) {
-          expect(puzzle.isEndpoint(entry.key), isFalse,
-              reason: '#$i given on an endpoint');
-          expect(entry.value, puzzle.solution[entry.key],
-              reason: '#$i given at ${entry.key}');
+          expect(
+            puzzle.isEndpoint(entry.key),
+            isFalse,
+            reason: '#$i given on an endpoint',
+          );
+          expect(
+            entry.value,
+            puzzle.solution[entry.key],
+            reason: '#$i given at ${entry.key}',
+          );
           expect(linkCount(entry.value), 2, reason: '#$i');
         }
         // The dealt pieces are exactly the givens, nothing pre-laid
         // that the clues did not print.
         final pieces = puzzle.initialPieces();
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
-          expect(pieces[cell], puzzle.givens[cell] ?? kTracksUntouched,
-              reason: '#$i cell $cell');
+          expect(
+            pieces[cell],
+            puzzle.givens[cell] ?? kTracksUntouched,
+            reason: '#$i cell $cell',
+          );
         }
       }
     });
@@ -122,9 +145,7 @@ void main() {
       final puzzle = engine.generate(random: Random(16));
       expect(puzzle.isSolvedPieces(puzzle.initialPieces()), isFalse);
       expect(
-        puzzle.isSolvedPieces(
-          List<int>.filled(puzzle.cellCount, kTracksBlank),
-        ),
+        puzzle.isSolvedPieces(List<int>.filled(puzzle.cellCount, kTracksBlank)),
         isFalse,
       );
       // The answer with one track piece erased.
@@ -156,20 +177,27 @@ void main() {
     test('dragging lays and lifts one segment between neighbours', () {
       final puzzle = engine.generate(random: Random(17));
       final pieces = puzzle.initialPieces();
-      // Lay the first segment out of A.
-      final second = puzzle.path[1];
-      final laid = engine.applyDraw(puzzle, pieces, puzzle.start, second);
+      // Lay the first path segment whose two cells are both free: a
+      // given's links are printed, so they can be neither laid nor
+      // lifted by the player.
+      var at = 0;
+      while (puzzle.isGiven(puzzle.path[at]) ||
+          puzzle.isGiven(puzzle.path[at + 1])) {
+        at++;
+      }
+      final first = puzzle.path[at];
+      final second = puzzle.path[at + 1];
+      final laid = engine.applyDraw(puzzle, pieces, first, second);
       expect(laid, isNotNull);
-      expect(laid![puzzle.start], puzzle.solution[puzzle.start]);
-      expect(laid[second] & (1 << kDirWest) != 0 ||
-          laid[second] > 0, isTrue);
+      expect(laid![first], greaterThan(0));
+      expect(laid[second], greaterThan(0));
       // The same drag lifts it again.
-      final lifted = engine.applyDraw(puzzle, laid, puzzle.start, second);
+      final lifted = engine.applyDraw(puzzle, laid, first, second);
       expect(lifted, isNotNull);
-      expect(lifted![puzzle.start], kTracksUntouched);
+      expect(lifted![first], kTracksUntouched);
+      expect(lifted[second], kTracksUntouched);
       // Non-neighbours cannot be dragged between.
-      expect(engine.applyDraw(puzzle, pieces, 0, puzzle.cellCount - 1),
-          isNull);
+      expect(engine.applyDraw(puzzle, pieces, 0, puzzle.cellCount - 1), isNull);
       // A given cannot be changed: dragging along a link it does not
       // hold is refused, and its segment cannot be lifted.
       if (puzzle.givens.isNotEmpty) {
@@ -184,8 +212,11 @@ void main() {
           final neighbour = puzzle.cell(row, col);
           final result = engine.applyDraw(puzzle, pieces, given, neighbour);
           if (mask & (1 << dir) == 0) {
-            expect(result, isNull,
-                reason: 'drag off a given link must be refused');
+            expect(
+              result,
+              isNull,
+              reason: 'drag off a given link must be refused',
+            );
           } else if (result != null) {
             expect(result[given], mask, reason: 'the given itself is fixed');
           }
@@ -253,8 +284,11 @@ void main() {
       expect(pieces[first.cell], first.value);
       final second = engine.hint(puzzle, pieces);
       if (second != null) {
-        expect(second.cell, isNot(first.cell),
-            reason: 'a second hint is about a different cell');
+        expect(
+          second.cell,
+          isNot(first.cell),
+          reason: 'a second hint is about a different cell',
+        );
       }
       // Hinting to the end finishes the board through proved pieces.
       var guard = 0;
@@ -268,20 +302,20 @@ void main() {
 
     test('the board offers neighbour drags and a tap, nothing else', () {
       final puzzle = engine.generate(random: Random(21));
-      final state = TracksState(
-        puzzle: puzzle,
-        pieces: puzzle.initialPieces(),
-      );
+      final state = TracksState(puzzle: puzzle, pieces: puzzle.initialPieces());
       final board = TracksBoard(state: state);
       final startRef = board.cell(puzzle.rowOf(puzzle.start), 0);
       final moves = board.movesFor(startRef);
       expect(moves, isNotEmpty);
       for (final move in moves) {
-        expect(move.target, isNotNull,
-            reason: 'a drag move names its target cell');
+        expect(
+          move.target,
+          isNotNull,
+          reason: 'a drag move names its target cell',
+        );
         final distance =
             (move.source.a - move.target!.a).abs() +
-                (move.source.b - move.target!.b).abs();
+            (move.source.b - move.target!.b).abs();
         expect(distance, 1, reason: 'drags go to a neighbour only');
       }
       final empty = puzzle.solution.indexOf(0);
@@ -309,8 +343,11 @@ void main() {
       final answerValue = hinted.puzzle.solution[cell] == 0
           ? kTracksBlank
           : hinted.puzzle.solution[cell];
-      expect(hinted.pieces[cell], answerValue,
-          reason: 'the hint writes the proved piece, not an outline');
+      expect(
+        hinted.pieces[cell],
+        answerValue,
+        reason: 'the hint writes the proved piece, not an outline',
+      );
 
       notifier.undo();
       final undone = container.read(tracksProvider);

@@ -92,8 +92,8 @@ class LinjatBoard extends GridBoard<LinjatState> {
         role: n > 0
             ? MarkRole.error
             : owner == state.selectedClue
-                ? MarkRole.primary
-                : MarkRole.structure,
+            ? MarkRole.primary
+            : MarkRole.structure,
         thickness: 0.34,
         vertical: placement.direction == LinjatDirection.vertical,
       );

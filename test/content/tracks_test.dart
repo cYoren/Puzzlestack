@@ -31,8 +31,11 @@ void main() {
       final puzzle = engine.generate(random: rng);
       expect(puzzle.isLegal(puzzle.solution), isTrue, reason: '#$i');
       expect(puzzle.trackLength, kTracksLength, reason: '#$i');
-      expect(puzzle.givenCount, lessThanOrEqualTo(kTracksMaxGivens),
-          reason: '#$i');
+      expect(
+        puzzle.givenCount,
+        lessThanOrEqualTo(kTracksMaxGivens),
+        reason: '#$i',
+      );
       // The clue set is exactly what the rule says: row and column
       // counts of track cells, A left, B right, given pieces on the
       // track and nowhere else.
@@ -51,10 +54,16 @@ void main() {
     for (var i = 0; i < 8; i++) {
       final puzzle = engine.generate(random: rng);
       final result = engine.solve(puzzle, limit: 2);
-      expect(result.solutions.length, 1,
-          reason: '#$i must have exactly one track');
-      expect(result.propagationSolved, isTrue,
-          reason: '#$i must finish by deduction alone');
+      expect(
+        result.solutions.length,
+        1,
+        reason: '#$i must have exactly one track',
+      );
+      expect(
+        result.propagationSolved,
+        isTrue,
+        reason: '#$i must finish by deduction alone',
+      );
     }
   });
 

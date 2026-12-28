@@ -41,7 +41,7 @@ final class TracksNotifierProvider
   }
 }
 
-String _$tracksNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$tracksNotifierHash() => r'adcea52d444d2b34727b3fe76db374e2cd37e648';
 
 abstract class _$TracksNotifier extends $Notifier<TracksState> {
   TracksState build();

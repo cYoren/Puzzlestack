@@ -15,16 +15,20 @@ void main() {
       final rng = Random(1);
       for (var i = 0; i < 8; i++) {
         final puzzle = engine.generate(random: rng);
-        expect(puzzle.isLegalLevels(puzzle.solutionLevels), isTrue,
-            reason: '#$i');
+        expect(
+          puzzle.isLegalLevels(puzzle.solutionLevels),
+          isTrue,
+          reason: '#$i',
+        );
         // Water never floats: in each tank, every filled cell has only
         // filled tank cells below it, and same-row tank cells agree.
         final marks = puzzle.solutionMarks;
         for (var tank = 0; tank < puzzle.tankCount; tank++) {
           final cut = puzzle.cutOf(tank, puzzle.solutionLevels[tank]);
           for (final cell in puzzle.tanks[tank]) {
-            final expected =
-                puzzle.rowOf(cell) >= cut ? kAquariumWater : kAquariumDry;
+            final expected = puzzle.rowOf(cell) >= cut
+                ? kAquariumWater
+                : kAquariumDry;
             expect(marks[cell], expected, reason: '#$i tank $tank');
           }
         }
@@ -52,8 +56,7 @@ void main() {
         puzzle.rowClues.fold(0, (a, b) => a + b),
         puzzle.colClues.fold(0, (a, b) => a + b),
       );
-      expect(puzzle.rowClues.fold(0, (a, b) => a + b),
-          puzzle.solutionFilled);
+      expect(puzzle.rowClues.fold(0, (a, b) => a + b), puzzle.solutionFilled);
     });
 
     test('every generated board has exactly one answer', () {
@@ -71,8 +74,11 @@ void main() {
       for (var i = 0; i < 8; i++) {
         final puzzle = engine.generate(random: rng);
         final deduction = engine.deduce(puzzle);
-        expect(deduction.solved, isTrue,
-            reason: '#$i needs a guess, so it cannot ship');
+        expect(
+          deduction.solved,
+          isTrue,
+          reason: '#$i needs a guess, so it cannot ship',
+        );
         expect(deduction.levels, puzzle.solutionLevels, reason: '#$i');
         expect(deduction.rounds, greaterThanOrEqualTo(2), reason: '#$i');
       }
@@ -123,8 +129,11 @@ void main() {
         ];
         final found = engine.hint(puzzle, empty);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(found!.level, puzzle.solutionLevels[found.tank],
-            reason: 'the hint must be true of the one answer');
+        expect(
+          found!.level,
+          puzzle.solutionLevels[found.tank],
+          reason: 'the hint must be true of the one answer',
+        );
       }
     });
 
@@ -178,12 +187,21 @@ void main() {
       notifier.hint();
 
       final after = container.read(aquariumProvider);
-      expect(after.hintTank, 0,
-          reason: 'the only disagreeing tank is the wrong one');
-      expect(after.levels[0], puzzle.solutionLevels[0],
-          reason: 'the hint must write the proved level');
-      expect(after.isSolved, isTrue,
-          reason: 'the board is complete once fixed');
+      expect(
+        after.hintTank,
+        0,
+        reason: 'the only disagreeing tank is the wrong one',
+      );
+      expect(
+        after.levels[0],
+        puzzle.solutionLevels[0],
+        reason: 'the hint must write the proved level',
+      );
+      expect(
+        after.isSolved,
+        isTrue,
+        reason: 'the board is complete once fixed',
+      );
     });
 
     test('the hint writes into a fresh board and moves on', () {
@@ -220,12 +238,10 @@ void main() {
         final level = puzzle.solutionLevels[tank];
         if (level == puzzle.emptyLevel(tank)) continue;
         final cut = puzzle.cutOf(tank, level);
-        final surfaceCell = puzzle.tanks[tank]
-            .firstWhere((cell) => puzzle.rowOf(cell) == cut);
-        notifier.tapCell(
-          puzzle.rowOf(surfaceCell),
-          puzzle.colOf(surfaceCell),
+        final surfaceCell = puzzle.tanks[tank].firstWhere(
+          (cell) => puzzle.rowOf(cell) == cut,
         );
+        notifier.tapCell(puzzle.rowOf(surfaceCell), puzzle.colOf(surfaceCell));
       }
 
       final after = container.read(aquariumProvider);

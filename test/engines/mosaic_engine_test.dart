@@ -16,10 +16,16 @@ void main() {
       for (final size in MosaicSize.values) {
         for (var i = 0; i < 6; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
-          expect(puzzle.fill, inInclusiveRange(0.30, 0.70),
-              reason: '${size.name} #$i fill');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
+          expect(
+            puzzle.fill,
+            inInclusiveRange(0.30, 0.70),
+            reason: '${size.name} #$i fill',
+          );
         }
       }
     });
@@ -42,10 +48,16 @@ void main() {
           final puzzle = engine.generate(size, random: rng);
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: '${size.name} #$i');
-          expect(result.solved, isTrue,
-              reason: '${size.name} #$i needs a guess, so it cannot ship');
-          expect(engine.isBasicOnly(puzzle), isFalse,
-              reason: '${size.name} #$i is basic-only, not a feed deal');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} #$i needs a guess, so it cannot ship',
+          );
+          expect(
+            engine.isBasicOnly(puzzle),
+            isFalse,
+            reason: '${size.name} #$i is basic-only, not a feed deal',
+          );
         }
       }
     });
@@ -95,31 +107,26 @@ void main() {
         isFalse,
       );
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kMosaicWhite),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kMosaicWhite)),
         isFalse,
       );
       // The answer with one cell flipped breaks a clue or the picture.
       final flipped = [
         for (final isBlack in puzzle.solution) mosaicMarkOfSolution(isBlack),
       ];
-      flipped[0] =
-          flipped[0] == kMosaicBlack ? kMosaicWhite : kMosaicBlack;
+      flipped[0] = flipped[0] == kMosaicBlack ? kMosaicWhite : kMosaicBlack;
       expect(puzzle.isSolvedMarks(flipped), isFalse);
     });
 
     test('a satisfied clue is judged on the player marks alone', () {
       final puzzle = engine.generate(MosaicSize.small, random: Random(7));
-      final clueCell =
-          puzzle.clues.indexWhere((clue) => clue != null);
+      final clueCell = puzzle.clues.indexWhere((clue) => clue != null);
       expect(clueCell, greaterThanOrEqualTo(0));
       final answerMarks = [
         for (final isBlack in puzzle.solution) mosaicMarkOfSolution(isBlack),
       ];
       expect(puzzle.isClueSatisfied(answerMarks, clueCell), isTrue);
-      final blank =
-          List<int>.filled(puzzle.cellCount, kMosaicUnknown);
+      final blank = List<int>.filled(puzzle.cellCount, kMosaicUnknown);
       // Blank marks satisfy only a clue that counts zero blacks.
       expect(
         puzzle.isClueSatisfied(blank, clueCell),
@@ -155,8 +162,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(mosaicProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
     test('a board can be finished through the ordinary tap input', () {

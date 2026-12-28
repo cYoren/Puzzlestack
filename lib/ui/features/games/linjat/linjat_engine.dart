@@ -193,28 +193,32 @@ class LinjatEngine {
     for (final cells in segments) {
       final offset = rng.nextInt(cells.length);
       final clueCell = cells[offset];
-      final horizontal = cells.length == 1 ||
-          cells[1] ~/ cols == cells[0] ~/ cols;
-      clues.add(LinjatClue(
-        row: clueCell ~/ cols,
-        col: clueCell % cols,
-        length: cells.length,
-      ));
-      solution.add(LinjatPlacement(
-        horizontal ? LinjatDirection.horizontal : LinjatDirection.vertical,
-        offset,
-      ));
+      final horizontal =
+          cells.length == 1 || cells[1] ~/ cols == cells[0] ~/ cols;
+      clues.add(
+        LinjatClue(
+          row: clueCell ~/ cols,
+          col: clueCell % cols,
+          length: cells.length,
+        ),
+      );
+      solution.add(
+        LinjatPlacement(
+          horizontal ? LinjatDirection.horizontal : LinjatDirection.vertical,
+          offset,
+        ),
+      );
       dots.addAll(cells);
       dots.remove(clueCell);
     }
 
     LinjatPuzzle board(Set<int> dotSet) => LinjatPuzzle(
-          rows: rows,
-          cols: cols,
-          clues: clues,
-          dots: dotSet.toList()..sort(),
-          solution: solution,
-        );
+      rows: rows,
+      cols: cols,
+      clues: clues,
+      dots: dotSet.toList()..sort(),
+      solution: solution,
+    );
 
     if (countSolutions(board(dots), limit: 2) != 1) return null;
 
@@ -329,15 +333,15 @@ class LinjatEngine {
     final cellsOf = <(int, LinjatPlacement), Set<int>>{
       for (var i = 0; i < puzzle.clues.length; i++)
         for (final placement in candidates[i]!)
-          (i, placement):
-              placement.cellsFor(puzzle.clues[i], puzzle.cols).toSet(),
+          (i, placement): placement
+              .cellsFor(puzzle.clues[i], puzzle.cols)
+              .toSet(),
     };
     final forced = <int, LinjatPlacement>{};
 
     Set<int> forcedCells() => {
-          for (final entry in forced.entries)
-            ...cellsOf[(entry.key, entry.value)]!,
-        };
+      for (final entry in forced.entries) ...cellsOf[(entry.key, entry.value)]!,
+    };
 
     var changed = true;
     while (changed) {
@@ -348,8 +352,7 @@ class LinjatEngine {
         final before = candidates[i]!.length;
         candidates[i] = {
           for (final placement in candidates[i]!)
-            if (cellsOf[(i, placement)]!.intersection(used).isEmpty)
-              placement,
+            if (cellsOf[(i, placement)]!.intersection(used).isEmpty) placement,
         };
         if (candidates[i]!.isEmpty) return null;
         if (candidates[i]!.length != before) changed = true;
@@ -364,8 +367,7 @@ class LinjatEngine {
         final owners = <int>{
           for (var i = 0; i < puzzle.clues.length; i++)
             if (!forced.containsKey(i) &&
-                candidates[i]!
-                    .any((p) => cellsOf[(i, p)]!.contains(dot)))
+                candidates[i]!.any((p) => cellsOf[(i, p)]!.contains(dot)))
               i,
         };
         if (owners.isEmpty) return null;

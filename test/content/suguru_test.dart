@@ -40,8 +40,11 @@ void main() {
             if (cells.contains(next) && seen.add(next)) queue.add(next);
           }
         }
-        expect(seen.length, cells.length,
-            reason: '#$i region must be connected');
+        expect(
+          seen.length,
+          cells.length,
+          reason: '#$i region must be connected',
+        );
       }
       // Mostly 5s: many small regions cannot pack their 1s without
       // touching, which is how the stress test measured unsolvable
@@ -59,10 +62,16 @@ void main() {
         1,
         reason: '#$i must have exactly one answer',
       );
-      expect(engine.propagationSolves(puzzle), isTrue,
-          reason: '#$i needs a guess, so it cannot ship');
-      expect(engine.isLegal(puzzle.regions, puzzle.solution), isTrue,
-          reason: '#$i');
+      expect(
+        engine.propagationSolves(puzzle),
+        isTrue,
+        reason: '#$i needs a guess, so it cannot ship',
+      );
+      expect(
+        engine.isLegal(puzzle.regions, puzzle.solution),
+        isTrue,
+        reason: '#$i',
+      );
       // Givens are minimised, not padded: a mirror of the generator
       // measured 2 to 11 givens, median 6, over 200 boards, so a deal
       // outside a wide band is a smell.

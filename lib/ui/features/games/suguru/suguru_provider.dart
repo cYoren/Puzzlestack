@@ -75,10 +75,7 @@ class SuguruNotifier extends _$SuguruNotifier {
   /// Back to the givens of the same board.
   void restart() {
     _undoStack.clear();
-    state = SuguruState(
-      puzzle: state.puzzle,
-      marks: [...state.puzzle.givens],
-    );
+    state = SuguruState(puzzle: state.puzzle, marks: [...state.puzzle.givens]);
   }
 
   /// Tap cycles 1..region size, then empty. Givens never move.

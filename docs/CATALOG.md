@@ -61,7 +61,7 @@ the app.
 
 Names: a game may be known by a Tatham, Nikoli or brand name that is not its
 id or title. [PUZZLE-ALIASES.md](PUZZLE-ALIASES.md) maps every such name to
-its id for all 184 visible games, and `tool/check_puzzle_alias.py` answers in
+its id for all 189 visible games, and `tool/check_puzzle_alias.py` answers in
 one command. Check it before adding a game, so a twin is not built under a
 second name.
 
@@ -79,10 +79,9 @@ tents_and_trees tower_of_london twiddle water_sort yajilin
 ```
 
 ```library
-abcd aquarium ascent boats bricks clusters crossing einstein_riddle kakurasu_sums linjat lock_pattern
-mosaic suguru tracks
-logical_syllogisms mathrax matrix_reasoning minesweeper path_finder rome salad seismic
-symbol_logic tenner_grid triplets_logic wisconsin_card_sorting
+abcd aquarium ascent boats bricks clusters crossing einstein_riddle kakurasu_sums linjat
+lock_pattern logical_syllogisms mathrax matrix_reasoning minesweeper mosaic path_finder rome
+salad seismic suguru symbol_logic tenner_grid tracks triplets_logic wisconsin_card_sorting
 ```
 
 ```merge

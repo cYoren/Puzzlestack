@@ -5009,7 +5009,8 @@ const Map<String, GameGuide> gameGuides = {
     title: "Aquarium",
     category: "LOGIC",
     objective: "Fill each tank to one level so row and column counts match.",
-    controls: "Tap a tank to raise or lower its water level. Tap again to cycle.",
+    controls:
+        "Tap a tank to raise or lower its water level. Tap again to cycle.",
     walkthrough: [
       "Step 1: Read counts outside grid. A 0 means no filled cells in that line.",
       "Step 2: A tank fills from its bottom, same row cells in a tank fill together.",
@@ -5041,7 +5042,8 @@ const Map<String, GameGuide> gameGuides = {
     title: "Tracks",
     category: "LOGIC",
     objective: "Lay one track from A to B matching the counts.",
-    controls: "Drag from a cell to a neighbour to lay a segment. Tap a cell to mark it empty, tap a piece to erase it.",
+    controls:
+        "Drag from a cell to a neighbour to lay a segment. Tap a cell to mark it empty, tap a piece to erase it.",
     walkthrough: [
       "Step 1: Given pieces are fixed. Counts say track cells per row and column.",
       "Step 2: Track enters at A and leaves at B, one path, no branches.",

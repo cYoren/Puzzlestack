@@ -24,8 +24,11 @@ void main() {
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
         // The exact solver re-derives the answer from clues and dots alone.
-        expect(engine.countSolutions(puzzle, limit: 2), 1,
-            reason: 'board #$i must have one answer');
+        expect(
+          engine.countSolutions(puzzle, limit: 2),
+          1,
+          reason: 'board #$i must have one answer',
+        );
       }
     });
 
@@ -34,35 +37,56 @@ void main() {
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
         final proved = engine.propagationSolution(puzzle);
-        expect(proved, isNotNull,
-            reason: 'board #$i needs a guess, so it cannot ship');
-        expect(proved, puzzle.solution,
-            reason: 'board #$i: the proof must land on the stored answer');
+        expect(
+          proved,
+          isNotNull,
+          reason: 'board #$i needs a guess, so it cannot ship',
+        );
+        expect(
+          proved,
+          puzzle.solution,
+          reason: 'board #$i: the proof must land on the stored answer',
+        );
       }
     });
 
-    test('each solution line is exactly its number long, counting the clue',
-        () {
-      final rng = Random(4);
-      for (var i = 0; i < 8; i++) {
-        final puzzle = engine.generate(random: rng);
-        for (var clue = 0; clue < puzzle.clues.length; clue++) {
-          final cells =
-              puzzle.solution[clue].cellsFor(puzzle.clues[clue], puzzle.cols);
-          expect(cells.length, puzzle.clues[clue].length,
-              reason: 'board #$i clue $clue length');
-          expect(cells, contains(puzzle.clues[clue].cell(puzzle.cols)),
-              reason: 'board #$i clue $clue must sit on its own line');
-          final straight = cells.every(
-                (c) => c ~/ puzzle.cols == cells.first ~/ puzzle.cols,
-              ) ||
-              cells.every(
-                (c) => c % puzzle.cols == cells.first % puzzle.cols,
-              );
-          expect(straight, isTrue, reason: 'board #$i clue $clue is straight');
+    test(
+      'each solution line is exactly its number long, counting the clue',
+      () {
+        final rng = Random(4);
+        for (var i = 0; i < 8; i++) {
+          final puzzle = engine.generate(random: rng);
+          for (var clue = 0; clue < puzzle.clues.length; clue++) {
+            final cells = puzzle.solution[clue].cellsFor(
+              puzzle.clues[clue],
+              puzzle.cols,
+            );
+            expect(
+              cells.length,
+              puzzle.clues[clue].length,
+              reason: 'board #$i clue $clue length',
+            );
+            expect(
+              cells,
+              contains(puzzle.clues[clue].cell(puzzle.cols)),
+              reason: 'board #$i clue $clue must sit on its own line',
+            );
+            final straight =
+                cells.every(
+                  (c) => c ~/ puzzle.cols == cells.first ~/ puzzle.cols,
+                ) ||
+                cells.every(
+                  (c) => c % puzzle.cols == cells.first % puzzle.cols,
+                );
+            expect(
+              straight,
+              isTrue,
+              reason: 'board #$i clue $clue is straight',
+            );
+          }
         }
-      }
-    });
+      },
+    );
 
     test('the solution covers every dot and no two lines share a cell', () {
       final rng = Random(5);
@@ -70,15 +94,23 @@ void main() {
         final puzzle = engine.generate(random: rng);
         final used = <int>{};
         for (var clue = 0; clue < puzzle.clues.length; clue++) {
-          for (final cell in puzzle.solution[clue]
-              .cellsFor(puzzle.clues[clue], puzzle.cols)) {
-            expect(used.add(cell), isTrue,
-                reason: 'board #$i cell $cell is shared by two lines');
+          for (final cell in puzzle.solution[clue].cellsFor(
+            puzzle.clues[clue],
+            puzzle.cols,
+          )) {
+            expect(
+              used.add(cell),
+              isTrue,
+              reason: 'board #$i cell $cell is shared by two lines',
+            );
           }
         }
         for (final dot in puzzle.dots) {
-          expect(used, contains(dot),
-              reason: 'board #$i dot $dot is uncovered');
+          expect(
+            used,
+            contains(dot),
+            reason: 'board #$i dot $dot is uncovered',
+          );
         }
         expect(engine.isSolved(puzzle, puzzle.solution), isTrue);
       }
@@ -102,15 +134,21 @@ void main() {
         final puzzle = engine.generate(random: rng);
         for (var clue = 0; clue < puzzle.clues.length; clue++) {
           final options = engine.placementsFor(puzzle, clue);
-          expect(options, contains(puzzle.solution[clue]),
-              reason: 'board #$i clue $clue: the answer must be reachable');
+          expect(
+            options,
+            contains(puzzle.solution[clue]),
+            reason: 'board #$i clue $clue: the answer must be reachable',
+          );
           for (final placement in options) {
             final cells = placement.cellsFor(puzzle.clues[clue], puzzle.cols);
             for (final cell in cells) {
               expect(cell, inInclusiveRange(0, puzzle.cellCount - 1));
               final owner = puzzle.clueIndexAt(cell);
-              expect(owner == null || owner == clue, isTrue,
-                  reason: 'board #$i clue $clue covers clue $owner');
+              expect(
+                owner == null || owner == clue,
+                isTrue,
+                reason: 'board #$i clue $clue covers clue $owner',
+              );
             }
           }
         }
@@ -133,8 +171,11 @@ void main() {
         ],
       );
       expect(engine.isSolved(puzzle, puzzle.solution), isTrue);
-      expect(engine.isSolved(puzzle, [puzzle.solution.first, null]), isFalse,
-          reason: 'a clue with no line is not solved');
+      expect(
+        engine.isSolved(puzzle, [puzzle.solution.first, null]),
+        isFalse,
+        reason: 'a clue with no line is not solved',
+      );
       expect(
         engine.isSolved(puzzle, const [
           LinjatPlacement(LinjatDirection.vertical, 0),
@@ -150,22 +191,30 @@ void main() {
         dots: const [1, 7, 8, 35],
         solution: puzzle.solution,
       );
-      expect(engine.isSolved(extraDot, extraDot.solution), isFalse,
-          reason: 'dot 35 is covered by no line');
+      expect(
+        engine.isSolved(extraDot, extraDot.solution),
+        isFalse,
+        reason: 'dot 35 is covered by no line',
+      );
     });
 
     test('the hint proves a placement the answer agrees with', () {
       final rng = Random(8);
       for (var i = 0; i < 6; i++) {
         final puzzle = engine.generate(random: rng);
-        final empty =
-            List<LinjatPlacement?>.filled(puzzle.clues.length, null);
+        final empty = List<LinjatPlacement?>.filled(puzzle.clues.length, null);
         final found = engine.hint(puzzle, empty);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(found!.placement, puzzle.solution[found.clue],
-            reason: 'board #$i: the hint must be true of the one answer');
-        expect(engine.hint(puzzle, puzzle.solution), isNull,
-            reason: 'nothing left to prove on a finished board');
+        expect(
+          found!.placement,
+          puzzle.solution[found.clue],
+          reason: 'board #$i: the hint must be true of the one answer',
+        );
+        expect(
+          engine.hint(puzzle, puzzle.solution),
+          isNull,
+          reason: 'nothing left to prove on a finished board',
+        );
       }
     });
 
@@ -195,8 +244,11 @@ void main() {
         notifier.tapCell(clue.cell(start.puzzle.cols));
       }
       state = container.read(linjatProvider);
-      expect(state.placements[0], isNull,
-          reason: 'cycling past the last placement clears the line');
+      expect(
+        state.placements[0],
+        isNull,
+        reason: 'cycling past the last placement clears the line',
+      );
     });
 
     test('tapping a covered cell selects its clue', () {
@@ -210,15 +262,20 @@ void main() {
       final cleared = container.read(linjatProvider);
       expect(cleared.placedLines, 0);
       expect(cleared.isSolved, isFalse);
-      expect(cleared.puzzle, same(solved.puzzle),
-          reason: 'restart keeps the same board');
+      expect(
+        cleared.puzzle,
+        same(solved.puzzle),
+        reason: 'restart keeps the same board',
+      );
 
       notifier.cycleClue(0);
       final placed = container.read(linjatProvider);
       final covered = placed.placements[0]!
           .cellsFor(placed.puzzle.clues[0], placed.puzzle.cols)
-          .firstWhere((cell) => placed.puzzle.clueIndexAt(cell) == null,
-              orElse: () => -1);
+          .firstWhere(
+            (cell) => placed.puzzle.clueIndexAt(cell) == null,
+            orElse: () => -1,
+          );
       if (covered >= 0) {
         notifier.tapCell(covered);
         expect(container.read(linjatProvider).selectedClue, 0);
@@ -240,8 +297,11 @@ void main() {
       state = container.read(linjatProvider);
       expect(state.placedLines, 0);
       notifier.undo();
-      expect(container.read(linjatProvider).placedLines, 0,
-          reason: 'undo with no history is a no-op');
+      expect(
+        container.read(linjatProvider).placedLines,
+        0,
+        reason: 'undo with no history is a no-op',
+      );
     });
 
     test('the hint is applied, not merely outlined', () {
@@ -251,9 +311,11 @@ void main() {
       notifier.hint();
       final state = container.read(linjatProvider);
       expect(state.hintClue, isNotNull);
-      expect(state.placements[state.hintClue!],
-          state.puzzle.solution[state.hintClue!],
-          reason: 'the proved placement must be written into the state');
+      expect(
+        state.placements[state.hintClue!],
+        state.puzzle.solution[state.hintClue!],
+        reason: 'the proved placement must be written into the state',
+      );
       // Hinting to the end finishes the board through the ordinary path.
       for (var i = 0; i < state.puzzle.clues.length; i++) {
         notifier.hint();
