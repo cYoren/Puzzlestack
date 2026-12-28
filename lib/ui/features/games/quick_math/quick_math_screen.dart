@@ -118,10 +118,10 @@ class _QuickMathScreenState extends ConsumerState<QuickMathScreen> {
                                   state.currentInput.isEmpty
                                       ? '?'
                                       : state.currentInput,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 32,
                                     fontWeight: FontWeight.bold,
-                                    color: DesignSystem.primary,
+                                    color: DesignSystem.accent(context),
                                   ),
                                 ),
                               ),
@@ -273,7 +273,7 @@ class _PadKey extends StatelessWidget {
                 fontWeight: FontWeight.bold,
                 color: color != null &&
                         color != Theme.of(context).colorScheme.surface
-                    ? Colors.white
+                    ? DesignSystem.onColor(color!, over: Theme.of(context).colorScheme.surface)
                     : Theme.of(context).colorScheme.onSurface,
               ),
             ),

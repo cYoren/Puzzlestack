@@ -104,8 +104,8 @@ class _GrammarPoliceScreenState extends ConsumerState<GrammarPoliceScreen> {
                     color: DesignSystem.success,
                     child: Text(
                       l10n.correct.toUpperCase(),
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: DesignSystem.onColor(DesignSystem.success),
                         fontWeight: FontWeight.w900,
                         fontSize: 18,
                       ),
@@ -122,8 +122,8 @@ class _GrammarPoliceScreenState extends ConsumerState<GrammarPoliceScreen> {
                     color: DesignSystem.error,
                     child: Text(
                       l10n.incorrect.toUpperCase(),
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: DesignSystem.onColor(DesignSystem.error),
                         fontWeight: FontWeight.w900,
                         fontSize: 18,
                       ),
@@ -143,7 +143,7 @@ class _GrammarPoliceScreenState extends ConsumerState<GrammarPoliceScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildStatCard('SCORE', state.score.toString(), DesignSystem.primary),
+        _buildStatCard('SCORE', state.score.toString(), DesignSystem.accent(context)),
       ],
     );
   }

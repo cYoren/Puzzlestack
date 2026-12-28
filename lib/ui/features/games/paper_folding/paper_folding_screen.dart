@@ -199,7 +199,7 @@ class _PaperFoldingScreenState extends ConsumerState<PaperFoldingScreen> {
         borderWidth = 3.0;
       }
     } else if (isSelected) {
-      borderColor = DesignSystem.primary;
+      borderColor = DesignSystem.accent(context);
       borderWidth = 3.0;
     }
 
@@ -295,7 +295,7 @@ class FoldStepPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
 
     final dashPaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = colorScheme.primary
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
 
@@ -339,7 +339,7 @@ class FoldStepPainter extends CustomPainter {
 
   void _drawArrow(Canvas canvas, Offset start, Offset end) {
     final paint = Paint()
-      ..color = DesignSystem.primary
+      ..color = colorScheme.primary
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
 
@@ -354,7 +354,7 @@ class FoldStepPainter extends CustomPainter {
     path.close();
     
     final arrowPaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = colorScheme.primary
       ..style = PaintingStyle.fill;
     canvas.drawPath(path, arrowPaint);
   }

@@ -110,11 +110,11 @@ class _MentalAbacusScreenState extends ConsumerState<MentalAbacusScreen> {
                     SizedBox(height: DesignSystem.spaceLG),
                     TangibleButton(
                       onTap: notifier.submit,
-                      color: DesignSystem.primary,
-                      child: const Center(
+                      color: DesignSystem.accent(context),
+                      child: Center(
                         child: Text(
                           'SUBMIT ANSWER',
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900),
+                          style: TextStyle(color: DesignSystem.onAccent(context), fontWeight: FontWeight.w900),
                         ),
                       ),
                     ),

@@ -98,7 +98,7 @@ class _NBackScreenState extends ConsumerState<NBackScreen> {
                           },
                           color: state.lastMatchResult == true 
                               ? DesignSystem.success 
-                              : (state.lastMatchResult == false ? DesignSystem.error : DesignSystem.primary),
+                              : (state.lastMatchResult == false ? DesignSystem.error : DesignSystem.accent(context)),
                           child: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 20),
@@ -106,7 +106,13 @@ class _NBackScreenState extends ConsumerState<NBackScreen> {
                               child: Text(
                                 l10n.btnMatch.toUpperCase(),
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: DesignSystem.onColor(
+                                    state.lastMatchResult == true
+                                        ? DesignSystem.success
+                                        : (state.lastMatchResult == false
+                                            ? DesignSystem.error
+                                            : DesignSystem.accent(context)),
+                                  ),
                                   fontWeight: FontWeight.w900,
                                   fontSize: 24,
                                   letterSpacing: 2,
@@ -156,7 +162,7 @@ class _NBackScreenState extends ConsumerState<NBackScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statMatches, '${state.score}', DesignSystem.success, isSmall),
         ],
       ),

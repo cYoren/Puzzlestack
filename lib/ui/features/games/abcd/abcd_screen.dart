@@ -72,7 +72,7 @@ class AbcdScreen extends ConsumerWidget {
         GameStat(
           label: l10n.abcdFilled.toUpperCase(),
           value: '${state.filled}/${state.puzzle.cellCount}',
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
         GameStat(
           label: l10n.abcdDepth.toUpperCase(),

@@ -95,7 +95,7 @@ class _SourceMonitoringScreenState extends ConsumerState<SourceMonitoringScreen>
               child: TangibleButton(
                 onTap: () => ref.read(sourceMonitoringProvider.notifier).startRecall(),
                 color: colorScheme.primary,
-                child: Text(AppLocalizations.of(context)!.sourceMonitoringText, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                child: Text(AppLocalizations.of(context)!.sourceMonitoringText, style: TextStyle(color: DesignSystem.onColor(colorScheme.primary), fontWeight: FontWeight.bold)),
               ),
             ),
           ],

@@ -25,7 +25,9 @@ face, like an index printed on a card. Exactly one colour is allowed on top of t
 
 All of these live in `DesignSystem` (`paper`, `card`, `hair`, `cardInk`, `cardMuted`, `signal`,
 plus `accent(context)`, `muted(context)`, `hairline(context)`, `cardOf(context)`,
-`onAccent(context)`, `deckShadow(brightness)`).
+`onAccent(context)`, `onColor(fill)`, `deckShadow(brightness)`). Use the theme-aware
+tokens in game screens too: a static `DesignSystem.primary` foreground is near-black
+on the dark card, while `accent(context)` follows the live colour.
 
 **Colour is state, never category.** A category is a label and a count, not a hue. The pastel
 per-category tiles the app shipped before are gone on purpose: twelve accents made the stack

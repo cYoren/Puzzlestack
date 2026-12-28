@@ -214,7 +214,7 @@ class _BlockStackingPhysicsScreenState extends ConsumerState<BlockStackingPhysic
                       _hasWon ? 'VICTORY' : 'PLAYING',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: _hasWon ? DesignSystem.gameGreen : DesignSystem.primary,
+                        color: _hasWon ? DesignSystem.gameGreen : DesignSystem.accent(context),
                       ),
                     ),
                   ),

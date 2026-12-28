@@ -19,7 +19,7 @@ class PerspectiveTakingEngine {
     DesignSystem.accentBerry,
     DesignSystem.accentEmerald,
     DesignSystem.accentAmber,
-    DesignSystem.primary,
+    DesignSystem.gameIndigo,
     DesignSystem.gameOrange,
     DesignSystem.gameTeal,
   ];

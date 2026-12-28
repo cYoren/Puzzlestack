@@ -107,7 +107,7 @@ class CalculationSprintScreen extends ConsumerWidget {
           const SizedBox(width: DesignSystem.spaceMD),
           Expanded(
               child: _buildStatCard(
-                  context, l10n.calculationSprintBest, state.bestScore.toString(), DesignSystem.primary)),
+                  context, l10n.calculationSprintBest, state.bestScore.toString(), DesignSystem.accent(context))),
         ],
       ),
     );
@@ -166,7 +166,7 @@ class CalculationSprintScreen extends ConsumerWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.timer_rounded, size: 80, color: DesignSystem.primary),
+        Icon(Icons.timer_rounded, size: 80, color: DesignSystem.accent(context)),
         const SizedBox(height: DesignSystem.spaceLG),
         Text(
           l10n.calculationSprintSeconds,
@@ -264,8 +264,8 @@ class CalculationSprintScreen extends ConsumerWidget {
                       child: FittedBox(
                         child: Text(
                           option.toString(),
-                          style: const TextStyle(
-                            color: DesignSystem.primary,
+                          style: TextStyle(
+                            color: DesignSystem.accent(context),
                             fontWeight: FontWeight.w900,
                             fontSize: 24,
                           ),

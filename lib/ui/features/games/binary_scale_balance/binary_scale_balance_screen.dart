@@ -141,7 +141,7 @@ class _BinaryScaleBalanceScreenState extends ConsumerState<BinaryScaleBalanceScr
                 child: Text(
                   '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         fontWeight: FontWeight.bold,
                       ),
                 ),
@@ -189,7 +189,7 @@ class _BinaryScaleBalanceScreenState extends ConsumerState<BinaryScaleBalanceScr
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
-                          color: _currentWeight == _targetWeight ? Colors.green : DesignSystem.primary,
+                          color: _currentWeight == _targetWeight ? Colors.green : DesignSystem.accent(context),
                         ),
                       ),
                     ],
@@ -252,7 +252,9 @@ class _BinaryScaleBalanceScreenState extends ConsumerState<BinaryScaleBalanceScr
                   onPressed: _onSubmit,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _currentWeight == _targetWeight ? Colors.green : DesignSystem.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: _currentWeight == _targetWeight
+                        ? DesignSystem.onColor(Colors.green)
+                        : DesignSystem.onColor(DesignSystem.primary),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                     ),
@@ -320,7 +322,7 @@ class ScalePainter extends CustomPainter {
 
     // Right pan hanger & pan (User side)
     const rightEnd = Offset(100, 0);
-    _drawPan(canvas, rightEnd, DesignSystem.primary);
+    _drawPan(canvas, rightEnd, isDark ? DesignSystem.signalDark : DesignSystem.primary);
 
     canvas.restore();
   }

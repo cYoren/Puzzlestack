@@ -89,9 +89,9 @@ class _DividedAttentionScreenState extends ConsumerState<DividedAttentionScreen>
                   color: colorScheme.surface,
                   child: Text(
                     l10n.dividedAttentionScore(state.score),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w900,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),
@@ -171,7 +171,7 @@ class _DividedAttentionScreenState extends ConsumerState<DividedAttentionScreen>
       Color color;
       switch (item.value) {
         case 'red': color = DesignSystem.error; break;
-        case 'blue': color = DesignSystem.primary; break;
+        case 'blue': color = DesignSystem.accent(context); break;
         case 'green': color = DesignSystem.success; break;
         case 'yellow': color = DesignSystem.accentAmber; break;
         default: color = Theme.of(context).colorScheme.onSurface;

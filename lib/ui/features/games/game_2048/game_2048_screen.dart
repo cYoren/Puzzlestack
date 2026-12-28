@@ -200,10 +200,10 @@ class _Game2048ScreenState extends ConsumerState<Game2048Screen> {
           ),
           Text(
             score.toString(),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w900,
-              color: DesignSystem.primary,
+              color: DesignSystem.accent(context),
             ),
           ),
         ],

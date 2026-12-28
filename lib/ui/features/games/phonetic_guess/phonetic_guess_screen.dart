@@ -69,7 +69,7 @@ class _PhoneticGuessScreenState extends ConsumerState<PhoneticGuessScreen> {
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return Column(
@@ -84,10 +84,10 @@ class _PhoneticGuessScreenState extends ConsumerState<PhoneticGuessScreen> {
                         child: Center(
                           child: Text(
                             state.ipa,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 32,
                               fontWeight: FontWeight.w900,
-                              color: Colors.white,
+                              color: DesignSystem.onColor(DesignSystem.gamePurple),
                               letterSpacing: 2,
                             ),
                           ),
@@ -180,11 +180,11 @@ class _PhoneticGuessScreenState extends ConsumerState<PhoneticGuessScreen> {
                               color: DesignSystem.gamePurple,
                               shadowColor: const Color(0xFF7E22CE),
                               padding: const EdgeInsets.symmetric(vertical: 16),
-                              child: const Center(
+                              child: Center(
                                 child: Text(
                                   'SUBMIT',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: DesignSystem.onColor(DesignSystem.gamePurple),
                                     fontWeight: FontWeight.w900,
                                     fontSize: 18,
                                   ),

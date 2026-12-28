@@ -38,9 +38,9 @@ class CategoryRoomScreen extends ConsumerWidget {
     final List<String> hidden = ref.watch(
       userDataProvider.select((d) => d.hiddenGameIds ?? const []),
     );
-    final List<GameMetadata> games = GameCategories.inCategory(categoryId)
-        .where((g) => !hidden.contains(g.id))
-        .toList(growable: false);
+    final List<GameMetadata> games = GameCategories.inCategory(
+      categoryId,
+    ).where((g) => !hidden.contains(g.id)).toList(growable: false);
 
     return Scaffold(
       backgroundColor: DesignSystem.paperOf(context),
@@ -293,7 +293,7 @@ class CategoryRoomScreen extends ConsumerWidget {
   void _hideGame(BuildContext context, WidgetRef ref, GameMetadata game) {
     final l10n = AppLocalizations.of(context)!;
     HapticFeedbackUtil.mediumImpact();
-    ref.read(userDataProvider.notifier).toggleHideGame(game.id);
+    ref.read(userDataProvider.notifier).setGameHidden(game.id, value: true);
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -301,8 +301,9 @@ class CategoryRoomScreen extends ConsumerWidget {
         content: Text(l10n.gameHidden),
         action: SnackBarAction(
           label: l10n.undo,
-          onPressed: () =>
-              ref.read(userDataProvider.notifier).toggleHideGame(game.id),
+          onPressed: () => ref
+              .read(userDataProvider.notifier)
+              .setGameHidden(game.id, value: false),
         ),
         duration: const Duration(seconds: 4),
       ),

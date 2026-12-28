@@ -65,7 +65,7 @@ class PathFinderScreen extends ConsumerWidget {
           return Column(
             children: [
               const SizedBox(height: DesignSystem.spaceMD),
-              _buildHint(state),
+              _buildHint(context, state),
               const Spacer(),
               ConstrainedBox(
                 constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.5),
@@ -83,7 +83,7 @@ class PathFinderScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildHint(PathFinderState state) {
+  Widget _buildHint(BuildContext context, PathFinderState state) {
     return TangibleContainer(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       color: DesignSystem.primary.withValues(alpha: 0.1),
@@ -91,8 +91,8 @@ class PathFinderScreen extends ConsumerWidget {
       depth: 1,
       child: Text(
         'PATH IS ${state.requiredNodes.length} STEPS LONG',
-        style: const TextStyle(
-          color: DesignSystem.primary,
+        style: TextStyle(
+          color: DesignSystem.accent(context),
           fontWeight: FontWeight.w900,
           letterSpacing: 1,
           fontSize: 10,
@@ -184,8 +184,8 @@ class _PathGrid extends ConsumerWidget {
                       child: (isStart || isExit) && !isSelected
                           ? FittedBox(
                               child: Text(isStart ? 'S' : 'E',
-                                  style: const TextStyle(
-                                    color: DesignSystem.primary,
+                                  style: TextStyle(
+                                    color: DesignSystem.accent(context),
                                     fontWeight: FontWeight.w900,
                                     fontSize: 16,
                                   )),

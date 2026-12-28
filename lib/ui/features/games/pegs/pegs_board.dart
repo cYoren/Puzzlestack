@@ -105,7 +105,7 @@ class PegsBoard extends GridBoard<PegsState> {
     if (content == PegCell.obstacle) return;
 
     final centre = rect.center;
-    final radius = rect.shortestSide * 0.30;
+    final radius = canvas.radiusFor(rect, 0.30);
     final zone = canvas.highlight.targetAlpha(cell(row, col));
     final hint = state.hint;
     final selected = state.selected;
@@ -178,7 +178,7 @@ class PegsBoard extends GridBoard<PegsState> {
     if (!isCell(element)) return;
     final rect = cellRect(element.a, element.b);
     if (_at(element.a, element.b) == PegCell.peg) {
-      canvas.dot(rect.center, rect.shortestSide * 0.30, color: canvas.palette.primary);
+      canvas.dot(rect.center, canvas.radiusFor(rect, 0.30), color: canvas.palette.primary);
     }
   }
 }

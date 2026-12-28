@@ -117,12 +117,12 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
         ),
       );
     }
-    return const Text(
+    return Text(
       'IS THIS OLD OR NEW?',
       style: TextStyle(
         letterSpacing: 1.5,
         fontWeight: FontWeight.w800,
-        color: DesignSystem.primary,
+        color: DesignSystem.accent(context),
         fontSize: 16,
       ),
     );
@@ -161,11 +161,13 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
                     },
               color: DesignSystem.gameBlue,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'NEW',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: answered
+                        ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45)
+                        : DesignSystem.onColor(DesignSystem.gameBlue),
                     fontWeight: FontWeight.w900,
                     fontSize: 18,
                     letterSpacing: 1,
@@ -185,11 +187,13 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
                     },
               color: DesignSystem.accentAmber,
               padding: const EdgeInsets.symmetric(vertical: 16),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'OLD',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: answered
+                        ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.45)
+                        : DesignSystem.onColor(DesignSystem.accentAmber),
                     fontWeight: FontWeight.w900,
                     fontSize: 18,
                     letterSpacing: 1,
@@ -210,7 +214,7 @@ class _ContinuousRecognitionScreenState extends ConsumerState<ContinuousRecognit
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statSeenPool, '${state.seenCards.length}', DesignSystem.gameIndigo, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

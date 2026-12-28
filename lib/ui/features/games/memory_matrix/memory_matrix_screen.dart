@@ -110,7 +110,7 @@ class MemoryMatrixScreen extends ConsumerWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildStatCard('LEVEL', '${state.currentLevel}/5', DesignSystem.accentAmber, context),
-        _buildStatCard('TARGET', '${state.targetPattern.length} TILES', DesignSystem.primary, context),
+        _buildStatCard('TARGET', '${state.targetPattern.length} TILES', DesignSystem.accent(context), context),
       ],
     );
   }

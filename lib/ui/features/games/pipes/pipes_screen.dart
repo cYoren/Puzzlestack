@@ -91,7 +91,7 @@ class PipesScreen extends ConsumerWidget {
       child: Text(
         'FILL THE ENTIRE GRID',
         style: TextStyle(
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
           letterSpacing: 1.5,
           fontWeight: FontWeight.w900,
           fontSize: 12,
@@ -135,7 +135,13 @@ class PipesScreen extends ConsumerWidget {
                   painter: PipesPainter(
                     state: state,
                     cellSize: cellSize,
-                    pipeColors: pipeColors,
+                    pipeColors: [
+                      if (Theme.of(context).brightness == Brightness.dark)
+                        DesignSystem.signalDark
+                      else
+                        pipeColors.first,
+                      ...pipeColors.skip(1),
+                    ],
                     gridColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
                   ),
                 ),

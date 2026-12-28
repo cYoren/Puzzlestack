@@ -162,7 +162,7 @@ class _RhythmMasterScreenState extends ConsumerState<RhythmMasterScreen> with Si
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: DesignSystem.primary.withValues(alpha: 0.3 * (1.0 - state.currentPulse)),
-                          border: Border.all(color: DesignSystem.primary, width: 2),
+                          border: Border.all(color: DesignSystem.accent(context), width: 2),
                         ),
                       ),
                       // Center Target
@@ -199,7 +199,7 @@ class _RhythmMasterScreenState extends ConsumerState<RhythmMasterScreen> with Si
   Color _getAccuracyColor(String label) {
     switch (label) {
       case 'PERFECT': return DesignSystem.success;
-      case 'GREAT': return DesignSystem.primary;
+      case 'GREAT': return DesignSystem.accent(context);
       case 'GOOD': return DesignSystem.accentAmber;
       case 'OK': return DesignSystem.accentOrange;
       default: return DesignSystem.error;

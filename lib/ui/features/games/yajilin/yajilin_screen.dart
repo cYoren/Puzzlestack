@@ -255,7 +255,7 @@ class _YajilinScreenState extends ConsumerState<YajilinScreen> {
                     borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                     border: Border.all(
                       color: isSelected
-                          ? DesignSystem.primary
+                          ? DesignSystem.accent(context)
                           : (cell.isClue ? DesignSystem.gameAmber : colorScheme.outline.withValues(alpha: 0.2)),
                       width: isSelected ? 2.5 : 1,
                     ),
@@ -328,7 +328,7 @@ class _YajilinEdgePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = DesignSystem.primary
+      ..color = colorScheme.primary
       ..strokeWidth = 4.0
       ..strokeCap = StrokeCap.round;
 

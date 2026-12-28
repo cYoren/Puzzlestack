@@ -263,7 +263,7 @@ class _StoryBuilderScreenState extends ConsumerState<StoryBuilderScreen> {
               child: Text(
                 '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -359,7 +359,9 @@ class _StoryBuilderScreenState extends ConsumerState<StoryBuilderScreen> {
             onTap: () => _onSentenceTapped(sentence),
             leading: CircleAvatar(
               backgroundColor: isCorrectlyPlaced ? DesignSystem.gameGreen : Colors.grey,
-              foregroundColor: Colors.white,
+              foregroundColor: DesignSystem.onColor(
+                isCorrectlyPlaced ? DesignSystem.gameGreen : Colors.grey,
+              ),
               child: Text(isCorrectlyPlaced ? '${correctIndex + 1}' : '?'),
             ),
             title: Text(

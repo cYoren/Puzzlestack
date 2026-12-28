@@ -168,7 +168,7 @@ class _TypingSpeedScreenState extends ConsumerState<TypingSpeedScreen> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w900,
-                            color: DesignSystem.primary,
+                            color: DesignSystem.accent(context),
                             letterSpacing: 1,
                           ),
                           textAlign: TextAlign.center,

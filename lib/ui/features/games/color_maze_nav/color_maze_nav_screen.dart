@@ -212,7 +212,7 @@ class _ColorMazeNavScreenState extends ConsumerState<ColorMazeNavScreen> {
                   ),
                   child: Text(
                     '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],
@@ -252,14 +252,14 @@ class _ColorMazeNavScreenState extends ConsumerState<ColorMazeNavScreen> {
                           borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                           border: Border.all(
                             color: isPlayer
-                                ? DesignSystem.primary
+                                ? DesignSystem.accent(context)
                                 : (isTarget ? Colors.purple : tileColor.withValues(alpha: 0.4)),
                             width: isPlayer || isTarget ? 3.0 : 1.0,
                           ),
                         ),
                         alignment: Alignment.center,
                         child: isPlayer
-                            ? Icon(Icons.directions_walk_rounded, color: DesignSystem.primary, size: 28)
+                            ? Icon(Icons.directions_walk_rounded, color: DesignSystem.accent(context), size: 28)
                             : (isTarget
                                 ? const Icon(Icons.flag_rounded, color: Colors.purple, size: 28)
                                 : null),

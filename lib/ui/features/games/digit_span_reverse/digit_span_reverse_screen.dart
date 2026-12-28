@@ -148,10 +148,10 @@ class _DigitSpanReverseScreenState
         child: Text(
           text,
           key: ValueKey(state.currentDigitIndex),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 100,
             fontWeight: FontWeight.w900,
-            color: DesignSystem.primary,
+            color: DesignSystem.accent(context),
           ),
         ),
       );

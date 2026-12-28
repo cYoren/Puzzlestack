@@ -363,7 +363,7 @@ List<T> orderPassByRhythm<T extends Object>({
   required String Function(T item) idOf,
   required DealHistory history,
   required Random random,
-  String? previousLastId,
+  List<String> recent = const <String>[],
   List<String> leadingIds = const <String>[],
   int startingBeat = 0,
 }) {
@@ -374,7 +374,14 @@ List<T> orderPassByRhythm<T extends Object>({
   final Set<String> remaining = byId.keys.toSet();
   final List<T> ordered = <T>[];
   final List<CardKind> rhythm = dealRhythmFor(history);
-  String? lastId = previousLastId;
+  final trail = List<String>.of(recent);
+
+  void deal(String id) {
+    remaining.remove(id);
+    ordered.add(byId[id]!);
+    trail.add(id);
+  }
+
   final List<String> pendingLeading = <String>[];
 
   bool guardAllows(String id, String? last) {
@@ -388,42 +395,19 @@ List<T> orderPassByRhythm<T extends Object>({
     return true;
   }
 
-  List<String> pickFrom({required CardKind? kind, required bool familyGuard}) {
-    final String? lastFamily = lastId == null ? null : dealFamilyOf(lastId);
-    return <String>[
-      for (final String id in remaining)
-        if ((kind == null || cardKindOf(id) == kind) &&
-            id != lastId &&
-            (!familyGuard ||
-                lastFamily == null ||
-                dealFamilyOf(id) != lastFamily))
-          id,
-    ];
-  }
-
-  String pickWithThinkFallback(CardKind wanted) {
-    List<String> candidates = pickFrom(kind: wanted, familyGuard: true);
-    if (candidates.isEmpty && wanted != CardKind.think) {
-      candidates = pickFrom(kind: CardKind.think, familyGuard: true);
-    }
-    if (candidates.isEmpty) {
-      candidates = pickFrom(kind: null, familyGuard: true);
-    }
-    if (candidates.isEmpty) {
-      candidates = pickFrom(kind: null, familyGuard: false);
-    }
-    if (candidates.isEmpty) {
-      candidates = remaining.toList();
-    }
-    return _weightedPick(candidates, history, random);
-  }
+  String pickWithThinkFallback(CardKind wanted) => _pickNext(
+    pool: remaining.toList(growable: false),
+    wantedKind: wanted,
+    trail: trail,
+    spacing: recent.length,
+    history: history,
+    random: random,
+  );
 
   for (final String lead in leadingIds) {
     if (remaining.contains(lead)) {
-      if (guardAllows(lead, lastId)) {
-        remaining.remove(lead);
-        ordered.add(byId[lead]!);
-        lastId = lead;
+      if (guardAllows(lead, trail.lastOrNull)) {
+        deal(lead);
       } else {
         pendingLeading.add(lead);
       }
@@ -431,9 +415,7 @@ List<T> orderPassByRhythm<T extends Object>({
         cardKindOf(lead) == CardKind.word &&
         remaining.isNotEmpty) {
       final String substitute = pickWithThinkFallback(CardKind.think);
-      remaining.remove(substitute);
-      ordered.add(byId[substitute]!);
-      lastId = substitute;
+      deal(substitute);
     }
   }
 
@@ -441,17 +423,17 @@ List<T> orderPassByRhythm<T extends Object>({
   while (remaining.isNotEmpty) {
     if (pendingLeading.isNotEmpty) {
       final int pendingIndex = pendingLeading.indexWhere(
-        (String id) => remaining.contains(id) && guardAllows(id, lastId),
+        (String id) =>
+            remaining.contains(id) && guardAllows(id, trail.lastOrNull),
       );
       if (pendingIndex >= 0) {
         final String id = pendingLeading.removeAt(pendingIndex);
-        remaining.remove(id);
-        ordered.add(byId[id]!);
-        lastId = id;
+        deal(id);
         beat++;
         continue;
       }
     }
+    final lastId = trail.lastOrNull;
     CardKind wanted = rhythm[beat % rhythm.length];
     beat++;
     if ((wanted == CardKind.word || wanted == CardKind.snap) &&
@@ -460,9 +442,7 @@ List<T> orderPassByRhythm<T extends Object>({
       wanted = CardKind.think;
     }
     final String chosen = pickWithThinkFallback(wanted);
-    remaining.remove(chosen);
-    ordered.add(byId[chosen]!);
-    lastId = chosen;
+    deal(chosen);
   }
 
   return ordered;

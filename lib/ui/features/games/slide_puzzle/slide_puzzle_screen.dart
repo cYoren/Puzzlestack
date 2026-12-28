@@ -77,7 +77,7 @@ class SlidePuzzleScreen extends ConsumerWidget {
             Text(
               l10n.slidePuzzleTileSlider,
               style: TextStyle(
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
                 fontSize: isSmall ? 12 : 14,
                 letterSpacing: 2,
                 fontWeight: FontWeight.w900,
@@ -141,7 +141,7 @@ class SlidePuzzleScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: isSmall ? 20 : 28,
                       fontWeight: FontWeight.w900,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),

@@ -961,7 +961,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   pace,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color: DesignSystem.primary,
+                    color: DesignSystem.accent(context),
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.4,
                   ),
@@ -1006,7 +1006,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                             CustomPageRoute(page: next.builder(nav.context)),
                           );
                         },
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         padding: const EdgeInsets.symmetric(
                           vertical: 10,
                           horizontal: 16,
@@ -1014,9 +1014,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                         child: Center(
                           child: Text(
                             l10n.playNext.toUpperCase(),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Geist',
-                              color: Colors.white,
+                              color: DesignSystem.onAccent(context),
                               fontWeight: FontWeight.w700,
                               fontSize: DesignSystem.fontSizeMD,
                               letterSpacing: 0.5,
@@ -1030,7 +1030,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
               else
                 TangibleButton(
                   onTap: widget.onPlayAgain,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                   padding: const EdgeInsets.symmetric(
                     vertical: 10,
                     horizontal: 16,
@@ -1038,9 +1038,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   child: Center(
                     child: Text(
                       l10n.playAgain.toUpperCase(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Geist',
-                        color: Colors.white,
+                        color: DesignSystem.onAccent(context),
                         fontWeight: FontWeight.w700,
                         fontSize: DesignSystem.fontSizeMD,
                         letterSpacing: 0.5,

@@ -146,7 +146,7 @@ class WordMastermindScreen extends ConsumerWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surface,
               border: Border.all(
-                color: letter.isNotEmpty ? DesignSystem.primary : Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
+                color: letter.isNotEmpty ? DesignSystem.accent(context) : Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
                 width: letter.isNotEmpty ? 2 : 1,
               ),
               borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
@@ -203,7 +203,7 @@ class WordMastermindScreen extends ConsumerWidget {
                     notifier.addLetter(key);
                   }
                 },
-                color: (key == 'ENTER' || key == 'DEL') ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
+                color: (key == 'ENTER' || key == 'DEL') ? DesignSystem.accent(context) : Theme.of(context).colorScheme.surface,
                 shadowColor: (key == 'ENTER' || key == 'DEL') ? DesignSystem.primaryShadow : Theme.of(context).colorScheme.outline,
                 depth: 2,
                 padding: EdgeInsets.zero,
@@ -211,7 +211,7 @@ class WordMastermindScreen extends ConsumerWidget {
                   height: keyHeight,
                   alignment: Alignment.center,
                   child: key == 'DEL' 
-                    ? const Icon(Icons.backspace_rounded, size: 16, color: Colors.white) 
+                    ? Icon(Icons.backspace_rounded, size: 16, color: DesignSystem.onAccent(context)) 
                     : FittedBox(
                         child: Padding(
                           padding: const EdgeInsets.all(4.0),
@@ -220,7 +220,7 @@ class WordMastermindScreen extends ConsumerWidget {
                             style: TextStyle(
                               fontWeight: FontWeight.w900, 
                               fontSize: (key == 'ENTER' || key == 'DEL') ? 9 : 11,
-                              color: (key == 'ENTER' || key == 'DEL') ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                              color: (key == 'ENTER' || key == 'DEL') ? DesignSystem.onAccent(context) : Theme.of(context).colorScheme.onSurface,
                             )
                           ),
                         ),

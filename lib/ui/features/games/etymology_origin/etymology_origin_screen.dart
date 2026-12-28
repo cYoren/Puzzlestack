@@ -71,7 +71,7 @@ class _EtymologyOriginScreenState extends ConsumerState<EtymologyOriginScreen> {
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return Padding(
@@ -85,8 +85,8 @@ class _EtymologyOriginScreenState extends ConsumerState<EtymologyOriginScreen> {
                         shadowColor: DesignSystem.gameGreen.withValues(alpha: 0.7),
                         child: Text(
                           state.word,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: DesignSystem.onColor(DesignSystem.gameGreen),
                             fontSize: 32,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 2,
@@ -129,8 +129,8 @@ class _EtymologyOriginScreenState extends ConsumerState<EtymologyOriginScreen> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w900,
                                   fontSize: 16,
-                                  color: (state.isGameOver && (isCorrect || isSelected)) 
-                                      ? Colors.white 
+                                  color: (state.isGameOver && (isCorrect || isSelected))
+                                      ? DesignSystem.onColor(btnColor)
                                       : colorScheme.onSurface,
                                 ),
                               ),

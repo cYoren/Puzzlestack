@@ -71,7 +71,7 @@ class _AffixFactoryScreenState extends ConsumerState<AffixFactoryScreen> {
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return Padding(
@@ -85,8 +85,8 @@ class _AffixFactoryScreenState extends ConsumerState<AffixFactoryScreen> {
                         shadowColor: DesignSystem.gameAmber.withValues(alpha: 0.7),
                         child: Text(
                           state.root,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: DesignSystem.onColor(DesignSystem.gameAmber),
                             fontSize: 32,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 2,
@@ -111,7 +111,7 @@ class _AffixFactoryScreenState extends ConsumerState<AffixFactoryScreen> {
                           final isSelected = state.selectedAffixes.contains(option);
                           final isCorrect = state.correctAffixes.contains(option);
                           
-                          Color btnColor = isSelected ? DesignSystem.primary : colorScheme.surface;
+                          Color btnColor = isSelected ? DesignSystem.accent(context) : colorScheme.surface;
                           Color shadowColor = isSelected ? DesignSystem.primary.withValues(alpha: 0.7) : colorScheme.outline;
                           
                           if (state.isGameOver) {
@@ -138,8 +138,8 @@ class _AffixFactoryScreenState extends ConsumerState<AffixFactoryScreen> {
                                   style: TextStyle(
                                     fontWeight: FontWeight.w900,
                                     fontSize: 18,
-                                    color: (isSelected || (state.isGameOver && isCorrect)) 
-                                        ? Colors.white 
+                                    color: (isSelected || (state.isGameOver && isCorrect))
+                                        ? DesignSystem.onColor(btnColor)
                                         : colorScheme.onSurface,
                                   ),
                                 ),
@@ -151,17 +151,21 @@ class _AffixFactoryScreenState extends ConsumerState<AffixFactoryScreen> {
                       const Spacer(),
                       TangibleButton(
                         onTap: state.selectedAffixes.length == state.correctAffixes.length ? notifier.submit : null,
-                        color: state.selectedAffixes.length == state.correctAffixes.length ? DesignSystem.primary : colorScheme.surface.withValues(alpha: 0.5),
+                        color: state.selectedAffixes.length == state.correctAffixes.length ? DesignSystem.accent(context) : colorScheme.surface.withValues(alpha: 0.5),
                         shadowColor: DesignSystem.primary.withValues(alpha: 0.5),
                         depth: 4,
                         padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'SUBMIT',
                             style: TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 18,
-                              color: Colors.white,
+                              color: DesignSystem.onColor(
+                                state.selectedAffixes.length == state.correctAffixes.length
+                                    ? DesignSystem.accent(context)
+                                    : colorScheme.surface,
+                              ),
                             ),
                           ),
                         ),

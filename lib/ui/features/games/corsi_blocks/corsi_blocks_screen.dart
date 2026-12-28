@@ -97,7 +97,7 @@ class _CorsiBlocksScreenState extends ConsumerState<CorsiBlocksScreen> {
     Color color = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7);
     if (state.phase == CorsiPhase.showing) {
       text = l10n.corsiBlocksWatch;
-      color = DesignSystem.primary;
+      color = DesignSystem.accent(context);
     } else if (state.phase == CorsiPhase.inputting) {
       text = l10n.corsiBlocksRepeat;
       color = DesignSystem.accentBerry;
@@ -150,8 +150,8 @@ class _CorsiBlocksScreenState extends ConsumerState<CorsiBlocksScreen> {
                 depth: isHighlighted ? 1.0 : 3.0,
                 child: Center(
                   child: isHighlighted 
-                      ? const Icon(Icons.star_rounded, color: Colors.white, size: 32)
-                      : (isTapped ? const Icon(Icons.check_rounded, color: DesignSystem.primary, size: 24) : null),
+                      ? Icon(Icons.star_rounded, color: DesignSystem.onColor(DesignSystem.accentAmber), size: 32)
+                      : (isTapped ? Icon(Icons.check_rounded, color: DesignSystem.accent(context), size: 24) : null),
                 ),
               );
             },
@@ -176,7 +176,7 @@ class _CorsiBlocksScreenState extends ConsumerState<CorsiBlocksScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statSpan, '${state.currentLength}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

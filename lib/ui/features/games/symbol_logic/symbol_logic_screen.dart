@@ -174,7 +174,7 @@ class _SymbolLogicScreenState extends ConsumerState<SymbolLogicScreen> {
                 style: TextStyle(
                   fontSize: resultSize,
                   fontWeight: FontWeight.w900,
-                  color: eq.isQuestion ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface,
+                  color: eq.isQuestion ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ),
@@ -229,12 +229,12 @@ class _SymbolLogicScreenState extends ConsumerState<SymbolLogicScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.backspace_rounded, color: Colors.white, size: 18),
+                      Icon(Icons.backspace_rounded, color: DesignSystem.onColor(DesignSystem.accentBerry), size: 18),
                       const SizedBox(width: DesignSystem.spaceSM),
                       Text(
                         l10n.btnClear,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: DesignSystem.onColor(DesignSystem.accentBerry),
                           fontWeight: FontWeight.w900,
                           fontSize: 14,
                         ),
@@ -246,7 +246,7 @@ class _SymbolLogicScreenState extends ConsumerState<SymbolLogicScreen> {
               const SizedBox(width: DesignSystem.spaceMD),
               Expanded(
                 child: TangibleButton(
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                   shadowColor: DesignSystem.primaryShadow,
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   onTap: () {
@@ -256,12 +256,12 @@ class _SymbolLogicScreenState extends ConsumerState<SymbolLogicScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.check_rounded, color: Colors.white, size: 18),
+                      Icon(Icons.check_rounded, color: DesignSystem.onAccent(context), size: 18),
                       const SizedBox(width: DesignSystem.spaceSM),
                       Text(
                         l10n.btnSubmit,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: DesignSystem.onAccent(context),
                           fontWeight: FontWeight.w900,
                           fontSize: 14,
                         ),

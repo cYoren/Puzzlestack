@@ -298,7 +298,7 @@ class _ModuloPathScreenState extends ConsumerState<ModuloPathScreen> {
                                     borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
                                     border: Border.all(
                                       color: _userPath.contains(Point(r, c))
-                                          ? DesignSystem.primary
+                                          ? DesignSystem.accent(context)
                                           : Colors.transparent,
                                       width: 2.5,
                                     ),
@@ -313,7 +313,7 @@ class _ModuloPathScreenState extends ConsumerState<ModuloPathScreen> {
                                           fontSize: 22,
                                           fontWeight: FontWeight.bold,
                                           color: _userPath.contains(Point(r, c))
-                                              ? DesignSystem.primary
+                                              ? DesignSystem.accent(context)
                                               : (isDark ? Colors.white70 : Colors.black87),
                                         ),
                                       ),

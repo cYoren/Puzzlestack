@@ -107,6 +107,20 @@ class DesignSystem {
   static Color onAccent(BuildContext context) =>
       _isDark(context) ? const Color(0xFF0B0A1A) : Colors.white;
 
+  /// Text and glyphs that sit on an arbitrary fill: white on a dark colour,
+  /// near-black on a light one. Used for the success, amber and berry buttons
+  /// that are not the live colour but still have to read.
+  static Color onColor(Color background, {Color? over}) {
+    final Color fill = background.a < 1.0 && over != null
+        ? Color.alphaBlend(background, over)
+        : background;
+    final double luminance = fill.computeLuminance();
+    const Color dark = Color(0xFF000000);
+    final double withWhite = 1.05 / (luminance + 0.05);
+    final double withDark = (luminance + 0.05) / (dark.computeLuminance() + 0.05);
+    return withWhite >= withDark ? Colors.white : dark;
+  }
+
   static Color muted(BuildContext context) =>
       _isDark(context) ? cardMutedDark : cardMuted;
 

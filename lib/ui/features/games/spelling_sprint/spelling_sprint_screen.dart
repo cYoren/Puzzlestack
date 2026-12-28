@@ -129,7 +129,7 @@ class _SpellingSprintScreenState extends ConsumerState<SpellingSprintScreen> {
             style: TextStyle(
               fontWeight: FontWeight.w900,
               fontSize: isSmall ? 16 : 20,
-              color: color ?? DesignSystem.primary,
+              color: color ?? DesignSystem.accent(context),
             ),
           ),
         ],
@@ -224,7 +224,7 @@ class _SpellingSprintScreenState extends ConsumerState<SpellingSprintScreen> {
                     child: Text(
                       state.availableLetters[index],
                       style: TextStyle(
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         fontSize: isSmall ? 20 : 24,
                         fontWeight: FontWeight.w900,
                       ),

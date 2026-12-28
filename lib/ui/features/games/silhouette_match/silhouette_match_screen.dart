@@ -138,7 +138,7 @@ class _SilhouetteMatchScreenState extends ConsumerState<SilhouetteMatchScreen> {
         ],
       ),
       child: CustomPaint(
-        painter: SilhouettePainter(cubes, onSurfaceColor: onSurfaceColor, isWireframe: true),
+        painter: SilhouettePainter(cubes, onSurfaceColor: onSurfaceColor, primaryColor: DesignSystem.accent(context), isWireframe: true),
       ),
     );
   }
@@ -156,7 +156,7 @@ class _SilhouetteMatchScreenState extends ConsumerState<SilhouetteMatchScreen> {
         borderColor = DesignSystem.error;
       }
     } else if (isSelected) {
-      borderColor = DesignSystem.primary;
+      borderColor = DesignSystem.accent(context);
     }
 
     return GestureDetector(
@@ -181,7 +181,7 @@ class _SilhouetteMatchScreenState extends ConsumerState<SilhouetteMatchScreen> {
           children: [
             CustomPaint(
               size: const Size(120, 120),
-              painter: SilhouettePainter(state.options[index], onSurfaceColor: onSurfaceColor, isWireframe: false),
+              painter: SilhouettePainter(state.options[index], onSurfaceColor: onSurfaceColor, primaryColor: DesignSystem.accent(context), isWireframe: false),
             ),
             if (showResult && isCorrect)
               const Positioned(top: 4, right: 4, child: Icon(Icons.check_circle, color: DesignSystem.success, size: 20)),
@@ -198,8 +198,9 @@ class SilhouettePainter extends CustomPainter {
   final List<ProjectedCube> cubes;
   final bool isWireframe;
   final Color onSurfaceColor;
+  final Color primaryColor;
 
-  SilhouettePainter(this.cubes, {required this.onSurfaceColor, required this.isWireframe});
+  SilhouettePainter(this.cubes, {required this.onSurfaceColor, required this.primaryColor, required this.isWireframe});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -207,7 +208,7 @@ class SilhouettePainter extends CustomPainter {
 
     if (isWireframe) {
       final paint = Paint()
-        ..color = DesignSystem.primary
+        ..color = primaryColor
         ..strokeWidth = 2
         ..style = PaintingStyle.stroke;
 
@@ -218,11 +219,11 @@ class SilhouettePainter extends CustomPainter {
       }
     } else {
       final fillPaint = Paint()
-        ..color = DesignSystem.primary.withValues(alpha: 0.4)
+        ..color = primaryColor.withValues(alpha: 0.4)
         ..style = PaintingStyle.fill;
 
       final strokePaint = Paint()
-        ..color = DesignSystem.primary
+        ..color = primaryColor
         ..strokeWidth = 1.5
         ..style = PaintingStyle.stroke;
 

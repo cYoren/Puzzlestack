@@ -123,7 +123,7 @@ class _MissingOperatorScreenState extends ConsumerState<MissingOperatorScreen> {
     children.add(const SizedBox(width: DesignSystem.spaceSM));
     children.add(Text('=', style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900, color: Theme.of(context).colorScheme.onSurface)));
     children.add(const SizedBox(width: DesignSystem.spaceSM));
-    children.add(_buildNumber(problem.result, color: DesignSystem.primary));
+    children.add(_buildNumber(problem.result, color: DesignSystem.accent(context)));
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceSM),
@@ -166,7 +166,7 @@ class _MissingOperatorScreenState extends ConsumerState<MissingOperatorScreen> {
           color: isSelected ? DesignSystem.primary.withValues(alpha: 0.1) : Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
           border: Border.all(
-            color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.outline,
+            color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.outline,
             width: 2,
           ),
         ),

@@ -745,7 +745,7 @@ class _PaceCard extends ConsumerWidget {
                       Text(
                         _formatTime(entry.value.bestMs ?? 0),
                         style: theme.textTheme.labelMedium?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           fontWeight: FontWeight.w900,
                         ),
                       ),

@@ -77,6 +77,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   late final AnimationController _reveal;
 
   int _index = 0;
+  bool _pinDismissed = false;
   double _drag = 0;
 
   static const double _slop = 22;
@@ -142,9 +143,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     if (_deckInstance == null) {
       _localeCode = resolvedLocale;
       final DealHistory initialHistory = _buildHistory(localeCode: _localeCode);
+      _pinDismissed = initialHistory.blocked.contains(widget.startGameId);
       _deckInstance = FeedDeck(
         categoryId: widget.categoryId,
-        hidden: initialHistory.blocked,
         history: initialHistory,
         includeFirstTen:
             widget.startGameId == null && widget.categoryId == null,
@@ -248,7 +249,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   }
 
   GameMetadata _gameAt(int index) {
-    if (index == 0 && widget.startGameId != null) {
+    if (index == 0 && !_pinDismissed && widget.startGameId != null) {
       final GameMetadata? pinned = GameFeed.find(widget.startGameId!);
       if (pinned != null) return pinned;
     }
@@ -501,18 +502,21 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   void _block(GameMetadata game) {
     final l10n = AppLocalizations.of(context);
     HapticFeedbackUtil.mediumImpact();
-    ref.read(userDataProvider.notifier).toggleHideGame(game.id);
+    ref.read(userDataProvider.notifier).setGameHidden(game.id, value: true);
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.fromLTRB(24, 0, 24, 88),
+          margin: const EdgeInsets.fromLTRB(24, 0, 24, 148),
           content: Text(l10n?.gameHidden ?? 'Hidden from the deal'),
           action: SnackBarAction(
             label: l10n?.undo ?? 'Undo',
             onPressed: () {
-              ref.read(userDataProvider.notifier).toggleHideGame(game.id);
+              if (!mounted) return;
+              ref
+                  .read(userDataProvider.notifier)
+                  .setGameHidden(game.id, value: false);
             },
           ),
           duration: const Duration(seconds: 4),
@@ -697,8 +701,21 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
     });
     ref.listen<UserData>(userDataProvider, (previous, next) {
       if (_deckInstance == null || _showingOnboarding) return;
-      if (!listEquals(previous?.hiddenGameIds, next.hiddenGameIds) ||
-          !listEquals(previous?.favoriteGameIds, next.favoriteGameIds)) {
+      if (!listEquals(previous?.hiddenGameIds, next.hiddenGameIds)) {
+        final current = _gameAt(_index).id;
+        final dismiss = next.hiddenGameIds?.contains(current) ?? false;
+        setState(() {
+          // Replace this slot so Back cannot resurrect a hidden card.
+          // Undo restores eligibility without interrupting the new board.
+          if (dismiss) {
+            if (_index == 0) _pinDismissed = true;
+            _currentCardSolved = false;
+            _cardShownAt = DateTime.now();
+          }
+          _syncDeck(keepThroughIndex: dismiss ? _index - 1 : _index);
+          if (dismiss) _seenThisSession.add(_gameAt(_index).id);
+        });
+      } else if (!listEquals(previous?.favoriteGameIds, next.favoriteGameIds)) {
         _syncDeck();
       }
     });
@@ -1183,7 +1200,7 @@ class _FeedCardState extends ConsumerState<_FeedCard>
             Text(
               goal,
               key: ValueKey<String>('feed_goal_${widget.game.id}'),
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: DesignSystem.fontSizeXS,
@@ -1207,14 +1224,16 @@ class _FeedCardState extends ConsumerState<_FeedCard>
     final l10n = AppLocalizations.of(context);
     final bool compact = MediaQuery.sizeOf(context).height < 760;
     final bool narrow = MediaQuery.sizeOf(context).width < 360;
+    // A preview is inset further than the live card while swiping.
+    final bool insetPreview = !widget.live && narrow;
     final bool veryNarrow = MediaQuery.sizeOf(context).width <= 320;
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        veryNarrow ? 10 : (narrow ? 12 : 18),
-        compact ? 8 : 12,
-        narrow ? 8 : 12,
-        compact ? 6 : 10,
+        insetPreview ? 0 : (veryNarrow ? 10 : (narrow ? 12 : 18)),
+        compact ? 4 : 8,
+        insetPreview ? 0 : (narrow ? 8 : 12),
+        compact ? 2 : 6,
       ),
       decoration: BoxDecoration(
         border: Border(
@@ -1224,86 +1243,98 @@ class _FeedCardState extends ConsumerState<_FeedCard>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: Text(
-              widget.game.titleGetter(context),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'Bebas Neue',
-                fontSize: veryNarrow
-                    ? DesignSystem.fontSizeLG
-                    : compact
-                    ? DesignSystem.fontSize2XL
-                    : DesignSystem.fontSize3XL,
-                height: 0.95,
-                letterSpacing: 0.4,
-                color: colors.onSurface,
-              ),
-            ),
-          ),
-          SizedBox(height: compact ? 4 : 8),
           Row(
             children: [
-              _quietButton(
-                context,
-                icon: Icons.refresh_rounded,
-                tooltip: l10n?.restartPuzzle ?? 'Restart',
-                onTap: widget.onRestart,
-                narrow: narrow,
-              ),
-              if (onHint != null)
-                _quietButton(
-                  context,
-                  key: ValueKey<String>('feed_hint_${widget.game.id}'),
-                  icon: Icons.lightbulb_outline_rounded,
-                  tooltip: 'Hint',
-                  onTap: () => requestHint(context, ref, onHint),
-                  narrow: narrow,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: Text(
+                    widget.game.titleGetter(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Bebas Neue',
+                      fontSize: veryNarrow
+                          ? DesignSystem.fontSizeLG
+                          : compact
+                          ? DesignSystem.fontSize2XL
+                          : DesignSystem.fontSize3XL,
+                      height: 0.95,
+                      letterSpacing: 0.4,
+                      color: colors.onSurface,
+                    ),
+                  ),
                 ),
-              _quietButton(
-                context,
-                icon: Icons.help_outline_rounded,
-                tooltip: l10n?.howToPlay ?? 'How to Play',
-                onTap: widget.onGuide,
-                narrow: narrow,
               ),
-              const Spacer(),
-              _quietButton(
-                context,
-                icon: widget.liked
-                    ? Icons.favorite_rounded
-                    : Icons.favorite_border_rounded,
-                tooltip: widget.liked
-                    ? 'Remove from favourites'
-                    : 'Add to favourites',
-                onTap: widget.onLike,
-                tinted: widget.liked,
-                narrow: narrow,
+              _nextButton(context, accent, l10n),
+            ],
+          ),
+          if (!compact) const SizedBox(height: 4),
+          // A swipe preview can be narrower than the viewport. Keep the
+          // puzzle controls and preference controls together at full size.
+          OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.center,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _quietButton(
+                    context,
+                    icon: Icons.refresh_rounded,
+                    tooltip: l10n?.restartPuzzle ?? 'Restart',
+                    onTap: widget.onRestart,
+                  ),
+                  if (onHint != null)
+                    _quietButton(
+                      context,
+                      key: ValueKey<String>('feed_hint_${widget.game.id}'),
+                      icon: Icons.lightbulb_outline_rounded,
+                      tooltip: 'Hint',
+                      onTap: () => requestHint(context, ref, onHint),
+                    ),
+                  _quietButton(
+                    context,
+                    icon: Icons.help_outline_rounded,
+                    tooltip: l10n?.howToPlay ?? 'How to Play',
+                    onTap: widget.onGuide,
+                  ),
+                ],
               ),
-              _quietButton(
-                context,
-                key: ValueKey<String>('feed_dislike_${widget.game.id}'),
-                icon: widget.disliked
-                    ? Icons.thumb_down_rounded
-                    : Icons.thumb_down_off_alt_rounded,
-                tooltip: widget.disliked
-                    ? 'Undo less like this'
-                    : 'Less like this',
-                onTap: widget.onDislike,
-                ink: widget.disliked,
-                narrow: narrow,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _quietButton(
+                    context,
+                    icon: widget.liked
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    tooltip: widget.liked
+                        ? 'Remove from favourites'
+                        : 'Add to favourites',
+                    onTap: widget.onLike,
+                    tinted: widget.liked,
+                  ),
+                  _quietButton(
+                    context,
+                    key: ValueKey<String>('feed_dislike_${widget.game.id}'),
+                    icon: widget.disliked
+                        ? Icons.thumb_down_rounded
+                        : Icons.thumb_down_off_alt_rounded,
+                    tooltip: widget.disliked
+                        ? 'Undo less like this'
+                        : 'Less like this',
+                    onTap: widget.onDislike,
+                    ink: widget.disliked,
+                  ),
+                  _quietButton(
+                    context,
+                    icon: Icons.visibility_off_outlined,
+                    tooltip: 'Hide from the deal',
+                    onTap: widget.onBlock,
+                  ),
+                ],
               ),
-              _quietButton(
-                context,
-                icon: Icons.visibility_off_outlined,
-                tooltip: 'Hide from the deal',
-                onTap: widget.onBlock,
-                narrow: narrow,
-              ),
-              const SizedBox(width: 4),
-              Flexible(child: _nextButton(context, accent, l10n)),
             ],
           ),
         ],
@@ -1319,7 +1350,6 @@ class _FeedCardState extends ConsumerState<_FeedCard>
     required VoidCallback onTap,
     bool tinted = false,
     bool ink = false,
-    bool narrow = false,
   }) {
     final Color muted = DesignSystem.muted(context);
     final Color accent = DesignSystem.accent(context);
@@ -1331,7 +1361,7 @@ class _FeedCardState extends ConsumerState<_FeedCard>
         onTap: onTap,
         radius: 22,
         child: SizedBox(
-          width: narrow ? 30 : 36,
+          width: 44,
           height: 44,
           child: Icon(
             icon,
@@ -1356,7 +1386,8 @@ class _FeedCardState extends ConsumerState<_FeedCard>
         onTap: widget.onNext,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          height: 40,
+          width: veryNarrow ? 80 : 94,
+          height: 44,
           padding: EdgeInsets.only(
             left: veryNarrow ? 10 : 14,
             right: veryNarrow ? 6 : 8,

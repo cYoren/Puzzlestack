@@ -300,7 +300,7 @@ class _WordSnakeTrailScreenState extends ConsumerState<WordSnakeTrailScreen> {
                   ),
                   child: Text(
                     'TARGET WORD: $_secretWord',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.primary, fontSize: 16),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: DesignSystem.accent(context), fontSize: 16),
                   ),
                 ),
                 Text(

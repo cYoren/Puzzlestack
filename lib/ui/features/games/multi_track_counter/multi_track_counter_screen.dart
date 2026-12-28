@@ -160,7 +160,7 @@ class _MultiTrackCounterScreenState extends ConsumerState<MultiTrackCounterScree
               decoration: BoxDecoration(
                 color: DesignSystem.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
-                border: Border.all(color: DesignSystem.primary.withValues(alpha: 0.2), width: 1.5),
+                border: Border.all(color: DesignSystem.accent(context).withValues(alpha: 0.2), width: 1.5),
               ),
                 child: GameHud(children: [
                   Text(
@@ -181,7 +181,7 @@ class _MultiTrackCounterScreenState extends ConsumerState<MultiTrackCounterScree
                     '$_score / $_targetScore',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                         ),
                   ),
                 ],
@@ -287,7 +287,9 @@ class _MultiTrackCounterScreenState extends ConsumerState<MultiTrackCounterScree
                                     style: TextStyle(
                                       fontSize: 32,
                                       fontWeight: FontWeight.bold,
-                                      color: isTarget ? Colors.white : (isDark ? Colors.white : Colors.black87),
+                                      color: isTarget
+                                          ? DesignSystem.onColor(DesignSystem.gameOrange)
+                                          : (isDark ? Colors.white : Colors.black87),
                                     ),
                                   ),
                                 ),

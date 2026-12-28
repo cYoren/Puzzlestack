@@ -110,7 +110,7 @@ class _CollatzScreenState extends ConsumerState<CollatzScreen> {
                             ref.read(collatzProvider.notifier).makeMove(0);
                           } : null,
                           color: isEven ? colorScheme.primary : colorScheme.surfaceContainerHighest,
-                          child: Text(AppLocalizations.of(context)!.collatzText, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 24)),
+                          child: Text(AppLocalizations.of(context)!.collatzText, style: TextStyle(color: DesignSystem.onColor(colorScheme.primary), fontWeight: FontWeight.bold, fontSize: 24)),
                         ),
                       ),
                       const SizedBox(width: DesignSystem.spaceMD),
@@ -121,7 +121,7 @@ class _CollatzScreenState extends ConsumerState<CollatzScreen> {
                             ref.read(collatzProvider.notifier).makeMove(2);
                           },
                           color: DesignSystem.accentEmerald,
-                          child: Text(AppLocalizations.of(context)!.collatzText1, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 24)),
+                          child: Text(AppLocalizations.of(context)!.collatzText1, style: TextStyle(color: DesignSystem.onColor(DesignSystem.accentEmerald), fontWeight: FontWeight.bold, fontSize: 24)),
                         ),
                       ),
                     ],
@@ -133,7 +133,7 @@ class _CollatzScreenState extends ConsumerState<CollatzScreen> {
                       ref.read(collatzProvider.notifier).makeMove(1);
                     },
                     color: colorScheme.secondary,
-                    child: Text(AppLocalizations.of(context)!.collatzText2, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 24)),
+                    child: Text(AppLocalizations.of(context)!.collatzText2, style: TextStyle(color: DesignSystem.onColor(colorScheme.secondary), fontWeight: FontWeight.bold, fontSize: 24)),
                   ),
                 ],
               ),

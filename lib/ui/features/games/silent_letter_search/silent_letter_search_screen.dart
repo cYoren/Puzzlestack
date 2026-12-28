@@ -69,7 +69,7 @@ class _SilentLetterSearchScreenState extends ConsumerState<SilentLetterSearchScr
         ),
       ],
       body: state.isLoading
-          ? const Center(child: CircularProgressIndicator(color: DesignSystem.primary))
+          ? Center(child: CircularProgressIndicator(color: DesignSystem.accent(context)))
           : LayoutBuilder(
               builder: (context, constraints) {
                 return Column(
@@ -100,7 +100,7 @@ class _SilentLetterSearchScreenState extends ConsumerState<SilentLetterSearchScr
                                       style: TextStyle(
                                         fontWeight: FontWeight.w900,
                                         fontSize: 24,
-                                        color: isSelected ? Colors.white : colorScheme.onSurface,
+                                        color: isSelected ? DesignSystem.onColor(DesignSystem.gameGreen) : colorScheme.onSurface,
                                       ),
                                     ),
                                   ),
@@ -120,11 +120,11 @@ class _SilentLetterSearchScreenState extends ConsumerState<SilentLetterSearchScr
                         shadowColor: const Color(0xFF166534),
                         depth: 4,
                         padding: const EdgeInsets.symmetric(vertical: 20),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'SUBMIT',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: DesignSystem.onColor(DesignSystem.gameGreen),
                               fontWeight: FontWeight.w900,
                               fontSize: 18,
                               letterSpacing: 1.2,

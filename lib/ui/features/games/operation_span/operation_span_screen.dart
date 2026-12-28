@@ -80,10 +80,10 @@ class _OperationSpanScreenState extends ConsumerState<OperationSpanScreen> {
           children: [
             Text(
               '${l10n.score}: ${state.score}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w900,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
             ),
             const SizedBox(height: DesignSystem.spaceLG),
@@ -170,7 +170,7 @@ class _OperationSpanScreenState extends ConsumerState<OperationSpanScreen> {
               child: TangibleButton(
                 onTap: () => notifier.answerMath(true),
                 color: DesignSystem.success,
-                child: Text(l10n.trueLabel.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                child: Text(l10n.trueLabel.toUpperCase(), style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900)),
               ),
             ),
             const SizedBox(width: DesignSystem.spaceMD),
@@ -178,7 +178,7 @@ class _OperationSpanScreenState extends ConsumerState<OperationSpanScreen> {
               child: TangibleButton(
                 onTap: () => notifier.answerMath(false),
                 color: DesignSystem.error,
-                child: Text(l10n.falseLabel.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+                child: Text(l10n.falseLabel.toUpperCase(), style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900)),
               ),
             ),
           ],
@@ -191,7 +191,7 @@ class _OperationSpanScreenState extends ConsumerState<OperationSpanScreen> {
     return Center(
       child: Text(
         state.currentLetter,
-        style: const TextStyle(fontSize: 80, fontWeight: FontWeight.w900, color: DesignSystem.primary),
+        style: TextStyle(fontSize: 80, fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
       ),
     );
   }

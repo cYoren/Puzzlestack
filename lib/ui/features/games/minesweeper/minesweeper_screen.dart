@@ -85,7 +85,7 @@ class _MinesweeperScreenState extends ConsumerState<MinesweeperScreen> {
                   ),
                   Text(
                     state.minesRemaining.toString(),
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: DesignSystem.primary),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
                   ),
                 ],
               ),
@@ -106,7 +106,9 @@ class _MinesweeperScreenState extends ConsumerState<MinesweeperScreen> {
                     style: TextStyle(
                       fontSize: 10, 
                       fontWeight: FontWeight.w900, 
-                      color: (state.isWon || state.isGameOver) ? Colors.white.withValues(alpha: 0.8) : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                      color: (state.isWon || state.isGameOver)
+                          ? DesignSystem.onColor(state.isWon ? DesignSystem.success : DesignSystem.error)
+                          : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                     ),
                   ),
                   Text(
@@ -114,7 +116,9 @@ class _MinesweeperScreenState extends ConsumerState<MinesweeperScreen> {
                     style: TextStyle(
                       fontSize: 14, 
                       fontWeight: FontWeight.w900, 
-                      color: (state.isWon || state.isGameOver) ? Colors.white : DesignSystem.primary,
+                      color: (state.isWon || state.isGameOver)
+                          ? DesignSystem.onColor(state.isWon ? DesignSystem.success : DesignSystem.error)
+                          : DesignSystem.accent(context),
                     ),
                   ),
                 ],
@@ -207,19 +211,19 @@ class _MinesweeperScreenState extends ConsumerState<MinesweeperScreen> {
     required VoidCallback onTap,
   }) {
     return TangibleButton(
-      color: isActive ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
+      color: isActive ? DesignSystem.accent(context) : Theme.of(context).colorScheme.surface,
       shadowColor: isActive ? DesignSystem.primaryShadow : Theme.of(context).colorScheme.outline,
       onTap: onTap,
       padding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceMD, vertical: DesignSystem.spaceSM),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: isActive ? Colors.white : Theme.of(context).colorScheme.onSurface),
+          Icon(icon, size: 18, color: isActive ? DesignSystem.onAccent(context) : Theme.of(context).colorScheme.onSurface),
           SizedBox(width: 6),
           Text(
             label,
             style: TextStyle(
-              color: isActive ? Colors.white : Theme.of(context).colorScheme.onSurface,
+              color: isActive ? DesignSystem.onAccent(context) : Theme.of(context).colorScheme.onSurface,
               fontWeight: FontWeight.w900,
               fontSize: 12,
               letterSpacing: 0.5,
@@ -347,7 +351,7 @@ class MinesweeperCellWidget extends ConsumerWidget {
 
   Color _getNumberColor(int n, BuildContext context) {
     switch (n) {
-      case 1: return DesignSystem.primary;
+      case 1: return DesignSystem.accent(context);
       case 2: return DesignSystem.success;
       case 3: return DesignSystem.error;
       case 4: return DesignSystem.accentBerry;
