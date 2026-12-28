@@ -1,18 +1,21 @@
 {
   "version": 1,
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "rule": "Check this file before pitching or building any puzzle. in_app means the decision already exists under app_id. variant means the family exists, state the rule delta or do not build. absent means known canon, not original. A puzzle is original only if its decision is not in this file and not a twin of a Deck game. Renaming does not make a puzzle original.",
   "entries": [
     {
       "canonical": "Black Box",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "black_box",
+      "app_title": "Black Box",
       "aliases": [
         "blackbox"
       ],
       "source": "tatham",
-      "note": "Hidden balls, beams hit/reflect/exit. No app equivalent."
+      "note": "Hidden balls, beams hit/reflect/exit. Library first, teaching gated.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Bridges",
@@ -531,16 +534,19 @@
     },
     {
       "canonical": "Undead",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "undead",
+      "app_title": "Undead",
       "aliases": [
         "undead",
         "haunted mirror maze",
         "ghosts vampires zombies"
       ],
       "source": "tatham",
-      "note": "Mirrors, ghosts/vampires/zombies visibility counts."
+      "note": "Mirrors, ghosts/vampires/zombies visibility counts. Library first, teaching gated.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Unequal",
@@ -753,14 +759,18 @@
     },
     {
       "canonical": "Sticks",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "stick_counts",
+      "app_title": "Stick Counts",
       "aliases": [
-        "sticks"
+        "sticks",
+        "tatebo-yokobo"
       ],
       "source": "unreleased",
-      "note": "Not in app. Check rules before pitching."
+      "note": "White number is stick length, black number counts stick ends pointing in. Library first, teaching gated.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Subsets",
@@ -1134,36 +1144,45 @@
     },
     {
       "canonical": "LITS",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "lits",
+      "app_title": "LITS",
       "aliases": [
         "lits"
       ],
       "source": "nikoli",
-      "note": "Shade tetrominoes, no 2x2, connected."
+      "note": "Shade one L, I, T or S tetromino per region, connected, no 2x2, same shapes never touch side by side. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Shakashaka",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "shakashaka",
+      "app_title": "Shakashaka",
       "aliases": [
         "shakashaka"
       ],
       "source": "nikoli",
-      "note": "Place triangles, white regions rectangular."
+      "note": "Place triangles, white regions rectangular. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Aqre",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "aqre",
+      "app_title": "Aqre",
       "aliases": [
         "aqre"
       ],
       "source": "nikoli",
-      "note": ""
+      "note": "One connected shaded group, region counts, no four in a row of either colour. Eric Fox, 2020. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Country Road",
@@ -1213,14 +1232,17 @@
     },
     {
       "canonical": "Creek",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "creek",
+      "app_title": "Creek",
       "aliases": [
         "creek"
       ],
       "source": "nikoli",
-      "note": "Corner clues, shade land, one river."
+      "note": "Corner clues count touching black cells. White connects, black is free, 2x2 black allowed. Not Nurikabe. Library.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Stitches",
@@ -2984,9 +3006,9 @@
     }
   ],
   "coverage": {
-    "visible_games": 194,
+    "visible_games": 201,
     "deck": 103,
-    "library": 91,
-    "visible_ids_covered": 194
+    "library": 98,
+    "visible_ids_covered": 201
   }
 }

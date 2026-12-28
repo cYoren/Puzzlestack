@@ -1,10 +1,10 @@
 # Puzzle aliases: one decision, many names
 
-Status: current, checked 2026-12-26. Owner: name ambiguity. Machine copy:
+Status: current, checked 2026-12-27. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 194 visible games (103 Deck, 91 Library)
+Coverage: all 201 visible games (103 Deck, 98 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -29,12 +29,12 @@ listed five unported Tatham puzzles and missed Net for the same reason.
 
 ## Simon Tatham's Portable Puzzle Collection: all 40
 
-33 in app as the same decision, 4 as a variant, 3 absent:
-Black Box, Net, Undead. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, 2026-12-27.
+35 in app as the same decision, 4 as a variant, 1 absent:
+Net. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box and Undead in Wave 3, 2026-12-27.
 
 | Canonical | Status | In app as | Also called | Note |
 | --- | --- | --- | --- | --- |
-| Black Box | absent | - | blackbox | Hidden balls, beams hit/reflect/exit. No app equivalent. |
+| Black Box | in_app | `black_box` (Black Box) | blackbox | Hidden balls, beams hit/reflect/exit. Library first, teaching gated. |
 | Bridges | in_app | `bridges` (Bridges) | hashiwokakero, hashi, islands |  |
 | Cube | in_app | `cube` (Cube) | rolling cube | Roll cube, swap bottom face colour, collect blue. |
 | Dominosa | in_app | `dominosa` (Dominosa) | domino placement |  |
@@ -70,7 +70,7 @@ Black Box, Net, Undead. Mosaic and Tracks entered Library in Wave 1, Palisade in
 | Towers | in_app | `skyscrapers` (Skyscrapers) | skyscrapers, towers |  |
 | Tracks | in_app | `tracks` | tracks, railway track, train tracks | One track A to B, row/column counts. |
 | Twiddle | in_app | `twiddle` (Twiddle) | twiddle | Rotate 2x2 blocks to order. |
-| Undead | absent | - | undead, haunted mirror maze, ghosts vampires zombies | Mirrors, ghosts/vampires/zombies visibility counts. |
+| Undead | in_app | `undead` (Undead) | undead, haunted mirror maze, ghosts vampires zombies | Mirrors, ghosts/vampires/zombies visibility counts. Library first, teaching gated. |
 | Unequal | in_app | `futoshiki` (Futoshiki) | futoshiki, hutosiki, unequal |  |
 | Unruly | in_app | `binary_puzzle` (Binary Puzzle) | binairo, takuzu, binary puzzle, unruly |  |
 | Untangle | in_app | `tangle_fix` (Tangle Fix) | untangle, planarity |  |
@@ -90,7 +90,7 @@ Black Box, Net, Undead. Mosaic and Tracks entered Library in Wave 1, Palisade in
 | Salad | in_app | `salad` (Salad) | salad, abc end view variant | Border first-letter clues with holes. |
 | Seismic | in_app | `seismic` (Ripple Effect) | ripple effect, seismic |  |
 | Spokes | absent | - | spokes | Not in app. Check rules before pitching. |
-| Sticks | absent | - | sticks | Not in app. Check rules before pitching. |
+| Sticks | in_app | `stick_counts` (Stick Counts) | sticks, tatebo-yokobo | White number is stick length, black number counts stick ends pointing in. Library first, teaching gated. |
 | Subsets | absent | - | subsets | Not in app. Check rules before pitching. |
 
 ## Nikoli, classic and brand names
@@ -121,14 +121,14 @@ Brand names stay out of app titles: use the app name in the third column.
 | Aquarium | in_app | `aquarium` | aquarium, water tanks | Tanks, water level, row/column counts. |
 | Suguru | in_app | `suguru` | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
 | Yin-Yang | in_app | `yin_yang` | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
-| LITS | absent | - | lits | Shade tetrominoes, no 2x2, connected. |
-| Shakashaka | absent | - | shakashaka | Place triangles, white regions rectangular. |
-| Aqre | absent | - | aqre |  |
+| LITS | in_app | `lits` (LITS) | lits | Shade one L, I, T or S tetromino per region, connected, no 2x2, same shapes never touch side by side. Library. |
+| Shakashaka | in_app | `shakashaka` (Shakashaka) | shakashaka | Place triangles, white regions rectangular. Library. |
+| Aqre | in_app | `aqre` (Aqre) | aqre | One connected shaded group, region counts, no four in a row of either colour. Eric Fox, 2020. Library. |
 | Country Road | absent | - | country road | Loop through regions, counts per region. |
 | Castle Wall | in_app | `castle_wall` | castle wall | Loop, clues inside/outside. |
 | Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
 | Chocona | absent | - | chocona | Shade rectangles, region counts. |
-| Creek | absent | - | creek | Corner clues, shade land, one river. |
+| Creek | in_app | `creek` (Creek) | creek | Corner clues count touching black cells. White connects, black is free, 2x2 black allowed. Not Nurikabe. Library. |
 | Stitches | in_app | `stitches` | stitches | Join touching regions with one stitch each. |
 | Tetravex | in_app | `edge_match` | tetravex, edge matching tiles, edge match | Shipped as Edge Match. |
 | Atomix | absent | - | atomix, katomic | Slide atoms to form molecule. |

@@ -117,6 +117,13 @@ import '../ui/features/games/mosaic/mosaic_metadata.dart';
 import '../ui/features/games/tracks/tracks_metadata.dart';
 import '../ui/features/games/suguru/suguru_metadata.dart';
 import '../ui/features/games/linjat/linjat_metadata.dart';
+import '../ui/features/games/black_box/black_box_metadata.dart';
+import '../ui/features/games/undead/undead_metadata.dart';
+import '../ui/features/games/creek/creek_metadata.dart';
+import '../ui/features/games/aqre/aqre_metadata.dart';
+import '../ui/features/games/lits/lits_metadata.dart';
+import '../ui/features/games/shakashaka/shakashaka_metadata.dart';
+import '../ui/features/games/stick_counts/stick_counts_metadata.dart';
 import '../ui/features/games/boats/boats_metadata.dart';
 import '../ui/features/games/mathrax/mathrax_metadata.dart';
 import '../ui/features/games/salad/salad_metadata.dart';
@@ -311,6 +318,13 @@ List<GameMetadata> _buildGameList() {
     tracksMetadata,
     suguruMetadata,
     linjatMetadata,
+    blackBoxMetadata,
+    undeadMetadata,
+    creekMetadata,
+    aqreMetadata,
+    litsMetadata,
+    shakashakaMetadata,
+    stickCountsMetadata,
     boatsMetadata,
     mathraxMetadata,
     saladMetadata,
