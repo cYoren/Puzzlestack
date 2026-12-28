@@ -47,9 +47,9 @@ class CaveBoard extends GridBoard<CaveState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (var cell = 0; cell < state.puzzle.cellCount; cell++)
-          ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (var cell = 0; cell < state.puzzle.cellCount; cell++)
+      ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   int _index(ElementRef element) => element.a * cols + element.b;
 
@@ -143,8 +143,7 @@ class CaveBoard extends GridBoard<CaveState> {
     }
 
     if (clue != null) {
-      final satisfied =
-          _engine.clueSatisfied(state.puzzle, state.marks, cell);
+      final satisfied = _engine.clueSatisfied(state.puzzle, state.marks, cell);
       final base = canvas.palette.ink;
       canvas.text(
         '$clue',

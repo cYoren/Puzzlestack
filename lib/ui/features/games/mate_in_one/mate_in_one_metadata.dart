@@ -6,7 +6,7 @@ import 'package:puzzle/utils/design_system.dart';
 import 'mate_in_one_screen.dart';
 
 /// Library only, never the feed: chess movement is outside knowledge.
-/// See NOTES.md for the catalog entry this needs at integration.
+/// The tier lives in docs/CATALOG.md.
 final mateInOneMetadata = GameMetadata(
   id: 'mate_in_one',
   category: 'LOGIC',

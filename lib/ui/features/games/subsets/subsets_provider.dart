@@ -42,8 +42,7 @@ class SubsetsState extends PuzzleState {
 
   bool get canUndo => history.isNotEmpty;
 
-  int get decided =>
-      entries.where((entry) => entry != kSubsetsUnset).length;
+  int get decided => entries.where((entry) => entry != kSubsetsUnset).length;
 
   SubsetsState copyWith({
     List<int>? entries,
@@ -114,8 +113,7 @@ class SubsetsNotifier extends _$SubsetsNotifier {
     if (cell == null || letter < 0 || letter > 3) return;
     if (state.isSolved || state.puzzle.isGiven(cell)) return;
     final entries = [...state.entries];
-    final current =
-        entries[cell] == kSubsetsUnset ? 0 : entries[cell];
+    final current = entries[cell] == kSubsetsUnset ? 0 : entries[cell];
     entries[cell] = current ^ (1 << letter);
     _apply(entries);
   }
@@ -174,11 +172,7 @@ class SubsetsNotifier extends _$SubsetsNotifier {
     _apply(List<int>.of(state.puzzle.solution));
   }
 
-  void _apply(
-    List<int> entries, {
-    int? focusedCell,
-    int? hintCell,
-  }) {
+  void _apply(List<int> entries, {int? focusedCell, int? hintCell}) {
     final history = [...state.history, state.entries];
     state = state.copyWith(
       entries: entries,

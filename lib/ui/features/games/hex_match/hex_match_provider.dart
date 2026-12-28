@@ -96,7 +96,7 @@ class HexMatchNotifier extends _$HexMatchNotifier {
     final rotations = [...state.rotations];
     rotations[tile] =
         (rotations[tile] + (clockwise ? 1 : kHexMatchSideCount - 1)) %
-            kHexMatchSideCount;
+        kHexMatchSideCount;
     _apply(rotations);
   }
 

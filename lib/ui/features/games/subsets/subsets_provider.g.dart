@@ -41,7 +41,7 @@ final class SubsetsNotifierProvider
   }
 }
 
-String _$subsetsNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$subsetsNotifierHash() => r'd081882e27881d8cc48d445e946d957618da3b71';
 
 abstract class _$SubsetsNotifier extends $Notifier<SubsetsState> {
   SubsetsState build();

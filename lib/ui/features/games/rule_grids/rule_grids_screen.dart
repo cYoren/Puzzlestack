@@ -91,41 +91,46 @@ class RuleGridsScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 8),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.ruleGridsYourTurn.toUpperCase(),
-              style: TextStyle(
-                fontSize: DesignSystem.fontSizeXS,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.6,
+        // Scales down rather than overflow when a wide test grid and
+        // the two labels together outgrow a 320dp screen.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                l10n.ruleGridsYourTurn.toUpperCase(),
+                style: TextStyle(
+                  fontSize: DesignSystem.fontSizeXS,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.6,
+                  color: onSurface.withValues(alpha: 0.55),
+                ),
+              ),
+              const SizedBox(width: 8),
+              RuleGridsMiniGrid(
+                grid: task.testInput,
+                cellSize: cell,
+                semanticsLabel: 'Test grid to transform',
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_rounded,
+                size: 16,
                 color: onSurface.withValues(alpha: 0.55),
               ),
-            ),
-            const SizedBox(width: 8),
-            RuleGridsMiniGrid(
-              grid: task.testInput,
-              cellSize: cell,
-              semanticsLabel: 'Test grid to transform',
-            ),
-            const SizedBox(width: 8),
-            Icon(
-              Icons.arrow_forward_rounded,
-              size: 16,
-              color: onSurface.withValues(alpha: 0.55),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              l10n.ruleGridsPaint.toUpperCase(),
-              style: TextStyle(
-                fontSize: DesignSystem.fontSizeXS,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.6,
-                color: onSurface.withValues(alpha: 0.55),
+              const SizedBox(width: 8),
+              Text(
+                l10n.ruleGridsPaint.toUpperCase(),
+                style: TextStyle(
+                  fontSize: DesignSystem.fontSizeXS,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.6,
+                  color: onSurface.withValues(alpha: 0.55),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -181,11 +186,8 @@ class RuleGridsScreen extends ConsumerWidget {
           extra: [
             IconButton(
               icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
               onPressed: state.history.isEmpty ? null : notifier.undo,
-            ),
-            IconButton(
-              icon: Icon(Icons.restart_alt_rounded, color: onSurface),
-              onPressed: notifier.restart,
             ),
           ],
         ),

@@ -49,8 +49,9 @@ class HexMatchScreen extends ConsumerWidget {
     final notifier = ref.read(hexMatchProvider.notifier);
     final onSurface = Theme.of(context).colorScheme.onSurface;
     const engine = HexMatchEngine();
-    final matched =
-        engine.matchedCount(engine.tilesFor(state.puzzle, state.rotations));
+    final matched = engine.matchedCount(
+      engine.tilesFor(state.puzzle, state.rotations),
+    );
 
     return BoardGameScaffold(
       title: l10n.hexMatchTitle,
@@ -62,11 +63,8 @@ class HexMatchScreen extends ConsumerWidget {
           extra: [
             IconButton(
               icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
               onPressed: state.history.isEmpty ? null : notifier.undo,
-            ),
-            IconButton(
-              icon: Icon(Icons.restart_alt_rounded, color: onSurface),
-              onPressed: notifier.restart,
             ),
           ],
         ),

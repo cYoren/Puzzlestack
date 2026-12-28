@@ -7143,4 +7143,132 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get choconaWinMessage =>
       'Every number counts the shaded cells in its room.';
+
+  @override
+  String get caveTitle => 'Cave';
+
+  @override
+  String get caveSubtitle => 'Variant of Kurodoko: walls must reach the edge.';
+
+  @override
+  String get caveDecided => 'Decided';
+
+  @override
+  String get caveWinTitle => 'ONE CAVE!';
+
+  @override
+  String get caveWinMessage =>
+      'Every number sees its cave, and every wall reaches the edge.';
+
+  @override
+  String get subsetsTitle => 'Subsets';
+
+  @override
+  String get subsetsSubtitle =>
+      'Place all 16 subsets. A horseshoe opens toward the bigger set.';
+
+  @override
+  String get subsetsPlaced => 'Placed';
+
+  @override
+  String get subsetsEmpty => 'Empty';
+
+  @override
+  String get subsetsClear => 'Clear';
+
+  @override
+  String get subsetsWinTitle => 'ALL 16 SETS!';
+
+  @override
+  String get subsetsWinMessage => 'Every subset placed, every sign obeyed.';
+
+  @override
+  String get hexMatchTitle => 'Hex Match';
+
+  @override
+  String get hexMatchSubtitle =>
+      'Rotate hexagon tiles so touching sides match.';
+
+  @override
+  String get hexMatchMatched => 'Matched';
+
+  @override
+  String get hexMatchClockwise => 'Clockwise';
+
+  @override
+  String get hexMatchCounterclockwise => 'Counterclockwise';
+
+  @override
+  String get hexMatchWinTitle => 'ALL SIDES MATCH!';
+
+  @override
+  String get hexMatchWinMessage => 'Every touching pair shows the same number.';
+
+  @override
+  String get mateInOneTitle => 'Mate in One';
+
+  @override
+  String get mateInOneSubtitle => 'White to move. Mate in one.';
+
+  @override
+  String get mateInOneAttempts => 'Attempts';
+
+  @override
+  String get mateInOneWhiteToMove => 'White to move';
+
+  @override
+  String get mateInOneNotCheck => 'Not check';
+
+  @override
+  String get mateInOneCheckNotMate => 'Check, no mate';
+
+  @override
+  String get mateInOneIllegal => 'Illegal move';
+
+  @override
+  String get mateInOnePromoteQueen => 'Queen';
+
+  @override
+  String get mateInOnePromoteRook => 'Rook';
+
+  @override
+  String get mateInOnePromoteBishop => 'Bishop';
+
+  @override
+  String get mateInOnePromoteKnight => 'Knight';
+
+  @override
+  String get mateInOneWinTitle => 'CHECKMATE!';
+
+  @override
+  String get mateInOneWinMessage =>
+      'One move, no escape. The black king is mated.';
+
+  @override
+  String get ruleGridsTitle => 'Rule Grids';
+
+  @override
+  String get ruleGridsSubtitle => 'Find the hidden rule. Paint the result.';
+
+  @override
+  String get ruleGridsTask => 'Task';
+
+  @override
+  String get ruleGridsWrong => 'Wrong';
+
+  @override
+  String get ruleGridsCheck => 'Check';
+
+  @override
+  String get ruleGridsYourTurn => 'Your turn';
+
+  @override
+  String get ruleGridsPaint => 'Paint it';
+
+  @override
+  String get ruleGridsWinTitle => 'RULE FOUND!';
+
+  @override
+  String get ruleGridsWinMessage =>
+      'Exact, cell for cell. Next task on the shelf.';
 }

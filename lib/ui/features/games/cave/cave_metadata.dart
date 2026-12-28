@@ -20,7 +20,6 @@ final caveMetadata = GameMetadata(
   popularity: Popularity.default_,
 );
 
-String _title(BuildContext context) =>
-    AppLocalizations.of(context)!.caveTitle;
+String _title(BuildContext context) => AppLocalizations.of(context)!.caveTitle;
 String _subtitle(BuildContext context) =>
     AppLocalizations.of(context)!.caveSubtitle;

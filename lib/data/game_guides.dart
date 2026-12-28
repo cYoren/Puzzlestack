@@ -6413,7 +6413,7 @@ const Map<String, GameGuide> gameGuides = {
     controls: "Tap a white piece, then tap a dotted square. A wrong move is not played, so keep trying.",
     walkthrough: [
       "Step 1: Tap a white piece to see where it can legally go. Dots are moves, rings are captures.",
-      "Step 2: Only one move is checkmate. Every other legal move is feedback only: the board does not change and the status says Not check or Check, not mate.",
+      "Step 2: Only one move is checkmate. Every other legal move is feedback only: the board does not change and the status says Not check or Check, no mate.",
       "Step 3: Check the king's escape squares first, then the squares your pieces already cover. Mate usually covers the last flight square.",
       "Step 4: A pawn reaching the last rank asks which piece to promote to. Sometimes only a knight or rook mates.",
     ],

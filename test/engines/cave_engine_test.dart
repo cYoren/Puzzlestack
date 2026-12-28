@@ -9,9 +9,9 @@ const engine = CaveEngine();
 
 /// A shading from rows of text: '#' is a wall, '.' is cave.
 List<bool> shading(List<String> rows) => [
-      for (final row in rows)
-        for (var col = 0; col < row.length; col++) row[col] == '#',
-    ];
+  for (final row in rows)
+    for (var col = 0; col < row.length; col++) row[col] == '#',
+];
 
 List<int?> noClues() => List<int?>.filled(36, null);
 
@@ -37,8 +37,7 @@ void main() {
       expect(engine.sightlineCount(solution, 21), 10);
     });
 
-    test('2x2 cave and touching walls are legal, only checkerboard is not',
-        () {
+    test('2x2 cave and touching walls are legal, only checkerboard is not', () {
       // Canon check: Cave bans the 2x2 checkerboard, not 2x2 cave
       // and not 2x2 walls. Walls may touch, unlike Kurodoko.
       final solution = shading([
@@ -49,8 +48,11 @@ void main() {
         '......',
         '......',
       ]);
-      expect(engine.isLegalShape(solution), isTrue,
-          reason: 'a wall row and 2x2 cave blocks obey every rule');
+      expect(
+        engine.isLegalShape(solution),
+        isTrue,
+        reason: 'a wall row and 2x2 cave blocks obey every rule',
+      );
       expect(engine.isLegalSolution(noClues(), solution), isTrue);
     });
 
@@ -66,12 +68,14 @@ void main() {
         '......',
         '......',
       ]);
-      expect(engine.isLegalShape(solution), isFalse,
-          reason: 'walls must reach the edge, unlike Kurodoko');
+      expect(
+        engine.isLegalShape(solution),
+        isFalse,
+        reason: 'walls must reach the edge, unlike Kurodoko',
+      );
     });
 
-    test('a 2x2 checkerboard is illegal even with walls reaching the edge',
-        () {
+    test('a 2x2 checkerboard is illegal even with walls reaching the edge', () {
       // Checkerboard at rows 1-2, cols 1-2. Both walls connect to
       // the edge through other walls and the cave stays connected,
       // so the checkerboard is the only broken rule.
@@ -84,8 +88,11 @@ void main() {
         '......',
       ]);
       // Walls at (1,1) and (2,2), cave at (1,2) and (2,1).
-      expect(engine.isLegalShape(solution), isFalse,
-          reason: 'no 2x2 checkerboard');
+      expect(
+        engine.isLegalShape(solution),
+        isFalse,
+        reason: 'no 2x2 checkerboard',
+      );
     });
 
     test('a split cave is illegal', () {
@@ -99,8 +106,11 @@ void main() {
         '..#...',
         '..#...',
       ]);
-      expect(engine.isLegalShape(solution), isFalse,
-          reason: 'the cave is one connected area');
+      expect(
+        engine.isLegalShape(solution),
+        isFalse,
+        reason: 'the cave is one connected area',
+      );
     });
 
     test('a clue on a wall or with the wrong count is illegal', () {
@@ -114,12 +124,18 @@ void main() {
       ]);
       final onWall = noClues();
       onWall[0] = 1;
-      expect(engine.isLegalSolution(onWall, solution), isFalse,
-          reason: 'a numbered cell is cave');
+      expect(
+        engine.isLegalSolution(onWall, solution),
+        isFalse,
+        reason: 'a numbered cell is cave',
+      );
       final wrongCount = noClues();
       wrongCount[6] = 9;
-      expect(engine.isLegalSolution(wrongCount, solution), isFalse,
-          reason: 'cell (1,0) sees 10, not 9');
+      expect(
+        engine.isLegalSolution(wrongCount, solution),
+        isFalse,
+        reason: 'cell (1,0) sees 10, not 9',
+      );
       final rightCount = noClues();
       rightCount[6] = 10;
       expect(engine.isLegalSolution(rightCount, solution), isTrue);
@@ -129,12 +145,17 @@ void main() {
       final rng = Random(2);
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
-        expect(engine.countSolutions(puzzle, limit: 2), 1,
-            reason: 'board #$i must have one answer');
-        expect(engine.propagationSolves(puzzle), isTrue,
-            reason: 'board #$i needs a guess, so it cannot ship');
-        expect(engine.isLegalSolution(puzzle.clues, puzzle.solution),
-            isTrue);
+        expect(
+          engine.countSolutions(puzzle, limit: 2),
+          1,
+          reason: 'board #$i must have one answer',
+        );
+        expect(
+          engine.propagationSolves(puzzle),
+          isTrue,
+          reason: 'board #$i needs a guess, so it cannot ship',
+        );
+        expect(engine.isLegalSolution(puzzle.clues, puzzle.solution), isTrue);
       }
     });
 
@@ -149,14 +170,19 @@ void main() {
           caveMarkOfSolution(puzzle.solution[found.cell]),
           reason: 'board #$i: the hint must be true of the one answer',
         );
-        expect(puzzle.clues[found.cell], isNull,
-            reason: 'board #$i: clues are already cave, never hinted');
+        expect(
+          puzzle.clues[found.cell],
+          isNull,
+          reason: 'board #$i: clues are already cave, never hinted',
+        );
         final finished = [
-          for (final isBlack in puzzle.solution)
-            caveMarkOfSolution(isBlack),
+          for (final isBlack in puzzle.solution) caveMarkOfSolution(isBlack),
         ];
-        expect(engine.hint(puzzle, finished), isNull,
-            reason: 'nothing left to prove on a finished board');
+        expect(
+          engine.hint(puzzle, finished),
+          isNull,
+          reason: 'nothing left to prove on a finished board',
+        );
       }
     });
 
@@ -169,8 +195,8 @@ void main() {
   });
 
   group('CaveNotifier', () {
-    int firstNonClue(CaveState state) => state.puzzle.clues
-        .indexWhere((clue) => clue == null);
+    int firstNonClue(CaveState state) =>
+        state.puzzle.clues.indexWhere((clue) => clue == null);
 
     test('tap cycles unknown, wall, cave, unknown; clues do not cycle', () {
       final container = ProviderContainer();
@@ -178,14 +204,12 @@ void main() {
       final notifier = container.read(caveProvider.notifier);
       final start = container.read(caveProvider);
       final cell = firstNonClue(start);
-      final clueCell =
-          start.puzzle.clues.indexWhere((clue) => clue != null);
+      final clueCell = start.puzzle.clues.indexWhere((clue) => clue != null);
 
       notifier.tapCell(clueCell);
       var state = container.read(caveProvider);
       expect(state.marks[clueCell], kCaveWhite);
-      expect(state.history, isEmpty,
-          reason: 'tapping a clue is not a move');
+      expect(state.history, isEmpty, reason: 'tapping a clue is not a move');
 
       notifier.tapCell(cell);
       state = container.read(caveProvider);
@@ -205,8 +229,10 @@ void main() {
       final notifier = container.read(caveProvider.notifier);
       final start = container.read(caveProvider);
       final cell = firstNonClue(start);
-      final other = start.puzzle.clues
-          .indexWhere((clue) => clue == null, cell + 1);
+      final other = start.puzzle.clues.indexWhere(
+        (clue) => clue == null,
+        cell + 1,
+      );
 
       notifier.tapCell(cell);
       notifier.tapCell(other);
@@ -219,12 +245,18 @@ void main() {
       state = container.read(caveProvider);
       expect(state.marks, start.puzzle.initialMarks);
       expect(state.isSolved, isFalse);
-      expect(state.puzzle, same(start.puzzle),
-          reason: 'restart keeps the same board');
+      expect(
+        state.puzzle,
+        same(start.puzzle),
+        reason: 'restart keeps the same board',
+      );
 
       notifier.undo();
-      expect(container.read(caveProvider).marks[cell], kCaveBlack,
-          reason: 'restart is undoable');
+      expect(
+        container.read(caveProvider).marks[cell],
+        kCaveBlack,
+        reason: 'restart is undoable',
+      );
 
       notifier.newGame();
       state = container.read(caveProvider);
@@ -266,8 +298,11 @@ void main() {
           notifier.tapCell(cell);
         }
       }
-      expect(container.read(caveProvider).isSolved, isTrue,
-          reason: 'the ordinary tap path must be able to finish');
+      expect(
+        container.read(caveProvider).isSolved,
+        isTrue,
+        reason: 'the ordinary tap path must be able to finish',
+      );
     });
   });
 }

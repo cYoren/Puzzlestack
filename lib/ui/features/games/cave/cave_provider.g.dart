@@ -41,7 +41,7 @@ final class CaveNotifierProvider
   }
 }
 
-String _$caveNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$caveNotifierHash() => r'6b80a126edae8e0a4ae8b654779f68181c30f8f0';
 
 abstract class _$CaveNotifier extends $Notifier<CaveState> {
   CaveState build();

@@ -19,7 +19,7 @@ import 'mate_in_one_provider.dart';
 ///
 /// Glyphs are the standard chess unicode set drawn in the system font.
 /// If a device font lacks them, swap [_glyph] for piece letters: the
-/// discs already carry the side. See NOTES.md.
+/// discs already carry the side.
 class MateInOneBoard extends GridBoard<MateInOneState> {
   MateInOneBoard({required this.state});
 
@@ -42,10 +42,10 @@ class MateInOneBoard extends GridBoard<MateInOneState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (var cell = 0; cell < 64; cell++)
-          if (state.position.pieceAt(cell) != null)
-            ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (var cell = 0; cell < 64; cell++)
+      if (state.position.pieceAt(cell) != null)
+        ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   int _index(ElementRef element) => element.a * cols + element.b;
 
@@ -114,13 +114,13 @@ class MateInOneBoard extends GridBoard<MateInOneState> {
   }
 
   static String _glyph(String piece) => switch (piece.toUpperCase()) {
-        'K' => '\u265A',
-        'Q' => '\u265B',
-        'R' => '\u265C',
-        'B' => '\u265D',
-        'N' => '\u265E',
-        _ => '\u265F',
-      };
+    'K' => '\u265A',
+    'Q' => '\u265B',
+    'R' => '\u265C',
+    'B' => '\u265D',
+    'N' => '\u265E',
+    _ => '\u265F',
+  };
 
   @override
   void paintCell(PuzzleCanvas canvas, MateInOneState state, int row, int col) {

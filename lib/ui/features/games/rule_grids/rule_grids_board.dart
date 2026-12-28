@@ -53,9 +53,9 @@ class RuleGridsBoard extends GridBoard<RuleGridsState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (var cell = 0; cell < state.task.cellCount; cell++)
-          ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (var cell = 0; cell < state.task.cellCount; cell++)
+      ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   @override
   List<PuzzleMove<RuleGridsState>> movesFor(ElementRef element) {

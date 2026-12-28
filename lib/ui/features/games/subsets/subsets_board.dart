@@ -57,9 +57,9 @@ class SubsetsBoard extends GridBoard<SubsetsState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (var cell = 0; cell < state.puzzle.cellCount; cell++)
-          ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (var cell = 0; cell < state.puzzle.cellCount; cell++)
+      ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   int _index(ElementRef element) => element.a * cols + element.b;
 
@@ -132,13 +132,13 @@ class SubsetsBoard extends GridBoard<SubsetsState> {
       fill: state.puzzle.isGiven(cell)
           ? marks.wash(MarkRole.primary, 0.16)
           : decided
-              ? marks.wash(MarkRole.primary, 0.07)
-              : canvas.palette.surface,
+          ? marks.wash(MarkRole.primary, 0.07)
+          : canvas.palette.surface,
       stroke: duplicate
           ? canvas.palette.error
           : cell == state.focusedCell
-              ? canvas.palette.primary
-              : canvas.palette.line.withValues(alpha: 0.6),
+          ? canvas.palette.primary
+          : canvas.palette.line.withValues(alpha: 0.6),
       radius: 6,
     );
 
@@ -176,7 +176,8 @@ class SubsetsBoard extends GridBoard<SubsetsState> {
     for (var e = 0; e < kSubsetsEdges.length; e++) {
       final (a, b) = kSubsetsEdges[e];
       final sign = state.puzzle.signs[e];
-      final bothDecided = state.entries[a] != kSubsetsUnset &&
+      final bothDecided =
+          state.entries[a] != kSubsetsUnset &&
           state.entries[b] != kSubsetsUnset;
       final centreA = cellCenter(a ~/ cols, a % cols);
       final centreB = cellCenter(b ~/ cols, b % cols);
@@ -203,9 +204,9 @@ class SubsetsBoard extends GridBoard<SubsetsState> {
       final unit = cellRect(0, 0).width;
       final s = unit * 0.11;
       Offset point(double along, double side) => Offset(
-            mid.dx + toward.dx * along + across.dx * side,
-            mid.dy + toward.dy * along + across.dy * side,
-          );
+        mid.dx + toward.dx * along + across.dx * side,
+        mid.dy + toward.dy * along + across.dy * side,
+      );
       final points = [
         point(s, s),
         point(-s * 0.55, s),
@@ -216,8 +217,8 @@ class SubsetsBoard extends GridBoard<SubsetsState> {
       final color = broken.contains(e)
           ? canvas.palette.error
           : bothDecided
-              ? canvas.palette.success
-              : canvas.palette.ink;
+          ? canvas.palette.success
+          : canvas.palette.ink;
       for (var i = 0; i + 1 < points.length; i++) {
         canvas.line(points[i], points[i + 1], color: color, width: 2.4);
       }

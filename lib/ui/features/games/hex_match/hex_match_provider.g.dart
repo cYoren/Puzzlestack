@@ -41,7 +41,7 @@ final class HexMatchNotifierProvider
   }
 }
 
-String _$hexMatchNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$hexMatchNotifierHash() => r'77dd8187e897525db50f876b6ab536bfa97395c5';
 
 abstract class _$HexMatchNotifier extends $Notifier<HexMatchState> {
   HexMatchState build();

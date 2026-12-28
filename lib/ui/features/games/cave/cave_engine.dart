@@ -45,10 +45,10 @@ const List<int> _dc = [0, 1, 0, -1];
 
 /// Tap cycle: unknown, wall, cave, unknown.
 int nextCaveMark(int mark) => switch (mark) {
-      kCaveUnknown => kCaveBlack,
-      kCaveBlack => kCaveWhite,
-      _ => kCaveUnknown,
-    };
+  kCaveUnknown => kCaveBlack,
+  kCaveBlack => kCaveWhite,
+  _ => kCaveUnknown,
+};
 
 int caveMarkOfSolution(bool isBlack) => isBlack ? kCaveBlack : kCaveWhite;
 
@@ -78,9 +78,9 @@ class CavePuzzle {
   /// Marks at deal: clue cells are known cave, everything else is
   /// unknown. Restart returns to exactly this.
   List<int> get initialMarks => [
-        for (var cell = 0; cell < cellCount; cell++)
-          clues[cell] != null ? kCaveWhite : kCaveUnknown,
-      ];
+    for (var cell = 0; cell < cellCount; cell++)
+      clues[cell] != null ? kCaveWhite : kCaveUnknown,
+  ];
 }
 
 /// The result of solving a set of clues.
@@ -174,7 +174,8 @@ class CaveEngine {
   List<bool> _growWalls(Random rng) {
     final n = kCaveSize;
     final solution = List<bool>.filled(n * n, false);
-    final target = kCaveMinWalls + rng.nextInt(kCaveMaxWalls - kCaveMinWalls + 1);
+    final target =
+        kCaveMinWalls + rng.nextInt(kCaveMaxWalls - kCaveMinWalls + 1);
     var walls = 0;
     var guard = 0;
     while (walls < target && guard < 500) {
@@ -238,9 +239,7 @@ class CaveEngine {
           if (propagated[cell] == kCaveUnknown) cell,
       ];
       if (unknown.isEmpty) {
-        final answer = [
-          for (final mark in propagated) mark == kCaveBlack,
-        ];
+        final answer = [for (final mark in propagated) mark == kCaveBlack];
         if (isLegalSolution(clues, answer)) solutions.add(answer);
         return;
       }
@@ -248,9 +247,9 @@ class CaveEngine {
       var best = unknown.first;
       var bestScore = -1;
       for (final cell in unknown) {
-        final score = _neighbours(cell)
-            .where((next) => propagated[next] != kCaveUnknown)
-            .length;
+        final score = _neighbours(
+          cell,
+        ).where((next) => propagated[next] != kCaveUnknown).length;
         if (score > bestScore) {
           bestScore = score;
           best = cell;
@@ -265,8 +264,7 @@ class CaveEngine {
     }
 
     search(_blankMarks());
-    final propagationDecided =
-        proved.every((mark) => mark != kCaveUnknown);
+    final propagationDecided = proved.every((mark) => mark != kCaveUnknown);
     return CaveSolveResult(
       solutions: solutions,
       propagationSolved: propagationDecided && solutions.length == 1,
@@ -417,9 +415,8 @@ class CaveEngine {
       // Connectivity, both colours.
       final hasKnownWhite = marks.contains(kCaveWhite);
       for (final caveSide in [true, false]) {
-        bool passable(int cell) => caveSide
-            ? marks[cell] != kCaveBlack
-            : marks[cell] != kCaveWhite;
+        bool passable(int cell) =>
+            caveSide ? marks[cell] != kCaveBlack : marks[cell] != kCaveWhite;
         final known = caveSide ? kCaveWhite : kCaveBlack;
         final cells = [
           for (var cell = 0; cell < n * n; cell++)
@@ -482,8 +479,7 @@ class CaveEngine {
       ];
       final caveGroups = _components(caveCells)
           .where(
-            (component) =>
-                component.any((cell) => marks[cell] == kCaveWhite),
+            (component) => component.any((cell) => marks[cell] == kCaveWhite),
           )
           .length;
       if (caveGroups > 1) return (false, marks, rounds);

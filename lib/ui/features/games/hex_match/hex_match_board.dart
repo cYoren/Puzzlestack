@@ -78,9 +78,8 @@ class HexMatchBoard extends PuzzleBoard<HexMatchState> {
 
   @override
   List<ElementRef> get elements => [
-        for (var tile = 0; tile < state.puzzle.tileCount; tile++)
-          cellRef(tile),
-      ];
+    for (var tile = 0; tile < state.puzzle.tileCount; tile++) cellRef(tile),
+  ];
 
   @override
   List<ElementRef> get celebrationElements => elements;
@@ -103,10 +102,8 @@ class HexMatchBoard extends PuzzleBoard<HexMatchState> {
     return Offset(unit.dx * distance, unit.dy * distance);
   }
 
-  Offset _normalise(Offset units) => Offset(
-        units.dx / _widthUnits + 0.5,
-        units.dy / _heightUnits + 0.5,
-      );
+  Offset _normalise(Offset units) =>
+      Offset(units.dx / _widthUnits + 0.5, units.dy / _heightUnits + 0.5);
 
   Offset centreOf(int tile) => _normalise(_centreUnits(tile));
 
@@ -114,10 +111,12 @@ class HexMatchBoard extends PuzzleBoard<HexMatchState> {
   /// at the painted radius.
   Offset _vertex(Offset centreUnits, double degrees) {
     final angle = degrees * math.pi / 180;
-    return _normalise(Offset(
-      centreUnits.dx + _paintRadius * math.cos(angle),
-      centreUnits.dy + _paintRadius * math.sin(angle),
-    ));
+    return _normalise(
+      Offset(
+        centreUnits.dx + _paintRadius * math.cos(angle),
+        centreUnits.dy + _paintRadius * math.sin(angle),
+      ),
+    );
   }
 
   Path _hexagonPath(int tile) {
@@ -286,10 +285,12 @@ class HexMatchBoard extends PuzzleBoard<HexMatchState> {
     final fontSize = canvas.fontSizeFor(bounds, 0.17);
     for (var dir = 0; dir < kHexMatchSideCount; dir++) {
       final unit = _dirUnit(dir);
-      final at = _normalise(Offset(
-        centreUnits.dx + unit.dx * 0.55,
-        centreUnits.dy + unit.dy * 0.55,
-      ));
+      final at = _normalise(
+        Offset(
+          centreUnits.dx + unit.dx * 0.55,
+          centreUnits.dy + unit.dy * 0.55,
+        ),
+      );
       canvas.text(
         '${sides[dir] + 1}',
         Rect.fromCenter(center: at, width: 0.08, height: 0.08),
@@ -303,11 +304,7 @@ class HexMatchBoard extends PuzzleBoard<HexMatchState> {
       color: canvas.palette.surface,
     );
     if (tile == state.hintTile) {
-      canvas.path(
-        _hexagonPath(tile),
-        stroke: canvas.palette.error,
-        width: 3.5,
-      );
+      canvas.path(_hexagonPath(tile), stroke: canvas.palette.error, width: 3.5);
     }
   }
 
@@ -327,14 +324,18 @@ class HexMatchBoard extends PuzzleBoard<HexMatchState> {
         // radius along the side.
         final unit = _dirUnit(edge.$2);
         final along = Offset(-unit.dy, unit.dx);
-        final from = _normalise(Offset(
-          midpoint.dx - along.dx * 0.5 * _paintRadius,
-          midpoint.dy - along.dy * 0.5 * _paintRadius,
-        ));
-        final to = _normalise(Offset(
-          midpoint.dx + along.dx * 0.5 * _paintRadius,
-          midpoint.dy + along.dy * 0.5 * _paintRadius,
-        ));
+        final from = _normalise(
+          Offset(
+            midpoint.dx - along.dx * 0.5 * _paintRadius,
+            midpoint.dy - along.dy * 0.5 * _paintRadius,
+          ),
+        );
+        final to = _normalise(
+          Offset(
+            midpoint.dx + along.dx * 0.5 * _paintRadius,
+            midpoint.dy + along.dy * 0.5 * _paintRadius,
+          ),
+        );
         canvas.line(from, to, color: canvas.palette.error, width: 3.5);
         canvas.dot(
           _normalise(midpoint),

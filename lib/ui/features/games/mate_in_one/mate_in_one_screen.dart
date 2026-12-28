@@ -66,11 +66,8 @@ class MateInOneScreen extends ConsumerWidget {
           extra: [
             IconButton(
               icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
               onPressed: state.canUndo ? notifier.undo : null,
-            ),
-            IconButton(
-              icon: Icon(Icons.restart_alt_rounded, color: onSurface),
-              onPressed: notifier.restart,
             ),
           ],
         ),
@@ -82,7 +79,9 @@ class MateInOneScreen extends ConsumerWidget {
           color: DesignSystem.primary,
         ),
         GameStat(
-          label: l10n.mateInOneStatus.toUpperCase(),
+          // No label: the message names itself, and a labelled stat
+          // ran past a 320dp screen.
+          label: '',
           value: _feedbackLabel(l10n, state.feedback),
           color: state.feedback == MateInOneFeedback.none
               ? DesignSystem.primary

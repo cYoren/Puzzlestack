@@ -117,10 +117,7 @@ List<int> hexMatchRotateTile(List<int> tile, int turns) {
 /// A dealt Hex Match board: the solved sides of every tile, and the
 /// scramble the player starts from.
 class HexMatchPuzzle {
-  HexMatchPuzzle({
-    required this.solution,
-    required this.initialRotations,
-  });
+  HexMatchPuzzle({required this.solution, required this.initialRotations});
 
   /// Per tile side values in the solved position, six per tile in
   /// direction order. This is also the tile itself: rotating the tile
@@ -142,11 +139,10 @@ class HexMatchPuzzle {
   /// is judged by the sides shown, not by rotation count, everywhere
   /// in this game.
   int get dealtWrong => [
-        for (var tile = 0; tile < tileCount; tile++)
-          if (!_sameSides(sidesAt(tile, initialRotations[tile]),
-              solution[tile]))
-            tile,
-      ].length;
+    for (var tile = 0; tile < tileCount; tile++)
+      if (!_sameSides(sidesAt(tile, initialRotations[tile]), solution[tile]))
+        tile,
+  ].length;
 }
 
 bool _sameSides(List<int> a, List<int> b) {
@@ -262,11 +258,9 @@ class HexMatchEngine {
       );
     }
     final provedTiles = <List<int>?>[
-      for (final domain in propagated)
-        domain.length == 1 ? domain.first : null,
+      for (final domain in propagated) domain.length == 1 ? domain.first : null,
     ];
-    final propagationDecided =
-        propagated.every((domain) => domain.length == 1);
+    final propagationDecided = propagated.every((domain) => domain.length == 1);
     final solutions = <List<List<int>>>[];
 
     void search(List<List<List<int>>> dom) {
@@ -358,20 +352,20 @@ class HexMatchEngine {
   /// is the mismatch indication the board paints and the count the
   /// screen shows, so paint, HUD and win check can never disagree.
   List<int> mismatchedEdges(List<List<int>> tiles) => [
-        for (var i = 0; i < kHexMatchEdges.length; i++)
-          if (tiles[kHexMatchEdges[i].$1][kHexMatchEdges[i].$2] !=
-              tiles[kHexMatchEdges[i].$3][kHexMatchEdges[i].$4])
-            i,
-      ];
+    for (var i = 0; i < kHexMatchEdges.length; i++)
+      if (tiles[kHexMatchEdges[i].$1][kHexMatchEdges[i].$2] !=
+          tiles[kHexMatchEdges[i].$3][kHexMatchEdges[i].$4])
+        i,
+  ];
 
   /// How many of the 12 touching pairs already match.
   int matchedCount(List<List<int>> tiles) =>
       kHexMatchEdges.length - mismatchedEdges(tiles).length;
 
   List<List<int>> tilesFor(HexMatchPuzzle puzzle, List<int> rotations) => [
-        for (var tile = 0; tile < puzzle.tileCount; tile++)
-          puzzle.sidesAt(tile, rotations[tile]),
-      ];
+    for (var tile = 0; tile < puzzle.tileCount; tile++)
+      puzzle.sidesAt(tile, rotations[tile]),
+  ];
 
   bool isSolved(HexMatchPuzzle puzzle, List<int> rotations) =>
       rotations.length == puzzle.tileCount &&
@@ -383,10 +377,7 @@ class HexMatchEngine {
   /// second hint is about a different tile. On a shipped board
   /// propagation decides every tile, so the proved sides are the
   /// answer.
-  ({int tile, int rotation})? hint(
-    HexMatchPuzzle puzzle,
-    List<int> rotations,
-  ) {
+  ({int tile, int rotation})? hint(HexMatchPuzzle puzzle, List<int> rotations) {
     final proved = solve(puzzle.solution).provedTiles;
     for (var tile = 0; tile < puzzle.tileCount; tile++) {
       final sides = proved[tile];

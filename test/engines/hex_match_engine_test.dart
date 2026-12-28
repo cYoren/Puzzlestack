@@ -52,11 +52,16 @@ void main() {
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
         // The exact solver re-derives the answer from the tiles alone.
-        expect(engine.countSolutions(puzzle, limit: 2), 1,
-            reason: 'board #$i must have one answer');
-        expect(engine.solve(puzzle.solution).solutions.single,
-            puzzle.solution,
-            reason: 'board #$i: the one answer is the stored one');
+        expect(
+          engine.countSolutions(puzzle, limit: 2),
+          1,
+          reason: 'board #$i must have one answer',
+        );
+        expect(
+          engine.solve(puzzle.solution).solutions.single,
+          puzzle.solution,
+          reason: 'board #$i: the one answer is the stored one',
+        );
       }
     });
 
@@ -65,10 +70,16 @@ void main() {
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
         final result = engine.solve(puzzle.solution);
-        expect(result.propagationSolved, isTrue,
-            reason: 'board #$i needs a guess, so it cannot ship');
-        expect(result.provedTiles, puzzle.solution,
-            reason: 'board #$i: the proof must land on the stored answer');
+        expect(
+          result.propagationSolved,
+          isTrue,
+          reason: 'board #$i needs a guess, so it cannot ship',
+        );
+        expect(
+          result.provedTiles,
+          puzzle.solution,
+          reason: 'board #$i: the proof must land on the stored answer',
+        );
       }
     });
 
@@ -88,36 +99,33 @@ void main() {
 
     test('a mismatched seam fails and a boundary side is free', () {
       final puzzle = engine.generate(random: Random(4));
-      final solved = [
-        for (final tile in puzzle.solution) List<int>.of(tile),
-      ];
+      final solved = [for (final tile in puzzle.solution) List<int>.of(tile)];
       expect(engine.isLegalTiles(solved), isTrue);
       expect(engine.mismatchedEdges(solved), isEmpty);
 
       // Change one side of the centre tile: that seam now mismatches,
       // and the mismatch list names exactly that edge.
-      final broken = [
-        for (final tile in puzzle.solution) List<int>.of(tile),
-      ];
+      final broken = [for (final tile in puzzle.solution) List<int>.of(tile)];
       broken[0][0] = (broken[0][0] + 1) % kHexMatchPaletteSize;
       expect(engine.isLegalTiles(broken), isFalse);
-      expect(engine.mismatchedEdges(broken), [0],
-          reason: 'edge 0 is the centre to east seam');
+      expect(engine.mismatchedEdges(broken), [
+        0,
+      ], reason: 'edge 0 is the centre to east seam');
       expect(engine.matchedCount(broken), 11);
 
       // Change a boundary side of a ring tile: nothing touches it, so
       // the board still obeys the rule the player is told.
-      final boundary = [
-        for (final tile in puzzle.solution) List<int>.of(tile),
-      ];
+      final boundary = [for (final tile in puzzle.solution) List<int>.of(tile)];
       final freeDir = [
         for (var dir = 0; dir < kHexMatchSideCount; dir++)
           if (hexMatchNeighbour(1, dir) < 0) dir,
       ].first;
-      boundary[1][freeDir] =
-          (boundary[1][freeDir] + 1) % kHexMatchPaletteSize;
-      expect(engine.isLegalTiles(boundary), isTrue,
-          reason: 'outside sides touch nothing and are not judged');
+      boundary[1][freeDir] = (boundary[1][freeDir] + 1) % kHexMatchPaletteSize;
+      expect(
+        engine.isLegalTiles(boundary),
+        isTrue,
+        reason: 'outside sides touch nothing and are not judged',
+      );
     });
 
     test('the hint proves a rotation the answer agrees with', () {
@@ -162,10 +170,16 @@ void main() {
       notifier.setClockwise(false);
       notifier.tapTile(0);
       state = container.read(hexMatchProvider);
-      expect(state.rotations[0], start.rotations[0],
-          reason: 'counterclockwise undoes the clockwise tap');
-      expect(state.history.length, 2,
-          reason: 'flipping direction is not a board move');
+      expect(
+        state.rotations[0],
+        start.rotations[0],
+        reason: 'counterclockwise undoes the clockwise tap',
+      );
+      expect(
+        state.history.length,
+        2,
+        reason: 'flipping direction is not a board move',
+      );
     });
 
     test('undo, restart and new game behave', () {
@@ -185,13 +199,18 @@ void main() {
       state = container.read(hexMatchProvider);
       expect(state.rotations, start.puzzle.initialRotations);
       expect(state.isSolved, isFalse);
-      expect(state.puzzle, same(start.puzzle),
-          reason: 'restart keeps the same board');
+      expect(
+        state.puzzle,
+        same(start.puzzle),
+        reason: 'restart keeps the same board',
+      );
 
       notifier.undo();
-      expect(container.read(hexMatchProvider).rotations[1],
-          (start.rotations[1] + 1) % 6,
-          reason: 'restart is undoable');
+      expect(
+        container.read(hexMatchProvider).rotations[1],
+        (start.rotations[1] + 1) % 6,
+        reason: 'restart is undoable',
+      );
 
       notifier.newGame();
       state = container.read(hexMatchProvider);
@@ -234,8 +253,11 @@ void main() {
           notifier.tapTile(tile);
         }
       }
-      expect(container.read(hexMatchProvider).isSolved, isTrue,
-          reason: 'the ordinary tap path must be able to finish');
+      expect(
+        container.read(hexMatchProvider).isSolved,
+        isTrue,
+        reason: 'the ordinary tap path must be able to finish',
+      );
     });
   });
 }

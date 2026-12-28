@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'mateInOne_provider.dart';
+part of 'mate_in_one_provider.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -41,7 +41,7 @@ final class MateInOneNotifierProvider
   }
 }
 
-String _$mateInOneNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$mateInOneNotifierHash() => r'667c38e69022edfed7d9866c8c24d01d15af08dd';
 
 abstract class _$MateInOneNotifier extends $Notifier<MateInOneState> {
   MateInOneState build();

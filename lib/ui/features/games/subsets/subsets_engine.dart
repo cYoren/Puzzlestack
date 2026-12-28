@@ -46,8 +46,7 @@ const List<String> kSubsetsLetters = ['A', 'B', 'C', 'D'];
 final List<(int, int)> kSubsetsEdges = [
   for (var cell = 0; cell < kSubsetsCells; cell++) ...[
     if (cell % kSubsetsSize + 1 < kSubsetsSize) (cell, cell + 1),
-    if (cell ~/ kSubsetsSize + 1 < kSubsetsSize)
-      (cell, cell + kSubsetsSize),
+    if (cell ~/ kSubsetsSize + 1 < kSubsetsSize) (cell, cell + kSubsetsSize),
   ],
 ];
 
@@ -77,10 +76,10 @@ int subsetsLetterCount(int mask) {
 /// starts from, and the signs read off the answer.
 class SubsetsPuzzle {
   SubsetsPuzzle({required this.solution, required this.givens})
-      : signs = [
-          for (final edge in kSubsetsEdges)
-            subsetsRelation(solution[edge.$1], solution[edge.$2]),
-        ];
+    : signs = [
+        for (final edge in kSubsetsEdges)
+          subsetsRelation(solution[edge.$1], solution[edge.$2]),
+      ];
 
   /// Per cell set mask in the solved position: a permutation of
   /// 0 to 15, every subset exactly once.
@@ -103,8 +102,7 @@ class SubsetsPuzzle {
 
   int get givenCount => givens.where((g) => g != kSubsetsUnset).length;
 
-  int get signCount =>
-      signs.where((s) => s != kSubsetsIncomparable).length;
+  int get signCount => signs.where((s) => s != kSubsetsIncomparable).length;
 
   /// The entries the player starts from: givens in place, the rest
   /// unset.
@@ -215,8 +213,7 @@ class SubsetsEngine {
   (List<int>, List<int>) parsePoolEntry(String entry) {
     final parts = entry.split('/');
     final solution = [
-      for (var i = 0; i < kSubsetsCells; i++)
-        int.parse(parts[0][i], radix: 16),
+      for (var i = 0; i < kSubsetsCells; i++) int.parse(parts[0][i], radix: 16),
     ];
     final bits = int.parse(parts[1], radix: 16);
     final givens = [
@@ -232,8 +229,7 @@ class SubsetsEngine {
       for (var b = 0; b < 4; b++)
         if (b != a)
           for (var c = 0; c < 4; c++)
-            if (c != a && c != b)
-              [a, b, c, 6 - a - b - c],
+            if (c != a && c != b) [a, b, c, 6 - a - b - c],
   ];
 
   int permuteLetters(int mask, List<int> perm) {
@@ -290,11 +286,7 @@ class SubsetsEngine {
   /// consistency on every sign, all-different singles, hidden
   /// singles), then branching only when propagation stalls. A leaf
   /// counts only when it obeys the full rule.
-  SubsetsSolveResult solve(
-    List<int> signs,
-    List<int> givens, {
-    int limit = 2,
-  }) {
+  SubsetsSolveResult solve(List<int> signs, List<int> givens, {int limit = 2}) {
     final domains = [
       for (var cell = 0; cell < kSubsetsCells; cell++)
         givens[cell] != kSubsetsUnset

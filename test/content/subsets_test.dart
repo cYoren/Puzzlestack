@@ -24,13 +24,17 @@ void main() {
     final puzzle = engine.generate(random: Random(11));
     expect(puzzle.rows, 4);
     expect(puzzle.cols, 4);
-    expect(puzzle.solution.toSet(), {for (var v = 0; v < 16; v++) v},
-        reason: 'empty set to full set, each exactly once');
+    expect(puzzle.solution.toSet(), {
+      for (var v = 0; v < 16; v++) v,
+    }, reason: 'empty set to full set, each exactly once');
     expect(puzzle.signs.length, 24);
     for (var cell = 0; cell < puzzle.cellCount; cell++) {
       if (puzzle.isGiven(cell)) {
-        expect(puzzle.givens[cell], puzzle.solution[cell],
-            reason: 'a given must agree with the answer');
+        expect(
+          puzzle.givens[cell],
+          puzzle.solution[cell],
+          reason: 'a given must agree with the answer',
+        );
       }
     }
   });
@@ -41,10 +45,16 @@ void main() {
     // bounds are the generator contract, not decoration.
     for (var i = 0; i < kSubsetsPool.length; i++) {
       final puzzle = engine.poolPuzzle(i);
-      expect(puzzle.signCount, greaterThanOrEqualTo(20),
-          reason: 'pool board #$i lost its sign optimisation');
-      expect(puzzle.givenCount, inInclusiveRange(3, 6),
-          reason: 'pool board #$i givens drifted from the median of 4');
+      expect(
+        puzzle.signCount,
+        greaterThanOrEqualTo(20),
+        reason: 'pool board #$i lost its sign optimisation',
+      );
+      expect(
+        puzzle.givenCount,
+        inInclusiveRange(3, 6),
+        reason: 'pool board #$i givens drifted from the median of 4',
+      );
     }
     final rng = Random(12);
     for (var i = 0; i < 10; i++) {
@@ -58,10 +68,16 @@ void main() {
     for (var i = 0; i < kSubsetsPool.length; i++) {
       final puzzle = engine.poolPuzzle(i);
       final result = engine.solve(puzzle.signs, puzzle.givens, limit: 2);
-      expect(result.solutions.length, 1,
-          reason: 'pool board #$i must have exactly one answer');
-      expect(result.solutions.single, puzzle.solution,
-          reason: 'pool board #$i: the proof must land on the answer');
+      expect(
+        result.solutions.length,
+        1,
+        reason: 'pool board #$i must have exactly one answer',
+      );
+      expect(
+        result.solutions.single,
+        puzzle.solution,
+        reason: 'pool board #$i: the proof must land on the answer',
+      );
     }
   });
 
@@ -69,10 +85,16 @@ void main() {
     final rng = Random(13);
     for (var i = 0; i < 12; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.countSolutions(puzzle, limit: 2), 1,
-          reason: 'board #$i must have exactly one answer');
-      expect(engine.propagationSolves(puzzle), isTrue,
-          reason: 'board #$i must fall to propagation alone');
+      expect(
+        engine.countSolutions(puzzle, limit: 2),
+        1,
+        reason: 'board #$i must have exactly one answer',
+      );
+      expect(
+        engine.propagationSolves(puzzle),
+        isTrue,
+        reason: 'board #$i must fall to propagation alone',
+      );
       expect(
         engine.solve(puzzle.signs, puzzle.givens).provedMasks,
         puzzle.solution,
@@ -81,19 +103,22 @@ void main() {
     }
   });
 
-  test('a dealt board starts unsolved and its answer obeys the rule',
-      () {
+  test('a dealt board starts unsolved and its answer obeys the rule', () {
     final rng = Random(14);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.isSolved(puzzle, puzzle.initialEntries), isFalse,
-          reason: 'board #$i must not deal solved');
-      expect(engine.isSolved(puzzle, puzzle.solution), isTrue,
-          reason: 'board #$i: the stored answer obeys the rule');
       expect(
-        puzzle.initialEntries
-            .where((entry) => entry == kSubsetsUnset)
-            .length,
+        engine.isSolved(puzzle, puzzle.initialEntries),
+        isFalse,
+        reason: 'board #$i must not deal solved',
+      );
+      expect(
+        engine.isSolved(puzzle, puzzle.solution),
+        isTrue,
+        reason: 'board #$i: the stored answer obeys the rule',
+      );
+      expect(
+        puzzle.initialEntries.where((entry) => entry == kSubsetsUnset).length,
         puzzle.cellCount - puzzle.givenCount,
       );
     }

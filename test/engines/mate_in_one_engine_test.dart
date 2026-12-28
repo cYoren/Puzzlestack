@@ -15,11 +15,8 @@ class _FixedNotifier extends MateInOneNotifier {
   final MateInOnePuzzle fixed;
 
   @override
-  MateInOneState build() => MateInOneState(
-        puzzle: fixed,
-        poolIndex: -1,
-        position: fixed.position,
-      );
+  MateInOneState build() =>
+      MateInOneState(puzzle: fixed, poolIndex: -1, position: fixed.position);
 }
 
 void main() {
@@ -35,14 +32,15 @@ void main() {
 
     test('every piece moves, and a pinned piece stays on the pin line', () {
       // White rook e2 is pinned to king e1 by black rook e8.
-      final position = ChessPosition.parseFen(
-        '4r2k/8/8/8/8/8/4R3/4K3 w - -',
-      );
+      final position = ChessPosition.parseFen('4r2k/8/8/8/8/8/4R3/4K3 w - -');
       final rookMoves = engine.movesFrom(position, mateSquareIndex('e2'));
       expect(rookMoves, isNotEmpty);
       for (final move in rookMoves) {
-        expect(mateColOf(move.to), mateColOf(mateSquareIndex('e2')),
-            reason: 'a pinned rook may only move along the e file');
+        expect(
+          mateColOf(move.to),
+          mateColOf(mateSquareIndex('e2')),
+          reason: 'a pinned rook may only move along the e file',
+        );
       }
       expect(
         rookMoves.map((move) => move.uci),
@@ -51,9 +49,7 @@ void main() {
     });
 
     test('the king may not move into check or beside the other king', () {
-      final position = ChessPosition.parseFen(
-        '8/8/8/8/8/3k4/8/3K4 w - -',
-      );
+      final position = ChessPosition.parseFen('8/8/8/8/8/3k4/8/3K4 w - -');
       final kingMoves = engine
           .movesFrom(position, mateSquareIndex('d1'))
           .map((move) => move.uci)
@@ -62,14 +58,14 @@ void main() {
     });
 
     test('pawn promotion offers all four pieces and can mate', () {
-      final position = ChessPosition.parseFen(
-        '7k/5P2/6K1/8/8/8/8/8 w - -',
-      );
+      final position = ChessPosition.parseFen('7k/5P2/6K1/8/8/8/8/8 w - -');
       final pawnMoves = engine.movesFrom(position, mateSquareIndex('f7'));
-      expect(
-        pawnMoves.map((move) => move.uci).toSet(),
-        {'f7f8q', 'f7f8r', 'f7f8b', 'f7f8n'},
-      );
+      expect(pawnMoves.map((move) => move.uci).toSet(), {
+        'f7f8q',
+        'f7f8r',
+        'f7f8b',
+        'f7f8n',
+      });
       expect(
         engine.isMatingMove(position, ChessMove.parseUci('f7f8q')),
         isTrue,
@@ -82,9 +78,7 @@ void main() {
     });
 
     test('castling works, and not through check', () {
-      final open = ChessPosition.parseFen(
-        'r3k2r/8/8/8/8/8/8/R3K2R w KQkq -',
-      );
+      final open = ChessPosition.parseFen('r3k2r/8/8/8/8/8/8/R3K2R w KQkq -');
       final moves = open.legalMoves().map((move) => move.uci).toSet();
       expect(moves, containsAll(<String>['e1g1', 'e1c1']));
       final castled = open.apply(ChessMove.parseUci('e1g1'));
@@ -103,22 +97,15 @@ void main() {
     });
 
     test('en passant captures, and the en passant pin is illegal', () {
-      final capture = ChessPosition.parseFen(
-        '4k3/8/8/3pP3/8/8/8/4K3 w - d6',
-      );
-      expect(
-        capture.legalMoves().map((move) => move.uci),
-        contains('e5d6'),
-      );
+      final capture = ChessPosition.parseFen('4k3/8/8/3pP3/8/8/8/4K3 w - d6');
+      expect(capture.legalMoves().map((move) => move.uci), contains('e5d6'));
       final after = capture.apply(ChessMove.parseUci('e5d6'));
       expect(after.pieceAt(mateSquareIndex('d6')), 'P');
       expect(after.pieceAt(mateSquareIndex('d5')), isNull);
 
       // Capturing en passant removes both pawns and opens the rook
       // line from a5 to the white king on e5.
-      final pinned = ChessPosition.parseFen(
-        '8/8/8/rPp1K3/8/8/8/4k3 w - c6',
-      );
+      final pinned = ChessPosition.parseFen('8/8/8/rPp1K3/8/8/8/4k3 w - c6');
       expect(
         pinned.legalMoves().map((move) => move.uci),
         isNot(contains('b5c6')),
@@ -126,15 +113,11 @@ void main() {
     });
 
     test('checkmate and stalemate are told apart', () {
-      final mate = ChessPosition.parseFen(
-        '7k/6Q1/6K1/8/8/8/8/8 b - -',
-      );
+      final mate = ChessPosition.parseFen('7k/6Q1/6K1/8/8/8/8/8 b - -');
       expect(mate.isCheckmate, isTrue);
       expect(mate.isStalemate, isFalse);
 
-      final stalemate = ChessPosition.parseFen(
-        '7k/5Q2/7K/8/8/8/8/8 b - -',
-      );
+      final stalemate = ChessPosition.parseFen('7k/5Q2/7K/8/8/8/8/8 b - -');
       expect(stalemate.isStalemate, isTrue);
       expect(stalemate.isCheckmate, isFalse);
     });
@@ -154,19 +137,29 @@ void main() {
     test('the pool holds at least 48 distinct sparse positions', () {
       expect(engine.poolSize, greaterThanOrEqualTo(48));
       final placements = engine.pool.map((puzzle) => puzzle.placement).toSet();
-      expect(placements.length, engine.poolSize,
-          reason: 'no duplicate positions in the pool');
+      expect(
+        placements.length,
+        engine.poolSize,
+        reason: 'no duplicate positions in the pool',
+      );
       for (final puzzle in engine.pool) {
-        expect(puzzle.pieceCount, inInclusiveRange(4, 10),
-            reason: '${puzzle.placement} must stay sparse');
+        expect(
+          puzzle.pieceCount,
+          inInclusiveRange(4, 10),
+          reason: '${puzzle.placement} must stay sparse',
+        );
       }
     });
 
     test('every pool position has exactly one mating move', () {
       for (final puzzle in engine.pool) {
-        expect(engine.verifyPuzzle(puzzle), isTrue,
-            reason: '${puzzle.placement} must have one mate, '
-                '${puzzle.solutionUci}');
+        expect(
+          engine.verifyPuzzle(puzzle),
+          isTrue,
+          reason:
+              '${puzzle.placement} must have one mate, '
+              '${puzzle.solutionUci}',
+        );
         expect(puzzle.position.matingMoves(), [puzzle.solution]);
       }
     });
@@ -178,10 +171,16 @@ void main() {
         final checks = legal
             .where((move) => position.apply(move).inCheck(false))
             .length;
-        expect(legal.length, greaterThanOrEqualTo(15),
-            reason: '${puzzle.placement} is too thin');
-        expect(checks, greaterThanOrEqualTo(3),
-            reason: '${puzzle.placement} must offer decoy checks');
+        expect(
+          legal.length,
+          greaterThanOrEqualTo(15),
+          reason: '${puzzle.placement} is too thin',
+        );
+        expect(
+          checks,
+          greaterThanOrEqualTo(3),
+          reason: '${puzzle.placement} must offer decoy checks',
+        );
       }
     });
 
@@ -190,8 +189,11 @@ void main() {
         expect(puzzle.position.castling, 0);
         expect(puzzle.position.enPassant, isNull);
         expect(puzzle.position.whiteToMove, isTrue);
-        expect(puzzle.position.inCheck(false), isFalse,
-            reason: 'Black may not start in check on White to move');
+        expect(
+          puzzle.position.inCheck(false),
+          isFalse,
+          reason: 'Black may not start in check on White to move',
+        );
       }
     });
 
@@ -228,9 +230,9 @@ void main() {
       addTearDown(container.dispose);
       final notifier = container.read(mateInOneProvider.notifier);
       final start = container.read(mateInOneProvider);
-      final wrong = start.position
-          .legalMoves()
-          .firstWhere((move) => move != start.puzzle.solution);
+      final wrong = start.position.legalMoves().firstWhere(
+        (move) => move != start.puzzle.solution,
+      );
 
       notifier.tapCell(wrong.from);
       notifier.tapCell(wrong.to);
@@ -240,8 +242,11 @@ void main() {
       expect(state.feedback, isNot(MateInOneFeedback.none));
       expect(state.wrongFrom, wrong.from);
       expect(state.wrongTo, wrong.to);
-      expect(state.position.placementFen, start.puzzle.placement,
-          reason: 'the board must not change on a wrong move');
+      expect(
+        state.position.placementFen,
+        start.puzzle.placement,
+        reason: 'the board must not change on a wrong move',
+      );
 
       // The same position still solves after the mistake.
       final solution = start.puzzle.solution;
@@ -258,10 +263,10 @@ void main() {
       final notifier = container.read(mateInOneProvider.notifier);
       final start = container.read(mateInOneProvider);
       final decoyCheck = start.position.legalMoves().firstWhere(
-            (move) =>
-                move != start.puzzle.solution &&
-                start.position.apply(move).inCheck(false),
-          );
+        (move) =>
+            move != start.puzzle.solution &&
+            start.position.apply(move).inCheck(false),
+      );
 
       notifier.tapCell(decoyCheck.from);
       notifier.tapCell(decoyCheck.to);

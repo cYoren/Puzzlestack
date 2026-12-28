@@ -38,8 +38,11 @@ void main() {
     final rng = Random(12);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.countSolutions(puzzle, limit: 2), 1,
-          reason: 'board #$i must have exactly one matching');
+      expect(
+        engine.countSolutions(puzzle, limit: 2),
+        1,
+        reason: 'board #$i must have exactly one matching',
+      );
     }
   });
 
@@ -47,10 +50,16 @@ void main() {
     final rng = Random(13);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.propagationSolves(puzzle), isTrue,
-          reason: 'board #$i must fall to arc consistency alone');
-      expect(engine.solve(puzzle.solution).provedTiles, puzzle.solution,
-          reason: 'board #$i: the proof must land on the stored answer');
+      expect(
+        engine.propagationSolves(puzzle),
+        isTrue,
+        reason: 'board #$i must fall to arc consistency alone',
+      );
+      expect(
+        engine.solve(puzzle.solution).provedTiles,
+        puzzle.solution,
+        reason: 'board #$i: the proof must land on the stored answer',
+      );
     }
   });
 
@@ -58,21 +67,23 @@ void main() {
     final rng = Random(14);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(puzzle.dealtWrong, greaterThanOrEqualTo(kHexMatchMinWrong),
-          reason: 'board #$i starts too close to solved');
       expect(
-        engine.matchedCount(
-            engine.tilesFor(puzzle, puzzle.initialRotations)),
+        puzzle.dealtWrong,
+        greaterThanOrEqualTo(kHexMatchMinWrong),
+        reason: 'board #$i starts too close to solved',
+      );
+      expect(
+        engine.matchedCount(engine.tilesFor(puzzle, puzzle.initialRotations)),
         lessThanOrEqualTo(kHexMatchMaxDealtMatched),
         reason: 'board #$i deals with too many seams already matching',
       );
-      expect(engine.isSolved(puzzle, puzzle.initialRotations), isFalse,
-          reason: 'board #$i must not deal solved');
       expect(
-        engine.isSolved(
-          puzzle,
-          List<int>.filled(puzzle.tileCount, 0),
-        ),
+        engine.isSolved(puzzle, puzzle.initialRotations),
+        isFalse,
+        reason: 'board #$i must not deal solved',
+      );
+      expect(
+        engine.isSolved(puzzle, List<int>.filled(puzzle.tileCount, 0)),
         isTrue,
         reason: 'board #$i: the stored answer obeys the rule',
       );

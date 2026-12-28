@@ -19,17 +19,24 @@ void main() {
     expect(kMateInOneSize, 8);
     expect(engine.poolSize, greaterThanOrEqualTo(48));
     for (final puzzle in engine.pool) {
-      expect(puzzle.pieceCount, inInclusiveRange(4, 10),
-          reason: '${puzzle.placement} must stay sparse');
+      expect(
+        puzzle.pieceCount,
+        inInclusiveRange(4, 10),
+        reason: '${puzzle.placement} must stay sparse',
+      );
       expect(puzzle.position.squares.length, 64);
     }
   });
 
   test('every dealt position has exactly one mating move', () {
     for (final puzzle in engine.pool) {
-      expect(engine.verifyPuzzle(puzzle), isTrue,
-          reason: '${puzzle.placement} must mate only by '
-              '${puzzle.solutionUci}');
+      expect(
+        engine.verifyPuzzle(puzzle),
+        isTrue,
+        reason:
+            '${puzzle.placement} must mate only by '
+            '${puzzle.solutionUci}',
+      );
     }
   });
 
@@ -37,8 +44,11 @@ void main() {
     for (final puzzle in engine.pool) {
       final position = puzzle.position;
       expect(position.whiteToMove, isTrue);
-      expect(position.inCheck(false), isFalse,
-          reason: 'Black may not start in check on White to move');
+      expect(
+        position.inCheck(false),
+        isFalse,
+        reason: 'Black may not start in check on White to move',
+      );
       expect(position.isCheckmate, isFalse);
       expect(position.isStalemate, isFalse);
       expect(position.legalMoves(), isNotEmpty);

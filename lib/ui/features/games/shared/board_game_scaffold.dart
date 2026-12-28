@@ -123,15 +123,16 @@ class GameStat extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            '$label ',
-            style: TextStyle(
-              fontSize: DesignSystem.fontSizeXS,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.6,
-              color: onSurface.withValues(alpha: 0.55),
+          if (label.isNotEmpty)
+            Text(
+              '$label ',
+              style: TextStyle(
+                fontSize: DesignSystem.fontSizeXS,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.6,
+                color: onSurface.withValues(alpha: 0.55),
+              ),
             ),
-          ),
           Text(
             value,
             style: TextStyle(

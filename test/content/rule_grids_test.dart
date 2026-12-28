@@ -17,8 +17,7 @@ void main() {
       // comfortable tap target even beside the examples strip.
       expect(task.rows, lessThanOrEqualTo(6), reason: task.id);
       expect(task.cols, lessThanOrEqualTo(6), reason: task.id);
-      expect(task.examples.length, inInclusiveRange(2, 3),
-          reason: task.id);
+      expect(task.examples.length, inInclusiveRange(2, 3), reason: task.id);
     }
   });
 

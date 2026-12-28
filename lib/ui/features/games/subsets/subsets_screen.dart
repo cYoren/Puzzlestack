@@ -49,8 +49,9 @@ class SubsetsScreen extends ConsumerWidget {
     final notifier = ref.read(subsetsProvider.notifier);
     final onSurface = Theme.of(context).colorScheme.onSurface;
     final focused = state.focusedCell;
-    final focusedEntry =
-        focused == null ? kSubsetsUnset : state.entries[focused];
+    final focusedEntry = focused == null
+        ? kSubsetsUnset
+        : state.entries[focused];
     final focusedGiven = focused != null && state.puzzle.isGiven(focused);
 
     return BoardGameScaffold(
@@ -63,11 +64,8 @@ class SubsetsScreen extends ConsumerWidget {
           extra: [
             IconButton(
               icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
               onPressed: state.history.isEmpty ? null : notifier.undo,
-            ),
-            IconButton(
-              icon: Icon(Icons.restart_alt_rounded, color: onSurface),
-              onPressed: notifier.restart,
             ),
           ],
         ),
@@ -98,7 +96,8 @@ class SubsetsScreen extends ConsumerWidget {
           for (var letter = 0; letter < 4; letter++)
             BoardGameChip(
               label: kSubsetsLetters[letter],
-              selected: !focusedGiven &&
+              selected:
+                  !focusedGiven &&
                   focusedEntry != kSubsetsUnset &&
                   focusedEntry & (1 << letter) != 0,
               onTap: () => notifier.toggleLetter(letter),

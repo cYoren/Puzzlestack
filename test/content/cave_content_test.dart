@@ -28,14 +28,23 @@ void main() {
       expect(puzzle.cols, 6);
       expect(puzzle.clues.length, 36);
       expect(puzzle.solution.length, 36);
-      expect(puzzle.wallCount, inInclusiveRange(kCaveMinWalls, kCaveMaxWalls),
-          reason: 'board #$i wall count out of range');
-      expect(puzzle.clueCount, inInclusiveRange(kCaveMinClues, kCaveMaxClues),
-          reason: 'board #$i clue count out of range');
+      expect(
+        puzzle.wallCount,
+        inInclusiveRange(kCaveMinWalls, kCaveMaxWalls),
+        reason: 'board #$i wall count out of range',
+      );
+      expect(
+        puzzle.clueCount,
+        inInclusiveRange(kCaveMinClues, kCaveMaxClues),
+        reason: 'board #$i clue count out of range',
+      );
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
         if (puzzle.clues[cell] != null) {
-          expect(puzzle.solution[cell], isFalse,
-              reason: 'board #$i: a numbered cell is cave');
+          expect(
+            puzzle.solution[cell],
+            isFalse,
+            reason: 'board #$i: a numbered cell is cave',
+          );
           expect(
             engine.sightlineCount(puzzle.solution, cell),
             puzzle.clues[cell],
@@ -50,8 +59,11 @@ void main() {
     final rng = Random(12);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.countSolutions(puzzle, limit: 2), 1,
-          reason: 'board #$i must have exactly one cave');
+      expect(
+        engine.countSolutions(puzzle, limit: 2),
+        1,
+        reason: 'board #$i must have exactly one cave',
+      );
     }
   });
 
@@ -60,16 +72,14 @@ void main() {
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
       final result = engine.solve(puzzle.clues);
-      expect(result.propagationSolved, isTrue,
-          reason: 'board #$i must fall to propagation alone');
       expect(
-        result.provedMarks,
-        [
-          for (final isBlack in puzzle.solution)
-            caveMarkOfSolution(isBlack),
-        ],
-        reason: 'board #$i: the proof must land on the stored answer',
+        result.propagationSolved,
+        isTrue,
+        reason: 'board #$i must fall to propagation alone',
       );
+      expect(result.provedMarks, [
+        for (final isBlack in puzzle.solution) caveMarkOfSolution(isBlack),
+      ], reason: 'board #$i: the proof must land on the stored answer');
     }
   });
 
@@ -85,14 +95,19 @@ void main() {
           reason: 'board #$i: clues start as cave, the rest unknown',
         );
       }
-      expect(engine.isSolved(puzzle, initial), isFalse,
-          reason: 'board #$i must not deal solved');
-      expect(engine.isLegalSolution(puzzle.clues, puzzle.solution), isTrue,
-          reason: 'board #$i: the stored answer obeys the rule');
+      expect(
+        engine.isSolved(puzzle, initial),
+        isFalse,
+        reason: 'board #$i must not deal solved',
+      );
+      expect(
+        engine.isLegalSolution(puzzle.clues, puzzle.solution),
+        isTrue,
+        reason: 'board #$i: the stored answer obeys the rule',
+      );
       expect(
         engine.isSolved(puzzle, [
-          for (final isBlack in puzzle.solution)
-            caveMarkOfSolution(isBlack),
+          for (final isBlack in puzzle.solution) caveMarkOfSolution(isBlack),
         ]),
         isTrue,
         reason: 'board #$i: marking the answer finishes the board',
@@ -104,10 +119,16 @@ void main() {
     final guide = gameGuides['cave'];
     expect(guide, isNotNull);
     expect(guide!.category, 'LOGIC');
-    expect(guide.objective.toLowerCase(), contains('kurodoko'),
-        reason: 'the variant label is part of the deal, not fine print');
-    expect(guide.objective.toLowerCase(), contains('edge'),
-        reason: 'walls must reach the edge, unlike Kurodoko');
+    expect(
+      guide.objective.toLowerCase(),
+      contains('kurodoko'),
+      reason: 'the variant label is part of the deal, not fine print',
+    );
+    expect(
+      guide.objective.toLowerCase(),
+      contains('edge'),
+      reason: 'walls must reach the edge, unlike Kurodoko',
+    );
     expect(guide.controls.toLowerCase(), contains('tap'));
     expect(guide.walkthrough.length, greaterThanOrEqualTo(3));
     expect(guide.strategies, isNotEmpty);

@@ -25,7 +25,7 @@ import 'dart:math';
 ///
 /// Library only, never the feed: chess piece movement is outside
 /// knowledge, so a non-player cannot start and a player finishes in
-/// seconds. See NOTES.md.
+/// seconds. The tier lives in docs/CATALOG.md.
 const int kMateInOneSize = 8;
 
 /// Castling right bits in [ChessPosition.castling].
@@ -174,8 +174,7 @@ class ChessPosition {
 
   int kingSquare(bool white) => squares.indexOf(white ? 'K' : 'k');
 
-  bool inCheck(bool white) =>
-      isAttacked(kingSquare(white), byWhite: !white);
+  bool inCheck(bool white) => isAttacked(kingSquare(white), byWhite: !white);
 
   /// True when [square] is attacked by the named side. Pawn attacks,
   /// knight and king jumps, and sliding pieces with blocking.
@@ -195,8 +194,14 @@ class ChessPosition {
     }
 
     const knightSteps = [
-      [-2, -1], [-2, 1], [-1, -2], [-1, 2],
-      [1, -2], [1, 2], [2, -1], [2, 1],
+      [-2, -1],
+      [-2, 1],
+      [-1, -2],
+      [-1, 2],
+      [1, -2],
+      [1, 2],
+      [2, -1],
+      [2, 1],
     ];
     final knight = byWhite ? 'N' : 'n';
     for (final step in knightSteps) {
@@ -219,8 +224,18 @@ class ChessPosition {
       }
     }
 
-    const straight = [[-1, 0], [1, 0], [0, -1], [0, 1]];
-    const diagonal = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+    const straight = [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ];
+    const diagonal = [
+      [-1, -1],
+      [-1, 1],
+      [1, -1],
+      [1, 1],
+    ];
     bool slides(List<List<int>> directions, String slider) {
       final queen = byWhite ? 'Q' : 'q';
       for (final dir in directions) {
@@ -290,11 +305,13 @@ class ChessPosition {
           void pawnMove(int to) {
             if (mateRowOf(to) == promotionRow) {
               for (final promo in const ['Q', 'R', 'B', 'N']) {
-                moves.add(ChessMove(
-                  from,
-                  to,
-                  promotion: white ? promo : promo.toLowerCase(),
-                ));
+                moves.add(
+                  ChessMove(
+                    from,
+                    to,
+                    promotion: white ? promo : promo.toLowerCase(),
+                  ),
+                );
               }
             } else {
               moves.add(ChessMove(from, to));
@@ -320,8 +337,14 @@ class ChessPosition {
           }
         case 'N':
           for (final s in const [
-            [-2, -1], [-2, 1], [-1, -2], [-1, 2],
-            [1, -2], [1, 2], [2, -1], [2, 1],
+            [-2, -1],
+            [-2, 1],
+            [-1, -2],
+            [-1, 2],
+            [1, -2],
+            [1, 2],
+            [2, -1],
+            [2, 1],
           ]) {
             step(s[0], s[1]);
           }
@@ -333,13 +356,29 @@ class ChessPosition {
           }
           moves.addAll(_castlingMoves(from));
         case 'B':
-          slide(const [[-1, -1], [-1, 1], [1, -1], [1, 1]]);
+          slide(const [
+            [-1, -1],
+            [-1, 1],
+            [1, -1],
+            [1, 1],
+          ]);
         case 'R':
-          slide(const [[-1, 0], [1, 0], [0, -1], [0, 1]]);
+          slide(const [
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1],
+          ]);
         case 'Q':
           slide(const [
-            [-1, -1], [-1, 1], [1, -1], [1, 1],
-            [-1, 0], [1, 0], [0, -1], [0, 1],
+            [-1, -1],
+            [-1, 1],
+            [1, -1],
+            [1, 1],
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+            [0, 1],
           ]);
       }
     }
@@ -351,8 +390,13 @@ class ChessPosition {
     final home = white ? 60 : 4; // e1 or e8
     if (kingFrom != home || inCheck(white)) return const [];
     final moves = <ChessMove>[];
-    void castle(int right, int rookFrom, List<int> empty, List<int> crossed,
-        int kingTo) {
+    void castle(
+      int right,
+      int rookFrom,
+      List<int> empty,
+      List<int> crossed,
+      int kingTo,
+    ) {
       if (castling & right == 0) return;
       if (squares[rookFrom] != (white ? 'R' : 'r')) return;
       if (empty.any((square) => squares[square] != null)) return;
@@ -378,7 +422,6 @@ class ChessPosition {
   ChessPosition apply(ChessMove move) {
     final next = List<String?>.of(squares);
     final piece = next[move.from]!;
-    final white = mateIsWhitePiece(piece);
     var rights = castling;
 
     // En passant: the captured pawn stands beside the mover.
@@ -416,7 +459,8 @@ class ChessPosition {
     rights &= ~(rookRights[move.from] ?? 0);
     rights &= ~(rookRights[move.to] ?? 0);
 
-    final doublePush = piece.toUpperCase() == 'P' &&
+    final doublePush =
+        piece.toUpperCase() == 'P' &&
         (mateRowOf(move.to) - mateRowOf(move.from)).abs() == 2;
     return ChessPosition(
       squares: next,
@@ -448,9 +492,9 @@ class ChessPosition {
 
   /// Legal moves by the side to move that checkmate the opponent.
   List<ChessMove> matingMoves() => [
-        for (final move in legalMoves())
-          if (apply(move).isCheckmate) move,
-      ];
+    for (final move in legalMoves())
+      if (apply(move).isCheckmate) move,
+  ];
 
   /// Node count of the legal move tree. From the start position the
   /// known correct values are 20, 400 and 8902 at depths 1 to 3, which
@@ -479,7 +523,8 @@ class MateInOnePuzzle {
 }
 
 /// Pregenerated pool: placement, then the one mating move in UCI.
-/// Generated and verified offline, see the file header and NOTES.md.
+/// Generated and verified offline, see the file header; the tests
+/// re-derive every entry from the rules.
 const List<String> kMateInOnePool = [
   '1K1k4/8/2p3N1/8/4QP2/8/8/8 e4e7', // 6 pieces, 29 legal, 5 checks
   '3k1K2/7Q/8/6r1/B7/8/6R1/8 h7d7', // 6 pieces, 40 legal, 5 checks

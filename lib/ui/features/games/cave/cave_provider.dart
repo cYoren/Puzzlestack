@@ -36,8 +36,7 @@ class CaveState extends PuzzleState {
 
   bool get canUndo => history.isNotEmpty;
 
-  int get decided =>
-      marks.where((mark) => mark != kCaveUnknown).length;
+  int get decided => marks.where((mark) => mark != kCaveUnknown).length;
 
   CaveState copyWith({
     List<int>? marks,
@@ -119,8 +118,7 @@ class CaveNotifier extends _$CaveNotifier {
   void solve() {
     if (state.isSolved) return;
     _apply([
-      for (final isBlack in state.puzzle.solution)
-        caveMarkOfSolution(isBlack),
+      for (final isBlack in state.puzzle.solution) caveMarkOfSolution(isBlack),
     ]);
   }
 

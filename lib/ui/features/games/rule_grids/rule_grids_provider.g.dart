@@ -41,7 +41,7 @@ final class RuleGridsNotifierProvider
   }
 }
 
-String _$ruleGridsNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$ruleGridsNotifierHash() => r'fa0dca384c508d7f7660733fa9ea689491cf7932';
 
 abstract class _$RuleGridsNotifier extends $Notifier<RuleGridsState> {
   RuleGridsState build();

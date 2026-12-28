@@ -95,8 +95,7 @@ class MateInOneState extends PuzzleState {
       puzzle: puzzle,
       poolIndex: poolIndex,
       position: position ?? this.position,
-      selectedCell:
-          clearSelected ? null : (selectedCell ?? this.selectedCell),
+      selectedCell: clearSelected ? null : (selectedCell ?? this.selectedCell),
       pendingFrom: clearPending ? null : (pendingFrom ?? this.pendingFrom),
       pendingTo: clearPending ? null : (pendingTo ?? this.pendingTo),
       wrongFrom: clearWrong ? null : (wrongFrom ?? this.wrongFrom),

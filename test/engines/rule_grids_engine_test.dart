@@ -14,11 +14,13 @@ void main() {
   const engine = RuleGridsEngine();
 
   void checkGrid(RuleGrid grid, String what) {
-    expect(grid.length, inInclusiveRange(1, kRuleGridsMaxSide),
-        reason: '$what rows');
+    expect(
+      grid.length,
+      inInclusiveRange(1, kRuleGridsMaxSide),
+      reason: '$what rows',
+    );
     final cols = grid.first.length;
-    expect(cols, inInclusiveRange(1, kRuleGridsMaxSide),
-        reason: '$what cols');
+    expect(cols, inInclusiveRange(1, kRuleGridsMaxSide), reason: '$what cols');
     for (final row in grid) {
       expect(row.length, cols, reason: '$what is rectangular');
       for (final value in row) {
@@ -42,18 +44,23 @@ void main() {
 
   test('every task shows two or three changing example pairs', () {
     for (final task in kRuleGridsTasks) {
-      expect(task.examples.length, inInclusiveRange(2, 3),
-          reason: task.id);
+      expect(task.examples.length, inInclusiveRange(2, 3), reason: task.id);
       for (final example in task.examples) {
         checkGrid(example.before, '${task.id} example before');
         checkGrid(example.after, '${task.id} example after');
-        expect(ruleGridsEqual(example.before, example.after), isFalse,
-            reason: '${task.id}: an example must show the rule acting');
+        expect(
+          ruleGridsEqual(example.before, example.after),
+          isFalse,
+          reason: '${task.id}: an example must show the rule acting',
+        );
       }
       checkGrid(task.testInput, '${task.id} test input');
       checkGrid(task.testOutput, '${task.id} test output');
-      expect(ruleGridsEqual(task.testInput, task.testOutput), isFalse,
-          reason: '${task.id}: the test must need painting');
+      expect(
+        ruleGridsEqual(task.testInput, task.testOutput),
+        isFalse,
+        reason: '${task.id}: the test must need painting',
+      );
     }
   });
 
@@ -72,14 +79,23 @@ void main() {
       }
       for (final row in task.testOutput) {
         for (final value in row) {
-          expect(seen, contains(value),
-              reason: '${task.id}: colour $value appears from nowhere');
-          expect(task.palette, contains(value),
-              reason: '${task.id}: palette must offer colour $value');
+          expect(
+            seen,
+            contains(value),
+            reason: '${task.id}: colour $value appears from nowhere',
+          );
+          expect(
+            task.palette,
+            contains(value),
+            reason: '${task.id}: palette must offer colour $value',
+          );
         }
       }
-      expect(task.palette, contains(0),
-          reason: '${task.id}: background is always paintable');
+      expect(
+        task.palette,
+        contains(0),
+        reason: '${task.id}: background is always paintable',
+      );
     }
   });
 
@@ -98,8 +114,11 @@ void main() {
       final answer = ruleGridsCopy(task.testOutput);
       expect(engine.isExact(task, answer), isTrue, reason: task.id);
       expect(engine.wrongCells(task, answer), isEmpty, reason: task.id);
-      expect(engine.correctCount(task, answer), task.cellCount,
-          reason: task.id);
+      expect(
+        engine.correctCount(task, answer),
+        task.cellCount,
+        reason: task.id,
+      );
       expect(engine.hintCell(task, answer), isNull, reason: task.id);
 
       final offByOne = ruleGridsCopy(task.testOutput);
@@ -120,8 +139,11 @@ void main() {
         final before = engine.wrongCells(task, canvas).length;
         canvas[cell! ~/ task.cols][cell % task.cols] =
             task.testOutput[cell ~/ task.cols][cell % task.cols];
-        expect(engine.wrongCells(task, canvas).length, before - 1,
-            reason: '${task.id}: one hint fixes exactly one cell');
+        expect(
+          engine.wrongCells(task, canvas).length,
+          before - 1,
+          reason: '${task.id}: one hint fixes exactly one cell',
+        );
         steps++;
         expect(steps, lessThanOrEqualTo(task.cellCount), reason: task.id);
       }
