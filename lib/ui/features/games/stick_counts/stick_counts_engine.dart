@@ -46,10 +46,10 @@ const int kStickVertical = 2;
 /// The mark one tap on [mark] produces: unknown, horizontal, vertical,
 /// unknown.
 int nextStickMark(int mark) => switch (mark) {
-      kStickUnknown => kStickHorizontal,
-      kStickHorizontal => kStickVertical,
-      _ => kStickUnknown,
-    };
+  kStickUnknown => kStickHorizontal,
+  kStickHorizontal => kStickVertical,
+  _ => kStickUnknown,
+};
 
 /// A Stick Counts board: the blocks and clues the player sees, and the one
 /// laying of sticks that satisfies them. A missing clue is null, never 0:
@@ -61,18 +61,18 @@ class StickCountsPuzzle {
     required this.whiteClues,
     required this.blackClues,
     required this.solution,
-  })  : assert(blocks.length == size.cellCount),
-        assert(whiteClues.length == size.cellCount),
-        assert(blackClues.length == size.cellCount),
-        assert(solution.length == size.cellCount),
-        whiteCells = [
-          for (var cell = 0; cell < size.cellCount; cell++)
-            if (!blocks[cell]) cell,
-        ],
-        blockCells = [
-          for (var cell = 0; cell < size.cellCount; cell++)
-            if (blocks[cell]) cell,
-        ];
+  }) : assert(blocks.length == size.cellCount),
+       assert(whiteClues.length == size.cellCount),
+       assert(blackClues.length == size.cellCount),
+       assert(solution.length == size.cellCount),
+       whiteCells = [
+         for (var cell = 0; cell < size.cellCount; cell++)
+           if (!blocks[cell]) cell,
+       ],
+       blockCells = [
+         for (var cell = 0; cell < size.cellCount; cell++)
+           if (blocks[cell]) cell,
+       ];
 
   final StickCountsSize size;
 
@@ -153,8 +153,9 @@ class StickCountsPuzzle {
       var extreme = comp.first;
       for (final other in comp) {
         final along = value == kStickHorizontal ? colOf(other) : rowOf(other);
-        final best =
-            value == kStickHorizontal ? colOf(extreme) : rowOf(extreme);
+        final best = value == kStickHorizontal
+            ? colOf(extreme)
+            : rowOf(extreme);
         if (sign > 0 ? along > best : along < best) extreme = other;
       }
       var row = rowOf(extreme);
@@ -175,16 +176,16 @@ class StickCountsPuzzle {
 
   bool _endClosed(List<int> marks, int cell, int? end) {
     if (end == null || blocks[end]) return true;
-    final opposite =
-        marks[cell] == kStickHorizontal ? kStickVertical : kStickHorizontal;
+    final opposite = marks[cell] == kStickHorizontal
+        ? kStickVertical
+        : kStickHorizontal;
     return marks[end] == opposite;
   }
 
   /// True when the stick through [cell] cannot grow at either end.
   bool isStickClosed(List<int> marks, int cell) {
     final ends = _stickEnds(marks, cell);
-    return ends.isNotEmpty &&
-        ends.every((end) => _endClosed(marks, cell, end));
+    return ends.isNotEmpty && ends.every((end) => _endClosed(marks, cell, end));
   }
 
   /// Stick ends pointing into the black [cell] among decided neighbours.
@@ -241,8 +242,7 @@ class StickCountsPuzzle {
     if (clue == null || blocks[cell] || marks[cell] == kStickUnknown) {
       return false;
     }
-    return stickCells(marks, cell).length == clue &&
-        isStickClosed(marks, cell);
+    return stickCells(marks, cell).length == clue && isStickClosed(marks, cell);
   }
 
   /// True when every neighbour of a black clue cell is decided and the
@@ -284,7 +284,13 @@ class StickCountsPuzzle {
   /// across a gap, because filling the gap would merge them into this
   /// stick. Black clues: ends already pointing in must not pass the
   /// clue, and ends still possible must be able to reach it.
-  bool partialOk(List<int> marks) {
+  ///
+  /// With [oneNumberPerStick] false the house rule is dropped and a stick
+  /// may carry several numbers, as long as they all equal its length.
+  /// That is the bare Tatebo-Yokobo rule; the generator uses it to make
+  /// sure a player who solves by the bare rule cannot find a second
+  /// answer either.
+  bool partialOk(List<int> marks, {bool oneNumberPerStick = true}) {
     final seen = <int>{};
     for (final cell in whiteCells) {
       if (marks[cell] == kStickUnknown || seen.contains(cell)) continue;
@@ -294,9 +300,12 @@ class StickCountsPuzzle {
         for (final other in comp)
           if (whiteClues[other] != null) whiteClues[other]!,
       ];
-      if (numbers.length > 1) return false;
       if (numbers.isEmpty) continue;
-      final length = numbers.single;
+      if (numbers.length > 1 &&
+          (oneNumberPerStick || numbers.any((n) => n != numbers.first))) {
+        return false;
+      }
+      final length = numbers.first;
       if (comp.length > length) return false;
       final opposite = marks[cell] == kStickHorizontal
           ? kStickVertical
@@ -345,8 +354,7 @@ class StickCountsPuzzle {
   bool isSolvedMarks(List<int> marks) {
     if (marks.length != cellCount) return false;
     for (final cell in whiteCells) {
-      if (marks[cell] != kStickHorizontal &&
-          marks[cell] != kStickVertical) {
+      if (marks[cell] != kStickHorizontal && marks[cell] != kStickVertical) {
         return false;
       }
     }
@@ -389,8 +397,7 @@ class StickCountsPropagation {
   final int rounds;
   final int whiteCount;
 
-  int get decided =>
-      marks.where((mark) => mark != kStickUnknown).length;
+  int get decided => marks.where((mark) => mark != kStickUnknown).length;
 
   bool get solved => consistent && decided == whiteCount;
 }
@@ -425,6 +432,14 @@ class StickCountsEngine {
       final answers = exactSolutions(puzzle, limit: 2);
       if (answers.length != 1) continue;
       if (!_sameMarks(answers.single, puzzle.solution)) continue;
+      // The one-number house rule is taught, but Tatebo-Yokobo itself
+      // lets a stick carry two equal numbers. A board whose uniqueness
+      // leans on the house rule would let a canon player find a second,
+      // rejected answer, so it must be unique under the bare rule too.
+      if (exactSolutions(puzzle, limit: 2, oneNumberPerStick: false).length !=
+          1) {
+        continue;
+      }
       return puzzle;
     }
     throw StateError(
@@ -454,8 +469,7 @@ class StickCountsEngine {
   /// sparse clues were measured to fail, so no clue is removed here.
   StickCountsPuzzle? _sample(StickCountsSize size, Random rng) {
     final blocks = [
-      for (var cell = 0; cell < size.cellCount; cell++)
-        rng.nextDouble() < 0.25,
+      for (var cell = 0; cell < size.cellCount; cell++) rng.nextDouble() < 0.25,
     ];
     final whiteCount = blocks.where((block) => !block).length;
     if (whiteCount < size.cellCount * 0.55) return null;
@@ -472,8 +486,9 @@ class StickCountsEngine {
       if (row > 0 && solution[cell - size.cols] == kStickVertical) {
         pHorizontal -= 0.25;
       }
-      solution[cell] =
-          rng.nextDouble() < pHorizontal ? kStickHorizontal : kStickVertical;
+      solution[cell] = rng.nextDouble() < pHorizontal
+          ? kStickHorizontal
+          : kStickVertical;
     }
 
     final whiteClues = List<int?>.filled(size.cellCount, null);
@@ -519,6 +534,7 @@ class StickCountsEngine {
   StickCountsPropagation propagate(
     StickCountsPuzzle puzzle, {
     List<int>? seed,
+    bool oneNumberPerStick = true,
   }) {
     final marks = seed == null
         ? List<int>.filled(puzzle.cellCount, kStickUnknown)
@@ -526,11 +542,11 @@ class StickCountsEngine {
     var rounds = 0;
 
     StickCountsPropagation done(bool consistent) => StickCountsPropagation(
-          marks: marks,
-          consistent: consistent,
-          rounds: rounds,
-          whiteCount: puzzle.whiteCount,
-        );
+      marks: marks,
+      consistent: consistent,
+      rounds: rounds,
+      whiteCount: puzzle.whiteCount,
+    );
 
     while (true) {
       rounds++;
@@ -541,7 +557,7 @@ class StickCountsEngine {
         var viableCount = 0;
         for (final value in const [kStickHorizontal, kStickVertical]) {
           marks[cell] = value;
-          if (puzzle.partialOk(marks)) {
+          if (puzzle.partialOk(marks, oneNumberPerStick: oneNumberPerStick)) {
             viable = value;
             viableCount++;
           }
@@ -555,7 +571,7 @@ class StickCountsEngine {
       }
       if (!changed) break;
     }
-    return done(puzzle.partialOk(marks));
+    return done(puzzle.partialOk(marks, oneNumberPerStick: oneNumberPerStick));
   }
 
   // ------------------------------------------------------------ exact solver
@@ -569,12 +585,17 @@ class StickCountsEngine {
   List<List<int>> exactSolutions(
     StickCountsPuzzle puzzle, {
     int limit = 2,
+    bool oneNumberPerStick = true,
   }) {
     final solutions = <List<int>>[];
 
     void search(List<int> seed) {
       if (solutions.length >= limit) return;
-      final result = propagate(puzzle, seed: seed);
+      final result = propagate(
+        puzzle,
+        seed: seed,
+        oneNumberPerStick: oneNumberPerStick,
+      );
       if (!result.consistent) return;
       int? unknown;
       for (final cell in puzzle.whiteCells) {
@@ -612,10 +633,7 @@ class StickCountsEngine {
   /// player has not already marked that way. The caller applies it: an
   /// outline cannot say horizontal or vertical, and a second hint must
   /// move on.
-  ({int cell, int value})? hint(
-    StickCountsPuzzle puzzle,
-    List<int> marks,
-  ) {
+  ({int cell, int value})? hint(StickCountsPuzzle puzzle, List<int> marks) {
     final result = propagate(puzzle);
     if (!result.solved) return null;
     for (final cell in puzzle.whiteCells) {

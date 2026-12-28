@@ -41,7 +41,8 @@ final class ShakashakaNotifierProvider
   }
 }
 
-String _$shakashakaNotifierHash() => r'efe88154aed1cc2ed552af0173f24f36657813a1';
+String _$shakashakaNotifierHash() =>
+    r'40668a926e26ce279db9fedf69d819db44d03ec6';
 
 abstract class _$ShakashakaNotifier extends $Notifier<ShakashakaState> {
   ShakashakaState build();

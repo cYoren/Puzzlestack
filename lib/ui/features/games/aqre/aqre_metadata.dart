@@ -16,7 +16,6 @@ final aqreMetadata = GameMetadata(
   popularity: Popularity.default_,
 );
 
-String _title(BuildContext context) =>
-    AppLocalizations.of(context)!.aqreTitle;
+String _title(BuildContext context) => AppLocalizations.of(context)!.aqreTitle;
 String _subtitle(BuildContext context) =>
     AppLocalizations.of(context)!.aqreSubtitle;

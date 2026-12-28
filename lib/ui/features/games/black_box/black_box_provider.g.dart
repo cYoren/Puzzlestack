@@ -41,7 +41,7 @@ final class BlackBoxNotifierProvider
   }
 }
 
-String _$blackBoxNotifierHash() => r'234670e48000968745b1fc00568907f26a09bc3a';
+String _$blackBoxNotifierHash() => r'67ab6bec8ce9a507d9acf5b15fc76c080efaa19c';
 
 abstract class _$BlackBoxNotifier extends $Notifier<BlackBoxState> {
   BlackBoxState build();

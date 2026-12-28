@@ -33,8 +33,7 @@ class UndeadState extends PuzzleState {
   int get cols => puzzle.cols;
 
   /// Monster cells the player has decided.
-  int get decided =>
-      marks.where((mark) => mark != kUndeadUnknown).length;
+  int get decided => marks.where((mark) => mark != kUndeadUnknown).length;
 
   int get ghosts => puzzle.countMark(marks, kUndeadGhost);
 
@@ -72,10 +71,10 @@ class UndeadNotifier extends _$UndeadNotifier {
   UndeadState build() => _newPuzzle(UndeadSize.feed);
 
   UndeadState _newPuzzle(UndeadSize size) => UndeadState(
-        puzzle: _engine.generate(size),
-        marks: List<int>.filled(size.cellCount, kUndeadUnknown),
-        size: size,
-      );
+    puzzle: _engine.generate(size),
+    marks: List<int>.filled(size.cellCount, kUndeadUnknown),
+    size: size,
+  );
 
   bool get canUndo => _history.isNotEmpty;
 

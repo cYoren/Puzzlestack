@@ -78,23 +78,23 @@ bool isShakashakaTriangle(int mark) => mark >= kShakashakaTopLeft;
 /// boards are triangle dense; the corner picker is the primary input and
 /// cycling is only the fallback on the selected cell.
 int nextShakashakaMark(int mark) => switch (mark) {
-      kShakashakaUnknown => kShakashakaTopLeft,
-      kShakashakaTopLeft => kShakashakaTopRight,
-      kShakashakaTopRight => kShakashakaBottomRight,
-      kShakashakaBottomRight => kShakashakaBottomLeft,
-      kShakashakaBottomLeft => kShakashakaEmpty,
-      _ => kShakashakaUnknown,
-    };
+  kShakashakaUnknown => kShakashakaTopLeft,
+  kShakashakaTopLeft => kShakashakaTopRight,
+  kShakashakaTopRight => kShakashakaBottomRight,
+  kShakashakaBottomRight => kShakashakaBottomLeft,
+  kShakashakaBottomLeft => kShakashakaEmpty,
+  _ => kShakashakaUnknown,
+};
 
 /// The mark in words, for semantics labels and picker buttons.
 String shakashakaMarkName(int mark) => switch (mark) {
-      kShakashakaEmpty => 'empty',
-      kShakashakaTopLeft => 'triangle top left',
-      kShakashakaTopRight => 'triangle top right',
-      kShakashakaBottomRight => 'triangle bottom right',
-      kShakashakaBottomLeft => 'triangle bottom left',
-      _ => 'undecided',
-    };
+  kShakashakaEmpty => 'empty',
+  kShakashakaTopLeft => 'triangle top left',
+  kShakashakaTopRight => 'triangle top right',
+  kShakashakaBottomRight => 'triangle bottom right',
+  kShakashakaBottomLeft => 'triangle bottom left',
+  _ => 'undecided',
+};
 
 /// A Shakashaka board: the black givens the player sees, and the one
 /// placement that satisfies them.
@@ -104,9 +104,9 @@ class ShakashakaPuzzle {
     required this.black,
     required this.clues,
     required this.solution,
-  })  : assert(black.length == size.cellCount),
-        assert(clues.length == size.cellCount),
-        assert(solution.length == size.cellCount);
+  }) : assert(black.length == size.cellCount),
+       assert(clues.length == size.cellCount),
+       assert(solution.length == size.cellCount);
 
   final ShakashakaSize size;
 
@@ -144,7 +144,10 @@ class ShakashakaPuzzle {
     final col = cell % cols;
     return [
       for (final (dr, dc) in const [(-1, 0), (1, 0), (0, -1), (0, 1)])
-        if (row + dr >= 0 && row + dr < rows && col + dc >= 0 && col + dc < cols)
+        if (row + dr >= 0 &&
+            row + dr < rows &&
+            col + dc >= 0 &&
+            col + dc < cols)
           (row + dr) * cols + (col + dc),
     ];
   }
@@ -249,8 +252,7 @@ class ShakashakaPropagation {
       consistent &&
       marks.where((mark) => mark == kShakashakaUnknown).length == blackCount;
 
-  int get decided =>
-      marks.where((mark) => mark != kShakashakaUnknown).length;
+  int get decided => marks.where((mark) => mark != kShakashakaUnknown).length;
 
   final int blackCount;
 }
@@ -300,8 +302,13 @@ class ShakashakaEngine {
       for (final cell in blackCells) {
         clues[cell] = _trianglesAround(size, black, solution, cell);
       }
-      if (_exactSolutions(size.rows, size.cols, black, clues, limit: 2)
-              .length !=
+      if (_exactSolutions(
+            size.rows,
+            size.cols,
+            black,
+            clues,
+            limit: 2,
+          ).length !=
           1) {
         continue;
       }
@@ -321,8 +328,13 @@ class ShakashakaEngine {
       if (clues.where((clue) => clue != null).length < 3) continue;
       final propagation = _propagate(size.rows, size.cols, black, clues);
       if (!propagation.solved || propagation.rounds < 2) continue;
-      final answers =
-          _exactSolutions(size.rows, size.cols, black, clues, limit: 2);
+      final answers = _exactSolutions(
+        size.rows,
+        size.cols,
+        black,
+        clues,
+        limit: 2,
+      );
       if (answers.length != 1) continue;
       if (!_sameSolution(answers.single, solution)) continue;
       return ShakashakaPuzzle(
@@ -442,9 +454,7 @@ class ShakashakaEngine {
         // Derive a solution the way the stress generator did: first open
         // cell in reading order, empty preferred, corners shuffled.
         cell = open.first;
-        final corners = domains[cell]!
-            .where(isShakashakaTriangle)
-            .toList()
+        final corners = domains[cell]!.where(isShakashakaTriangle).toList()
           ..shuffle(rng);
         values = [
           if (domains[cell]!.contains(kShakashakaEmpty)) kShakashakaEmpty,
@@ -458,8 +468,7 @@ class ShakashakaEngine {
       }
       for (final value in values) {
         final next = {
-          for (final white in solver.whiteCells)
-            white: {...domains[white]!},
+          for (final white in solver.whiteCells) white: {...domains[white]!},
         };
         next[cell] = {value};
         search(next);
@@ -534,16 +543,14 @@ class ShakashakaEngine {
     if (polygon.contains((lx, ly))) {
       final angles = <double>[
         for (final (x, y) in polygon)
-          if (x != lx || y != ly)
-            (atan2(y - ly, x - lx) * 180 / pi) % 360,
+          if (x != lx || y != ly) (atan2(y - ly, x - lx) * 180 / pi) % 360,
       ]..sort();
       var bestSpan = double.infinity;
       var bestStart = 0.0;
       for (var i = 0; i < angles.length; i++) {
         final start = angles[i];
-        final span = (angles[(i + angles.length - 1) % angles.length] -
-                start) %
-            360;
+        final span =
+            (angles[(i + angles.length - 1) % angles.length] - start) % 360;
         if (span < bestSpan) {
           bestSpan = span;
           bestStart = start;
@@ -563,14 +570,12 @@ class ShakashakaEngine {
         if (interval != null) interval,
     ];
     if (present.isEmpty) return true;
-    final norm = [
-      for (final (a, b) in present) (a % 360, a % 360 + (b - a)),
-    ]..sort((x, y) => x.$1.compareTo(y.$1));
+    final norm = [for (final (a, b) in present) (a % 360, a % 360 + (b - a))]
+      ..sort((x, y) => x.$1.compareTo(y.$1));
     final merged = <(double, double)>[];
     for (final (a, b) in norm) {
       if (merged.isNotEmpty && a <= merged.last.$2 + 1e-9) {
-        merged[merged.length - 1] =
-            (merged.last.$1, max(merged.last.$2, b));
+        merged[merged.length - 1] = (merged.last.$1, max(merged.last.$2, b));
       } else {
         merged.add((a, b));
       }
@@ -642,7 +647,11 @@ class _Solver {
         for (final (dr, dc) in const [(-1, -1), (-1, 0), (0, 0), (0, -1)]) {
           final r = vr + dr;
           final c = vc + dc;
-          if (r >= 0 && r < rows && c >= 0 && c < cols && !black[r * cols + c]) {
+          if (r >= 0 &&
+              r < rows &&
+              c >= 0 &&
+              c < cols &&
+              !black[r * cols + c]) {
             cells.add(r * cols + c);
           }
         }
@@ -720,8 +729,8 @@ class _Solver {
   static final Map<String, List<List<int>>> _allowedCache = {};
 
   Map<int, Set<int>> freshDomains() => {
-        for (final cell in whiteCells) cell: {...kShakashakaValues},
-      };
+    for (final cell in whiteCells) cell: {...kShakashakaValues},
+  };
 
   List<int> marksOf(Map<int, Set<int>> domains) {
     final marks = List<int>.filled(rows * cols, kShakashakaUnknown);
@@ -779,15 +788,12 @@ class _Solver {
         if (clue < must || clue > can) return null;
         for (final cell in neighbours) {
           final domain = domains[cell]!;
-          final othersMust =
-              must - (domain.contains(kShakashakaEmpty) ? 0 : 1);
-          final othersCan =
-              can - (domain.any(isShakashakaTriangle) ? 1 : 0);
+          final othersMust = must - (domain.contains(kShakashakaEmpty) ? 0 : 1);
+          final othersCan = can - (domain.any(isShakashakaTriangle) ? 1 : 0);
           final kept = {
             for (final value in domain)
               if (othersMust + (isShakashakaTriangle(value) ? 1 : 0) <= clue &&
-                  clue <=
-                      othersCan + (isShakashakaTriangle(value) ? 1 : 0))
+                  clue <= othersCan + (isShakashakaTriangle(value) ? 1 : 0))
                 value,
           };
           if (kept.isEmpty) return null;

@@ -1700,6 +1700,168 @@ class AppLocalizationsPl extends AppLocalizations {
       'Every count met, no two identical letters touching.';
 
   @override
+  String get blackBoxTitle => 'Black Box';
+
+  @override
+  String get blackBoxSubtitle => 'Fire beams in. Find the hidden balls.';
+
+  @override
+  String get blackBoxTeaching => 'Teaching';
+
+  @override
+  String get blackBoxEasy => 'Easy, 3 balls';
+
+  @override
+  String get blackBoxStandard => 'Standard, 4 balls';
+
+  @override
+  String get blackBoxBeams => 'Beams';
+
+  @override
+  String get blackBoxBalls => 'Balls';
+
+  @override
+  String get blackBoxSubmit => 'Check';
+
+  @override
+  String get blackBoxWrong => 'Wrong';
+
+  @override
+  String get blackBoxWinTitle => 'BOX OPEN!';
+
+  @override
+  String get blackBoxWinMessage => 'Every hidden ball found.';
+
+  @override
+  String get blackBoxScoreGold => 'Gold: 8 beams or fewer.';
+
+  @override
+  String get blackBoxScoreSilver => 'Silver: 11 beams or fewer.';
+
+  @override
+  String get blackBoxScoreBronze => 'Bronze. Fewer beams next time.';
+
+  @override
+  String get blackBoxTeachStraight =>
+      'Tap the ringed side. Watch the beam go straight.';
+
+  @override
+  String get blackBoxTeachHit =>
+      'Now fire at the ball. A direct beam is absorbed.';
+
+  @override
+  String get blackBoxTeachBend =>
+      'Now beside the ball. A ball beside the path pushes the beam away.';
+
+  @override
+  String get blackBoxTeachReflect =>
+      'Tap the ringed side. Cornered by two balls, the beam bounces back.';
+
+  @override
+  String get blackBoxTeachDoor =>
+      'A ball by the door sends it straight back out.';
+
+  @override
+  String get blackBoxTeachHidden =>
+      'Now the balls are hidden. Fire beams, mark balls, then check.';
+
+  @override
+  String get undeadTitle => 'Undead';
+
+  @override
+  String get undeadSubtitle => 'Ghosts hide direct. Vampires hide in mirrors.';
+
+  @override
+  String get undeadGhosts => 'Ghosts';
+
+  @override
+  String get undeadVampires => 'Vampires';
+
+  @override
+  String get undeadZombies => 'Zombies';
+
+  @override
+  String get undeadWinTitle => 'ALL MONSTERS PLACED!';
+
+  @override
+  String get undeadWinMessage =>
+      'Every sight line counts its visible monsters.';
+
+  @override
+  String get creekTitle => 'Creek';
+
+  @override
+  String get creekSubtitle => 'Shade cells so each corner number counts them.';
+
+  @override
+  String get creekDecided => 'Decided';
+
+  @override
+  String get creekWinTitle => 'ONE CREEK!';
+
+  @override
+  String get creekWinMessage =>
+      'Every corner counts its black cells, and the white creek runs as one.';
+
+  @override
+  String get aqreTitle => 'Aqre';
+
+  @override
+  String get aqreSubtitle =>
+      'Shade one connected group. Never four in a row, either colour.';
+
+  @override
+  String get aqreDecided => 'Decided';
+
+  @override
+  String get aqreWinTitle => 'NO FOUR IN A ROW!';
+
+  @override
+  String get aqreWinMessage =>
+      'One connected group, every count met, no four in a row.';
+
+  @override
+  String get litsTitle => 'LITS';
+
+  @override
+  String get litsSubtitle => 'Shade one tetromino in every region.';
+
+  @override
+  String get litsShaded => 'Shaded';
+
+  @override
+  String get litsWinTitle => 'ONE GROUP!';
+
+  @override
+  String get litsWinMessage => 'Every region holds its tetromino.';
+
+  @override
+  String get shakashakaDecided => 'Decided';
+
+  @override
+  String get shakashakaWinTitle => 'RECTANGLES COMPLETE!';
+
+  @override
+  String get shakashakaWinMessage => 'Every white area is a rectangle.';
+
+  @override
+  String get stickCountsTitle => 'Stick Counts';
+
+  @override
+  String get stickCountsSubtitle =>
+      'White number: stick length. Black number: ends pointing in.';
+
+  @override
+  String get stickCountsDecided => 'Decided';
+
+  @override
+  String get stickCountsWinTitle => 'STICKS LAID!';
+
+  @override
+  String get stickCountsWinMessage =>
+      'Every length and every end count matches.';
+
+  @override
   String get boatsTitle => 'Boats';
 
   @override

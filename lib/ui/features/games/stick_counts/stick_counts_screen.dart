@@ -47,6 +47,7 @@ class StickCountsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(stickCountsProvider);
     final notifier = ref.read(stickCountsProvider.notifier);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return BoardGameScaffold(
       title: l10n.stickCountsTitle,
@@ -58,6 +59,13 @@ class StickCountsScreen extends ConsumerWidget {
         BoardGameActions(
           onHint: notifier.hint,
           onReset: notifier.newGame,
+          extra: [
+            IconButton(
+              icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
+              onPressed: notifier.canUndo ? notifier.undo : null,
+            ),
+          ],
         ),
       ],
       toolbar: BoardGameChipRow(

@@ -50,8 +50,7 @@ void main() {
     expect(countWith(1, kUndeadGhost), 0, reason: 'ghost hides direct');
     expect(countWith(1, kUndeadVampire), 1, reason: 'vampire shows direct');
     expect(countWith(3, kUndeadGhost), 1, reason: 'ghost shows reflected');
-    expect(countWith(3, kUndeadVampire), 0,
-        reason: 'vampire hides reflected');
+    expect(countWith(3, kUndeadVampire), 0, reason: 'vampire hides reflected');
     expect(countWith(1, kUndeadZombie), 1);
     expect(countWith(3, kUndeadZombie), 1);
   });
@@ -63,25 +62,36 @@ void main() {
       for (var i = 0; i < boards; i++) {
         final puzzle = engine.generate(size, random: rng);
         expect(puzzle.mirrorCount, size.mirrors, reason: size.name);
-        expect(puzzle.clues, hasLength(size.edgeClueCount),
-            reason: size.name);
+        expect(puzzle.clues, hasLength(size.edgeClueCount), reason: size.name);
         // Totals are balanced and cover every monster cell.
         final sortedTotals = [...puzzle.totals]..sort();
-        expect(sortedTotals.last - sortedTotals.first, lessThanOrEqualTo(2),
-            reason: '${size.name} #$i totals stay balanced');
-        expect(puzzle.totals, UndeadEngine.totalsFor(puzzle.solution),
-            reason: '${size.name} #$i totals match the answer');
+        expect(
+          sortedTotals.last - sortedTotals.first,
+          lessThanOrEqualTo(2),
+          reason: '${size.name} #$i totals stay balanced',
+        );
+        expect(
+          puzzle.totals,
+          UndeadEngine.totalsFor(puzzle.solution),
+          reason: '${size.name} #$i totals match the answer',
+        );
         // Every monster cell sits on some sight line: a cell no line
         // visits would be decided by totals alone.
         final sight = UndeadEngine.sightLines(
-            puzzle.rows, puzzle.cols, puzzle.mirrors);
+          puzzle.rows,
+          puzzle.cols,
+          puzzle.mirrors,
+        );
         expect(sight.loops, isFalse, reason: '${size.name} #$i');
         final visited = <int>{
           for (final line in sight.lines)
             for (final visit in line) visit.cell,
         };
-        expect(visited, puzzle.monsterCells.toSet(),
-            reason: '${size.name} #$i every monster is seen by some line');
+        expect(
+          visited,
+          puzzle.monsterCells.toSet(),
+          reason: '${size.name} #$i every monster is seen by some line',
+        );
         for (var index = 0; index < puzzle.clues.length; index++) {
           expect(
             puzzle.clues[index],
@@ -89,8 +99,11 @@ void main() {
             reason: '${size.name} #$i clue $index',
           );
         }
-        expect(puzzle.isSolvedMarks(puzzle.solution), isTrue,
-            reason: '${size.name} #$i the answer satisfies its own clues');
+        expect(
+          puzzle.isSolvedMarks(puzzle.solution),
+          isTrue,
+          reason: '${size.name} #$i the answer satisfies its own clues',
+        );
       }
     }
   });
@@ -103,10 +116,16 @@ void main() {
         final puzzle = engine.generate(size, random: rng);
         // The exact solver re-derives the answer from the clues alone.
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one placement');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one placement',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -118,18 +137,33 @@ void main() {
       for (var i = 0; i < boards; i++) {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle, tier2: size.needsTier2);
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
-        expect(result.marks, puzzle.solution,
-            reason: '${size.name} #$i propagation lands on the answer');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
+        expect(
+          result.marks,
+          puzzle.solution,
+          reason: '${size.name} #$i propagation lands on the answer',
+        );
         if (size.needsTier2) {
-          expect(engine.isBasicOnly(puzzle), isFalse,
-              reason: 'hard #$i is a basic-only board, not a hard deal');
-          expect(result.tier2Uses, greaterThan(0),
-              reason: 'hard #$i never needed the lookahead step');
+          expect(
+            engine.isBasicOnly(puzzle),
+            isFalse,
+            reason: 'hard #$i is a basic-only board, not a hard deal',
+          );
+          expect(
+            result.tier2Uses,
+            greaterThan(0),
+            reason: 'hard #$i never needed the lookahead step',
+          );
         } else {
-          expect(engine.isBasicOnly(puzzle), isTrue,
-              reason: '${size.name} #$i must be basic-filtered');
+          expect(
+            engine.isBasicOnly(puzzle),
+            isTrue,
+            reason: '${size.name} #$i must be basic-filtered',
+          );
         }
       }
     }

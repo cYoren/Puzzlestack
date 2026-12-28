@@ -141,19 +141,17 @@ class CreekBoard extends GridBoard<CreekState> {
     final radius = canvas.radiusFor(cell, kCreekBadgeRadiusFraction);
 
     for (var pointRow = 0; pointRow < state.puzzle.size.pointRows; pointRow++) {
-      for (var pointCol = 0;
-          pointCol < state.puzzle.size.pointCols;
-          pointCol++) {
+      for (
+        var pointCol = 0;
+        pointCol < state.puzzle.size.pointCols;
+        pointCol++
+      ) {
         final point = state.puzzle.pointIndex(pointRow, pointCol);
         final clue = state.puzzle.clues[point];
         if (clue == null) continue;
         final centre = Offset(
-          pointCol == 0
-              ? slotRect(0, 0).left
-              : slotRect(0, pointCol - 1).right,
-          pointRow == 0
-              ? slotRect(0, 0).top
-              : slotRect(pointRow - 1, 0).bottom,
+          pointCol == 0 ? slotRect(0, 0).left : slotRect(0, pointCol - 1).right,
+          pointRow == 0 ? slotRect(0, 0).top : slotRect(pointRow - 1, 0).bottom,
         );
         // Rim first, then the bed disc: the numeral always sits on the
         // board ground, never half on a black block and half on white.
@@ -171,8 +169,8 @@ class CreekBoard extends GridBoard<CreekState> {
           color: exceeded
               ? palette.error
               : satisfied
-                  ? palette.ink.withValues(alpha: 0.38)
-                  : palette.ink,
+              ? palette.ink.withValues(alpha: 0.38)
+              : palette.ink,
           fontSize: fontSize,
           weight: FontWeight.w900,
         );

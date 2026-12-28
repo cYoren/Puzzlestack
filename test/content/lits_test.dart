@@ -28,12 +28,17 @@ void main() {
 
   test('the pool holds at least 48 distinct boards per size', () {
     for (final size in LitsSize.values) {
-      expect(engine.poolSize(size), greaterThanOrEqualTo(48),
-          reason: size.name);
+      expect(
+        engine.poolSize(size),
+        greaterThanOrEqualTo(48),
+        reason: size.name,
+      );
       final boards = engine.pool(size);
-      expect(boards.map((puzzle) => puzzle.key).toSet(),
-          hasLength(boards.length),
-          reason: '${size.name} pool has a duplicate board');
+      expect(
+        boards.map((puzzle) => puzzle.key).toSet(),
+        hasLength(boards.length),
+        reason: '${size.name} pool has a duplicate board',
+      );
       expect(
         boards.map((puzzle) => puzzle.regions.join()).toSet(),
         hasLength(boards.length),
@@ -48,8 +53,11 @@ void main() {
         final shapes = <LitsShape>{};
         for (var region = 0; region < puzzle.regionCount; region++) {
           final cells = puzzle.regionCells(region);
-          expect(cells.length, greaterThanOrEqualTo(4),
-              reason: '${size.name} region $region cannot hold a tetromino');
+          expect(
+            cells.length,
+            greaterThanOrEqualTo(4),
+            reason: '${size.name} region $region cannot hold a tetromino',
+          );
           // The region is one connected piece.
           final cellSet = cells.toSet();
           final seen = <int>{cells.first};
@@ -62,25 +70,40 @@ void main() {
               }
             }
           }
-          expect(seen, cellSet,
-              reason: '${size.name} region $region is disconnected');
+          expect(
+            seen,
+            cellSet,
+            reason: '${size.name} region $region is disconnected',
+          );
           final shape = puzzle.solutionShape(region);
-          expect(shape, isNotNull,
-              reason: '${size.name} region $region shades no tetromino');
+          expect(
+            shape,
+            isNotNull,
+            reason: '${size.name} region $region shades no tetromino',
+          );
           shapes.add(shape!);
         }
-        expect(shapes.length, greaterThanOrEqualTo(3),
-            reason: '${size.name} board shows under three shapes');
+        expect(
+          shapes.length,
+          greaterThanOrEqualTo(3),
+          reason: '${size.name} board shows under three shapes',
+        );
         // The stored shading wins by the rules: no 2x2, connected,
         // no same-shape touching, checked in isSolvedMarks.
         final marks = [
           for (final isShaded in puzzle.solution)
             isShaded ? kLitsShaded : kLitsUnknown,
         ];
-        expect(puzzle.isSolvedMarks(marks), isTrue,
-            reason: '${size.name} ${puzzle.key} answer breaks a rule');
-        expect(puzzle.conflicts(marks), isEmpty,
-            reason: '${size.name} answer flags its own conflicts');
+        expect(
+          puzzle.isSolvedMarks(marks),
+          isTrue,
+          reason: '${size.name} ${puzzle.key} answer breaks a rule',
+        );
+        expect(
+          puzzle.conflicts(marks),
+          isEmpty,
+          reason: '${size.name} answer flags its own conflicts',
+        );
       }
     }
   });
@@ -89,10 +112,16 @@ void main() {
     for (final size in LitsSize.values) {
       for (final puzzle in engine.pool(size)) {
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} ${puzzle.key} must have one shading');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} ${puzzle.key} must have one shading',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} unique answer is the dealt one',
+        );
       }
     }
   });
@@ -101,14 +130,22 @@ void main() {
     for (final size in LitsSize.values) {
       for (final puzzle in engine.pool(size)) {
         final result = engine.propagate(puzzle);
-        expect(result.solved, isTrue,
-            reason: '${size.name} ${puzzle.key} needs a guess');
-        expect(result.rounds, greaterThan(0),
-            reason: '${size.name} board is decided before play starts');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} ${puzzle.key} needs a guess',
+        );
+        expect(
+          result.rounds,
+          greaterThan(0),
+          reason: '${size.name} board is decided before play starts',
+        );
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
-          expect(result.marks[cell],
-              litsMarkOfSolution(puzzle.solution[cell]),
-              reason: '${size.name} cell $cell');
+          expect(
+            result.marks[cell],
+            litsMarkOfSolution(puzzle.solution[cell]),
+            reason: '${size.name} cell $cell',
+          );
         }
       }
     }

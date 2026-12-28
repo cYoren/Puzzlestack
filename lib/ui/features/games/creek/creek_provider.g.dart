@@ -41,7 +41,7 @@ final class CreekNotifierProvider
   }
 }
 
-String _$creekNotifierHash() => r'efe88154aed1cc2ed552af0173f24f36657813a1';
+String _$creekNotifierHash() => r'72f5daa18e864b1c1391f49f0d7b72dd5d3187c5';
 
 abstract class _$CreekNotifier extends $Notifier<CreekState> {
   CreekState build();

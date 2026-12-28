@@ -15,10 +15,16 @@ void main() {
       for (final size in LitsSize.values) {
         for (final puzzle in engine.pool(size)) {
           final answers = engine.exactSolutions(puzzle, limit: 2);
-          expect(answers, hasLength(1),
-              reason: '${size.name} ${puzzle.key} must have one answer');
-          expect(answers.single, puzzle.solution,
-              reason: '${size.name} unique answer is the dealt one');
+          expect(
+            answers,
+            hasLength(1),
+            reason: '${size.name} ${puzzle.key} must have one answer',
+          );
+          expect(
+            answers.single,
+            puzzle.solution,
+            reason: '${size.name} unique answer is the dealt one',
+          );
         }
       }
     });
@@ -45,12 +51,17 @@ void main() {
         for (final puzzle in engine.pool(size)) {
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: size.name);
-          expect(result.solved, isTrue,
-              reason: '${size.name} ${puzzle.key} needs a guess');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} ${puzzle.key} needs a guess',
+          );
           for (var cell = 0; cell < puzzle.cellCount; cell++) {
-            expect(result.marks[cell],
-                litsMarkOfSolution(puzzle.solution[cell]),
-                reason: '${size.name} cell $cell');
+            expect(
+              result.marks[cell],
+              litsMarkOfSolution(puzzle.solution[cell]),
+              reason: '${size.name} cell $cell',
+            );
           }
         }
       }
@@ -118,9 +129,7 @@ void main() {
       // with every other cell still unknown, is a win.
       expect(puzzle.isSolvedMarks(answerMarks), isTrue);
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kLitsUnknown),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kLitsUnknown)),
         isFalse,
       );
       // One shaded cell moved breaks its region tetromino.
@@ -140,9 +149,7 @@ void main() {
       }
       expect(puzzle.conflicts(marks), containsAll([0, 1, 6, 7]));
       expect(
-        puzzle.conflicts(
-          List<int>.filled(puzzle.cellCount, kLitsUnknown),
-        ),
+        puzzle.conflicts(List<int>.filled(puzzle.cellCount, kLitsUnknown)),
         isEmpty,
       );
     });
@@ -184,8 +191,7 @@ void main() {
         final marks = List<int>.filled(puzzle.cellCount, kLitsUnknown);
         final found = engine.hint(puzzle, marks);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(
-            found!.value, litsMarkOfSolution(puzzle.solution[found.cell]));
+        expect(found!.value, litsMarkOfSolution(puzzle.solution[found.cell]));
       }
     });
 
@@ -206,8 +212,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(litsProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
     test('a board can be finished through the ordinary tap input', () {

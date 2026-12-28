@@ -32,8 +32,7 @@ class StickCountsState extends PuzzleState {
 
   int get cols => puzzle.cols;
 
-  int get decided =>
-      marks.where((mark) => mark != kStickUnknown).length;
+  int get decided => marks.where((mark) => mark != kStickUnknown).length;
 
   StickCountsState copyWith({
     List<int>? marks,
@@ -63,10 +62,10 @@ class StickCountsNotifier extends _$StickCountsNotifier {
   StickCountsState build() => _newPuzzle(StickCountsSize.small);
 
   StickCountsState _newPuzzle(StickCountsSize size) => StickCountsState(
-        puzzle: _engine.generate(size),
-        marks: List<int>.filled(size.cellCount, kStickUnknown),
-        size: size,
-      );
+    puzzle: _engine.generate(size),
+    marks: List<int>.filled(size.cellCount, kStickUnknown),
+    size: size,
+  );
 
   bool get canUndo => _history.isNotEmpty;
 

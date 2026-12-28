@@ -59,13 +59,14 @@ class BlackBoxScreen extends ConsumerWidget {
   String? _teachingPrompt(AppLocalizations l10n, BlackBoxState state) {
     return switch (state.mode) {
       BlackBoxMode.teachingVisibleOne => switch (state.beamsFired) {
-          0 => l10n.blackBoxTeachStraight,
-          1 => l10n.blackBoxTeachHit,
-          _ => l10n.blackBoxTeachBend,
-        },
-      BlackBoxMode.teachingVisibleTwo => state.beamsFired == 0
-          ? l10n.blackBoxTeachReflect
-          : l10n.blackBoxTeachDoor,
+        0 => l10n.blackBoxTeachStraight,
+        1 => l10n.blackBoxTeachHit,
+        _ => l10n.blackBoxTeachBend,
+      },
+      BlackBoxMode.teachingVisibleTwo =>
+        state.beamsFired == 0
+            ? l10n.blackBoxTeachReflect
+            : l10n.blackBoxTeachDoor,
       BlackBoxMode.teachingHidden => l10n.blackBoxTeachHidden,
       BlackBoxMode.easy || BlackBoxMode.standard => null,
     };
@@ -98,8 +99,7 @@ class BlackBoxScreen extends ConsumerWidget {
           BoardGameChip(
             label: l10n.blackBoxTeaching,
             selected: state.mode.isTeaching,
-            onTap: () =>
-                notifier.setMode(BlackBoxMode.teachingVisibleOne),
+            onTap: () => notifier.setMode(BlackBoxMode.teachingVisibleOne),
           ),
           BoardGameChip(
             label: l10n.blackBoxEasy,

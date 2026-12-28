@@ -41,7 +41,7 @@ final class UndeadNotifierProvider
   }
 }
 
-String _$undeadNotifierHash() => r'd37f43de94fc79fda192a72d41d0a6c39df7c0c2';
+String _$undeadNotifierHash() => r'fa76b67ff4e31da99b9e8e5c28edb05487aea858';
 
 abstract class _$UndeadNotifier extends $Notifier<UndeadState> {
   UndeadState build();

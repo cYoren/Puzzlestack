@@ -32,13 +32,19 @@ void main() {
     for (final size in ShakashakaSize.values) {
       for (var i = 0; i < 3; i++) {
         final puzzle = engine.generate(size, random: rng);
-        expect(puzzle.numberedCount, greaterThanOrEqualTo(4),
-            reason: size.name);
+        expect(
+          puzzle.numberedCount,
+          greaterThanOrEqualTo(4),
+          reason: size.name,
+        );
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
           final clue = puzzle.clues[cell];
           if (clue == null) continue;
-          expect(puzzle.black[cell], isTrue,
-              reason: '${size.name} #$i clue sits on a black cell');
+          expect(
+            puzzle.black[cell],
+            isTrue,
+            reason: '${size.name} #$i clue sits on a black cell',
+          );
           var triangles = 0;
           for (final other in puzzle.neighbours(cell)) {
             if (!puzzle.black[other] &&
@@ -50,11 +56,16 @@ void main() {
         }
         // Unnumbered black cells exist only after minimisation, and the
         // answer still satisfies the full rule by construction.
-        expect(puzzle.isSolvedMarks(puzzle.solution), isTrue,
-            reason: '${size.name} #$i answer obeys clues and rectangles');
-        expect(puzzle.whiteRectangleCount(puzzle.solution),
-            greaterThanOrEqualTo(2),
-            reason: '${size.name} #$i white areas are real rectangles');
+        expect(
+          puzzle.isSolvedMarks(puzzle.solution),
+          isTrue,
+          reason: '${size.name} #$i answer obeys clues and rectangles',
+        );
+        expect(
+          puzzle.whiteRectangleCount(puzzle.solution),
+          greaterThanOrEqualTo(2),
+          reason: '${size.name} #$i white areas are real rectangles',
+        );
       }
     }
   });
@@ -65,10 +76,16 @@ void main() {
       for (var i = 0; i < 3; i++) {
         final puzzle = engine.generate(size, random: rng);
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one placement');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one placement',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -79,12 +96,21 @@ void main() {
       for (var i = 0; i < 3; i++) {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle);
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
-        expect(result.rounds, greaterThanOrEqualTo(2),
-            reason: '${size.name} #$i never needed a second round');
-        expect(result.marks, puzzle.solution,
-            reason: '${size.name} #$i propagation proves the dealt answer');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
+        expect(
+          result.rounds,
+          greaterThanOrEqualTo(2),
+          reason: '${size.name} #$i never needed a second round',
+        );
+        expect(
+          result.marks,
+          puzzle.solution,
+          reason: '${size.name} #$i propagation proves the dealt answer',
+        );
       }
     }
   });

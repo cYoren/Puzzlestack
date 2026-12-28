@@ -32,8 +32,7 @@ class CreekState extends PuzzleState {
 
   int get cols => puzzle.cols;
 
-  int get decided =>
-      marks.where((mark) => mark != kCreekUnknown).length;
+  int get decided => marks.where((mark) => mark != kCreekUnknown).length;
 
   CreekState copyWith({
     List<int>? marks,
@@ -64,10 +63,10 @@ class CreekNotifier extends _$CreekNotifier {
   CreekState build() => _newPuzzle(CreekSize.standard);
 
   CreekState _newPuzzle(CreekSize size) => CreekState(
-        puzzle: _engine.generate(size),
-        marks: List<int>.filled(size.cellCount, kCreekUnknown),
-        size: size,
-      );
+    puzzle: _engine.generate(size),
+    marks: List<int>.filled(size.cellCount, kCreekUnknown),
+    size: size,
+  );
 
   bool get canUndo => _history.isNotEmpty;
 
@@ -142,8 +141,7 @@ class CreekNotifier extends _$CreekNotifier {
     if (state.isSolved) return;
     _pushHistory();
     _apply([
-      for (final isBlack in state.puzzle.solution)
-        creekMarkOfSolution(isBlack),
+      for (final isBlack in state.puzzle.solution) creekMarkOfSolution(isBlack),
     ]);
   }
 }

@@ -72,10 +72,10 @@ class BlackBoxState extends PuzzleState {
   /// of every beam that came out. Firing a known exit would only repeat
   /// its pair, so it does not count as a new beam.
   Set<int> get knownEntries => {
-        for (final beam in beams) beam.entry,
-        for (final beam in beams)
-          if (beam.exitEntryFor(puzzle) != null) beam.exitEntryFor(puzzle)!,
-      };
+    for (final beam in beams) beam.entry,
+    for (final beam in beams)
+      if (beam.exitEntryFor(puzzle) != null) beam.exitEntryFor(puzzle)!,
+  };
 
   BlackBoxState copyWith({
     List<int>? marks,

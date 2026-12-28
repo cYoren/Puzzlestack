@@ -89,10 +89,16 @@ void main() {
           1,
           reason: '${mode.name} #$i must have exactly one placement',
         );
-        expect(puzzle.hitCount, greaterThanOrEqualTo(2),
-            reason: '${mode.name} #$i hits');
-        expect(puzzle.reflectionCount, greaterThanOrEqualTo(1),
-            reason: '${mode.name} #$i reflections');
+        expect(
+          puzzle.hitCount,
+          greaterThanOrEqualTo(2),
+          reason: '${mode.name} #$i hits',
+        );
+        expect(
+          puzzle.reflectionCount,
+          greaterThanOrEqualTo(1),
+          reason: '${mode.name} #$i reflections',
+        );
       }
     }
   });

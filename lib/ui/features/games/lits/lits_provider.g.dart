@@ -41,7 +41,7 @@ final class LitsNotifierProvider
   }
 }
 
-String _$litsNotifierHash() => r'565f49278e093814108c7ab7e7812606294e5101';
+String _$litsNotifierHash() => r'3d214474d8de212b9aafdbddf65244d01d9fb1cc';
 
 abstract class _$LitsNotifier extends $Notifier<LitsState> {
   LitsState build();

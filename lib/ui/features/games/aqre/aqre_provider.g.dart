@@ -41,7 +41,7 @@ final class AqreNotifierProvider
   }
 }
 
-String _$aqreNotifierHash() => r'aqre-placeholder-regenerate-with-build-runner';
+String _$aqreNotifierHash() => r'ef2ffa7f1ca649d3875b1a222a68afee08ad71d7';
 
 abstract class _$AqreNotifier extends $Notifier<AqreState> {
   AqreState build();

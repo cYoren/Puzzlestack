@@ -32,8 +32,7 @@ class AqreState extends PuzzleState {
 
   int get cols => puzzle.cols;
 
-  int get decided =>
-      marks.where((mark) => mark != kAqreUnknown).length;
+  int get decided => marks.where((mark) => mark != kAqreUnknown).length;
 
   AqreState copyWith({
     List<int>? marks,
@@ -64,10 +63,10 @@ class AqreNotifier extends _$AqreNotifier {
   AqreState build() => _newPuzzle(AqreSize.medium);
 
   AqreState _newPuzzle(AqreSize size) => AqreState(
-        puzzle: _engine.generate(size),
-        marks: List<int>.filled(size.cellCount, kAqreUnknown),
-        size: size,
-      );
+    puzzle: _engine.generate(size),
+    marks: List<int>.filled(size.cellCount, kAqreUnknown),
+    size: size,
+  );
 
   bool get canUndo => _history.isNotEmpty;
 

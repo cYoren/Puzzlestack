@@ -16,7 +16,6 @@ final creekMetadata = GameMetadata(
   popularity: Popularity.default_,
 );
 
-String _title(BuildContext context) =>
-    AppLocalizations.of(context)!.creekTitle;
+String _title(BuildContext context) => AppLocalizations.of(context)!.creekTitle;
 String _subtitle(BuildContext context) =>
     AppLocalizations.of(context)!.creekSubtitle;

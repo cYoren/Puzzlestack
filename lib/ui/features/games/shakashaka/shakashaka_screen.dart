@@ -47,6 +47,7 @@ class ShakashakaScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(shakashakaProvider);
     final notifier = ref.read(shakashakaProvider.notifier);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return BoardGameScaffold(
       title: l10n.shakashakaTitle,
@@ -55,6 +56,13 @@ class ShakashakaScreen extends ConsumerWidget {
         BoardGameActions(
           onHint: notifier.hint,
           onReset: notifier.newGame,
+          extra: [
+            IconButton(
+              icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
+              onPressed: notifier.canUndo ? notifier.undo : null,
+            ),
+          ],
         ),
       ],
       toolbar: BoardGameChipRow(
@@ -183,34 +191,34 @@ class _PickerButton extends StatelessWidget {
       // and toggle the mark straight back off.
       child: ExcludeSemantics(
         child: Material(
-        color: selected ? DesignSystem.primary : scheme.surface,
-        borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
-        child: InkWell(
-          onTap: enabled ? onTap : null,
+          color: selected ? DesignSystem.primary : scheme.surface,
           borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
-          child: Container(
-            // 56dp: five buttons plus gaps fit a 320dp card, and every
-            // corner is a full-size target, not a cell quadrant.
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
-              border: Border.all(
-                color: selected ? DesignSystem.primary : scheme.outline,
-                width: selected ? 2 : 1,
+          child: InkWell(
+            onTap: enabled ? onTap : null,
+            borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
+            child: Container(
+              // 56dp: five buttons plus gaps fit a 320dp card, and every
+              // corner is a full-size target, not a cell quadrant.
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
+                border: Border.all(
+                  color: selected ? DesignSystem.primary : scheme.outline,
+                  width: selected ? 2 : 1,
+                ),
               ),
-            ),
-            child: CustomPaint(
-              painter: _PickerMarkPainter(
-                value: value,
-                ink: selected ? Colors.white : scheme.onSurface,
-                emptyDot: selected
-                    ? Colors.white
-                    : scheme.onSurface.withValues(alpha: 0.45),
+              child: CustomPaint(
+                painter: _PickerMarkPainter(
+                  value: value,
+                  ink: selected ? Colors.white : scheme.onSurface,
+                  emptyDot: selected
+                      ? Colors.white
+                      : scheme.onSurface.withValues(alpha: 0.45),
+                ),
               ),
             ),
           ),
-        ),
         ),
       ),
     );

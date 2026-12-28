@@ -18,33 +18,27 @@ const engine = AqreEngine();
 /// Twelve shaded cells, one connected group, no run of four of either
 /// colour in any row or column. The canon tests below break exactly
 /// one rule at a time from this grid.
-const handGrid = [
-  'WWSWW',
-  'WWSSS',
-  'SSSWS',
-  'SWWWS',
-  'SSWWW',
-];
+const handGrid = ['WWSWW', 'WWSSS', 'SSSWS', 'SWWWS', 'SSWWW'];
 
 List<bool> handSolution() => [
-      for (final row in handGrid)
-        for (final ch in row.split('')) ch == 'S',
-    ];
+  for (final row in handGrid)
+    for (final ch in row.split('')) ch == 'S',
+];
 
 List<int> handMarks() => [
-      for (final isShaded in handSolution()) aqreMarkOfSolution(isShaded),
-    ];
+  for (final isShaded in handSolution()) aqreMarkOfSolution(isShaded),
+];
 
 /// The hand grid as one unnumbered region, so only the shading rules
 /// (connection and no-four) decide the win test.
 AqrePuzzle handPuzzle({int? clue}) => AqrePuzzle(
-      size: AqreSize.small,
-      regionCells: [
-        [for (var cell = 0; cell < 25; cell++) cell],
-      ],
-      clues: [clue],
-      solution: handSolution(),
-    );
+  size: AqreSize.small,
+  regionCells: [
+    [for (var cell = 0; cell < 25; cell++) cell],
+  ],
+  clues: [clue],
+  solution: handSolution(),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -55,10 +49,16 @@ void main() {
       for (final size in AqreSize.values) {
         for (var i = 0; i < 4; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
-          expect(puzzle.fill, inInclusiveRange(0.25, 0.65),
-              reason: '${size.name} #$i fill');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
+          expect(
+            puzzle.fill,
+            inInclusiveRange(0.25, 0.65),
+            reason: '${size.name} #$i fill',
+          );
         }
       }
     });
@@ -76,12 +76,17 @@ void main() {
           final puzzle = engine.generate(size, random: rng);
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: '${size.name} #$i');
-          expect(result.solved, isTrue,
-              reason: '${size.name} #$i needs a guess, so it cannot ship');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} #$i needs a guess, so it cannot ship',
+          );
           for (var cell = 0; cell < puzzle.cellCount; cell++) {
-            expect(result.marks[cell],
-                aqreMarkOfSolution(puzzle.solution[cell]),
-                reason: '${size.name} #$i cell $cell');
+            expect(
+              result.marks[cell],
+              aqreMarkOfSolution(puzzle.solution[cell]),
+              reason: '${size.name} #$i cell $cell',
+            );
           }
         }
       }
@@ -97,16 +102,22 @@ void main() {
       final whiteRun = handMarks();
       whiteRun[0 * 5 + 2] = kAqreWhite;
       whiteRun[4 * 5 + 2] = kAqreShaded;
-      expect(puzzle.isSolvedMarks(whiteRun), isFalse,
-          reason: 'four white in a row must lose, not only four shaded');
+      expect(
+        puzzle.isSolvedMarks(whiteRun),
+        isFalse,
+        reason: 'four white in a row must lose, not only four shaded',
+      );
 
       // Four shaded: shade moves from (4,1) to (1,1). Row 1 becomes
       // W S S S S, count and connection intact.
       final shadedRun = handMarks();
       shadedRun[4 * 5 + 1] = kAqreWhite;
       shadedRun[1 * 5 + 1] = kAqreShaded;
-      expect(puzzle.isSolvedMarks(shadedRun), isFalse,
-          reason: 'four shaded in a row must lose');
+      expect(
+        puzzle.isSolvedMarks(shadedRun),
+        isFalse,
+        reason: 'four shaded in a row must lose',
+      );
     });
 
     test('three white in a row forces a shade in propagation', () {
@@ -114,23 +125,29 @@ void main() {
       // The length-4 window over cells 0 to 3 then forces cell 2
       // shaded, or the row would hold four white.
       AqrePuzzle pinned(int clue) => AqrePuzzle(
-            size: AqreSize.small,
-            regionCells: [
-              for (var cell = 0; cell < 25; cell++) [cell],
-            ],
-            clues: [
-              for (var cell = 0; cell < 25; cell++)
-                (cell == 0 || cell == 1 || cell == 3) ? clue : null,
-            ],
-            solution: handSolution(),
-          );
+        size: AqreSize.small,
+        regionCells: [
+          for (var cell = 0; cell < 25; cell++) [cell],
+        ],
+        clues: [
+          for (var cell = 0; cell < 25; cell++)
+            (cell == 0 || cell == 1 || cell == 3) ? clue : null,
+        ],
+        solution: handSolution(),
+      );
       final whitePinned = engine.propagate(pinned(0));
-      expect(whitePinned.marks[2], kAqreShaded,
-          reason: 'three white plus an unknown forces the shade');
+      expect(
+        whitePinned.marks[2],
+        kAqreShaded,
+        reason: 'three white plus an unknown forces the shade',
+      );
       // The mirror image: three shaded forces the unknown white.
       final shadedPinned = engine.propagate(pinned(1));
-      expect(shadedPinned.marks[2], kAqreWhite,
-          reason: 'three shaded plus an unknown forces the white');
+      expect(
+        shadedPinned.marks[2],
+        kAqreWhite,
+        reason: 'three shaded plus an unknown forces the white',
+      );
     });
 
     test('the shaded cells must form one connected group', () {
@@ -161,10 +178,16 @@ void main() {
         solution: handSolution(),
       );
       expect(puzzle.clueAt(2), 3);
-      expect(puzzle.solution[2], isTrue,
-          reason: 'the numbered cell itself is shaded here');
-      expect(puzzle.clueAt(7), isNull,
-          reason: 'only the first cell of a region carries the number');
+      expect(
+        puzzle.solution[2],
+        isTrue,
+        reason: 'the numbered cell itself is shaded here',
+      );
+      expect(
+        puzzle.clueAt(7),
+        isNull,
+        reason: 'only the first cell of a region carries the number',
+      );
       expect(puzzle.isSolvedMarks(handMarks()), isTrue);
 
       // A wrong count loses even when the shading rules all hold.
@@ -202,25 +225,19 @@ void main() {
     test('a dealt board with nothing marked is not solved', () {
       final puzzle = engine.generate(AqreSize.medium, random: Random(6));
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kAqreUnknown),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kAqreUnknown)),
         isFalse,
       );
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kAqreWhite),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kAqreWhite)),
         isFalse,
       );
       // The answer with one cell flipped breaks a count, the group, or
       // a run: uniqueness means no second shading passes every rule.
       final flipped = [
-        for (final isShaded in puzzle.solution)
-          aqreMarkOfSolution(isShaded),
+        for (final isShaded in puzzle.solution) aqreMarkOfSolution(isShaded),
       ];
-      flipped[0] =
-          flipped[0] == kAqreShaded ? kAqreWhite : kAqreShaded;
+      flipped[0] = flipped[0] == kAqreShaded ? kAqreWhite : kAqreShaded;
       expect(puzzle.isSolvedMarks(flipped), isFalse);
     });
 
@@ -229,8 +246,7 @@ void main() {
       final region = puzzle.clues.indexWhere((clue) => clue != null);
       expect(region, greaterThanOrEqualTo(0));
       final answerMarks = [
-        for (final isShaded in puzzle.solution)
-          aqreMarkOfSolution(isShaded),
+        for (final isShaded in puzzle.solution) aqreMarkOfSolution(isShaded),
       ];
       expect(puzzle.isRegionSatisfied(answerMarks, region), isTrue);
       final blank = List<int>.filled(puzzle.cellCount, kAqreUnknown);
@@ -248,8 +264,7 @@ void main() {
         final marks = List<int>.filled(puzzle.cellCount, kAqreUnknown);
         final found = engine.hint(puzzle, marks);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(
-            found!.value, aqreMarkOfSolution(puzzle.solution[found.cell]));
+        expect(found!.value, aqreMarkOfSolution(puzzle.solution[found.cell]));
       }
     });
 
@@ -270,8 +285,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(aqreProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
     test('a board can be finished through the ordinary tap input', () {

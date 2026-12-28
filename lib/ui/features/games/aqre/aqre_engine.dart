@@ -48,14 +48,13 @@ const int kAqreWhite = 2;
 
 /// The mark one tap on [mark] produces: unknown, shaded, white, unknown.
 int nextAqreMark(int mark) => switch (mark) {
-      kAqreUnknown => kAqreShaded,
-      kAqreShaded => kAqreWhite,
-      _ => kAqreUnknown,
-    };
+  kAqreUnknown => kAqreShaded,
+  kAqreShaded => kAqreWhite,
+  _ => kAqreUnknown,
+};
 
 /// Maps a solution cell to the player vocabulary.
-int aqreMarkOfSolution(bool isShaded) =>
-    isShaded ? kAqreShaded : kAqreWhite;
+int aqreMarkOfSolution(bool isShaded) => isShaded ? kAqreShaded : kAqreWhite;
 
 /// An Aqre board: the regions and clues the player sees, and the one
 /// shading that satisfies them. A missing clue is null, never 0: 0 is a
@@ -66,8 +65,8 @@ class AqrePuzzle {
     required this.regionCells,
     required this.clues,
     required this.solution,
-  })  : assert(clues.length == regionCells.length),
-        assert(solution.length == size.cellCount);
+  }) : assert(clues.length == regionCells.length),
+       assert(solution.length == size.cellCount);
 
   final AqreSize size;
 
@@ -123,9 +122,8 @@ class AqrePuzzle {
       regionCells[region].where((cell) => solution[cell]).length;
 
   /// Shaded marks in [region] in the player's marks.
-  int shadedMarksIn(List<int> marks, int region) => regionCells[region]
-      .where((cell) => marks[cell] == kAqreShaded)
-      .length;
+  int shadedMarksIn(List<int> marks, int region) =>
+      regionCells[region].where((cell) => marks[cell] == kAqreShaded).length;
 
   /// True when the player's shaded count in a numbered region already
   /// matches its clue. Feedback on the player's own marks only, so it
@@ -181,11 +179,9 @@ class AqrePropagation {
 
   final int rounds;
 
-  bool get solved =>
-      consistent && marks.every((mark) => mark != kAqreUnknown);
+  bool get solved => consistent && marks.every((mark) => mark != kAqreUnknown);
 
-  int get decided =>
-      marks.where((mark) => mark != kAqreUnknown).length;
+  int get decided => marks.where((mark) => mark != kAqreUnknown).length;
 }
 
 class AqreEngine {
@@ -200,11 +196,7 @@ class AqreEngine {
   /// median region size is at least 2.5 and at most 5 repair splits
   /// were needed. Anything else is thrown away and resampled rather
   /// than dealt unproved.
-  AqrePuzzle generate(
-    AqreSize size, {
-    Random? random,
-    int attempts = 300,
-  }) {
+  AqrePuzzle generate(AqreSize size, {Random? random, int attempts = 300}) {
     final rng = random ?? Random();
     for (var attempt = 0; attempt < attempts; attempt++) {
       final solution = _sampleSolution(size, rng);
@@ -238,8 +230,7 @@ class AqreEngine {
         for (final idx in order) {
           if (clues[idx] == null &&
               regions[idx].any((cell) => diff.contains(cell))) {
-            clues[idx] =
-                regions[idx].where((cell) => solution[cell]).length;
+            clues[idx] = regions[idx].where((cell) => solution[cell]).length;
             fixed = true;
             break;
           }
@@ -255,8 +246,7 @@ class AqreEngine {
           final parts = _splitRegion(size, rng, regions[idx], diff);
           if (parts != null) {
             regions[idx] = parts.$1;
-            clues[idx] =
-                parts.$1.where((cell) => solution[cell]).length;
+            clues[idx] = parts.$1.where((cell) => solution[cell]).length;
             regions.add(parts.$2);
             clues.add(parts.$2.where((cell) => solution[cell]).length);
             splits++;
@@ -356,15 +346,10 @@ class AqreEngine {
 
   /// Balanced connected partition by seeded growth, with a mild bias
   /// toward growing into cells of the same colour as the grower.
-  List<List<int>> _makeRegions(
-    AqreSize size,
-    Random rng,
-    List<bool> solution,
-  ) {
+  List<List<int>> _makeRegions(AqreSize size, Random rng, List<bool> solution) {
     final total = size.cellCount;
     final k = max(2, (total / size.targetRegionSize).round());
-    final seeds = [for (var cell = 0; cell < total; cell++) cell]
-      ..shuffle(rng);
+    final seeds = [for (var cell = 0; cell < total; cell++) cell]..shuffle(rng);
     final owner = List<int>.filled(total, -1);
     final frontier = <int>[];
     for (var idx = 0; idx < k; idx++) {
@@ -475,11 +460,8 @@ class AqreEngine {
     final windows = _windows(size);
     var rounds = 0;
 
-    AqrePropagation done(bool consistent) => AqrePropagation(
-          marks: marks,
-          consistent: consistent,
-          rounds: rounds,
-        );
+    AqrePropagation done(bool consistent) =>
+        AqrePropagation(marks: marks, consistent: consistent, rounds: rounds);
 
     while (true) {
       rounds++;
@@ -557,8 +539,9 @@ class AqreEngine {
         // cell must itself be shaded.
         for (var cell = 0; cell < size.cellCount; cell++) {
           if (marks[cell] != kAqreUnknown) continue;
-          final without =
-              _reach(size, marks, [shadedCells.first], blocked: cell);
+          final without = _reach(size, marks, [
+            shadedCells.first,
+          ], blocked: cell);
           if (shadedCells.any((other) => !without.contains(other))) {
             if (!setCell(cell, kAqreShaded)) return done(false);
           }
@@ -590,8 +573,7 @@ class AqreEngine {
             final trial = [...marks];
             final chosen = combo.toSet();
             for (final cell in unknown) {
-              trial[cell] =
-                  chosen.contains(cell) ? kAqreShaded : kAqreWhite;
+              trial[cell] = chosen.contains(cell) ? kAqreShaded : kAqreWhite;
             }
             if (_locallyConsistent(size, regions, clues, trial)) {
               viable.add(chosen);
@@ -708,8 +690,12 @@ class AqreEngine {
   /// against every canon rule before it counts, so a propagation slip
   /// cannot bless a board that breaks a rule.
   List<List<bool>> exactSolutions(AqrePuzzle puzzle, {int limit = 2}) =>
-      _exactSolutions(puzzle.size, puzzle.regionCells, puzzle.clues,
-          limit: limit);
+      _exactSolutions(
+        puzzle.size,
+        puzzle.regionCells,
+        puzzle.clues,
+        limit: limit,
+      );
 
   List<List<bool>> _exactSolutions(
     AqreSize size,
@@ -735,9 +721,7 @@ class AqreEngine {
       ];
       if (unknown.isEmpty) {
         if (_validFull(size, regions, clues, result.marks)) {
-          solutions.add([
-            for (final mark in result.marks) mark == kAqreShaded,
-          ]);
+          solutions.add([for (final mark in result.marks) mark == kAqreShaded]);
         }
         return;
       }
@@ -830,13 +814,13 @@ List<int> _neighbours(AqreSize size, int cell) {
 /// Every length-4 straight window, horizontal and vertical. A solved
 /// board has no window of one colour, shaded or white.
 List<List<int>> _windows(AqreSize size) => [
-      for (var row = 0; row < size.rows; row++)
-        for (var col = 0; col + 3 < size.cols; col++)
-          [for (var j = 0; j < 4; j++) row * size.cols + col + j],
-      for (var col = 0; col < size.cols; col++)
-        for (var row = 0; row + 3 < size.rows; row++)
-          [for (var j = 0; j < 4; j++) (row + j) * size.cols + col],
-    ];
+  for (var row = 0; row < size.rows; row++)
+    for (var col = 0; col + 3 < size.cols; col++)
+      [for (var j = 0; j < 4; j++) row * size.cols + col + j],
+  for (var col = 0; col < size.cols; col++)
+    for (var row = 0; row + 3 < size.rows; row++)
+      [for (var j = 0; j < 4; j++) (row + j) * size.cols + col],
+];
 
 List<Set<int>> _components(AqreSize size, List<int> cells) {
   final remaining = cells.toSet();

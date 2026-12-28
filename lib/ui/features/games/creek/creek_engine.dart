@@ -47,9 +47,9 @@ enum CreekSize {
   /// Most clues a dealt board may keep. The cap is badge readability:
   /// past it the intersections read as a field of numbers, not a creek.
   int get maxClues => switch (this) {
-        CreekSize.easy => 18,
-        CreekSize.standard => 25,
-      };
+    CreekSize.easy => 18,
+    CreekSize.standard => 25,
+  };
 }
 
 /// What the player has done to a cell. Three states, three values: unknown
@@ -60,10 +60,10 @@ const int kCreekWhite = 2;
 
 /// The mark one tap on [mark] produces: unknown, black, white, unknown.
 int nextCreekMark(int mark) => switch (mark) {
-      kCreekUnknown => kCreekBlack,
-      kCreekBlack => kCreekWhite,
-      _ => kCreekUnknown,
-    };
+  kCreekUnknown => kCreekBlack,
+  kCreekBlack => kCreekWhite,
+  _ => kCreekUnknown,
+};
 
 /// Maps a solution cell to the player vocabulary.
 int creekMarkOfSolution(bool isBlack) => isBlack ? kCreekBlack : kCreekWhite;
@@ -72,12 +72,9 @@ int creekMarkOfSolution(bool isBlack) => isBlack ? kCreekBlack : kCreekWhite;
 /// that satisfies them. A missing clue is null, never 0: 0 is a real clue
 /// that forces every touching cell white.
 class CreekPuzzle {
-  CreekPuzzle({
-    required this.size,
-    required this.clues,
-    required this.solution,
-  })  : assert(clues.length == size.pointCount),
-        assert(solution.length == size.cellCount);
+  CreekPuzzle({required this.size, required this.clues, required this.solution})
+    : assert(clues.length == size.pointCount),
+      assert(solution.length == size.cellCount);
 
   final CreekSize size;
 
@@ -118,8 +115,7 @@ class CreekPuzzle {
         (pointRow, pointCol - 1),
         (pointRow, pointCol),
       ])
-        if (row >= 0 && row < rows && col >= 0 && col < cols)
-          row * cols + col,
+        if (row >= 0 && row < rows && col >= 0 && col < cols) row * cols + col,
     ];
   }
 
@@ -220,8 +216,7 @@ class CreekPropagation {
   /// How many times white-connectivity forcing had to step in.
   final int connectivityUses;
 
-  bool get solved =>
-      consistent && marks.every((mark) => mark != kCreekUnknown);
+  bool get solved => consistent && marks.every((mark) => mark != kCreekUnknown);
 
   int get decided => marks.where((mark) => mark != kCreekUnknown).length;
 }
@@ -240,11 +235,7 @@ class CreekEngine {
   /// not the feed deal), and the exact solver counts exactly one answer.
   /// Anything else is thrown away and resampled rather than dealt
   /// unproved.
-  CreekPuzzle generate(
-    CreekSize size, {
-    Random? random,
-    int attempts = 200,
-  }) {
+  CreekPuzzle generate(CreekSize size, {Random? random, int attempts = 200}) {
     final rng = random ?? Random();
     for (var attempt = 0; attempt < attempts; attempt++) {
       final solution = _sampleTarget(size, rng);
@@ -266,8 +257,7 @@ class CreekEngine {
           clues[point] = null;
         }
       }
-      final puzzle =
-          CreekPuzzle(size: size, clues: clues, solution: solution);
+      final puzzle = CreekPuzzle(size: size, clues: clues, solution: solution);
       if (puzzle.fill < 0.24 || puzzle.fill > 0.55) continue;
       if (puzzle.clueCount > size.maxClues) continue;
       final propagated = _propagate(size, clues);
@@ -290,7 +280,8 @@ class CreekEngine {
   /// could flip, so the caller resamples instead of dealing a pale
   /// board. 2x2 black is allowed, so nothing stops a block forming.
   List<bool>? _sampleTarget(CreekSize size, Random rng) {
-    final target = (0.30 * size.cellCount).toInt() +
+    final target =
+        (0.30 * size.cellCount).toInt() +
         rng.nextInt((0.20 * size.cellCount).toInt() + 1);
     final solution = List<bool>.filled(size.cellCount, false);
     final order = [for (var cell = 0; cell < size.cellCount; cell++) cell]
@@ -300,8 +291,7 @@ class CreekEngine {
       if (blacks >= target) break;
       solution[cell] = true;
       final whites = size.cellCount - blacks - 1;
-      if (whites < size.cellCount ~/ 3 ||
-          !_whiteConnected(size, solution)) {
+      if (whites < size.cellCount ~/ 3 || !_whiteConnected(size, solution)) {
         solution[cell] = false;
       } else {
         blacks++;
@@ -349,11 +339,11 @@ class CreekEngine {
 
   /// True when single-clue rules alone finish the board.
   bool isBasicOnly(CreekPuzzle puzzle) => _propagate(
-        puzzle.size,
-        puzzle.clues,
-        usePair: false,
-        useConnectivity: false,
-      ).solved;
+    puzzle.size,
+    puzzle.clues,
+    usePair: false,
+    useConnectivity: false,
+  ).solved;
 
   CreekPropagation _propagate(
     CreekSize size,
@@ -377,8 +367,7 @@ class CreekEngine {
     if (usePair) {
       for (var i = 0; i < points.length; i++) {
         for (var j = i + 1; j < points.length; j++) {
-          final shared = points[i]
-              .cells
+          final shared = points[i].cells
               .where((cell) => points[j].cells.contains(cell))
               .length;
           if (shared >= 2) pairs.add((i, j));
@@ -390,12 +379,12 @@ class CreekEngine {
     var connectivityUses = 0;
 
     CreekPropagation done(bool consistent) => CreekPropagation(
-          marks: marks,
-          consistent: consistent,
-          rounds: rounds,
-          pairUses: pairUses,
-          connectivityUses: connectivityUses,
-        );
+      marks: marks,
+      consistent: consistent,
+      rounds: rounds,
+      pairUses: pairUses,
+      connectivityUses: connectivityUses,
+    );
 
     while (true) {
       rounds++;
@@ -443,10 +432,12 @@ class CreekEngine {
               if (marks[cell] == kCreekUnknown) cell,
           ];
           if (unknown.isEmpty || unknown.length > 6) continue;
-          final baseA =
-              a.cells.where((cell) => marks[cell] == kCreekBlack).length;
-          final baseB =
-              b.cells.where((cell) => marks[cell] == kCreekBlack).length;
+          final baseA = a.cells
+              .where((cell) => marks[cell] == kCreekBlack)
+              .length;
+          final baseB = b.cells
+              .where((cell) => marks[cell] == kCreekBlack)
+              .length;
           final assignments = <Set<int>>[];
           for (var mask = 0; mask < (1 << unknown.length); mask++) {
             final added = <int>{
@@ -607,8 +598,10 @@ class CreekEngine {
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
         if (marks[cell] != kCreekUnknown) continue;
         if (branch < 0) branch = cell;
-        final touchesDecided = _neighbours(puzzle.size, cell)
-            .any((other) => marks[other] != kCreekUnknown);
+        final touchesDecided = _neighbours(
+          puzzle.size,
+          cell,
+        ).any((other) => marks[other] != kCreekUnknown);
         if (touchesDecided) {
           branch = cell;
           break;
@@ -616,9 +609,7 @@ class CreekEngine {
       }
       if (branch < 0) {
         if (puzzle.isSolvedMarks(marks)) {
-          solutions.add([
-            for (final mark in marks) mark == kCreekBlack,
-          ]);
+          solutions.add([for (final mark in marks) mark == kCreekBlack]);
         }
         return;
       }

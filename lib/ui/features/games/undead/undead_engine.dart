@@ -76,11 +76,11 @@ const int kUndeadBackslash = 2;
 /// The mark one tap on [mark] produces:
 /// unknown, ghost, vampire, zombie, unknown.
 int nextUndeadMark(int mark) => switch (mark) {
-      kUndeadUnknown => kUndeadGhost,
-      kUndeadGhost => kUndeadVampire,
-      kUndeadVampire => kUndeadZombie,
-      _ => kUndeadUnknown,
-    };
+  kUndeadUnknown => kUndeadGhost,
+  kUndeadGhost => kUndeadVampire,
+  kUndeadVampire => kUndeadZombie,
+  _ => kUndeadUnknown,
+};
 
 /// One visit of a sight line to a monster cell. [reflected] is false before
 /// the first mirror on the line and true after it. The same cell can appear
@@ -101,11 +101,11 @@ class UndeadPuzzle {
     required this.clues,
     required this.totals,
     required this.solution,
-  })  : lines = UndeadEngine.sightLines(size.rows, size.cols, mirrors).lines,
-        assert(mirrors.length == size.cellCount),
-        assert(clues.length == size.edgeClueCount),
-        assert(totals.length == 3),
-        assert(solution.length == size.cellCount);
+  }) : lines = UndeadEngine.sightLines(size.rows, size.cols, mirrors).lines,
+       assert(mirrors.length == size.cellCount),
+       assert(clues.length == size.edgeClueCount),
+       assert(totals.length == 3),
+       assert(solution.length == size.cellCount);
 
   final UndeadSize size;
 
@@ -142,9 +142,9 @@ class UndeadPuzzle {
 
   /// The monster cells, in board order.
   List<int> get monsterCells => [
-        for (var cell = 0; cell < cellCount; cell++)
-          if (!isMirror(cell)) cell,
-      ];
+    for (var cell = 0; cell < cellCount; cell++)
+      if (!isMirror(cell)) cell,
+  ];
 
   /// Sight lines in clue order, computed once. See
   /// [UndeadEngine.sightLines].
@@ -232,14 +232,14 @@ class UndeadPropagation {
   /// The proved placement in the player's vocabulary: a decided cell holds
   /// its monster, anything else is unknown.
   List<int> get marks => [
-        for (final domain in domains)
-          switch (domain) {
-            1 => kUndeadGhost,
-            2 => kUndeadVampire,
-            4 => kUndeadZombie,
-            _ => kUndeadUnknown,
-          },
-      ];
+    for (final domain in domains)
+      switch (domain) {
+        1 => kUndeadGhost,
+        2 => kUndeadVampire,
+        4 => kUndeadZombie,
+        _ => kUndeadUnknown,
+      },
+  ];
 }
 
 class UndeadEngine {
@@ -334,18 +334,17 @@ class UndeadEngine {
     int cols,
     List<int> mirrors,
     List<int> solution,
-  ) =>
-      [
-        for (final line in sightLines(rows, cols, mirrors).lines)
-          visibleCount(line, solution),
-      ];
+  ) => [
+    for (final line in sightLines(rows, cols, mirrors).lines)
+      visibleCount(line, solution),
+  ];
 
   /// Monster totals of a placement: ghost, vampire, zombie.
   static List<int> totalsFor(List<int> solution) => [
-        solution.where((mark) => mark == kUndeadGhost).length,
-        solution.where((mark) => mark == kUndeadVampire).length,
-        solution.where((mark) => mark == kUndeadZombie).length,
-      ];
+    solution.where((mark) => mark == kUndeadGhost).length,
+    solution.where((mark) => mark == kUndeadVampire).length,
+    solution.where((mark) => mark == kUndeadZombie).length,
+  ];
 
   // --------------------------------------------------------------- generator
 
@@ -356,11 +355,7 @@ class UndeadEngine {
   /// board at the tier the size promises, and the exact solver counts
   /// exactly one answer, the sampled one. Anything else is thrown away and
   /// resampled rather than dealt unproved.
-  UndeadPuzzle generate(
-    UndeadSize size, {
-    Random? random,
-    int attempts = 600,
-  }) {
+  UndeadPuzzle generate(UndeadSize size, {Random? random, int attempts = 600}) {
     final rng = random ?? Random();
     for (var attempt = 0; attempt < attempts; attempt++) {
       final order = [for (var cell = 0; cell < size.cellCount; cell++) cell]
@@ -528,14 +523,14 @@ int _domainSize(int domain) =>
     (domain & 1) + ((domain >> 1) & 1) + ((domain >> 2) & 1);
 
 List<int> _marksOf(List<int> domains) => [
-      for (final domain in domains)
-        switch (domain) {
-          1 => kUndeadGhost,
-          2 => kUndeadVampire,
-          4 => kUndeadZombie,
-          _ => kUndeadUnknown,
-        },
-    ];
+  for (final domain in domains)
+    switch (domain) {
+      1 => kUndeadGhost,
+      2 => kUndeadVampire,
+      4 => kUndeadZombie,
+      _ => kUndeadUnknown,
+    },
+];
 
 /// One sight line as a counting constraint: the clue, and per visited cell
 /// how much each monster type contributes, ghost, vampire, zombie. A cell
@@ -549,8 +544,8 @@ typedef _LineConstraint = ({
 /// tier can run propagation many times without rebuilding sight lines.
 class _UndeadProblem {
   _UndeadProblem(this.puzzle)
-      : cells = puzzle.monsterCells,
-        constraints = _buildConstraints(puzzle);
+    : cells = puzzle.monsterCells,
+      constraints = _buildConstraints(puzzle);
 
   final UndeadPuzzle puzzle;
   final List<int> cells;
@@ -560,10 +555,7 @@ class _UndeadProblem {
     final lines = puzzle.lines;
     return [
       for (var index = 0; index < lines.length; index++)
-        (
-          target: puzzle.clues[index],
-          items: _itemsOf(lines[index]),
-        ),
+        (target: puzzle.clues[index], items: _itemsOf(lines[index])),
     ];
   }
 
@@ -591,15 +583,11 @@ class _UndeadProblem {
   }
 
   List<int> get baseDomains => [
-        for (var cell = 0; cell < puzzle.cellCount; cell++)
-          puzzle.isMirror(cell) ? 0 : 7,
-      ];
+    for (var cell = 0; cell < puzzle.cellCount; cell++)
+      puzzle.isMirror(cell) ? 0 : 7,
+  ];
 
-  UndeadPropagation _result(
-    List<int>? domains,
-    int rounds,
-    int tier2Uses,
-  ) =>
+  UndeadPropagation _result(List<int>? domains, int rounds, int tier2Uses) =>
       UndeadPropagation(
         domains: domains ?? baseDomains,
         consistent: domains != null,
@@ -622,12 +610,14 @@ class _UndeadProblem {
     var rounds = first.rounds;
     var uses = 0;
     while (true) {
-      final candidates = [
-        for (final cell in cells)
-          if (_domainSize(domains[cell]) > 1) cell,
-      ]..sort(
-          (a, b) => _domainSize(domains[a]).compareTo(_domainSize(domains[b])),
-        );
+      final candidates =
+          [
+            for (final cell in cells)
+              if (_domainSize(domains[cell]) > 1) cell,
+          ]..sort(
+            (a, b) =>
+                _domainSize(domains[a]).compareTo(_domainSize(domains[b])),
+          );
       if (candidates.isEmpty) return _result(domains, rounds, uses);
       var progressed = false;
       for (final cell in candidates) {

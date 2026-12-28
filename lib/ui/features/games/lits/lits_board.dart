@@ -124,8 +124,8 @@ class LitsBoard extends GridBoard<LitsState> {
     final regions = state.puzzle.regions;
     int? regionAt(int row, int col) =>
         (row < 0 || row >= rows || col < 0 || col >= cols)
-            ? null
-            : regions[row * cols + col];
+        ? null
+        : regions[row * cols + col];
     for (var row = 0; row < rows; row++) {
       for (var col = 0; col < cols; col++) {
         final left = margin + col * cellWidth;
@@ -134,12 +134,12 @@ class LitsBoard extends GridBoard<LitsState> {
         final bottom = top + cellHeight;
         final region = regions[row * cols + col];
         void border(Offset from, Offset to) => canvas.line(
-              from,
-              to,
-              color: canvas.palette.ink,
-              width: 3.0,
-              cap: StrokeCap.square,
-            );
+          from,
+          to,
+          color: canvas.palette.ink,
+          width: 3.0,
+          cap: StrokeCap.square,
+        );
         if (regionAt(row - 1, col) != region) {
           border(Offset(left, top), Offset(right, top));
         }

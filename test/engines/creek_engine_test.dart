@@ -27,8 +27,8 @@ CreekPuzzle handPuzzle(CreekSize size, List<bool> solution) {
 }
 
 List<int> marksOf(List<bool> solution) => [
-      for (final isBlack in solution) creekMarkOfSolution(isBlack),
-    ];
+  for (final isBlack in solution) creekMarkOfSolution(isBlack),
+];
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -39,14 +39,26 @@ void main() {
       for (final size in CreekSize.values) {
         for (var i = 0; i < 6; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
-          expect(puzzle.fill, inInclusiveRange(0.24, 0.55),
-              reason: '${size.name} #$i fill');
-          expect(puzzle.clueCount, lessThanOrEqualTo(size.maxClues),
-              reason: '${size.name} #$i badge count stays readable');
-          expect(puzzle.whiteConnected(marksOf(puzzle.solution)), isTrue,
-              reason: '${size.name} #$i white creek is one network');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
+          expect(
+            puzzle.fill,
+            inInclusiveRange(0.24, 0.55),
+            reason: '${size.name} #$i fill',
+          );
+          expect(
+            puzzle.clueCount,
+            lessThanOrEqualTo(size.maxClues),
+            reason: '${size.name} #$i badge count stays readable',
+          );
+          expect(
+            puzzle.whiteConnected(marksOf(puzzle.solution)),
+            isTrue,
+            reason: '${size.name} #$i white creek is one network',
+          );
         }
       }
     });
@@ -69,20 +81,32 @@ void main() {
           final puzzle = engine.generate(size, random: rng);
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: '${size.name} #$i');
-          expect(result.solved, isTrue,
-              reason: '${size.name} #$i needs a guess, so it cannot ship');
-          expect(result.rounds, greaterThanOrEqualTo(3),
-              reason: '${size.name} #$i propagation depth');
-          expect(result.marks, marksOf(puzzle.solution),
-              reason: '${size.name} #$i propagation lands on the answer');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} #$i needs a guess, so it cannot ship',
+          );
+          expect(
+            result.rounds,
+            greaterThanOrEqualTo(3),
+            reason: '${size.name} #$i propagation depth',
+          );
+          expect(
+            result.marks,
+            marksOf(puzzle.solution),
+            reason: '${size.name} #$i propagation lands on the answer',
+          );
         }
       }
       // The feed size is not finished by single clues alone.
       final rng2 = Random(14);
       for (var i = 0; i < 4; i++) {
         final puzzle = engine.generate(CreekSize.standard, random: rng2);
-        expect(engine.isBasicOnly(puzzle), isFalse,
-            reason: 'standard #$i is basic-only, not a feed deal');
+        expect(
+          engine.isBasicOnly(puzzle),
+          isFalse,
+          reason: 'standard #$i is basic-only, not a feed deal',
+        );
       }
     });
 
@@ -110,10 +134,16 @@ void main() {
         for (var point = 0; point < dealt.pointCount; point++) {
           final clue = dealt.clues[point];
           if (clue == null) continue;
-          expect(clue, dealt.countAtSolution(point),
-              reason: '${size.name} point $point');
-          expect(clue, lessThanOrEqualTo(dealt.pointCells(point).length),
-              reason: '${size.name} point $point clue fits its cells');
+          expect(
+            clue,
+            dealt.countAtSolution(point),
+            reason: '${size.name} point $point',
+          );
+          expect(
+            clue,
+            lessThanOrEqualTo(dealt.pointCells(point).length),
+            reason: '${size.name} point $point clue fits its cells',
+          );
         }
       }
     });
@@ -144,16 +174,20 @@ void main() {
       final puzzle = handPuzzle(CreekSize.easy, solution);
       final marks = marksOf(solution);
       for (var point = 0; point < puzzle.pointCount; point++) {
-        expect(puzzle.isClueSatisfied(marks, point), isTrue,
-            reason: 'point $point clue matches the wall picture');
+        expect(
+          puzzle.isClueSatisfied(marks, point),
+          isTrue,
+          reason: 'point $point clue matches the wall picture',
+        );
       }
       expect(puzzle.whiteConnected(marks), isFalse);
       expect(puzzle.isSolvedMarks(marks), isFalse);
       // No white at all is not a creek either.
       final allBlack = List<bool>.filled(CreekSize.easy.cellCount, true);
-      expect(handPuzzle(CreekSize.easy, allBlack).isSolvedMarks(
-        marksOf(allBlack),
-      ), isFalse);
+      expect(
+        handPuzzle(CreekSize.easy, allBlack).isSolvedMarks(marksOf(allBlack)),
+        isFalse,
+      );
     });
 
     test('unknown is its own state, and a tap cycles all three', () {
@@ -171,15 +205,11 @@ void main() {
     test('a dealt board with nothing marked is not solved', () {
       final puzzle = engine.generate(CreekSize.standard, random: Random(6));
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kCreekUnknown),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kCreekUnknown)),
         isFalse,
       );
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kCreekWhite),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kCreekWhite)),
         isFalse,
       );
       // The answer with one cell flipped breaks a clue or the creek.
@@ -240,8 +270,7 @@ void main() {
         final marks = List<int>.filled(puzzle.cellCount, kCreekUnknown);
         final found = engine.hint(puzzle, marks);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(
-            found!.value, creekMarkOfSolution(puzzle.solution[found.cell]));
+        expect(found!.value, creekMarkOfSolution(puzzle.solution[found.cell]));
       }
     });
 
@@ -262,8 +291,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(creekProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
 
       // Hints alone finish the board, each one deciding a new cell.
       var guard = 0;

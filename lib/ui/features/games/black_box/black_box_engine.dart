@@ -76,12 +76,12 @@ enum BlackBoxMode {
   /// The next teaching stage, or null once teaching is done. Finishing
   /// the hidden teaching board deals the easy card.
   BlackBoxMode? get nextTeaching => switch (this) {
-        teachingVisibleOne => teachingVisibleTwo,
-        teachingVisibleTwo => teachingHidden,
-        teachingHidden => easy,
-        easy => null,
-        standard => null,
-      };
+    teachingVisibleOne => teachingVisibleTwo,
+    teachingVisibleTwo => teachingHidden,
+    teachingHidden => easy,
+    easy => null,
+    standard => null,
+  };
 }
 
 /// What the player has done to a cell. Three states, three values:
@@ -93,10 +93,10 @@ const int kBlackBoxEmpty = 2;
 /// The mark one tap on [mark] produces: unknown, ball, known-empty dot,
 /// unknown.
 int nextBlackBoxMark(int mark) => switch (mark) {
-      kBlackBoxUnknown => kBlackBoxBall,
-      kBlackBoxBall => kBlackBoxEmpty,
-      _ => kBlackBoxUnknown,
-    };
+  kBlackBoxUnknown => kBlackBoxBall,
+  kBlackBoxBall => kBlackBoxEmpty,
+  _ => kBlackBoxUnknown,
+};
 
 /// How a fired beam ended.
 enum BlackBoxOutcomeKind { exit, hit, reflection }
@@ -139,10 +139,10 @@ BlackBoxScore blackBoxScoreFor(int effectiveBeams) {
 /// separately, so the two can never disagree.
 class BlackBoxPuzzle {
   BlackBoxPuzzle({required this.mode, required List<int> balls})
-      : balls = List<int>.unmodifiable([...balls]..sort()),
-        assert(balls.length == mode.ballCount),
-        assert(balls.toSet().length == balls.length),
-        assert(balls.every((cell) => cell >= 0 && cell < mode.cellCount)) {
+    : balls = List<int>.unmodifiable([...balls]..sort()),
+      assert(balls.length == mode.ballCount),
+      assert(balls.toSet().length == balls.length),
+      assert(balls.every((cell) => cell >= 0 && cell < mode.cellCount)) {
     signature = List<int>.unmodifiable([
       for (var entry = 0; entry < entryCount; entry++)
         BlackBoxEngine.simulate(rows, cols, ballSet, entry).outcome,
@@ -179,9 +179,9 @@ class BlackBoxPuzzle {
 
   /// Entry points whose beam comes straight back out.
   int get reflectionCount => [
-        for (var entry = 0; entry < entryCount; entry++)
-          if (signature[entry] == entry) entry,
-      ].length;
+    for (var entry = 0; entry < entryCount; entry++)
+      if (signature[entry] == entry) entry,
+  ].length;
 
   /// The outcome of firing [entry] at this board.
   int outcomeFor(int entry) => signature[entry];
@@ -248,12 +248,7 @@ class BlackBoxEngine {
   /// the beam, not inside the next cell: the beam never enters a cell
   /// with a ball diagonally ahead of it, which is exactly the idea the
   /// teaching stages draw.
-  static BlackBoxTrace simulate(
-    int rows,
-    int cols,
-    Set<int> balls,
-    int entry,
-  ) {
+  static BlackBoxTrace simulate(int rows, int cols, Set<int> balls, int entry) {
     final start = entryStart(rows, cols, entry);
     var row = start.row;
     var col = start.col;
@@ -265,7 +260,11 @@ class BlackBoxEngine {
     final seen = <(int, int, int, int)>{};
 
     bool ballAt(int r, int c) =>
-        r >= 0 && r < rows && c >= 0 && c < cols && balls.contains(r * cols + c);
+        r >= 0 &&
+        r < rows &&
+        c >= 0 &&
+        c < cols &&
+        balls.contains(r * cols + c);
 
     for (var step = 0; step < 500; step++) {
       if (!seen.add((row, col, dr, dc))) {
@@ -328,30 +327,36 @@ class BlackBoxEngine {
   /// The scripted board for a teaching stage. Fixed, so every player sees
   /// the same three lessons in the same order.
   BlackBoxPuzzle teachingPuzzle(BlackBoxMode mode) => switch (mode) {
-        // One visible ball at row 2, column 3 (1-based).
-        BlackBoxMode.teachingVisibleOne =>
-          BlackBoxPuzzle(mode: mode, balls: const [1 * 4 + 2]),
-        // Two visible balls in column 2, rows 1 and 3 (1-based): they
-        // corner a beam along row 2, and the top one sits beside the
-        // top-left entry cell.
-        BlackBoxMode.teachingVisibleTwo =>
-          BlackBoxPuzzle(mode: mode, balls: const [0 * 4 + 1, 2 * 4 + 1]),
-        // Hidden, real rules, unique exhaustive.
-        BlackBoxMode.teachingHidden =>
-          BlackBoxPuzzle(mode: mode, balls: const [1 * 4 + 1, 2 * 4 + 3]),
-        BlackBoxMode.easy || BlackBoxMode.standard =>
-          throw ArgumentError('not a teaching mode: $mode'),
-      };
+    // One visible ball at row 2, column 3 (1-based).
+    BlackBoxMode.teachingVisibleOne => BlackBoxPuzzle(
+      mode: mode,
+      balls: const [1 * 4 + 2],
+    ),
+    // Two visible balls in column 2, rows 1 and 3 (1-based): they
+    // corner a beam along row 2, and the top one sits beside the
+    // top-left entry cell.
+    BlackBoxMode.teachingVisibleTwo => BlackBoxPuzzle(
+      mode: mode,
+      balls: const [0 * 4 + 1, 2 * 4 + 1],
+    ),
+    // Hidden, real rules, unique exhaustive.
+    BlackBoxMode.teachingHidden => BlackBoxPuzzle(
+      mode: mode,
+      balls: const [1 * 4 + 1, 2 * 4 + 3],
+    ),
+    BlackBoxMode.easy ||
+    BlackBoxMode.standard => throw ArgumentError('not a teaching mode: $mode'),
+  };
 
   /// Entry points the scripted stages ask for, in order. Stage 1: a
   /// straight miss, a hit, a bend. Stage 2: the double-diagonal
   /// reflection, then the door reflection. Empty outside the visible
   /// stages, where the player fires freely.
   List<int> teachingSequence(BlackBoxMode mode) => switch (mode) {
-        BlackBoxMode.teachingVisibleOne => const [0, 2, 1],
-        BlackBoxMode.teachingVisibleTwo => const [13, 0],
-        _ => const [],
-      };
+    BlackBoxMode.teachingVisibleOne => const [0, 2, 1],
+    BlackBoxMode.teachingVisibleTwo => const [13, 0],
+    _ => const [],
+  };
 
   // -------------------------------------------------------------- generator
 
@@ -382,8 +387,10 @@ class BlackBoxEngine {
     for (var attempt = 0; attempt < attempts; attempt++) {
       final cells = [for (var cell = 0; cell < mode.cellCount; cell++) cell]
         ..shuffle(rng);
-      final puzzle =
-          BlackBoxPuzzle(mode: mode, balls: cells.take(mode.ballCount).toList());
+      final puzzle = BlackBoxPuzzle(
+        mode: mode,
+        balls: cells.take(mode.ballCount).toList(),
+      );
       if (puzzle.hitCount < 2 || puzzle.reflectionCount < 1) continue;
       if (!isUnique(puzzle)) continue;
       final rays = infoGreedyRays(puzzle);
@@ -404,7 +411,7 @@ class BlackBoxEngine {
   /// and the hint all read this one table, so they cannot disagree about
   /// what a placement does.
   static final Map<BlackBoxMode, List<({List<int> cells, List<int> signature})>>
-      _tables = {};
+  _tables = {};
 
   List<({List<int> cells, List<int> signature})> _table(BlackBoxMode mode) {
     return _tables.putIfAbsent(mode, () {
@@ -471,10 +478,7 @@ class BlackBoxEngine {
   /// Placements still consistent with the beams fired so far. This is
   /// the honest state of knowledge: the hint reads it, and nothing else
   /// about the hidden balls is consulted.
-  List<List<int>> candidates(
-    BlackBoxPuzzle puzzle,
-    List<BlackBoxBeam> beams,
-  ) {
+  List<List<int>> candidates(BlackBoxPuzzle puzzle, List<BlackBoxBeam> beams) {
     return [
       for (final row in _table(puzzle.mode))
         if (beams.every((beam) => row.signature[beam.entry] == beam.outcome))
@@ -531,11 +535,7 @@ class BlackBoxEngine {
   /// reads the answer directly. Null when the beams fired so far prove
   /// no new ball: fire another beam first. The caller applies the mark:
   /// an outline cannot say ball, and a second hint must move on.
-  int? hint(
-    BlackBoxPuzzle puzzle,
-    List<int> marks,
-    List<BlackBoxBeam> beams,
-  ) {
+  int? hint(BlackBoxPuzzle puzzle, List<int> marks, List<BlackBoxBeam> beams) {
     final alive = candidates(puzzle, beams);
     if (alive.isEmpty) return null;
     for (var cell = 0; cell < puzzle.cellCount; cell++) {

@@ -98,9 +98,7 @@ class UndeadBoard extends GridBoard<UndeadState> {
     };
     marks.tile(
       rect,
-      fill: role == null
-          ? canvas.palette.surface
-          : marks.wash(role, 0.16),
+      fill: role == null ? canvas.palette.surface : marks.wash(role, 0.16),
       stroke: canvas.palette.line.withValues(alpha: 0.6),
       radius: 6,
     );
@@ -171,17 +169,13 @@ class UndeadBoard extends GridBoard<UndeadState> {
       final color = state.puzzle.isClueOver(state.marks, index)
           ? palette.error
           : state.puzzle.isClueSatisfied(state.marks, index)
-              ? palette.success
-              : palette.muted;
+          ? palette.success
+          : palette.muted;
       // The clue itself, not a running total: a number that changes under
       // the finger reads as a different puzzle.
       canvas.text(
         '${state.puzzle.clues[index]}',
-        Rect.fromCenter(
-          center: center,
-          width: cell.width,
-          height: cell.height,
-        ),
+        Rect.fromCenter(center: center, width: cell.width, height: cell.height),
         color: color,
         fontSize: fontSize,
         weight: FontWeight.w900,

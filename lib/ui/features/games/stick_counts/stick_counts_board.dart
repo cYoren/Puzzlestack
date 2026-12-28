@@ -134,9 +134,7 @@ class StickCountsBoard extends GridBoard<StickCountsState> {
       final joinDown = _sameMark(row + 1, col, value);
       plank = Rect.fromLTRB(
         centre.dx - rect.width * 0.27,
-        joinUp
-            ? rect.top - rect.height * 0.06
-            : rect.top + rect.height * 0.06,
+        joinUp ? rect.top - rect.height * 0.06 : rect.top + rect.height * 0.06,
         centre.dx + rect.width * 0.27,
         joinDown
             ? rect.bottom + rect.height * 0.06
@@ -178,9 +176,7 @@ class StickCountsBoard extends GridBoard<StickCountsState> {
         canvas.text(
           '$clue',
           rect,
-          color: satisfied && !broken
-              ? base.withValues(alpha: 0.45)
-              : base,
+          color: satisfied && !broken ? base.withValues(alpha: 0.45) : base,
           fontSize: canvas.fontSizeForSquare(rect, 0.42),
           weight: FontWeight.w900,
         );
@@ -208,8 +204,8 @@ class StickCountsBoard extends GridBoard<StickCountsState> {
       final base = broken
           ? canvas.palette.error
           : value == kStickUnknown
-              ? canvas.palette.ink
-              : canvas.palette.surface;
+          ? canvas.palette.ink
+          : canvas.palette.surface;
       canvas.text(
         '$clue',
         rect,

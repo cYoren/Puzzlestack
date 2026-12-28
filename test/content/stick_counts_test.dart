@@ -57,16 +57,22 @@ void main() {
               length++;
             }
           }
-          expect(clue, length,
-              reason: '${size.name} #$i white clue at $cell is a length');
+          expect(
+            clue,
+            length,
+            reason: '${size.name} #$i white clue at $cell is a length',
+          );
         }
         // Black clues: ends pointing in, recomputed neighbour by
         // neighbour. Left and right count when horizontal, above and
         // below when vertical.
         for (final cell in puzzle.blockCells) {
           final clue = puzzle.blackClues[cell];
-          expect(clue, isNotNull,
-              reason: '${size.name} #$i every black cell is numbered');
+          expect(
+            clue,
+            isNotNull,
+            reason: '${size.name} #$i every black cell is numbered',
+          );
           final row = puzzle.rowOf(cell);
           final col = puzzle.colOf(cell);
           var ends = 0;
@@ -85,8 +91,11 @@ void main() {
               puzzle.solution[cell + puzzle.cols] == kStickVertical) {
             ends++;
           }
-          expect(clue, ends,
-              reason: '${size.name} #$i black clue at $cell counts ends');
+          expect(
+            clue,
+            ends,
+            reason: '${size.name} #$i black clue at $cell counts ends',
+          );
         }
         // No stick in the answer carries two white numbers.
         final seen = <int>{};
@@ -112,18 +121,29 @@ void main() {
         // Dense is the measured deal, not decoration: sparse clues fail.
         // Every black cell is numbered and most sticks are numbered, so
         // the clue count stays close to the white cell count.
-        expect(puzzle.blackClueCount, puzzle.blockCount,
-            reason: '${size.name} #$i every block numbered');
+        expect(
+          puzzle.blackClueCount,
+          puzzle.blockCount,
+          reason: '${size.name} #$i every block numbered',
+        );
         // Measured median is about one clue per white cell at 5x5; the
         // floor here only guards against a sparse-clue regression.
-        expect(puzzle.clueCount,
-            greaterThanOrEqualTo(puzzle.whiteCount * 2 ~/ 5),
-            reason: '${size.name} #$i clues stay dense');
+        expect(
+          puzzle.clueCount,
+          greaterThanOrEqualTo(puzzle.whiteCount * 2 ~/ 5),
+          reason: '${size.name} #$i clues stay dense',
+        );
         // Teaching filter: both meanings visible on the first board.
-        expect(puzzle.whiteClueCount, greaterThanOrEqualTo(3),
-            reason: '${size.name} #$i white numbers show');
-        expect(puzzle.blackClueCount, greaterThanOrEqualTo(2),
-            reason: '${size.name} #$i black numbers show');
+        expect(
+          puzzle.whiteClueCount,
+          greaterThanOrEqualTo(3),
+          reason: '${size.name} #$i white numbers show',
+        );
+        expect(
+          puzzle.blackClueCount,
+          greaterThanOrEqualTo(2),
+          reason: '${size.name} #$i black numbers show',
+        );
         expect(
           puzzle.whiteClues.any((clue) => clue != null && clue >= 2),
           isTrue,
@@ -144,10 +164,16 @@ void main() {
       for (var i = 0; i < 5; i++) {
         final puzzle = engine.generate(size, random: rng);
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one laying');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one laying',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -158,10 +184,16 @@ void main() {
       for (var i = 0; i < 4; i++) {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle);
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
-        expect(result.marks, puzzle.solution,
-            reason: '${size.name} #$i propagation lands on the answer');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
+        expect(
+          result.marks,
+          puzzle.solution,
+          reason: '${size.name} #$i propagation lands on the answer',
+        );
       }
     }
   });

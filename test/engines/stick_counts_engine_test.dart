@@ -57,10 +57,34 @@ void main() {
       for (final size in StickCountsSize.values) {
         for (var i = 0; i < 6; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
-          expect(puzzle.isSolvedMarks(puzzle.solution), isTrue,
-              reason: '${size.name} #$i answer must satisfy the rules');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
+          expect(
+            puzzle.isSolvedMarks(puzzle.solution),
+            isTrue,
+            reason: '${size.name} #$i answer must satisfy the rules',
+          );
+        }
+      }
+    });
+
+    test('a dealt board is unique even if a stick may carry two numbers', () {
+      // Tatebo-Yokobo itself lets one stick hold two equal numbers; the
+      // one-number rule is ours. Seeds 6005 and 6022 on 7x7 used to deal
+      // boards with a second answer under the bare rule.
+      for (final seed in [6005, 6022, 1, 2, 3]) {
+        for (final size in StickCountsSize.values) {
+          final puzzle = engine.generate(size, random: Random(seed));
+          expect(
+            engine
+                .exactSolutions(puzzle, limit: 2, oneNumberPerStick: false)
+                .length,
+            1,
+            reason: '${size.name} seed $seed',
+          );
         }
       }
     });
@@ -85,16 +109,21 @@ void main() {
           final puzzle = engine.generate(size, random: rng);
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: '${size.name} #$i');
-          expect(result.solved, isTrue,
-              reason: '${size.name} #$i needs a guess, so it cannot ship');
-          expect(result.marks, puzzle.solution,
-              reason: '${size.name} #$i propagation lands on the answer');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} #$i needs a guess, so it cannot ship',
+          );
+          expect(
+            result.marks,
+            puzzle.solution,
+            reason: '${size.name} #$i propagation lands on the answer',
+          );
         }
       }
     });
 
-    test('a white number is a stick length, a black number counts ends',
-        () {
+    test('a white number is a stick length, a black number counts ends', () {
       final puzzle = handPuzzle();
       // White 5 on row 0: the stick through it is 5 cells long.
       expect(puzzle.whiteClues[0], 5);
@@ -141,9 +170,7 @@ void main() {
     test('a dealt board with nothing marked is not solved', () {
       final puzzle = engine.generate(StickCountsSize.small, random: Random(6));
       expect(
-        puzzle.isSolvedMarks(
-          List<int>.filled(puzzle.cellCount, kStickUnknown),
-        ),
+        puzzle.isSolvedMarks(List<int>.filled(puzzle.cellCount, kStickUnknown)),
         isFalse,
       );
       // The answer with one white cell flipped breaks a clue.
@@ -161,10 +188,7 @@ void main() {
       expect(puzzle.isWhiteClueSatisfied(blank, 0), isFalse);
       expect(puzzle.isBlackClueSatisfied(blank, 1 * 5 + 2), isFalse);
       expect(puzzle.isWhiteClueSatisfied(puzzle.solution, 0), isTrue);
-      expect(
-        puzzle.isBlackClueSatisfied(puzzle.solution, 1 * 5 + 2),
-        isTrue,
-      );
+      expect(puzzle.isBlackClueSatisfied(puzzle.solution, 1 * 5 + 2), isTrue);
       // A black clue that can no longer be reached reads as broken:
       // turn both side neighbours vertical and no end can point in.
       final starved = [...blank];
@@ -183,8 +207,11 @@ void main() {
         final found = engine.hint(puzzle, marks);
         expect(found, isNotNull, reason: 'a fair board always has a step');
         expect(found!.value, puzzle.solution[found.cell]);
-        expect(puzzle.isBlock(found.cell), isFalse,
-            reason: 'a hint never writes on a black block');
+        expect(
+          puzzle.isBlock(found.cell),
+          isFalse,
+          reason: 'a hint never writes on a black block',
+        );
       }
     });
 
@@ -205,8 +232,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(stickCountsProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
     test('a board can be finished through the ordinary tap input', () {
@@ -239,8 +269,11 @@ void main() {
       notifier.cycle(block);
       expect(container.read(stickCountsProvider).marks[block], kStickUnknown);
       expect(container.read(stickCountsProvider).decided, 0);
-      expect(notifier.canUndo, isFalse,
-          reason: 'tapping a block is not a move');
+      expect(
+        notifier.canUndo,
+        isFalse,
+        reason: 'tapping a block is not a move',
+      );
     });
 
     test('undo takes back a tap, restart blanks the same puzzle', () {
@@ -258,10 +291,7 @@ void main() {
         kStickHorizontal,
       );
       notifier.undo();
-      expect(
-        container.read(stickCountsProvider).marks[first],
-        kStickUnknown,
-      );
+      expect(container.read(stickCountsProvider).marks[first], kStickUnknown);
 
       notifier.cycle(second);
       notifier.cycle(third);

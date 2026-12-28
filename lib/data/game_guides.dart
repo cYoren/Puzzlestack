@@ -5009,7 +5009,8 @@ const Map<String, GameGuide> gameGuides = {
     title: "Black Box",
     category: "LOGIC",
     objective: "Fire beams in. Find the hidden balls.",
-    controls: "Tap a side segment to fire a beam. Tap a cell to cycle ball, empty dot, clear. Check when every ball is marked.",
+    controls:
+        "Tap a side segment to fire a beam. Tap a cell to cycle ball, empty dot, clear. Check when every ball is marked.",
     walkthrough: [
       "Step 1: Teaching stage 1, one visible ball. Fire the ringed sides in order: a straight miss, a hit, then a bend. A ball beside the path pushes the beam away.",
       "Step 2: Teaching stage 2, two visible balls. Cornered by two balls, the beam bounces back. A ball by the door sends it straight back out.",
@@ -5027,7 +5028,8 @@ const Map<String, GameGuide> gameGuides = {
     title: "Undead",
     category: "LOGIC",
     objective: "Ghosts hide direct. Vampires hide in mirrors.",
-    controls: "Tap a cell to cycle ghost, vampire, zombie, empty. Mirrors are given.",
+    controls:
+        "Tap a cell to cycle ghost, vampire, zombie, empty. Mirrors are given.",
     walkthrough: [
       "Step 1: Follow a number's sight line. It bends at every mirror.",
       "Step 2: Before the first mirror only vampires and zombies show. After it only ghosts and zombies show.",
@@ -5095,7 +5097,8 @@ const Map<String, GameGuide> gameGuides = {
     title: "Shakashaka",
     category: "LOGIC",
     objective: "Place triangles so white areas are rectangles.",
-    controls: "Tap a white cell to select it, then tap a picker triangle. Tap the selected cell again to cycle.",
+    controls:
+        "Tap a white cell to select it, then tap a picker triangle. Tap the selected cell again to cycle.",
     walkthrough: [
       "Step 1: Black cells are given. A number counts triangles in the cells beside it, up, down, left and right, any way round.",
       "Step 2: Every white cell stays empty or holds one black triangle filling half the cell, right angle in one corner.",
@@ -5111,7 +5114,8 @@ const Map<String, GameGuide> gameGuides = {
   "stick_counts": GameGuide(
     title: "Stick Counts",
     category: "LOGIC",
-    objective: "Lay sticks so white numbers match lengths and black numbers count ends.",
+    objective:
+        "Lay sticks so white numbers match lengths and black numbers count ends.",
     controls: "Tap a white cell to cycle horizontal, vertical, blank.",
     walkthrough: [
       "Step 1: Every white cell holds one stick segment, horizontal or vertical. Same-direction neighbours join into one stick.",

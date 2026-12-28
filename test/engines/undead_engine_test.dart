@@ -17,10 +17,16 @@ void main() {
         final boards = size == UndeadSize.hard ? 4 : 6;
         for (var i = 0; i < boards; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
-          expect(puzzle.mirrorCount, size.mirrors,
-              reason: '${size.name} #$i mirror count');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
+          expect(
+            puzzle.mirrorCount,
+            size.mirrors,
+            reason: '${size.name} #$i mirror count',
+          );
           expect(
             puzzle.ghostTotal + puzzle.vampireTotal + puzzle.zombieTotal,
             size.monsterCount,
@@ -36,10 +42,22 @@ void main() {
       final puzzle = UndeadPuzzle(
         size: UndeadSize.easy,
         mirrors: const [
-          kUndeadBackslash, kUndeadNoMirror, kUndeadNoMirror, kUndeadSlash,
-          kUndeadNoMirror, kUndeadBackslash, kUndeadBackslash, kUndeadNoMirror,
-          kUndeadNoMirror, kUndeadNoMirror, kUndeadNoMirror, kUndeadNoMirror,
-          kUndeadNoMirror, kUndeadNoMirror, kUndeadNoMirror, kUndeadNoMirror,
+          kUndeadBackslash,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadSlash,
+          kUndeadNoMirror,
+          kUndeadBackslash,
+          kUndeadBackslash,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
+          kUndeadNoMirror,
         ],
         clues: List<int>.filled(16, 2),
         totals: const [4, 4, 4],
@@ -48,8 +66,7 @@ void main() {
       expect(engine.countSolutions(puzzle, limit: 2), 2);
     });
 
-    test('basic propagation finishes easy and feed, tier 2 finishes hard',
-        () {
+    test('basic propagation finishes easy and feed, tier 2 finishes hard', () {
       final rng = Random(4);
       for (final size in UndeadSize.values) {
         final boards = size == UndeadSize.hard ? 4 : 5;
@@ -58,20 +75,38 @@ void main() {
           final basic = engine.propagate(puzzle);
           expect(basic.consistent, isTrue, reason: '${size.name} #$i');
           if (size.needsTier2) {
-            expect(basic.solved, isFalse,
-                reason: 'hard #$i is basic-solved, not a hard deal');
+            expect(
+              basic.solved,
+              isFalse,
+              reason: 'hard #$i is basic-solved, not a hard deal',
+            );
             final tier2 = engine.propagate(puzzle, tier2: true);
-            expect(tier2.solved, isTrue,
-                reason: 'hard #$i needs a guess, so it cannot ship');
-            expect(tier2.tier2Uses, greaterThan(0),
-                reason: 'hard #$i never needed the lookahead step');
-            expect(tier2.marks, puzzle.solution,
-                reason: 'hard #$i propagation lands on the dealt answer');
+            expect(
+              tier2.solved,
+              isTrue,
+              reason: 'hard #$i needs a guess, so it cannot ship',
+            );
+            expect(
+              tier2.tier2Uses,
+              greaterThan(0),
+              reason: 'hard #$i never needed the lookahead step',
+            );
+            expect(
+              tier2.marks,
+              puzzle.solution,
+              reason: 'hard #$i propagation lands on the dealt answer',
+            );
           } else {
-            expect(basic.solved, isTrue,
-                reason: '${size.name} #$i needs a guess, so it cannot ship');
-            expect(basic.marks, puzzle.solution,
-                reason: '${size.name} #$i propagation lands on the answer');
+            expect(
+              basic.solved,
+              isTrue,
+              reason: '${size.name} #$i needs a guess, so it cannot ship',
+            );
+            expect(
+              basic.marks,
+              puzzle.solution,
+              reason: '${size.name} #$i propagation lands on the answer',
+            );
           }
         }
       }
@@ -85,8 +120,10 @@ void main() {
       mirrors[4] = kUndeadSlash;
       final sight = UndeadEngine.sightLines(3, 3, mirrors);
       expect(sight.loops, isFalse);
-      expect(sight.lines[1],
-          [(cell: 1, reflected: false), (cell: 3, reflected: true)]);
+      expect(sight.lines[1], [
+        (cell: 1, reflected: false),
+        (cell: 3, reflected: true),
+      ]);
 
       int countWith(int cell, int mark) {
         final marks = List<int>.filled(9, kUndeadUnknown);
@@ -106,8 +143,10 @@ void main() {
       // A backslash centre reflects the same entry right instead.
       mirrors[4] = kUndeadBackslash;
       final backslash = UndeadEngine.sightLines(3, 3, mirrors);
-      expect(backslash.lines[1],
-          [(cell: 1, reflected: false), (cell: 5, reflected: true)]);
+      expect(backslash.lines[1], [
+        (cell: 1, reflected: false),
+        (cell: 5, reflected: true),
+      ]);
     });
 
     test('a monster passed twice counts twice', () {
@@ -177,21 +216,27 @@ void main() {
     test('a satisfied clue is judged on the player marks alone', () {
       final puzzle = engine.generate(UndeadSize.feed, random: Random(7));
       for (var index = 0; index < puzzle.clues.length; index++) {
-        expect(puzzle.isClueSatisfied(puzzle.solution, index), isTrue,
-            reason: 'clue $index');
-        expect(puzzle.isClueOver(puzzle.solution, index), isFalse,
-            reason: 'clue $index');
+        expect(
+          puzzle.isClueSatisfied(puzzle.solution, index),
+          isTrue,
+          reason: 'clue $index',
+        );
+        expect(
+          puzzle.isClueOver(puzzle.solution, index),
+          isFalse,
+          reason: 'clue $index',
+        );
       }
-      final blank =
-          List<int>.filled(puzzle.cellCount, kUndeadUnknown);
+      final blank = List<int>.filled(puzzle.cellCount, kUndeadUnknown);
       // Blank marks satisfy only a clue that counts zero visible monsters,
       // and pass no clue at all.
       for (var index = 0; index < puzzle.clues.length; index++) {
-        expect(puzzle.isClueSatisfied(blank, index),
-            puzzle.clues[index] == 0,
-            reason: 'clue $index');
-        expect(puzzle.isClueOver(blank, index), isFalse,
-            reason: 'clue $index');
+        expect(
+          puzzle.isClueSatisfied(blank, index),
+          puzzle.clues[index] == 0,
+          reason: 'clue $index',
+        );
+        expect(puzzle.isClueOver(blank, index), isFalse, reason: 'clue $index');
       }
     });
 
@@ -200,13 +245,18 @@ void main() {
       for (final size in UndeadSize.values) {
         for (var i = 0; i < 3; i++) {
           final puzzle = engine.generate(size, random: rng);
-          final marks =
-              List<int>.filled(puzzle.cellCount, kUndeadUnknown);
+          final marks = List<int>.filled(puzzle.cellCount, kUndeadUnknown);
           final found = engine.hint(puzzle, marks);
-          expect(found, isNotNull,
-              reason: '${size.name} #$i a fair board always has a step');
-          expect(found!.value, puzzle.solution[found.cell],
-              reason: '${size.name} #$i hint is proved, not guessed');
+          expect(
+            found,
+            isNotNull,
+            reason: '${size.name} #$i a fair board always has a step',
+          );
+          expect(
+            found!.value,
+            puzzle.solution[found.cell],
+            reason: '${size.name} #$i hint is proved, not guessed',
+          );
           expect(puzzle.isMirror(found.cell), isFalse);
         }
       }
@@ -241,8 +291,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(undeadProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
     test('a board can be finished through the ordinary tap input', () {
@@ -273,15 +326,19 @@ void main() {
       addTearDown(container.dispose);
       final notifier = container.read(undeadProvider.notifier);
       final start = container.read(undeadProvider);
-      final mirrorCell = start.puzzle.mirrors
-          .indexWhere((mirror) => mirror != kUndeadNoMirror);
+      final mirrorCell = start.puzzle.mirrors.indexWhere(
+        (mirror) => mirror != kUndeadNoMirror,
+      );
       expect(mirrorCell, greaterThanOrEqualTo(0));
       notifier.cycle(mirrorCell);
       final after = container.read(undeadProvider);
       expect(after.decided, 0);
       expect(after.marks[mirrorCell], kUndeadUnknown);
-      expect(notifier.canUndo, isFalse,
-          reason: 'a mirror tap is not a move, so undo stays empty');
+      expect(
+        notifier.canUndo,
+        isFalse,
+        reason: 'a mirror tap is not a move, so undo stays empty',
+      );
     });
 
     test('undo takes back a tap, restart blanks the same puzzle', () {
@@ -294,8 +351,7 @@ void main() {
       notifier.cycle(cells[0]);
       expect(container.read(undeadProvider).marks[cells[0]], kUndeadGhost);
       notifier.undo();
-      expect(
-          container.read(undeadProvider).marks[cells[0]], kUndeadUnknown);
+      expect(container.read(undeadProvider).marks[cells[0]], kUndeadUnknown);
 
       notifier.cycle(cells[1]);
       notifier.cycle(cells[2]);

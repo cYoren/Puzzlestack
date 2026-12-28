@@ -41,8 +41,7 @@ class ShakashakaState extends PuzzleState {
 
   int get decided => marks.where((mark) => mark != kShakashakaUnknown).length;
 
-  int? get selectedMark =>
-      selectedCell == null ? null : marks[selectedCell!];
+  int? get selectedMark => selectedCell == null ? null : marks[selectedCell!];
 
   ShakashakaState copyWith({
     List<int>? marks,

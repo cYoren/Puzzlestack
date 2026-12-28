@@ -16,11 +16,17 @@ void main() {
       for (final size in ShakashakaSize.values) {
         for (var i = 0; i < 4; i++) {
           final puzzle = engine.generate(size, random: rng);
-          expect(engine.countSolutions(puzzle, limit: 2), 1,
-              reason: '${size.name} #$i must have one answer');
+          expect(
+            engine.countSolutions(puzzle, limit: 2),
+            1,
+            reason: '${size.name} #$i must have one answer',
+          );
           expect(puzzle.blackCount, size.blackCount);
-          expect(puzzle.numberedCount, greaterThanOrEqualTo(4),
-              reason: '${size.name} #$i keeps at least four clues');
+          expect(
+            puzzle.numberedCount,
+            greaterThanOrEqualTo(4),
+            reason: '${size.name} #$i keeps at least four clues',
+          );
           expect(
             puzzle.triangleCount,
             greaterThanOrEqualTo((0.22 * puzzle.whiteCount).ceil()),
@@ -49,12 +55,21 @@ void main() {
           final puzzle = engine.generate(size, random: rng);
           final result = engine.propagate(puzzle);
           expect(result.consistent, isTrue, reason: '${size.name} #$i');
-          expect(result.solved, isTrue,
-              reason: '${size.name} #$i needs a guess, so it cannot ship');
-          expect(result.rounds, greaterThanOrEqualTo(2),
-              reason: '${size.name} #$i is a one-round board');
-          expect(result.marks, puzzle.solution,
-              reason: '${size.name} #$i propagation proves the answer');
+          expect(
+            result.solved,
+            isTrue,
+            reason: '${size.name} #$i needs a guess, so it cannot ship',
+          );
+          expect(
+            result.rounds,
+            greaterThanOrEqualTo(2),
+            reason: '${size.name} #$i is a one-round board',
+          );
+          expect(
+            result.marks,
+            puzzle.solution,
+            reason: '${size.name} #$i propagation proves the answer',
+          );
         }
       }
     });
@@ -99,11 +114,12 @@ void main() {
       const noBlack = [false, false, false, false];
       // Four white corners meeting at the centre: one tilted diamond.
       expect(
+        // Cells in reading order: each triangle fills its outer corner.
         ShakashakaEngine.whiteRunsAreRectangular(2, 2, noBlack, const [
           kShakashakaTopLeft,
           kShakashakaTopRight,
-          kShakashakaBottomRight,
           kShakashakaBottomLeft,
+          kShakashakaBottomRight,
         ]),
         isTrue,
       );
@@ -180,16 +196,18 @@ void main() {
       expect(puzzle.isClueSatisfied(blank, clueCell), isFalse);
     });
 
-    test('the hint proves a triangle and never disagrees with the answer',
-        () {
+    test('the hint proves a triangle and never disagrees with the answer', () {
       final rng = Random(8);
       for (var i = 0; i < 5; i++) {
         final puzzle = engine.generate(ShakashakaSize.small, random: rng);
         final marks = List<int>.filled(puzzle.cellCount, kShakashakaUnknown);
         final found = engine.hint(puzzle, marks);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(isShakashakaTriangle(found!.value), isTrue,
-            reason: 'the first hint is a proved triangle');
+        expect(
+          isShakashakaTriangle(found!.value),
+          isTrue,
+          reason: 'the first hint is a proved triangle',
+        );
         expect(found.value, puzzle.solution[found.cell]);
       }
     });
@@ -213,12 +231,14 @@ void main() {
 
       notifier.hint();
       final second = container.read(shakashakaProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
-    test('the corner picker writes a corner in one tap after selecting',
-        () {
+    test('the corner picker writes a corner in one tap after selecting', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(shakashakaProvider.notifier);
@@ -272,8 +292,7 @@ void main() {
       expect(after.isSolved, isTrue);
     });
 
-    test('undo takes back a picker write, restart blanks the same puzzle',
-        () {
+    test('undo takes back a picker write, restart blanks the same puzzle', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(shakashakaProvider.notifier);
@@ -282,11 +301,15 @@ void main() {
 
       notifier.select(white);
       notifier.setSelectedMark(kShakashakaTopRight);
-      expect(container.read(shakashakaProvider).marks[white],
-          kShakashakaTopRight);
+      expect(
+        container.read(shakashakaProvider).marks[white],
+        kShakashakaTopRight,
+      );
       notifier.undo();
-      expect(container.read(shakashakaProvider).marks[white],
-          kShakashakaUnknown);
+      expect(
+        container.read(shakashakaProvider).marks[white],
+        kShakashakaUnknown,
+      );
 
       notifier.setSelectedMark(kShakashakaEmpty);
       notifier.restart();

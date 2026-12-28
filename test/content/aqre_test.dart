@@ -32,8 +32,11 @@ void main() {
         for (final region in puzzle.regionCells) {
           expect(region, isNotEmpty, reason: size.name);
           for (final cell in region) {
-            expect(seen.add(cell), isTrue,
-                reason: '${size.name} #$i cell $cell in two regions');
+            expect(
+              seen.add(cell),
+              isTrue,
+              reason: '${size.name} #$i cell $cell in two regions',
+            );
           }
           // Flood fill inside the region reaches every cell of it.
           final regionSet = region.toSet();
@@ -54,8 +57,11 @@ void main() {
               }
             }
           }
-          expect(reached, regionSet,
-              reason: '${size.name} #$i region $region is split');
+          expect(
+            reached,
+            regionSet,
+            reason: '${size.name} #$i region $region is split',
+          );
         }
         expect(seen, hasLength(puzzle.cellCount), reason: size.name);
       }
@@ -68,8 +74,7 @@ void main() {
       for (var i = 0; i < 3; i++) {
         final puzzle = engine.generate(size, random: rng);
         expect(puzzle.clueCount, greaterThan(0), reason: size.name);
-        expect(puzzle.fill, inInclusiveRange(0.25, 0.65),
-            reason: size.name);
+        expect(puzzle.fill, inInclusiveRange(0.25, 0.65), reason: size.name);
         for (var region = 0; region < puzzle.regionCount; region++) {
           final clue = puzzle.clues[region];
           if (clue == null) continue;
@@ -80,8 +85,7 @@ void main() {
           expect(clue, shaded, reason: '${size.name} #$i region $region');
           // The number is printed on the first cell of the region,
           // and that cell may itself be shaded or white.
-          expect(puzzle.clueCellOf(region),
-              puzzle.regionCells[region].first);
+          expect(puzzle.clueCellOf(region), puzzle.regionCells[region].first);
           expect(puzzle.clueAt(puzzle.clueCellOf(region)!), clue);
         }
       }
@@ -100,8 +104,11 @@ void main() {
               for (var j = 0; j < 4; j++)
                 puzzle.solution[row * puzzle.cols + col + j],
             ];
-            expect(window.toSet(), hasLength(2),
-                reason: '${size.name} #$i row $row col $col runs four');
+            expect(
+              window.toSet(),
+              hasLength(2),
+              reason: '${size.name} #$i row $row col $col runs four',
+            );
           }
         }
         for (var col = 0; col < puzzle.cols; col++) {
@@ -110,8 +117,11 @@ void main() {
               for (var j = 0; j < 4; j++)
                 puzzle.solution[(row + j) * puzzle.cols + col],
             ];
-            expect(window.toSet(), hasLength(2),
-                reason: '${size.name} #$i col $col row $row runs four');
+            expect(
+              window.toSet(),
+              hasLength(2),
+              reason: '${size.name} #$i col $col row $row runs four',
+            );
           }
         }
         // One connected shaded group, flood filled from the first
@@ -138,8 +148,11 @@ void main() {
             }
           }
         }
-        expect(reached, shaded.toSet(),
-            reason: '${size.name} #$i shaded group is split');
+        expect(
+          reached,
+          shaded.toSet(),
+          reason: '${size.name} #$i shaded group is split',
+        );
       }
     }
   });
@@ -151,10 +164,16 @@ void main() {
         final puzzle = engine.generate(size, random: rng);
         // The exact solver re-derives the answer from the clues alone.
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one shading');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one shading',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -165,12 +184,17 @@ void main() {
       for (var i = 0; i < 3; i++) {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle);
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
-          expect(result.marks[cell],
-              aqreMarkOfSolution(puzzle.solution[cell]),
-              reason: '${size.name} #$i cell $cell');
+          expect(
+            result.marks[cell],
+            aqreMarkOfSolution(puzzle.solution[cell]),
+            reason: '${size.name} #$i cell $cell',
+          );
         }
       }
     }

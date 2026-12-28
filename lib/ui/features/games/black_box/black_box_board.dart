@@ -53,10 +53,10 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
 
   @override
   List<ElementRef> get elements => [
-        ...cells,
-        for (var entry = 0; entry < state.puzzle.entryCount; entry++)
-          entryRef(entry),
-      ];
+    ...cells,
+    for (var entry = 0; entry < state.puzzle.entryCount; entry++)
+      entryRef(entry),
+  ];
 
   @override
   Rect? boundsOf(ElementRef element) =>
@@ -67,12 +67,7 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
     const inset = 0.008;
     final strip = margin - 2 * inset;
     if (entry < cols) {
-      return Rect.fromLTWH(
-        margin + entry * cellWidth,
-        inset,
-        cellWidth,
-        strip,
-      );
+      return Rect.fromLTWH(margin + entry * cellWidth, inset, cellWidth, strip);
     }
     if (entry < cols + rows) {
       final row = entry - cols;
@@ -93,12 +88,7 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
       );
     }
     final row = entry - 2 * cols - rows;
-    return Rect.fromLTWH(
-      inset,
-      margin + row * cellHeight,
-      strip,
-      cellHeight,
-    );
+    return Rect.fromLTWH(inset, margin + row * cellHeight, strip, cellHeight);
   }
 
   @override
@@ -175,17 +165,12 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
     return null;
   }
 
-  String _letter(int beamIndex) =>
-      String.fromCharCode(0x41 + beamIndex % 26);
+  String _letter(int beamIndex) => String.fromCharCode(0x41 + beamIndex % 26);
 
   /// Pair colour per beam. The letter is the pair; the colour only helps
   /// the eye follow it across the box.
-  Color _pairColor(int beamIndex) => HSLColor.fromAHSL(
-        1,
-        (beamIndex * 47) % 360,
-        0.65,
-        0.45,
-      ).toColor();
+  Color _pairColor(int beamIndex) =>
+      HSLColor.fromAHSL(1, (beamIndex * 47) % 360, 0.65, 0.45).toColor();
 
   @override
   void paintCell(PuzzleCanvas canvas, BlackBoxState state, int row, int col) {
@@ -256,8 +241,7 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
     for (var i = 0; i < state.beams.length; i++) {
       final trace = engine.trace(state.puzzle, state.beams[i].entry);
       final last = i == state.beams.length - 1;
-      final color = canvas.palette.primary
-          .withValues(alpha: last ? 1.0 : 0.30);
+      final color = canvas.palette.primary.withValues(alpha: last ? 1.0 : 0.30);
       for (var p = 1; p < trace.path.length; p++) {
         canvas.line(
           _gridPoint(trace.path[p - 1]),
@@ -272,9 +256,9 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
   /// Grid coordinates (cell centres, one step outside for entries) to
   /// normalised board coordinates.
   Offset _gridPoint(({double row, double col}) point) => Offset(
-        margin + (point.col + 0.5) * cellWidth,
-        margin + (point.row + 0.5) * cellHeight,
-      );
+    margin + (point.col + 0.5) * cellWidth,
+    margin + (point.row + 0.5) * cellHeight,
+  );
 
   void _paintEntry(PuzzleCanvas canvas, int entry) {
     final marks = PuzzleMarks(canvas, fraction: 0.92);
@@ -350,10 +334,10 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
     final (ox, oy) = entry < cols
         ? (0.0, -1.0)
         : entry < cols + rows
-            ? (1.0, 0.0)
-            : entry < 2 * cols + rows
-                ? (0.0, 1.0)
-                : (-1.0, 0.0);
+        ? (1.0, 0.0)
+        : entry < 2 * cols + rows
+        ? (0.0, 1.0)
+        : (-1.0, 0.0);
     // Perpendicular, for the two legs of the U.
     final (px, py) = (oy, ox);
     final legA = center + Offset(px * size * 0.55, py * size * 0.55);
@@ -378,14 +362,16 @@ class BlackBoxBoard extends GridBoard<BlackBoxState> {
     final tip = legB + Offset(ox * size, oy * size);
     canvas.line(
       tip,
-      tip - Offset(ox * size * 0.55, oy * size * 0.55) +
+      tip -
+          Offset(ox * size * 0.55, oy * size * 0.55) +
           Offset(px * size * 0.45, py * size * 0.45),
       color: color,
       width: 2.2,
     );
     canvas.line(
       tip,
-      tip - Offset(ox * size * 0.55, oy * size * 0.55) -
+      tip -
+          Offset(ox * size * 0.55, oy * size * 0.55) -
           Offset(px * size * 0.45, py * size * 0.45),
       color: color,
       width: 2.2,

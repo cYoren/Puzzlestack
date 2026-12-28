@@ -47,6 +47,7 @@ class LitsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(litsProvider);
     final notifier = ref.read(litsProvider.notifier);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return BoardGameScaffold(
       title: l10n.litsTitle,
@@ -55,6 +56,13 @@ class LitsScreen extends ConsumerWidget {
         BoardGameActions(
           onHint: notifier.hint,
           onReset: notifier.newGame,
+          extra: [
+            IconButton(
+              icon: Icon(Icons.undo_rounded, color: onSurface),
+              tooltip: l10n.undo,
+              onPressed: notifier.canUndo ? notifier.undo : null,
+            ),
+          ],
         ),
       ],
       toolbar: BoardGameChipRow(

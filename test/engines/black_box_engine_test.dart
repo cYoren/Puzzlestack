@@ -56,24 +56,35 @@ void main() {
       for (final mode in [BlackBoxMode.easy, BlackBoxMode.standard]) {
         for (var i = 0; i < 6; i++) {
           final puzzle = engine.generate(mode, random: rng);
-          expect(engine.isUnique(puzzle), isTrue,
-              reason: '${mode.name} #$i must have one placement');
+          expect(
+            engine.isUnique(puzzle),
+            isTrue,
+            reason: '${mode.name} #$i must have one placement',
+          );
           expect(
             engine.countSignatureMatches(mode, puzzle.signature, limit: 2),
             1,
             reason: '${mode.name} #$i signature must be unique',
           );
-          expect(puzzle.hitCount, greaterThanOrEqualTo(2),
-              reason: '${mode.name} #$i hits');
-          expect(puzzle.reflectionCount, greaterThanOrEqualTo(1),
-              reason: '${mode.name} #$i reflections');
+          expect(
+            puzzle.hitCount,
+            greaterThanOrEqualTo(2),
+            reason: '${mode.name} #$i hits',
+          );
+          expect(
+            puzzle.reflectionCount,
+            greaterThanOrEqualTo(1),
+            reason: '${mode.name} #$i reflections',
+          );
           final rays = engine.infoGreedyRays(puzzle);
           if (mode == BlackBoxMode.easy) {
-            expect(rays, inInclusiveRange(4, 6),
-                reason: 'easy #$i info rays');
+            expect(rays, inInclusiveRange(4, 6), reason: 'easy #$i info rays');
           } else {
-            expect(rays, inInclusiveRange(5, 9),
-                reason: 'standard #$i info rays');
+            expect(
+              rays,
+              inInclusiveRange(5, 9),
+              reason: 'standard #$i info rays',
+            );
           }
         }
       }
@@ -127,8 +138,7 @@ void main() {
   });
 
   group('BlackBoxNotifier', () {
-    test('first boards are the teaching sequence, visible then hidden',
-        () {
+    test('first boards are the teaching sequence, visible then hidden', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(blackBoxProvider.notifier);
@@ -251,8 +261,11 @@ void main() {
       expect(state.lastSubmitWrong, isTrue);
       expect(state.wrongSubmits, 1);
       expect(state.effectiveBeams, state.beamsFired + 1);
-      expect(state.ballMarks, start.puzzle.ballCount,
-          reason: 'marks stay editable after a wrong submit');
+      expect(
+        state.ballMarks,
+        start.puzzle.ballCount,
+        reason: 'marks stay editable after a wrong submit',
+      );
 
       // Fix the marks through ordinary taps and submit again.
       for (final cell in wrongCells) {
@@ -287,13 +300,22 @@ void main() {
       for (var i = 0; i < 4; i++) {
         notifier.hint();
         final state = container.read(blackBoxProvider);
-        expect(state.hintCell, isNotNull,
-            reason: 'full signature proves every ball');
+        expect(
+          state.hintCell,
+          isNotNull,
+          reason: 'full signature proves every ball',
+        );
         expect(state.puzzle.isBall(state.hintCell!), isTrue);
-        expect(state.marks[state.hintCell!], kBlackBoxBall,
-            reason: 'the hint writes the proved mark');
-        expect(proved.add(state.hintCell!), isTrue,
-            reason: 'a second hint is about a different cell');
+        expect(
+          state.marks[state.hintCell!],
+          kBlackBoxBall,
+          reason: 'the hint writes the proved mark',
+        );
+        expect(
+          proved.add(state.hintCell!),
+          isTrue,
+          reason: 'a second hint is about a different cell',
+        );
       }
       expect(container.read(blackBoxProvider).ballMarks, 4);
       notifier.submit();

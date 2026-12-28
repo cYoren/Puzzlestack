@@ -58,14 +58,13 @@ const int kLitsEmpty = 2;
 
 /// The mark one tap on [mark] produces: unknown, shaded, empty, unknown.
 int nextLitsMark(int mark) => switch (mark) {
-      kLitsUnknown => kLitsShaded,
-      kLitsShaded => kLitsEmpty,
-      _ => kLitsUnknown,
-    };
+  kLitsUnknown => kLitsShaded,
+  kLitsShaded => kLitsEmpty,
+  _ => kLitsUnknown,
+};
 
 /// Maps a solution cell to the player vocabulary.
-int litsMarkOfSolution(bool isShaded) =>
-    isShaded ? kLitsShaded : kLitsEmpty;
+int litsMarkOfSolution(bool isShaded) => isShaded ? kLitsShaded : kLitsEmpty;
 
 /// A LITS board: the region partition the player sees, and the one
 /// shading that satisfies the rules inside it.
@@ -74,8 +73,8 @@ class LitsPuzzle {
     required this.size,
     required this.regions,
     required this.solution,
-  })  : assert(regions.length == size.cellCount),
-        assert(solution.length == size.cellCount);
+  }) : assert(regions.length == size.cellCount),
+       assert(solution.length == size.cellCount);
 
   /// Parses one pool entry: region digits, a slash, then solution bits,
   /// both row-major. Region ids are single digits, which holds while a
@@ -87,12 +86,8 @@ class LitsPuzzle {
     assert(parts[1].length == size.cellCount);
     return LitsPuzzle(
       size: size,
-      regions: [
-        for (final ch in parts[0].split('')) int.parse(ch),
-      ],
-      solution: [
-        for (final ch in parts[1].split('')) ch == '1',
-      ],
+      regions: [for (final ch in parts[0].split('')) int.parse(ch)],
+      solution: [for (final ch in parts[1].split('')) ch == '1'],
     );
   }
 
@@ -117,9 +112,9 @@ class LitsPuzzle {
       '${regions.join()}/${solution.map((b) => b ? 1 : 0).join()}';
 
   List<int> regionCells(int region) => [
-        for (var cell = 0; cell < cellCount; cell++)
-          if (regions[cell] == region) cell,
-      ];
+    for (var cell = 0; cell < cellCount; cell++)
+      if (regions[cell] == region) cell,
+  ];
 
   int regionSize(int region) => regionCells(region).length;
 
@@ -136,9 +131,9 @@ class LitsPuzzle {
 
   /// Shaded cells of [region] in the player's marks.
   List<int> shadedInRegion(List<int> marks, int region) => [
-        for (final cell in regionCells(region))
-          if (marks[cell] == kLitsShaded) cell,
-      ];
+    for (final cell in regionCells(region))
+      if (marks[cell] == kLitsShaded) cell,
+  ];
 
   int shadedCount(List<int> marks) =>
       marks.where((mark) => mark == kLitsShaded).length;
@@ -148,9 +143,7 @@ class LitsPuzzle {
   /// tetromino (a 2x2 block) classifies as null on purpose.
   LitsShape? shapeOfCells(List<int> cells) {
     if (cells.length != 4) return null;
-    final coords = [
-      for (final cell in cells) (cell ~/ cols, cell % cols),
-    ];
+    final coords = [for (final cell in cells) (cell ~/ cols, cell % cols)];
     return LitsEngine.shapeOfCoords(coords);
   }
 
@@ -161,9 +154,9 @@ class LitsPuzzle {
 
   /// The shape of [region] in the stored answer.
   LitsShape? solutionShape(int region) => shapeOfCells([
-        for (final cell in regionCells(region))
-          if (solution[cell]) cell,
-      ]);
+    for (final cell in regionCells(region))
+      if (solution[cell]) cell,
+  ]);
 
   /// Cells that break a visible rule on the player's own marks: a full
   /// 2x2 block, a region shaded past four cells, a region whose four
@@ -290,11 +283,9 @@ class LitsPropagation {
   /// Surviving placements per region when propagation stopped.
   final List<int> domainSizes;
 
-  bool get solved =>
-      consistent && domainSizes.every((count) => count == 1);
+  bool get solved => consistent && domainSizes.every((count) => count == 1);
 
-  int get decided =>
-      marks.where((mark) => mark != kLitsUnknown).length;
+  int get decided => marks.where((mark) => mark != kLitsUnknown).length;
 }
 
 /// One tetromino placement inside one region.
@@ -321,12 +312,12 @@ class LitsEngine {
 
   /// Every pregenerated board of [size], parsed once.
   List<LitsPuzzle> pool(LitsSize size) => _pools.putIfAbsent(
-        size,
-        () => [
-          for (final encoded in _encodedPool(size))
-            LitsPuzzle.fromEncoded(size, encoded),
-        ],
-      );
+    size,
+    () => [
+      for (final encoded in _encodedPool(size))
+        LitsPuzzle.fromEncoded(size, encoded),
+    ],
+  );
 
   int poolSize(LitsSize size) => _encodedPool(size).length;
 
@@ -340,9 +331,9 @@ class LitsEngine {
   }
 
   List<String> _encodedPool(LitsSize size) => switch (size) {
-        LitsSize.easy => _easyPool,
-        LitsSize.feed => _feedPool,
-      };
+    LitsSize.easy => _easyPool,
+    LitsSize.feed => _feedPool,
+  };
 
   // ------------------------------------------------------- shape vocabulary
 
@@ -372,9 +363,8 @@ class LitsEngine {
       ]) {
         final minRow = variant.map((p) => p.$1).reduce(min);
         final minCol = variant.map((p) => p.$2).reduce(min);
-        final norm = [
-          for (final (r, c) in variant) (r - minRow, c - minCol),
-        ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+        final norm = [for (final (r, c) in variant) (r - minRow, c - minCol)]
+          ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
         if (seen.add(norm.toString())) out.add(norm);
       }
       current = [for (final (r, c) in current) (c, -r)];
@@ -388,9 +378,8 @@ class LitsEngine {
     if (coords.length != 4) return null;
     final minRow = coords.map((p) => p.$1).reduce(min);
     final minCol = coords.map((p) => p.$2).reduce(min);
-    final norm = [
-      for (final (r, c) in coords) (r - minRow, c - minCol),
-    ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    final norm = [for (final (r, c) in coords) (r - minRow, c - minCol)]
+      ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
     for (final entry in orientations.entries) {
       for (final orient in entry.value) {
         var same = true;
@@ -449,13 +438,13 @@ class LitsEngine {
   }
 
   List<BigInt> _blockMasks(LitsPuzzle puzzle) => [
-        for (var row = 0; row + 1 < puzzle.rows; row++)
-          for (var col = 0; col + 1 < puzzle.cols; col++)
-            (BigInt.one << (row * puzzle.cols + col)) |
-                (BigInt.one << (row * puzzle.cols + col + 1)) |
-                (BigInt.one << ((row + 1) * puzzle.cols + col)) |
-                (BigInt.one << ((row + 1) * puzzle.cols + col + 1)),
-      ];
+    for (var row = 0; row + 1 < puzzle.rows; row++)
+      for (var col = 0; col + 1 < puzzle.cols; col++)
+        (BigInt.one << (row * puzzle.cols + col)) |
+            (BigInt.one << (row * puzzle.cols + col + 1)) |
+            (BigInt.one << ((row + 1) * puzzle.cols + col)) |
+            (BigInt.one << ((row + 1) * puzzle.cols + col + 1)),
+  ];
 
   bool _hasFullBlock(BigInt mask, List<BigInt> blocks) =>
       blocks.any((block) => mask & block == block);
@@ -483,8 +472,7 @@ class LitsEngine {
     while (stack.isNotEmpty) {
       final cell = stack.removeLast();
       for (final other in puzzle.neighbours(cell)) {
-        if (ground & (BigInt.one << other) != BigInt.zero &&
-            seen.add(other)) {
+        if (ground & (BigInt.one << other) != BigInt.zero && seen.add(other)) {
           stack.add(other);
         }
       }
@@ -563,8 +551,7 @@ class LitsEngine {
           var supported = true;
           for (var other = 0; other < puzzle.regionCount; other++) {
             if (other == region) continue;
-            if (!domains[other]
-                .any((q) => _compatible(placement, q, blocks))) {
+            if (!domains[other].any((q) => _compatible(placement, q, blocks))) {
               supported = false;
               break;
             }
@@ -619,8 +606,7 @@ class LitsEngine {
       while (stack.isNotEmpty) {
         final cell = stack.removeLast();
         for (final other in puzzle.neighbours(cell)) {
-          if (mask & (BigInt.one << other) != BigInt.zero &&
-              seen.add(other)) {
+          if (mask & (BigInt.one << other) != BigInt.zero && seen.add(other)) {
             stack.add(other);
           }
         }
@@ -650,8 +636,7 @@ class LitsEngine {
         final options = [
           for (final placement in domains[region])
             if (!_hasFullBlock(shadedMask | placement.mask, blocks) &&
-                assigned.values
-                    .every((q) => _compatible(placement, q, blocks)))
+                assigned.values.every((q) => _compatible(placement, q, blocks)))
               placement,
         ];
         if (bestOptions == null || options.length < bestOptions.length) {

@@ -24,23 +24,34 @@ void main() {
     expect(CreekSize.values, hasLength(2));
   });
 
-  test('badge geometry keeps the 6x6 cell past the tap floor at 320dp',
-      () {
+  test('badge geometry keeps the 6x6 cell past the tap floor at 320dp', () {
     const boardDp = 320.0;
     final cell6 = (1 - 2 * kCreekBoardMargin) * boardDp / 6;
     final cell5 = (1 - 2 * kCreekBoardMargin) * boardDp / 5;
-    expect(cell6, greaterThanOrEqualTo(44),
-        reason: '6x6 cell $cell6 dp must clear the 44dp tap floor');
+    expect(
+      cell6,
+      greaterThanOrEqualTo(44),
+      reason: '6x6 cell $cell6 dp must clear the 44dp tap floor',
+    );
     expect(cell5, greaterThan(cell6));
     // The badge fits inside the margin it hangs into, and its numeral
     // stays a readable size at weight 900.
     final badgeRadiusDp = kCreekBadgeRadiusFraction * cell6;
-    expect(badgeRadiusDp, lessThanOrEqualTo(kCreekBoardMargin * boardDp),
-        reason: 'a border badge must not leave the board');
-    expect(kCreekBadgeFontFraction * cell6, greaterThanOrEqualTo(13),
-        reason: 'badge numeral size at 320dp');
-    expect(2 * badgeRadiusDp, lessThan(cell6 / 2),
-        reason: 'four badges must not cover the cell they describe');
+    expect(
+      badgeRadiusDp,
+      lessThanOrEqualTo(kCreekBoardMargin * boardDp),
+      reason: 'a border badge must not leave the board',
+    );
+    expect(
+      kCreekBadgeFontFraction * cell6,
+      greaterThanOrEqualTo(13),
+      reason: 'badge numeral size at 320dp',
+    );
+    expect(
+      2 * badgeRadiusDp,
+      lessThan(cell6 / 2),
+      reason: 'four badges must not cover the cell they describe',
+    );
   });
 
   test('a corner clue counts its touching cells, one to four', () {
@@ -69,10 +80,12 @@ void main() {
       for (var i = 0; i < 4; i++) {
         final puzzle = engine.generate(size, random: rng);
         expect(puzzle.clueCount, greaterThan(0), reason: size.name);
-        expect(puzzle.clueCount, lessThanOrEqualTo(size.maxClues),
-            reason: '${size.name} #$i badge cap');
-        expect(puzzle.fill, inInclusiveRange(0.24, 0.55),
-            reason: size.name);
+        expect(
+          puzzle.clueCount,
+          lessThanOrEqualTo(size.maxClues),
+          reason: '${size.name} #$i badge cap',
+        );
+        expect(puzzle.fill, inInclusiveRange(0.24, 0.55), reason: size.name);
         for (var point = 0; point < puzzle.pointCount; point++) {
           final clue = puzzle.clues[point];
           if (clue == null) continue;
@@ -85,8 +98,7 @@ void main() {
         // The dealt white cells are one creek.
         expect(
           puzzle.whiteConnected([
-            for (final isBlack in puzzle.solution)
-              creekMarkOfSolution(isBlack),
+            for (final isBlack in puzzle.solution) creekMarkOfSolution(isBlack),
           ]),
           isTrue,
           reason: '${size.name} #$i white network',
@@ -103,10 +115,16 @@ void main() {
         // The exact solver re-derives the answer from the clues alone,
         // white connectivity included.
         final answers = engine.exactSolutions(puzzle, limit: 2);
-        expect(answers, hasLength(1),
-            reason: '${size.name} #$i must have exactly one picture');
-        expect(answers.single, puzzle.solution,
-            reason: '${size.name} #$i unique answer is the dealt one');
+        expect(
+          answers,
+          hasLength(1),
+          reason: '${size.name} #$i must have exactly one picture',
+        );
+        expect(
+          answers.single,
+          puzzle.solution,
+          reason: '${size.name} #$i unique answer is the dealt one',
+        );
       }
     }
   });
@@ -117,16 +135,24 @@ void main() {
       for (var i = 0; i < 4; i++) {
         final puzzle = engine.generate(size, random: rng);
         final result = engine.propagate(puzzle);
-        expect(result.solved, isTrue,
-            reason: '${size.name} #$i needs a guess, so it cannot ship');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '${size.name} #$i needs a guess, so it cannot ship',
+        );
         for (var cell = 0; cell < puzzle.cellCount; cell++) {
-          expect(result.marks[cell],
-              creekMarkOfSolution(puzzle.solution[cell]),
-              reason: '${size.name} #$i cell $cell');
+          expect(
+            result.marks[cell],
+            creekMarkOfSolution(puzzle.solution[cell]),
+            reason: '${size.name} #$i cell $cell',
+          );
         }
         if (size == CreekSize.standard) {
-          expect(engine.isBasicOnly(puzzle), isFalse,
-              reason: 'standard #$i is a basic-only board, not a feed deal');
+          expect(
+            engine.isBasicOnly(puzzle),
+            isFalse,
+            reason: 'standard #$i is a basic-only board, not a feed deal',
+          );
         }
       }
     }

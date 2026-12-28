@@ -41,7 +41,8 @@ final class StickCountsNotifierProvider
   }
 }
 
-String _$stickCountsNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$stickCountsNotifierHash() =>
+    r'35fcdb79569c6c584a6ba16c0402a4c9a699c354';
 
 abstract class _$StickCountsNotifier extends $Notifier<StickCountsState> {
   StickCountsState build();
