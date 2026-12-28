@@ -2,7 +2,7 @@
 
 Status: current, classified 2026-12-24. Owner: tier verdict for every registry id. The registry code is the truth for which ids exist; this file owns the verdict per id. Counts elsewhere are snapshots and point here. Index: README.md in this folder.
 
-All 340 registry ids, each in exactly one list. Tiers and the checks behind them:
+All 347 registry ids, each in exactly one list. Tiers and the checks behind them:
 [PUZZLE-BAR.md](PUZZLE-BAR.md).
 
 **A pass, first made on 2026-11-14, extended on 2026-11-15 and on 2026-11-16, made from ids,
