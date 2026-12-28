@@ -11858,3 +11858,48 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'that was used.',
   );
 }
+
+/// Wave 4 Library-first keys. Keys exist in app_en.arb. Replace this
+/// extension with generated getters after flutter gen-l10n.
+extension Wave4Localizations on AppLocalizations {
+  String get reconnectTitle => "Reconnect";
+  String get reconnectSubtitle => "Rotate tiles so every wire joins one network.";
+  String get reconnectConnected => "Connected";
+  String get reconnectClockwise => "Clockwise";
+  String get reconnectCounterclockwise => "Counterclockwise";
+  String get reconnectWinTitle => "ONE NETWORK!";
+  String get reconnectWinMessage => "Every wire joined, nothing dangling.";
+  String get countryRoadTitle => "Country Road";
+  String get countryRoadSubtitle => "Draw one loop through every region once.";
+  String get countryRoadLoop => "Loop";
+  String get countryRoadWinTitle => "ONE LOOP!";
+  String get countryRoadWinMessage => "Every region visited once, every number met.";
+  String get spokesTitle => "Spokes";
+  String get spokesSubtitle => "Match every hub number. One connected network.";
+  String get spokesHubs => "Hubs matched";
+  String get spokesWinTitle => "NETWORK CONNECTED!";
+  String get spokesWinMessage => "Every hub holds exactly its number of spokes.";
+  String get pushBoxesTitle => "Push Boxes";
+  String get pushBoxesSubtitle => "Push every box onto a target square.";
+  String get pushBoxesBoxes => "Boxes home";
+  String get pushBoxesPushes => "Pushes";
+  String get pushBoxesDeadlock => "That box is stuck. This room cannot be finished from here. Undo or restart.";
+  String get pushBoxesWinTitle => "EVERY BOX HOME!";
+  String get pushBoxesWinMessage => "Every box sits on a target square.";
+  String get moleculeSlideTitle => "Molecule Slide";
+  String get moleculeSlideSubtitle => "Slide atoms into the molecule.";
+  String get moleculeSlideSlides => "Slides";
+  String get moleculeSlideTarget => "Target";
+  String get moleculeSlideWinTitle => "MOLECULE BUILT!";
+  String get moleculeSlideWinMessage => "H-O-H, assembled. The atoms hold together.";
+  String get linePanelTitle => "Line Panel";
+  String get linePanelSubtitle => "Separate black from white with one line.";
+  String get linePanelDots => "Dots";
+  String get linePanelWinTitle => "PANEL SOLVED!";
+  String get linePanelWinMessage => "One line, every dot visited, black and white apart.";
+  String get choconaTitle => "Chocona";
+  String get choconaSubtitle => "Shade rectangles. Numbers count shaded cells in each room.";
+  String get choconaDecided => "Decided";
+  String get choconaWinTitle => "RECTANGLES COMPLETE!";
+  String get choconaWinMessage => "Every number counts the shaded cells in its room.";
+}

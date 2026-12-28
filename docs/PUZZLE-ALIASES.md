@@ -52,7 +52,7 @@ Black Box, Mosaic, Net, Palisade, Tracks, Undead.
 | Map | in_app | `map` (Four Colours) | map colouring, map coloring, four colours, four colors |  |
 | Mines | in_app | `minesweeper` (Minesweeper) | minesweeper |  |
 | Mosaic | absent | - | mosaic | Clue counts black cells in 3x3 block. |
-| Net | absent | - | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Pipes in app is NOT this, see Numberlink. |
+| Net | in_app | `reconnect` (Reconnect) | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Ships as Reconnect. Pipes in app is NOT this, see Numberlink. |
 | Netslide | in_app | `netslide` (Netslide) | net slide | Slide rows/columns to reconnect network. |
 | Palisade | absent | - | palisade | Divide into equal areas, clue counts border edges. |
 | Pattern | in_app | `nonogram` (Nonogram) | nonogram, picross, griddlers, paint by numbers, hanjie |  |
@@ -89,7 +89,7 @@ Black Box, Mosaic, Net, Palisade, Tracks, Undead.
 | Rome | in_app | `rome` (Rome) | rome, arrow paths |  |
 | Salad | in_app | `salad` (Salad) | salad, abc end view variant | Border first-letter clues with holes. |
 | Seismic | in_app | `seismic` (Ripple Effect) | ripple effect, seismic |  |
-| Spokes | absent | - | spokes | Not in app. Check rules before pitching. |
+| Spokes | in_app | `spokes` (Spokes) | spokes | Hubs, sockets as givens, degree numbers, one network. |
 | Sticks | absent | - | sticks | Not in app. Check rules before pitching. |
 | Subsets | absent | - | subsets | Not in app. Check rules before pitching. |
 
@@ -124,17 +124,17 @@ Brand names stay out of app titles: use the app name in the third column.
 | LITS | absent | - | lits | Shade tetrominoes, no 2x2, connected. |
 | Shakashaka | absent | - | shakashaka | Place triangles, white regions rectangular. |
 | Aqre | absent | - | aqre |  |
-| Country Road | absent | - | country road | Loop through regions, counts per region. |
+| Country Road | in_app | `country_road` (Country Road) | country road | Loop through regions, counts per region. |
 | Castle Wall | absent | - | castle wall | Loop, clues inside/outside. |
 | Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
-| Chocona | absent | - | chocona | Shade rectangles, region counts. |
+| Chocona | in_app | `chocona` (Chocona) | chocona | Shade rectangles, region counts shaded cells. |
 | Creek | absent | - | creek | Corner clues, shade land, one river. |
 | Stitches | absent | - | stitches | Join touching regions with one stitch each. |
 | Tetravex | absent | - | tetravex, edge matching tiles |  |
-| Atomix | absent | - | atomix, katomic | Slide atoms to form molecule. |
+| Atomix | in_app | `molecule_slide` (Molecule Slide) | atomix, katomic | Slide atoms to form molecule. Ships as Molecule Slide. |
 | Hexalate | absent | - | hexalate | Rotate hex tiles, touching colours match. |
-| Sokoban | absent | - | sokoban, push boxes, boxoban | Brand check, app name would be Push Boxes. |
-| Witness Line Panels | absent | - | line panels, witness panels | Brand check, never call it after the source game. |
+| Sokoban | in_app | `push_boxes` (Push Boxes) | sokoban, push boxes, boxoban | Push boxes onto targets. Ships as Push Boxes. |
+| Witness Line Panels | in_app | `line_panel` (Line Panel) | line panels, witness panels | One line separates black and white squares. Ships as Line Panel, own look. |
 | ARC Rule Grids | absent | - | arc, rule grids, arc-agi |  |
 | Linjat | absent | - | linjat | Cover dots with lines of given length. |
 | Chess Mate in One | absent | - | mate in one, chess puzzle, lichess puzzle |  |
