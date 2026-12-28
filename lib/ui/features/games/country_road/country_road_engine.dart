@@ -116,9 +116,9 @@ class CountryRoadPuzzle {
   int colOf(int cell) => cell % kCountryRoadSize;
 
   List<int> cellsOfRegion(int region) => [
-        for (var cell = 0; cell < cellCount; cell++)
-          if (regions[cell] == region) cell,
-      ];
+    for (var cell = 0; cell < cellCount; cell++)
+      if (regions[cell] == region) cell,
+  ];
 
   /// The cell a region number is printed on: the first cell of the
   /// region in row-major order. The number counts the whole region,
@@ -169,8 +169,7 @@ class CountryRoadPuzzle {
         if (nr < 0 || nr >= n || nc < 0 || nc >= n) {
           if (stub) return false;
         } else {
-          final back =
-              masks[nr * n + nc] & (1 << countryRoadOpposite(dir));
+          final back = masks[nr * n + nc] & (1 << countryRoadOpposite(dir));
           if (stub != (back != 0)) return false;
         }
       }
@@ -243,9 +242,7 @@ class CountryRoadPuzzle {
   /// never marks the empty cells still wins.
   bool isSolvedPieces(List<int> pieces) {
     if (pieces.length != cellCount) return false;
-    return isLegal([
-      for (final piece in pieces) piece > 0 ? piece : 0,
-    ]);
+    return isLegal([for (final piece in pieces) piece > 0 ? piece : 0]);
   }
 }
 
@@ -280,7 +277,10 @@ class CountryRoadEngine {
   /// proved fallback board is dealt instead of stalling. With the
   /// mirror acceptance near 15 percent, 40 attempts fail about one
   /// deal in a thousand, and the fallback is still a proved board.
-  CountryRoadPuzzle generate({Random? random, int attempts = kCountryRoadMaxAttempts}) {
+  CountryRoadPuzzle generate({
+    Random? random,
+    int attempts = kCountryRoadMaxAttempts,
+  }) {
     final rng = random ?? Random();
     for (var attempt = 0; attempt < attempts; attempt++) {
       final puzzle = _tryGenerate(rng);
@@ -294,9 +294,7 @@ class CountryRoadEngine {
     final parts =
         kCountryRoadFallbackBoards[index % kCountryRoadFallbackBoards.length]
             .split('|');
-    final regions = [
-      for (final digit in parts[0].split('')) int.parse(digit),
-    ];
+    final regions = [for (final digit in parts[0].split('')) int.parse(digit)];
     final solution = [
       for (final digit in parts[1].split('')) int.parse(digit, radix: 16),
     ];
@@ -423,8 +421,7 @@ class CountryRoadEngine {
   }) {
     final masks = [
       for (var mask = 0; mask < 16; mask++)
-        if (countryRoadLinkCount(mask) == 0 ||
-            countryRoadLinkCount(mask) == 2)
+        if (countryRoadLinkCount(mask) == 0 || countryRoadLinkCount(mask) == 2)
           mask,
     ];
     final solutions = <List<int>>[];
@@ -472,9 +469,7 @@ class CountryRoadEngine {
       }
     }
 
-    search([
-      for (var cell = 0; cell < regions.length; cell++) masks.toSet(),
-    ]);
+    search([for (var cell = 0; cell < regions.length; cell++) masks.toSet()]);
     return CountryRoadSolveResult(
       solutions: solutions,
       nodes: nodes,
@@ -485,11 +480,7 @@ class CountryRoadEngine {
   int countSolutions(CountryRoadPuzzle puzzle, {int limit = 2}) =>
       solve(puzzle.regions, puzzle.clues, limit: limit).solutions.length;
 
-  bool _propagate(
-    List<Set<int>> dom,
-    List<int> regions,
-    Map<int, int> clues,
-  ) {
+  bool _propagate(List<Set<int>> dom, List<int> regions, Map<int, int> clues) {
     final n = kCountryRoadSize;
     var changed = true;
     while (changed) {
@@ -580,13 +571,11 @@ class CountryRoadEngine {
         }
         final definiteDoors = [
           for (final door in doors)
-            if (dom[door.$1].every((mask) => mask & (1 << door.$2) != 0))
-              door,
+            if (dom[door.$1].every((mask) => mask & (1 << door.$2) != 0)) door,
         ];
         final possibleDoors = [
           for (final door in doors)
-            if (dom[door.$1].any((mask) => mask & (1 << door.$2) != 0))
-              door,
+            if (dom[door.$1].any((mask) => mask & (1 << door.$2) != 0)) door,
         ];
         if (definiteDoors.length > 2 || possibleDoors.length < 2) {
           return false;
@@ -682,8 +671,7 @@ class CountryRoadEngine {
     final back = countryRoadOpposite(dir);
     final fromMask = pieces[from] > 0 ? pieces[from] : 0;
     final toMask = pieces[to] > 0 ? pieces[to] : 0;
-    final linked =
-        fromMask & (1 << dir) != 0 && toMask & (1 << back) != 0;
+    final linked = fromMask & (1 << dir) != 0 && toMask & (1 << back) != 0;
 
     int? nextMask(int mask, int linkDir) {
       if (linked) return mask & ~(1 << linkDir);
@@ -705,11 +693,7 @@ class CountryRoadEngine {
   /// Tap on a cell: untouched becomes an unused mark, an unused mark
   /// clears, a laid piece is erased along with the links its
   /// neighbours hold into it. Returns null when the tap does nothing.
-  List<int>? applyTap(
-    CountryRoadPuzzle puzzle,
-    List<int> pieces,
-    int cell,
-  ) {
+  List<int>? applyTap(CountryRoadPuzzle puzzle, List<int> pieces, int cell) {
     if (cell < 0 || cell >= puzzle.cellCount) return null;
     final piece = pieces[cell];
     final next = [...pieces];
@@ -759,7 +743,8 @@ class CountryRoadEngine {
         if (nr >= n || nc >= n) continue;
         final next = nr * n + nc;
         final inAnswer = puzzle.solution[cell] & (1 << dir) != 0;
-        final laid = pieces[cell] > 0 &&
+        final laid =
+            pieces[cell] > 0 &&
             pieces[cell] & (1 << dir) != 0 &&
             pieces[next] > 0 &&
             pieces[next] & (1 << countryRoadOpposite(dir)) != 0;
@@ -793,7 +778,10 @@ class CountryRoadEngine {
     }
     final next = [...pieces];
     if (!found.lay) {
-      for (final entry in [(found.from, dir), (found.to, countryRoadOpposite(dir))]) {
+      for (final entry in [
+        (found.from, dir),
+        (found.to, countryRoadOpposite(dir)),
+      ]) {
         final piece = next[entry.$1];
         if (piece <= 0) continue;
         final cleared = piece & ~(1 << entry.$2);
@@ -801,7 +789,10 @@ class CountryRoadEngine {
       }
       return next;
     }
-    for (final entry in [(found.from, dir), (found.to, countryRoadOpposite(dir))]) {
+    for (final entry in [
+      (found.from, dir),
+      (found.to, countryRoadOpposite(dir)),
+    ]) {
       final cell = entry.$1;
       final piece = next[cell] > 0 ? next[cell] : 0;
       final laid = piece | (1 << entry.$2);
@@ -814,7 +805,6 @@ class CountryRoadEngine {
 
   /// The finished board in the player's vocabulary.
   List<int> solvedPieces(CountryRoadPuzzle puzzle) => [
-        for (final mask in puzzle.solution)
-          mask == 0 ? kCountryRoadUnused : mask,
-      ];
+    for (final mask in puzzle.solution) mask == 0 ? kCountryRoadUnused : mask,
+  ];
 }

@@ -42,10 +42,10 @@ class CountryRoadBoard extends GridBoard<CountryRoadState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (var cell = 0; cell < state.puzzle.cellCount; cell++)
-          if (state.puzzle.solution[cell] != 0)
-            ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (var cell = 0; cell < state.puzzle.cellCount; cell++)
+      if (state.puzzle.solution[cell] != 0)
+        ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   int _index(ElementRef element) => element.a * cols + element.b;
 
@@ -79,8 +79,7 @@ class CountryRoadBoard extends GridBoard<CountryRoadState> {
   PuzzleMove<CountryRoadState>? tapMove(ElementRef element) {
     if (!isCell(element) || state.isSolved) return null;
     const engine = CountryRoadEngine();
-    if (engine.applyTap(state.puzzle, state.pieces, _index(element)) ==
-        null) {
+    if (engine.applyTap(state.puzzle, state.pieces, _index(element)) == null) {
       return null;
     }
     return PuzzleMove<CountryRoadState>(
@@ -133,8 +132,7 @@ class CountryRoadBoard extends GridBoard<CountryRoadState> {
     final end = switch (dir) {
       kCountryRoadNorth => Offset(centre.dx, rect.top - rect.height * 0.04),
       kCountryRoadEast => Offset(rect.right + rect.width * 0.04, centre.dy),
-      kCountryRoadSouth =>
-        Offset(centre.dx, rect.bottom + rect.height * 0.04),
+      kCountryRoadSouth => Offset(centre.dx, rect.bottom + rect.height * 0.04),
       _ => Offset(rect.left - rect.width * 0.04, centre.dy),
     };
     canvas.line(centre, end, color: color, width: width);
@@ -182,26 +180,41 @@ class CountryRoadBoard extends GridBoard<CountryRoadState> {
     bool otherRegion(int r, int c) =>
         !inBounds(r, c) || state.puzzle.regions[r * cols + c] != region;
     if (otherRegion(row - 1, col)) {
-      canvas.line(rect.topLeft, rect.topRight,
-          color: border, width: borderWidth);
+      canvas.line(
+        rect.topLeft,
+        rect.topRight,
+        color: border,
+        width: borderWidth,
+      );
     }
     if (otherRegion(row + 1, col)) {
-      canvas.line(rect.bottomLeft, rect.bottomRight,
-          color: border, width: borderWidth);
+      canvas.line(
+        rect.bottomLeft,
+        rect.bottomRight,
+        color: border,
+        width: borderWidth,
+      );
     }
     if (otherRegion(row, col - 1)) {
-      canvas.line(rect.topLeft, rect.bottomLeft,
-          color: border, width: borderWidth);
+      canvas.line(
+        rect.topLeft,
+        rect.bottomLeft,
+        color: border,
+        width: borderWidth,
+      );
     }
     if (otherRegion(row, col + 1)) {
-      canvas.line(rect.topRight, rect.bottomRight,
-          color: border, width: borderWidth);
+      canvas.line(
+        rect.topRight,
+        rect.bottomRight,
+        color: border,
+        width: borderWidth,
+      );
     }
 
     final clueRegion = state.puzzle.clueRegionAt(index);
     if (clueRegion != null) {
-      final satisfied =
-          state.puzzle.isClueSatisfied(state.pieces, clueRegion);
+      final satisfied = state.puzzle.isClueSatisfied(state.pieces, clueRegion);
       final badgeCentre = Offset(
         rect.left + rect.width * 0.24,
         rect.top + rect.height * 0.24,

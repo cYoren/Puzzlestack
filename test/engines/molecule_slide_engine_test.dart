@@ -9,10 +9,10 @@ const engine = MoleculeSlideEngine();
 
 /// Border walls only, for hand boards.
 List<int> borderWalls() => [
-      for (var row = 0; row < 7; row++)
-        for (var col = 0; col < 7; col++)
-          if (row == 0 || row == 6 || col == 0 || col == 6) row * 7 + col,
-    ];
+  for (var row = 0; row < 7; row++)
+    for (var col = 0; col < 7; col++)
+      if (row == 0 || row == 6 || col == 0 || col == 6) row * 7 + col,
+];
 
 MoleculeSlidePuzzle handBoard(List<int> start, {List<int>? extraWalls}) {
   return MoleculeSlidePuzzle(
@@ -26,31 +26,44 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('MoleculeSlideEngine', () {
-    test('a dealt board is 7x7, solvable, par at least 4, not assembled',
-        () {
+    test('a dealt board is 7x7, solvable, par at least 4, not assembled', () {
       final rng = Random(1);
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
         expect(puzzle.start.length, 3);
         expect(puzzle.par, greaterThanOrEqualTo(4), reason: 'board #$i');
-        expect(engine.isAssembled(puzzle.start), isFalse,
-            reason: 'board #$i');
-        expect(engine.solve(puzzle.walls.toSet(), puzzle.start), isNotNull,
-            reason: 'board #$i');
+        expect(engine.isAssembled(puzzle.start), isFalse, reason: 'board #$i');
+        expect(
+          engine.solve(puzzle.walls.toSet(), puzzle.start),
+          isNotNull,
+          reason: 'board #$i',
+        );
       }
     });
 
     test('the molecule is H-O-H horizontal, either H either side', () {
       // O at row 3, col 3 (cell 24), H atoms on both sides.
       expect(engine.isAssembled([24, 23, 25]), isTrue);
-      expect(engine.isAssembled([24, 25, 23]), isTrue,
-          reason: 'the H atoms are interchangeable');
-      expect(engine.isAssembled([24, 17, 31]), isFalse,
-          reason: 'vertical is not the previewed shape');
-      expect(engine.isAssembled([24, 23, 26]), isFalse,
-          reason: 'a gap is not a molecule');
-      expect(engine.isAssembled([23, 22, 24]), isTrue,
-          reason: 'anywhere on the board counts');
+      expect(
+        engine.isAssembled([24, 25, 23]),
+        isTrue,
+        reason: 'the H atoms are interchangeable',
+      );
+      expect(
+        engine.isAssembled([24, 17, 31]),
+        isFalse,
+        reason: 'vertical is not the previewed shape',
+      );
+      expect(
+        engine.isAssembled([24, 23, 26]),
+        isFalse,
+        reason: 'a gap is not a molecule',
+      );
+      expect(
+        engine.isAssembled([23, 22, 24]),
+        isTrue,
+        reason: 'anywhere on the board counts',
+      );
     });
 
     test('an atom slides until a wall or another atom stops it', () {
@@ -110,8 +123,11 @@ void main() {
         expect(next, isNotNull);
         final rest = engine.solve(puzzle.walls.toSet(), next!);
         expect(rest, isNotNull);
-        expect(rest!.length, puzzle.par - 1,
-            reason: 'board #$i: the hint stays on a shortest path');
+        expect(
+          rest!.length,
+          puzzle.par - 1,
+          reason: 'board #$i: the hint stays on a shortest path',
+        );
       }
     });
 
@@ -147,16 +163,21 @@ void main() {
         final state = container.read(moleculeSlideProvider);
         if (state.selectedAtom != move.atom) {
           notifier.tapCell(state.positions[move.atom]);
-          expect(container.read(moleculeSlideProvider).selectedAtom,
-              move.atom);
+          expect(container.read(moleculeSlideProvider).selectedAtom, move.atom);
         }
-        final destination =
-            engine.slideTarget(start.puzzle, positions, move.atom,
-                move.direction)!;
+        final destination = engine.slideTarget(
+          start.puzzle,
+          positions,
+          move.atom,
+          move.direction,
+        )!;
         notifier.tapCell(destination);
         positions = engine.applySlide(start.puzzle, positions, move)!;
-        expect(container.read(moleculeSlideProvider).positions, positions,
-            reason: 'tap input must land where the engine slide lands');
+        expect(
+          container.read(moleculeSlideProvider).positions,
+          positions,
+          reason: 'tap input must land where the engine slide lands',
+        );
       }
       expect(container.read(moleculeSlideProvider).isSolved, isTrue);
     });
@@ -168,8 +189,8 @@ void main() {
       final start = container.read(moleculeSlideProvider);
       final move = start.puzzle.solution.first;
       final from = start.positions[move.atom];
-      final neighbour = from + move.direction.rowStep * 7 +
-          move.direction.colStep;
+      final neighbour =
+          from + move.direction.rowStep * 7 + move.direction.colStep;
       notifier.dragAtom(from, neighbour);
       final state = container.read(moleculeSlideProvider);
       expect(
@@ -179,8 +200,7 @@ void main() {
       expect(state.history.length, 1);
     });
 
-    test('undo walks back one slide at a time, restart keeps the board',
-        () {
+    test('undo walks back one slide at a time, restart keeps the board', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(moleculeSlideProvider.notifier);
@@ -194,9 +214,11 @@ void main() {
       var state = container.read(moleculeSlideProvider);
       expect(state.positions, start.positions);
       notifier.undo();
-      expect(container.read(moleculeSlideProvider).positions,
-          start.positions,
-          reason: 'undo with no history is a no-op');
+      expect(
+        container.read(moleculeSlideProvider).positions,
+        start.positions,
+        reason: 'undo with no history is a no-op',
+      );
 
       notifier.solve();
       expect(container.read(moleculeSlideProvider).isSolved, isTrue);
@@ -204,15 +226,20 @@ void main() {
       state = container.read(moleculeSlideProvider);
       expect(state.positions, start.positions);
       expect(state.isSolved, isFalse);
-      expect(state.puzzle, same(start.puzzle),
-          reason: 'restart keeps the same board');
+      expect(
+        state.puzzle,
+        same(start.puzzle),
+        reason: 'restart keeps the same board',
+      );
       notifier.undo();
-      expect(container.read(moleculeSlideProvider).isSolved, isTrue,
-          reason: 'restart itself is undoable');
+      expect(
+        container.read(moleculeSlideProvider).isSolved,
+        isTrue,
+        reason: 'restart itself is undoable',
+      );
     });
 
-    test('the hint is applied, and hinting to the end finishes in par',
-        () {
+    test('the hint is applied, and hinting to the end finishes in par', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(moleculeSlideProvider.notifier);
@@ -220,8 +247,11 @@ void main() {
       for (var i = 0; i < par; i++) {
         notifier.hint();
         final state = container.read(moleculeSlideProvider);
-        expect(state.hintAtom, isNotNull,
-            reason: 'hint ${i + 1} must slide an atom');
+        expect(
+          state.hintAtom,
+          isNotNull,
+          reason: 'hint ${i + 1} must slide an atom',
+        );
       }
       final state = container.read(moleculeSlideProvider);
       expect(state.isSolved, isTrue);
@@ -237,17 +267,23 @@ void main() {
       for (var atom = 0; atom < 3; atom++) {
         for (final direction in SlideDirection.values) {
           if (engine.slideTarget(
-                  start.puzzle, start.positions, atom, direction) ==
+                start.puzzle,
+                start.positions,
+                atom,
+                direction,
+              ) ==
               null) {
             notifier.slide(atom, direction);
             blocked++;
           }
         }
       }
-      expect(container.read(moleculeSlideProvider).history.length, 0,
-          reason: '$blocked blocked slides changed nothing');
-      expect(container.read(moleculeSlideProvider).positions,
-          start.positions);
+      expect(
+        container.read(moleculeSlideProvider).history.length,
+        0,
+        reason: '$blocked blocked slides changed nothing',
+      );
+      expect(container.read(moleculeSlideProvider).positions, start.positions);
     });
   });
 }

@@ -18,8 +18,11 @@ void main() {
         expect(puzzle.rows, 5);
         expect(puzzle.cols, 5);
         expect(puzzle.isLegal(puzzle.solution), isTrue);
-        expect(engine.countSolutions(puzzle, limit: 2), 1,
-            reason: 'board #$i must have one answer');
+        expect(
+          engine.countSolutions(puzzle, limit: 2),
+          1,
+          reason: 'board #$i must have one answer',
+        );
       }
     });
 
@@ -37,8 +40,11 @@ void main() {
       final broken = List<int>.of(puzzle.solution);
       final loopCell = broken.indexWhere((mask) => mask != 0);
       broken[loopCell] = 0;
-      expect(puzzle.isLegal(broken), isFalse,
-          reason: 'a loop cell removed breaks the loop');
+      expect(
+        puzzle.isLegal(broken),
+        isFalse,
+        reason: 'a loop cell removed breaks the loop',
+      );
 
       // A third link on one cell is a branch, not a loop.
       final branched = List<int>.of(puzzle.solution);
@@ -54,24 +60,23 @@ void main() {
         clues: wrongClue,
         solution: puzzle.solution,
       );
-      expect(probe.isLegal(puzzle.solution), isFalse,
-          reason: 'the number counts the loop cells in its region');
+      expect(
+        probe.isLegal(puzzle.solution),
+        isFalse,
+        reason: 'the number counts the loop cells in its region',
+      );
 
       // Hand board: each row is a region and the loop is the
       // perimeter. Middle regions hold two separate loop cells, so
       // the loop enters them twice: not one visit.
-      final regions = [
-        for (var cell = 0; cell < 25; cell++) cell ~/ 5,
-      ];
+      final regions = [for (var cell = 0; cell < 25; cell++) cell ~/ 5];
       final perimeter = List<int>.filled(25, 0);
       for (var i = 0; i < 5; i++) {
-        perimeter[i] = (i == 0
-                ? 1 << kCountryRoadSouth
-                : 1 << kCountryRoadWest) |
+        perimeter[i] =
+            (i == 0 ? 1 << kCountryRoadSouth : 1 << kCountryRoadWest) |
             (i == 4 ? 1 << kCountryRoadSouth : 1 << kCountryRoadEast);
-        perimeter[20 + i] = (i == 0
-                ? 1 << kCountryRoadNorth
-                : 1 << kCountryRoadWest) |
+        perimeter[20 + i] =
+            (i == 0 ? 1 << kCountryRoadNorth : 1 << kCountryRoadWest) |
             (i == 4 ? 1 << kCountryRoadNorth : 1 << kCountryRoadEast);
       }
       for (var row = 1; row < 4; row++) {
@@ -85,14 +90,16 @@ void main() {
         clues: const {},
         solution: perimeter,
       );
-      expect(hand.isLegal(perimeter), isFalse,
-          reason: 'a region visited twice is not Country Road');
+      expect(
+        hand.isLegal(perimeter),
+        isFalse,
+        reason: 'a region visited twice is not Country Road',
+      );
     });
 
     test('drag lays and lifts a segment, tap marks unused and erases', () {
       final puzzle = engine.fallbackBoard(1);
-      final empty =
-          List<int>.filled(puzzle.cellCount, kCountryRoadUntouched);
+      final empty = List<int>.filled(puzzle.cellCount, kCountryRoadUntouched);
       // Find a solution segment and lay it by drag.
       var from = -1;
       var to = -1;
@@ -112,35 +119,45 @@ void main() {
       expect(lifted![from], kCountryRoadUntouched);
       expect(lifted[to], kCountryRoadUntouched);
 
-      expect(engine.applyDraw(puzzle, empty, 0, 12), isNull,
-          reason: 'a drag must land on a neighbour');
+      expect(
+        engine.applyDraw(puzzle, empty, 0, 12),
+        isNull,
+        reason: 'a drag must land on a neighbour',
+      );
 
       final marked = engine.applyTap(puzzle, empty, 0);
       expect(marked![0], kCountryRoadUnused);
-      expect(engine.applyTap(puzzle, marked, 0)![0],
-          kCountryRoadUntouched);
+      expect(engine.applyTap(puzzle, marked, 0)![0], kCountryRoadUntouched);
       final erased = engine.applyTap(puzzle, laid, from);
       expect(erased![from], kCountryRoadUntouched);
-      expect(erased[to], kCountryRoadUntouched,
-          reason: 'erasing clears the reciprocal link');
+      expect(
+        erased[to],
+        kCountryRoadUntouched,
+        reason: 'erasing clears the reciprocal link',
+      );
     });
 
     test('the hint segment is proved by the unique answer', () {
       final rng = Random(3);
       for (var i = 0; i < 4; i++) {
         final puzzle = engine.generate(random: rng);
-        final empty =
-            List<int>.filled(puzzle.cellCount, kCountryRoadUntouched);
+        final empty = List<int>.filled(puzzle.cellCount, kCountryRoadUntouched);
         final found = engine.hint(puzzle, empty);
         expect(found, isNotNull, reason: 'a fair board always has a step');
         expect(found!.lay, isTrue);
         final dir = found.to == found.from + 1
             ? kCountryRoadEast
             : kCountryRoadSouth;
-        expect(puzzle.solution[found.from] & (1 << dir), isNot(0),
-            reason: 'board #$i: the hint must be true of the one answer');
-        expect(engine.hint(puzzle, engine.solvedPieces(puzzle)), isNull,
-            reason: 'nothing left to prove on a finished board');
+        expect(
+          puzzle.solution[found.from] & (1 << dir),
+          isNot(0),
+          reason: 'board #$i: the hint must be true of the one answer',
+        );
+        expect(
+          engine.hint(puzzle, engine.solvedPieces(puzzle)),
+          isNull,
+          reason: 'nothing left to prove on a finished board',
+        );
       }
     });
   });
@@ -154,8 +171,7 @@ void main() {
 
       notifier.tap(0);
       notifier.tap(1);
-      expect(container.read(countryRoadProvider).pieces[0],
-          kCountryRoadUnused);
+      expect(container.read(countryRoadProvider).pieces[0], kCountryRoadUnused);
       notifier.undo();
       var state = container.read(countryRoadProvider);
       expect(state.pieces[1], kCountryRoadUntouched);
@@ -163,11 +179,13 @@ void main() {
 
       notifier.restart();
       state = container.read(countryRoadProvider);
-      expect(state.pieces,
-          everyElement(kCountryRoadUntouched));
+      expect(state.pieces, everyElement(kCountryRoadUntouched));
       expect(state.history, isEmpty);
-      expect(state.puzzle, same(start.puzzle),
-          reason: 'restart keeps the same board');
+      expect(
+        state.puzzle,
+        same(start.puzzle),
+        reason: 'restart keeps the same board',
+      );
 
       notifier.newGame();
       state = container.read(countryRoadProvider);
@@ -182,8 +200,11 @@ void main() {
       notifier.hint();
       var state = container.read(countryRoadProvider);
       expect(state.hintCell, isNotNull);
-      expect(state.laid, greaterThan(0),
-          reason: 'the proved segment must be written into the state');
+      expect(
+        state.laid,
+        greaterThan(0),
+        reason: 'the proved segment must be written into the state',
+      );
       for (var i = 0; i < 30; i++) {
         notifier.hint();
       }
@@ -206,8 +227,11 @@ void main() {
           notifier.draw(cell, cell + 5);
         }
       }
-      expect(container.read(countryRoadProvider).isSolved, isTrue,
-          reason: 'the ordinary drag path must be able to finish');
+      expect(
+        container.read(countryRoadProvider).isSolved,
+        isTrue,
+        reason: 'the ordinary drag path must be able to finish',
+      );
     });
   });
 }

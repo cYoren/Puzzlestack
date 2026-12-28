@@ -42,8 +42,7 @@ class PushBoxesState extends PuzzleState {
 
   /// Boxes in a proven dead place. Non-empty means the room cannot be
   /// finished from here and the screen must say so.
-  Set<int> get deadBoxes =>
-      const PushBoxesEngine().deadBoxes(puzzle, boxes);
+  Set<int> get deadBoxes => const PushBoxesEngine().deadBoxes(puzzle, boxes);
 
   bool get isDead => deadBoxes.isNotEmpty;
 
@@ -94,11 +93,7 @@ class PushBoxesNotifier extends _$PushBoxesNotifier {
         !state.isSolved) {
       return;
     }
-    _apply(
-      state.puzzle.startPlayer,
-      {...state.puzzle.startBoxes},
-      pushes: 0,
-    );
+    _apply(state.puzzle.startPlayer, {...state.puzzle.startBoxes}, pushes: 0);
   }
 
   /// One step in direction [dir] (0 up, 1 down, 2 left, 3 right): walk, or
@@ -173,12 +168,7 @@ class PushBoxesNotifier extends _$PushBoxesNotifier {
     _apply(player, boxes, pushes: pushes);
   }
 
-  void _apply(
-    int player,
-    Set<int> boxes, {
-    required int pushes,
-    int? hintBox,
-  }) {
+  void _apply(int player, Set<int> boxes, {required int pushes, int? hintBox}) {
     final history = [
       ...state.history,
       (player: state.player, boxes: state.boxes, pushes: state.pushes),
@@ -187,10 +177,9 @@ class PushBoxesNotifier extends _$PushBoxesNotifier {
       player: player,
       boxes: boxes,
       pushes: pushes,
-      history:
-          history.length > 400
-              ? history.sublist(history.length - 400)
-              : history,
+      history: history.length > 400
+          ? history.sublist(history.length - 400)
+          : history,
       hintBox: hintBox,
       clearHint: hintBox == null,
       isSolved: _engine.isSolved(state.puzzle, boxes),

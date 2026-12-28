@@ -60,8 +60,7 @@ class MoleculeSlideState extends PuzzleState {
       puzzle: puzzle,
       positions: positions ?? this.positions,
       history: history ?? this.history,
-      selectedAtom:
-          clearSelected ? null : (selectedAtom ?? this.selectedAtom),
+      selectedAtom: clearSelected ? null : (selectedAtom ?? this.selectedAtom),
       hintAtom: clearHint ? null : (hintAtom ?? this.hintAtom),
       isSolved: isSolved ?? this.isSolved,
     );

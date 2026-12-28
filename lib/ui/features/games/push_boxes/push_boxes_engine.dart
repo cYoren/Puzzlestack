@@ -238,9 +238,7 @@ class PushBoxesEngine {
       return (player: next, boxes: boxes, pushed: false);
     }
     final dest = step(next, dir);
-    if (dest == null ||
-        puzzle.walls.contains(dest) ||
-        boxes.contains(dest)) {
+    if (dest == null || puzzle.walls.contains(dest) || boxes.contains(dest)) {
       return null;
     }
     return (
@@ -253,8 +251,7 @@ class PushBoxesEngine {
   }
 
   bool isSolved(PushBoxesPuzzle puzzle, Set<int> boxes) =>
-      boxes.length == puzzle.goals.length &&
-      boxes.containsAll(puzzle.goals);
+      boxes.length == puzzle.goals.length && boxes.containsAll(puzzle.goals);
 
   /// Squares a box can never be pushed from toward any goal, ignoring the
   /// other boxes. Reverse pull reachability from the goals: a box on x
@@ -334,7 +331,8 @@ class PushBoxesEngine {
     var seen = 1 << player;
     var frontier = seen;
     while (frontier != 0) {
-      frontier = (((frontier << 1) & _notFirstCol) |
+      frontier =
+          (((frontier << 1) & _notFirstCol) |
               ((frontier >> 1) & _notLastCol) |
               (frontier << cols) |
               (frontier >> cols)) &

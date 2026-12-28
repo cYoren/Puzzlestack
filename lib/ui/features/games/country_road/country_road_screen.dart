@@ -51,10 +51,7 @@ class CountryRoadScreen extends ConsumerWidget {
       title: l10n.countryRoadTitle,
       subtitle: l10n.countryRoadSubtitle,
       actions: [
-        BoardGameActions(
-          onHint: notifier.hint,
-          onReset: notifier.newGame,
-        ),
+        BoardGameActions(onHint: notifier.hint, onReset: notifier.newGame),
       ],
       hud: [
         GameStat(

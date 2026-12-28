@@ -30,8 +30,7 @@ class LinePanelState extends PuzzleState {
 
   final bool isSolved;
 
-  int get visitedDots =>
-      const LinePanelEngine().visitedDots(puzzle, drawn);
+  int get visitedDots => const LinePanelEngine().visitedDots(puzzle, drawn);
 
   int get totalDots => puzzle.dots.length;
 
@@ -87,8 +86,8 @@ class LinePanelNotifier extends _$LinePanelNotifier {
   /// Drag from vertex [a] to neighbouring vertex [b]: toggle the edge
   /// between them. Non-neighbours and broken edges change nothing.
   void toggleVertices(int a, int b) {
-    final rowStep = (a ~/ LinePanelEngine.vertices) -
-        (b ~/ LinePanelEngine.vertices);
+    final rowStep =
+        (a ~/ LinePanelEngine.vertices) - (b ~/ LinePanelEngine.vertices);
     final colStep =
         (a % LinePanelEngine.vertices) - (b % LinePanelEngine.vertices);
     if (rowStep.abs() + colStep.abs() != 1) return;

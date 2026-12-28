@@ -32,8 +32,7 @@ class ChoconaState extends PuzzleState {
 
   int get cols => puzzle.cols;
 
-  int get decided =>
-      marks.where((mark) => mark != kChoconaUnknown).length;
+  int get decided => marks.where((mark) => mark != kChoconaUnknown).length;
 
   ChoconaState copyWith({
     List<int>? marks,
@@ -63,10 +62,10 @@ class ChoconaNotifier extends _$ChoconaNotifier {
   ChoconaState build() => _newPuzzle(ChoconaSize.small);
 
   ChoconaState _newPuzzle(ChoconaSize size) => ChoconaState(
-        puzzle: _engine.generate(size),
-        marks: List<int>.filled(size.cellCount, kChoconaUnknown),
-        size: size,
-      );
+    puzzle: _engine.generate(size),
+    marks: List<int>.filled(size.cellCount, kChoconaUnknown),
+    size: size,
+  );
 
   bool get canUndo => _history.isNotEmpty;
 

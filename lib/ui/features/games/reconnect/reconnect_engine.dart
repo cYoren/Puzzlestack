@@ -58,10 +58,7 @@ int reconnectRotateMask(int base, int turns) {
 /// A dealt Reconnect board: the tile shapes, the scramble the player
 /// starts from, and the one answer the generator proved.
 class ReconnectPuzzle {
-  ReconnectPuzzle({
-    required this.solution,
-    required this.initialRotations,
-  });
+  ReconnectPuzzle({required this.solution, required this.initialRotations});
 
   /// Per cell stub mask in the solved position. This is also the tile
   /// shape: rotating the tile rotates this mask.
@@ -85,9 +82,9 @@ class ReconnectPuzzle {
   /// cross can match at two rotations; matching is judged by mask, not
   /// by rotation count, everywhere in this game.
   int get dealtWrong => [
-        for (var cell = 0; cell < cellCount; cell++)
-          if (maskAt(cell, initialRotations[cell]) != solution[cell]) cell,
-      ].length;
+    for (var cell = 0; cell < cellCount; cell++)
+      if (maskAt(cell, initialRotations[cell]) != solution[cell]) cell,
+  ].length;
 }
 
 /// The result of solving a set of tile shapes.
@@ -334,9 +331,9 @@ class ReconnectEngine {
   }
 
   List<int> masksFor(ReconnectPuzzle puzzle, List<int> rotations) => [
-        for (var cell = 0; cell < puzzle.cellCount; cell++)
-          puzzle.maskAt(cell, rotations[cell]),
-      ];
+    for (var cell = 0; cell < puzzle.cellCount; cell++)
+      puzzle.maskAt(cell, rotations[cell]),
+  ];
 
   bool isSolved(ReconnectPuzzle puzzle, List<int> rotations) =>
       rotations.length == puzzle.cellCount &&

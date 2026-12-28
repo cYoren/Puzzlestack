@@ -12,15 +12,15 @@ int edge(int a, int b) => LinePanelEngine.edgeId(a, b);
 /// The border path: up the left side, across the top to the exit.
 /// It cuts no region, so every cell stays in one region.
 Set<int> borderPath() => {
-      edge(20, 15),
-      edge(15, 10),
-      edge(10, 5),
-      edge(5, 0),
-      edge(0, 1),
-      edge(1, 2),
-      edge(2, 3),
-      edge(3, 4),
-    };
+  edge(20, 15),
+  edge(15, 10),
+  edge(10, 5),
+  edge(5, 0),
+  edge(0, 1),
+  edge(1, 2),
+  edge(2, 3),
+  edge(3, 4),
+};
 
 LinePanelPuzzle handPanel({
   Set<int>? dots,
@@ -64,15 +64,21 @@ void main() {
     test('separation, dots and broken edges are all judged', () {
       // Black and white in one uncut region: mixed, fails.
       final mixed = handPanel(squares: {0: true, 1: false});
-      expect(engine.isSolved(mixed, borderPath()), isFalse,
-          reason: 'one region holds both colours');
+      expect(
+        engine.isSolved(mixed, borderPath()),
+        isFalse,
+        reason: 'one region holds both colours',
+      );
       // Same colour only: fine.
       final oneColour = handPanel(squares: {0: true, 1: true});
       expect(engine.isSolved(oneColour, borderPath()), isTrue);
       // A dot the border path never visits: fails.
       final dotted = handPanel(dots: {12});
-      expect(engine.isSolved(dotted, borderPath()), isFalse,
-          reason: 'dot 12 is unvisited');
+      expect(
+        engine.isSolved(dotted, borderPath()),
+        isFalse,
+        reason: 'dot 12 is unvisited',
+      );
       final dotOnPath = handPanel(dots: {10});
       expect(engine.isSolved(dotOnPath, borderPath()), isTrue);
       // A broken edge in the drawn set: fails even on the answer.
@@ -82,8 +88,11 @@ void main() {
             if (e != edge(20, 15)) e,
         ],
       );
-      expect(engine.isSolved(broken, borderPath()), isFalse,
-          reason: 'edge 20-15 is broken');
+      expect(
+        engine.isSolved(broken, borderPath()),
+        isFalse,
+        reason: 'edge 20-15 is broken',
+      );
     });
 
     test('branches, loops, loose segments and short paths all fail', () {
@@ -91,12 +100,19 @@ void main() {
       final answer = puzzle.solution.toSet();
       expect(engine.isSolved(puzzle, answer), isTrue);
       final missing = {...answer}..remove(puzzle.solution.first);
-      expect(engine.isSolved(puzzle, missing), isFalse,
-          reason: 'the start has no line');
-      final extraEdge = puzzle.presentEdges
-          .firstWhere((e) => !answer.contains(e));
-      expect(engine.isSolved(puzzle, {...answer, extraEdge}), isFalse,
-          reason: 'an extra segment branches or loops');
+      expect(
+        engine.isSolved(puzzle, missing),
+        isFalse,
+        reason: 'the start has no line',
+      );
+      final extraEdge = puzzle.presentEdges.firstWhere(
+        (e) => !answer.contains(e),
+      );
+      expect(
+        engine.isSolved(puzzle, {...answer, extraEdge}),
+        isFalse,
+        reason: 'an extra segment branches or loops',
+      );
       expect(engine.isSolved(puzzle, const {}), isFalse);
       expect(
         engine.isSolved(puzzle, {puzzle.solution.first}),
@@ -110,17 +126,24 @@ void main() {
       final first = engine.hint(puzzle, const {});
       expect(first, isNotNull);
       expect(first!.add, isTrue);
-      expect(first.edge, puzzle.solution.first,
-          reason: 'hinting walks the answer from the start');
-      final extraEdge = puzzle.presentEdges
-          .firstWhere((e) => !puzzle.solution.contains(e));
+      expect(
+        first.edge,
+        puzzle.solution.first,
+        reason: 'hinting walks the answer from the start',
+      );
+      final extraEdge = puzzle.presentEdges.firstWhere(
+        (e) => !puzzle.solution.contains(e),
+      );
       final spoiled = {...puzzle.solution, extraEdge};
       final erase = engine.hint(puzzle, spoiled);
       expect(erase, isNotNull);
       expect(erase!.add, isFalse);
       expect(erase.edge, extraEdge);
-      expect(engine.hint(puzzle, puzzle.solution.toSet()), isNull,
-          reason: 'nothing left to hint on a finished panel');
+      expect(
+        engine.hint(puzzle, puzzle.solution.toSet()),
+        isNull,
+        reason: 'nothing left to hint on a finished panel',
+      );
     });
 
     test('generation falls back instead of failing to open', () {
@@ -141,18 +164,21 @@ void main() {
   });
 
   group('LinePanelNotifier', () {
-    test('tap edge toggles, broken edge refuses, input path finishes',
-        () {
+    test('tap edge toggles, broken edge refuses, input path finishes', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(linePanelProvider.notifier);
       final start = container.read(linePanelProvider);
 
-      final brokenEdge = LinePanelEngine.allEdges
-          .firstWhere((e) => start.puzzle.isBroken(e));
+      final brokenEdge = LinePanelEngine.allEdges.firstWhere(
+        (e) => start.puzzle.isBroken(e),
+      );
       notifier.toggleEdge(brokenEdge);
-      expect(container.read(linePanelProvider).drawn, isEmpty,
-          reason: 'a broken edge cannot be drawn');
+      expect(
+        container.read(linePanelProvider).drawn,
+        isEmpty,
+        reason: 'a broken edge cannot be drawn',
+      );
       expect(container.read(linePanelProvider).history, isEmpty);
 
       // Draw the answer segment by segment through the drag verb:
@@ -161,24 +187,24 @@ void main() {
         notifier.toggleVertices(e ~/ 25, e % 25);
       }
       expect(container.read(linePanelProvider).isSolved, isTrue);
-      expect(container.read(linePanelProvider).drawn,
-          start.puzzle.solution.toSet());
+      expect(
+        container.read(linePanelProvider).drawn,
+        start.puzzle.solution.toSet(),
+      );
     });
 
     test('toggling a drawn edge erases it', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(linePanelProvider.notifier);
-      final edgeId =
-          container.read(linePanelProvider).puzzle.solution.first;
+      final edgeId = container.read(linePanelProvider).puzzle.solution.first;
       notifier.toggleEdge(edgeId);
       expect(container.read(linePanelProvider).drawn, {edgeId});
       notifier.toggleEdge(edgeId);
       expect(container.read(linePanelProvider).drawn, isEmpty);
     });
 
-    test('undo walks back one segment at a time, restart keeps panel',
-        () {
+    test('undo walks back one segment at a time, restart keeps panel', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(linePanelProvider.notifier);
@@ -191,8 +217,11 @@ void main() {
       notifier.undo();
       expect(container.read(linePanelProvider).drawn, isEmpty);
       notifier.undo();
-      expect(container.read(linePanelProvider).drawn, isEmpty,
-          reason: 'undo with no history is a no-op');
+      expect(
+        container.read(linePanelProvider).drawn,
+        isEmpty,
+        reason: 'undo with no history is a no-op',
+      );
 
       notifier.solve();
       expect(container.read(linePanelProvider).isSolved, isTrue);
@@ -200,37 +229,45 @@ void main() {
       final cleared = container.read(linePanelProvider);
       expect(cleared.drawn, isEmpty);
       expect(cleared.isSolved, isFalse);
-      expect(cleared.puzzle, same(start.puzzle),
-          reason: 'restart keeps the same panel');
+      expect(
+        cleared.puzzle,
+        same(start.puzzle),
+        reason: 'restart keeps the same panel',
+      );
       notifier.undo();
-      expect(container.read(linePanelProvider).isSolved, isTrue,
-          reason: 'restart itself is undoable');
+      expect(
+        container.read(linePanelProvider).isSolved,
+        isTrue,
+        reason: 'restart itself is undoable',
+      );
     });
 
     test('the hint is applied, and hinting to the end finishes', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(linePanelProvider.notifier);
-      final length =
-          container.read(linePanelProvider).puzzle.solution.length;
+      final length = container.read(linePanelProvider).puzzle.solution.length;
       for (var i = 0; i < length; i++) {
         notifier.hint();
         final state = container.read(linePanelProvider);
-        expect(state.hintEdge, isNotNull,
-            reason: 'hint ${i + 1} must draw an edge');
+        expect(
+          state.hintEdge,
+          isNotNull,
+          reason: 'hint ${i + 1} must draw an edge',
+        );
         expect(state.drawn.length, i + 1);
       }
       expect(container.read(linePanelProvider).isSolved, isTrue);
     });
 
-    test('hint erases the one wrong edge spoiling a finished answer',
-        () {
+    test('hint erases the one wrong edge spoiling a finished answer', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(linePanelProvider.notifier);
       final puzzle = container.read(linePanelProvider).puzzle;
-      final extraEdge = puzzle.presentEdges
-          .firstWhere((e) => !puzzle.solution.contains(e));
+      final extraEdge = puzzle.presentEdges.firstWhere(
+        (e) => !puzzle.solution.contains(e),
+      );
       notifier.toggleEdge(extraEdge);
       for (final e in puzzle.solution) {
         notifier.toggleEdge(e);

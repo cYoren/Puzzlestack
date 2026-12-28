@@ -25,8 +25,7 @@ void main() {
     }
     // Sockets are solution plus decoys: more dots than spokes, but never
     // the full lattice, which would leave the board ambiguous.
-    expect(puzzle.sockets.length,
-        greaterThanOrEqualTo(puzzle.solution.length));
+    expect(puzzle.sockets.length, greaterThanOrEqualTo(puzzle.solution.length));
     expect(puzzle.sockets.length, lessThan(SpokesEngine.edges.length));
   });
 
@@ -34,8 +33,11 @@ void main() {
     final rng = Random(12);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.countSolutions(puzzle, limit: 2), 1,
-          reason: 'board #$i must have exactly one network');
+      expect(
+        engine.countSolutions(puzzle, limit: 2),
+        1,
+        reason: 'board #$i must have exactly one network',
+      );
     }
   });
 
@@ -43,12 +45,17 @@ void main() {
     final rng = Random(13);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.isSolved(puzzle, puzzle.solution), isTrue,
-          reason: 'board #$i');
-      expect(engine.isConnected(puzzle.solution), isTrue,
-          reason: 'board #$i');
-      expect(engine.degreesOf(puzzle.solution), puzzle.degrees,
-          reason: 'board #$i');
+      expect(
+        engine.isSolved(puzzle, puzzle.solution),
+        isTrue,
+        reason: 'board #$i',
+      );
+      expect(engine.isConnected(puzzle.solution), isTrue, reason: 'board #$i');
+      expect(
+        engine.degreesOf(puzzle.solution),
+        puzzle.degrees,
+        reason: 'board #$i',
+      );
     }
   });
 

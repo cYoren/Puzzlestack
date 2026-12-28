@@ -51,10 +51,7 @@ class ChoconaScreen extends ConsumerWidget {
       title: l10n.choconaTitle,
       subtitle: l10n.choconaSubtitle,
       actions: [
-        BoardGameActions(
-          onHint: notifier.hint,
-          onReset: notifier.newGame,
-        ),
+        BoardGameActions(onHint: notifier.hint, onReset: notifier.newGame),
       ],
       hud: [
         GameStat(

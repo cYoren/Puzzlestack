@@ -38,8 +38,11 @@ void main() {
     final rng = Random(12);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.countSolutions(puzzle, limit: 2), 1,
-          reason: 'board #$i must have exactly one network');
+      expect(
+        engine.countSolutions(puzzle, limit: 2),
+        1,
+        reason: 'board #$i must have exactly one network',
+      );
     }
   });
 
@@ -47,10 +50,16 @@ void main() {
     final rng = Random(13);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(engine.propagationSolves(puzzle), isTrue,
-          reason: 'board #$i must fall to arc consistency alone');
-      expect(engine.solve(puzzle.solution).provedMasks, puzzle.solution,
-          reason: 'board #$i: the proof must land on the stored answer');
+      expect(
+        engine.propagationSolves(puzzle),
+        isTrue,
+        reason: 'board #$i must fall to arc consistency alone',
+      );
+      expect(
+        engine.solve(puzzle.solution).provedMasks,
+        puzzle.solution,
+        reason: 'board #$i: the proof must land on the stored answer',
+      );
     }
   });
 
@@ -58,15 +67,18 @@ void main() {
     final rng = Random(14);
     for (var i = 0; i < 10; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(puzzle.dealtWrong, greaterThanOrEqualTo(kReconnectMinWrong),
-          reason: 'board #$i starts too close to solved');
-      expect(engine.isSolved(puzzle, puzzle.initialRotations), isFalse,
-          reason: 'board #$i must not deal solved');
       expect(
-        engine.isSolved(
-          puzzle,
-          List<int>.filled(puzzle.cellCount, 0),
-        ),
+        puzzle.dealtWrong,
+        greaterThanOrEqualTo(kReconnectMinWrong),
+        reason: 'board #$i starts too close to solved',
+      );
+      expect(
+        engine.isSolved(puzzle, puzzle.initialRotations),
+        isFalse,
+        reason: 'board #$i must not deal solved',
+      );
+      expect(
+        engine.isSolved(puzzle, List<int>.filled(puzzle.cellCount, 0)),
         isTrue,
         reason: 'board #$i: the stored answer obeys the rule',
       );

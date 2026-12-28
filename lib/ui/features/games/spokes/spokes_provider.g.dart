@@ -41,7 +41,7 @@ final class SpokesNotifierProvider
   }
 }
 
-String _$spokesNotifierHash() => r'spokes-placeholder-regenerate-with-build-runner';
+String _$spokesNotifierHash() => r'0c6cc1b5e3c1b6c9d781d1170aced1a7bbb85f8f';
 
 abstract class _$SpokesNotifier extends $Notifier<SpokesState> {
   SpokesState build();

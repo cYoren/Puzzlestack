@@ -44,8 +44,7 @@ class LinePanelPuzzle {
 
   bool isBroken(int edge) => !isPresent(edge);
 
-  int get brokenCount =>
-      LinePanelEngine.allEdges.length - presentEdges.length;
+  int get brokenCount => LinePanelEngine.allEdges.length - presentEdges.length;
 }
 
 class LinePanelEngine {
@@ -122,8 +121,8 @@ class LinePanelEngine {
       options.sort((a, b) {
         double score(int v) =>
             (v % vertices - cells).abs() +
-                (v ~/ vertices) +
-                rng.nextDouble() * 3;
+            (v ~/ vertices) +
+            rng.nextDouble() * 3;
         return score(a).compareTo(score(b));
       });
       for (final next in options) {
@@ -149,8 +148,10 @@ class LinePanelEngine {
     final regionColour = <int, bool>{};
     final squares = <int, bool>{};
     for (var cell = 0; cell < cells * cells; cell++) {
-      final colour =
-          regionColour.putIfAbsent(regionOf[cell], () => rng.nextBool());
+      final colour = regionColour.putIfAbsent(
+        regionOf[cell],
+        () => rng.nextBool(),
+      );
       squares[cell] = colour;
     }
     final dots = {...path.sublist(1, path.length - 1)};
@@ -214,15 +215,15 @@ class LinePanelEngine {
       for (var col = 0; col < cells; col++) {
         final cell = row * cells + col;
         if (col + 1 < cells &&
-            !pathEdges
-                .contains(
-                    edgeId(vertex(row, col + 1), vertex(row + 1, col + 1)))) {
+            !pathEdges.contains(
+              edgeId(vertex(row, col + 1), vertex(row + 1, col + 1)),
+            )) {
           union(cell, cell + 1);
         }
         if (row + 1 < cells &&
-            !pathEdges
-                .contains(
-                    edgeId(vertex(row + 1, col), vertex(row + 1, col + 1)))) {
+            !pathEdges.contains(
+              edgeId(vertex(row + 1, col), vertex(row + 1, col + 1)),
+            )) {
           union(cell, cell + cells);
         }
       }
@@ -331,8 +332,7 @@ class LinePanelEngine {
     void dfs(int node) {
       if (count >= limit) return;
       if (node == exit) {
-        if (dots.every(visited.contains) &&
-            separationOk(pathEdges, squares)) {
+        if (dots.every(visited.contains) && separationOk(pathEdges, squares)) {
           count++;
         }
         return;
@@ -375,9 +375,35 @@ class LinePanelEngine {
   static final List<LinePanelPuzzle> _fallbacks = [
     LinePanelPuzzle(
       presentEdges: const [
-        53, 57, 79, 83, 109, 131, 135, 157, 187, 209, 213, 261, 287, 291,
-        313, 317, 343, 369, 391, 417, 421, 443, 469, 473, 499, 521, 547,
-        573, 599
+        53,
+        57,
+        79,
+        83,
+        109,
+        131,
+        135,
+        157,
+        187,
+        209,
+        213,
+        261,
+        287,
+        291,
+        313,
+        317,
+        343,
+        369,
+        391,
+        417,
+        421,
+        443,
+        469,
+        473,
+        499,
+        521,
+        547,
+        573,
+        599,
       ],
       dots: const [7, 17],
       squares: const {3: true, 4: true, 8: true, 10: false, 14: false},
@@ -385,8 +411,34 @@ class LinePanelEngine {
     ),
     LinePanelPuzzle(
       presentEdges: const [
-        1, 31, 53, 83, 109, 157, 161, 183, 187, 209, 239, 261, 265, 287,
-        291, 313, 317, 339, 369, 395, 417, 447, 469, 473, 499, 521, 547, 573
+        1,
+        31,
+        53,
+        83,
+        109,
+        157,
+        161,
+        183,
+        187,
+        209,
+        239,
+        261,
+        265,
+        287,
+        291,
+        313,
+        317,
+        339,
+        369,
+        395,
+        417,
+        447,
+        469,
+        473,
+        499,
+        521,
+        547,
+        573,
       ],
       dots: const [14],
       squares: const {4: true, 9: true, 11: false, 12: true},
@@ -394,9 +446,36 @@ class LinePanelEngine {
     ),
     LinePanelPuzzle(
       presentEdges: const [
-        1, 5, 27, 53, 57, 79, 109, 161, 187, 213, 239, 261, 287, 317, 339,
-        343, 369, 391, 395, 417, 421, 443, 447, 469, 473, 499, 521, 547,
-        573, 599
+        1,
+        5,
+        27,
+        53,
+        57,
+        79,
+        109,
+        161,
+        187,
+        213,
+        239,
+        261,
+        287,
+        317,
+        339,
+        343,
+        369,
+        391,
+        395,
+        417,
+        421,
+        443,
+        447,
+        469,
+        473,
+        499,
+        521,
+        547,
+        573,
+        599,
       ],
       dots: const [9, 19],
       squares: const {7: false, 12: false, 13: true, 14: true, 15: true},
@@ -404,17 +483,68 @@ class LinePanelEngine {
     ),
     LinePanelPuzzle(
       presentEdges: const [
-        5, 31, 53, 57, 109, 157, 161, 183, 187, 209, 213, 265, 291, 313,
-        317, 339, 369, 391, 395, 417, 421, 443, 469, 473, 499, 521, 599
+        5,
+        31,
+        53,
+        57,
+        109,
+        157,
+        161,
+        183,
+        187,
+        209,
+        213,
+        265,
+        291,
+        313,
+        317,
+        339,
+        369,
+        391,
+        395,
+        417,
+        421,
+        443,
+        469,
+        473,
+        499,
+        521,
+        599,
       ],
       dots: const [13],
       squares: const {9: false, 11: true, 12: false, 13: true},
-      solution: const [521, 421, 417, 313, 213, 209, 109],
+      solution: const [521, 421, 417, 317, 313, 213, 209, 109],
     ),
     LinePanelPuzzle(
       presentEdges: const [
-        31, 53, 57, 79, 109, 131, 135, 157, 161, 183, 187, 209, 239, 287,
-        291, 313, 317, 339, 343, 391, 395, 417, 421, 443, 473, 499, 521, 573
+        31,
+        53,
+        57,
+        79,
+        109,
+        131,
+        135,
+        157,
+        161,
+        183,
+        187,
+        209,
+        239,
+        287,
+        291,
+        313,
+        317,
+        339,
+        343,
+        391,
+        395,
+        417,
+        421,
+        443,
+        473,
+        499,
+        521,
+        573,
       ],
       dots: const [2],
       squares: const {5: false, 8: true, 9: false, 12: true},
@@ -422,19 +552,81 @@ class LinePanelEngine {
     ),
     LinePanelPuzzle(
       presentEdges: const [
-        1, 27, 53, 79, 83, 109, 131, 135, 157, 161, 183, 187, 209, 239, 265,
-        287, 291, 313, 317, 339, 343, 369, 395, 417, 421, 443, 447, 469,
-        473, 521, 547, 573
+        1,
+        27,
+        53,
+        79,
+        83,
+        109,
+        131,
+        135,
+        157,
+        161,
+        183,
+        187,
+        209,
+        239,
+        287,
+        291,
+        313,
+        317,
+        339,
+        343,
+        369,
+        395,
+        417,
+        421,
+        443,
+        447,
+        469,
+        473,
+        521,
+        547,
+        573,
       ],
       dots: const [7, 9],
-      squares: const {2: false, 5: false, 9: false, 10: true, 13: false, 14: true},
+      squares: const {
+        2: false,
+        5: false,
+        9: false,
+        10: true,
+        13: false,
+        14: true,
+      },
       solution: const [521, 547, 447, 317, 187, 183, 209, 109],
     ),
     LinePanelPuzzle(
       presentEdges: const [
-        27, 53, 57, 79, 109, 135, 157, 161, 183, 187, 209, 239, 261, 265,
-        291, 313, 317, 339, 343, 369, 395, 417, 421, 443, 447, 469, 473,
-        521, 547, 573
+        27,
+        53,
+        57,
+        79,
+        109,
+        135,
+        157,
+        161,
+        183,
+        187,
+        209,
+        239,
+        261,
+        265,
+        291,
+        313,
+        317,
+        339,
+        343,
+        369,
+        395,
+        417,
+        421,
+        443,
+        447,
+        469,
+        473,
+        521,
+        547,
+        573,
       ],
       dots: const [3, 12],
       squares: const {0: false, 7: true, 8: false, 10: true, 13: true},
@@ -442,8 +634,32 @@ class LinePanelEngine {
     ),
     LinePanelPuzzle(
       presentEdges: const [
-        27, 31, 53, 57, 79, 83, 109, 131, 135, 161, 209, 213, 239, 261, 265,
-        291, 313, 391, 395, 417, 421, 447, 469, 521, 547, 573
+        27,
+        31,
+        53,
+        57,
+        79,
+        83,
+        109,
+        131,
+        135,
+        161,
+        209,
+        213,
+        239,
+        261,
+        265,
+        291,
+        313,
+        391,
+        395,
+        417,
+        421,
+        447,
+        469,
+        521,
+        547,
+        573,
       ],
       dots: const [8],
       squares: const {2: true, 4: false, 8: false, 12: true},

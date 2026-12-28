@@ -41,7 +41,7 @@ final class LinePanelNotifierProvider
   }
 }
 
-String _$linePanelNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$linePanelNotifierHash() => r'b1ecbaca9cf5b71bd0f66f572a2cfe961cefd110';
 
 abstract class _$LinePanelNotifier extends $Notifier<LinePanelState> {
   LinePanelState build();

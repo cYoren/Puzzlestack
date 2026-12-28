@@ -116,13 +116,13 @@ class LinePanelBoard extends PuzzleBoard<LinePanelState> {
 
   @override
   List<ElementRef> get elements => [
-        for (var row = 0; row <= cells; row++)
-          for (var col = 0; col < cells; col++) hEdge(row, col),
-        for (var row = 0; row < cells; row++)
-          for (var col = 0; col <= cells; col++) vEdge(row, col),
-        for (var row = 0; row <= cells; row++)
-          for (var col = 0; col <= cells; col++) vertexRef(row, col),
-      ];
+    for (var row = 0; row <= cells; row++)
+      for (var col = 0; col < cells; col++) hEdge(row, col),
+    for (var row = 0; row < cells; row++)
+      for (var col = 0; col <= cells; col++) vEdge(row, col),
+    for (var row = 0; row <= cells; row++)
+      for (var col = 0; col <= cells; col++) vertexRef(row, col),
+  ];
 
   @override
   Rect? boundsOf(ElementRef element) {
@@ -258,13 +258,10 @@ class LinePanelBoard extends PuzzleBoard<LinePanelState> {
         final cellPx = canvas.size.width * step;
         if (v == LinePanelEngine.start) {
           canvas.dot(centre, cellPx * 0.13, color: palette.primary);
-          canvas.ring(centre, cellPx * 0.13,
-              color: palette.bed, width: 2);
+          canvas.ring(centre, cellPx * 0.13, color: palette.bed, width: 2);
         } else if (v == LinePanelEngine.exit) {
-          canvas.ring(centre, cellPx * 0.16,
-              color: palette.primary, width: 3);
-          canvas.ring(centre, cellPx * 0.08,
-              color: palette.primary, width: 2);
+          canvas.ring(centre, cellPx * 0.16, color: palette.primary, width: 3);
+          canvas.ring(centre, cellPx * 0.08, color: palette.primary, width: 2);
         } else if (state.puzzle.dots.contains(v)) {
           final visited = touched.contains(v);
           canvas.ring(
@@ -330,9 +327,7 @@ class LinePanelBoard extends PuzzleBoard<LinePanelState> {
       canvas.line(
         startPoint,
         endPoint,
-        color: state.isSolved || hinted
-            ? palette.success
-            : palette.primary,
+        color: state.isSolved || hinted ? palette.success : palette.primary,
         width: 5,
       );
     } else {

@@ -18,16 +18,16 @@ enum SlideDirection { up, right, down, left }
 
 extension SlideDirectionStep on SlideDirection {
   int get rowStep => switch (this) {
-        SlideDirection.up => -1,
-        SlideDirection.down => 1,
-        SlideDirection.right || SlideDirection.left => 0,
-      };
+    SlideDirection.up => -1,
+    SlideDirection.down => 1,
+    SlideDirection.right || SlideDirection.left => 0,
+  };
 
   int get colStep => switch (this) {
-        SlideDirection.right => 1,
-        SlideDirection.left => -1,
-        SlideDirection.up || SlideDirection.down => 0,
-      };
+    SlideDirection.right => 1,
+    SlideDirection.left => -1,
+    SlideDirection.up || SlideDirection.down => 0,
+  };
 }
 
 /// One slide: which atom moves, and which way. Atom 0 is the O, atoms 1
@@ -123,7 +123,8 @@ class MoleculeSlideEngine {
     for (var row = 1; row < size - 1 && !goalExists; row++) {
       for (var col = 1; col < size - 3 && !goalExists; col++) {
         final cell = row * size + col;
-        goalExists = !walls.contains(cell) &&
+        goalExists =
+            !walls.contains(cell) &&
             !walls.contains(cell + 1) &&
             !walls.contains(cell + 2);
       }
@@ -181,10 +182,7 @@ class MoleculeSlideEngine {
     while (true) {
       final nextRow = row + direction.rowStep;
       final nextCol = col + direction.colStep;
-      if (nextRow < 0 ||
-          nextRow >= size ||
-          nextCol < 0 ||
-          nextCol >= size) {
+      if (nextRow < 0 || nextRow >= size || nextCol < 0 || nextCol >= size) {
         break;
       }
       final cell = nextRow * size + nextCol;

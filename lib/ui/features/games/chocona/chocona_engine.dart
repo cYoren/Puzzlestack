@@ -41,10 +41,10 @@ const int kChoconaWhite = 2;
 /// The first tap shades, which is the toggle the game is played with;
 /// the white state lets a player record a proved-empty cell.
 int nextChoconaMark(int mark) => switch (mark) {
-      kChoconaUnknown => kChoconaBlack,
-      kChoconaBlack => kChoconaWhite,
-      _ => kChoconaUnknown,
-    };
+  kChoconaUnknown => kChoconaBlack,
+  kChoconaBlack => kChoconaWhite,
+  _ => kChoconaUnknown,
+};
 
 /// Maps a solution cell to the player vocabulary.
 int choconaMarkOfSolution(bool isBlack) =>
@@ -59,13 +59,12 @@ class ChoconaPuzzle {
     required this.regions,
     required this.clues,
     required this.solution,
-  })  : assert(clues.length == regions.length),
-        assert(solution.length == size.cellCount),
-        regionOf = _regionOf(size, regions),
-        clueCells = [
-          for (final region in regions)
-            region.reduce((a, b) => a < b ? a : b),
-        ];
+  }) : assert(clues.length == regions.length),
+       assert(solution.length == size.cellCount),
+       regionOf = _regionOf(size, regions),
+       clueCells = [
+         for (final region in regions) region.reduce((a, b) => a < b ? a : b),
+       ];
 
   final ChoconaSize size;
 
@@ -241,8 +240,18 @@ class ChoconaEngine {
   static const int _maxRepairs = 14;
   static const int _growBias = 8;
   static const List<(int, int)> _shapes = [
-    (2, 2), (2, 2), (2, 3), (3, 2), (1, 2), (2, 1),
-    (1, 3), (3, 1), (1, 1), (2, 2), (1, 4), (4, 1),
+    (2, 2),
+    (2, 2),
+    (2, 3),
+    (3, 2),
+    (1, 2),
+    (2, 1),
+    (1, 3),
+    (3, 1),
+    (1, 1),
+    (2, 2),
+    (1, 4),
+    (4, 1),
   ];
 
   // --------------------------------------------------------------- generator
@@ -267,8 +276,7 @@ class ChoconaEngine {
       final solution = placed;
       var regions = _growRegions(size, rng, solution);
       if (regions.any(
-        (region) =>
-            region.length < _minRegion || region.length > _maxRegion,
+        (region) => region.length < _minRegion || region.length > _maxRegion,
       )) {
         continue;
       }
@@ -349,7 +357,8 @@ class ChoconaEngine {
       for (final cand in candidates.take(12)) {
         var dist = 1 << 30;
         for (final seed in seeds) {
-          final d = (cand ~/ size.cols - seed ~/ size.cols).abs() +
+          final d =
+              (cand ~/ size.cols - seed ~/ size.cols).abs() +
               (cand % size.cols - seed % size.cols).abs();
           dist = min(dist, d);
         }
@@ -384,9 +393,10 @@ class ChoconaEngine {
             (solution[y] == solution[seeds[j]] ? _growBias : 1) *
                 (1 +
                     0.5 *
-                        choconaNeighbours(size, y)
-                            .where((x) => owner[x] == j)
-                            .length),
+                        choconaNeighbours(
+                          size,
+                          y,
+                        ).where((x) => owner[x] == j).length),
         ];
         final total = weights.fold<double>(0, (a, b) => a + b);
         var pick = rng.nextDouble() * total;
@@ -426,9 +436,8 @@ class ChoconaEngine {
   }
 
   List<int?> _cluesOf(List<bool> solution, List<List<int>> regions) => [
-        for (final region in regions)
-          region.where((cell) => solution[cell]).length,
-      ];
+    for (final region in regions) region.where((cell) => solution[cell]).length,
+  ];
 
   /// Regions whose clue gives every cell away: 0, or the whole region.
   int _extremeCount(List<bool> solution, List<List<int>> regions) {
@@ -449,7 +458,9 @@ class ChoconaEngine {
     List<bool> solution,
     List<List<int>> startRegions,
   ) {
-    var regions = [for (final region in startRegions) [...region]];
+    var regions = [
+      for (final region in startRegions) [...region],
+    ];
     final trueState = [
       for (final isBlack in solution) choconaMarkOfSolution(isBlack),
     ];
@@ -496,7 +507,9 @@ class ChoconaEngine {
           final b = owner[y];
           if (b == a || regions[b].length >= _maxRegion) continue;
           if (!seen.add((d, b))) continue;
-          final newRegions = [for (final region in regions) [...region]];
+          final newRegions = [
+            for (final region in regions) [...region],
+          ];
           newRegions[a].remove(d);
           newRegions[b].add(d);
           final newClues = _cluesOf(solution, newRegions);
@@ -582,11 +595,11 @@ class ChoconaEngine {
     var placementUses = 0;
 
     ChoconaPropagation done(bool consistent) => ChoconaPropagation(
-          marks: marks,
-          consistent: consistent,
-          rounds: rounds,
-          placementUses: placementUses,
-        );
+      marks: marks,
+      consistent: consistent,
+      rounds: rounds,
+      placementUses: placementUses,
+    );
 
     bool setCell(int cell, int value) {
       if (marks[cell] == kChoconaUnknown) {
@@ -652,8 +665,8 @@ class ChoconaEngine {
               for (var j = 0; j < 4; j++)
                 if (vals[j] == kChoconaBlack) sq[j],
             ];
-            final diagonal = blacks[0] ~/ size.cols !=
-                    blacks[1] ~/ size.cols &&
+            final diagonal =
+                blacks[0] ~/ size.cols != blacks[1] ~/ size.cols &&
                 blacks[0] % size.cols != blacks[1] % size.cols;
             if (diagonal) {
               if (!setCell(sq[vals.indexOf(kChoconaUnknown)], kChoconaWhite)) {
@@ -713,8 +726,7 @@ class ChoconaEngine {
           final trial = [...marks];
           final chosen = {...combo};
           for (final cell in unknown) {
-            trial[cell] =
-                chosen.contains(cell) ? kChoconaBlack : kChoconaWhite;
+            trial[cell] = chosen.contains(cell) ? kChoconaBlack : kChoconaWhite;
           }
           if (_locallyConsistent(size, regions, clues, trial)) {
             viable.add(chosen);
@@ -814,9 +826,12 @@ class ChoconaEngine {
   /// Every answer the clues allow, counted up to [limit].
   List<List<bool>> exactSolutions(ChoconaPuzzle puzzle, {int limit = 2}) {
     return [
-      for (final marks
-          in _exactMarks(puzzle.size, puzzle.regions, puzzle.clues,
-              limit: limit))
+      for (final marks in _exactMarks(
+        puzzle.size,
+        puzzle.regions,
+        puzzle.clues,
+        limit: limit,
+      ))
         [for (final mark in marks) mark == kChoconaBlack],
     ];
   }
@@ -871,8 +886,9 @@ class ChoconaEngine {
     for (var i = 0; i < regions.length; i++) {
       final clue = clues[i];
       if (clue == null) continue;
-      final black =
-          regions[i].where((cell) => marks[cell] == kChoconaBlack).length;
+      final black = regions[i]
+          .where((cell) => marks[cell] == kChoconaBlack)
+          .length;
       if (black != clue) return false;
     }
     return shadedGroupsAreRectangles(size, [

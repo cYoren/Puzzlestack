@@ -110,7 +110,7 @@ class PushBoxesBoard extends GridBoard<PushBoxesState> {
     final puzzle = state.puzzle;
     final dead = state.isDead
         ? ' Warning: a box is stuck and this room cannot be finished '
-            'from here. Undo or restart.'
+              'from here. Undo or restart.'
         : '';
     return 'Push every box onto a target square. Push only, never pull. '
         '${state.boxesHome} of ${puzzle.boxCount} boxes home, '
@@ -155,8 +155,8 @@ class PushBoxesBoard extends GridBoard<PushBoxesState> {
         role: dead
             ? MarkRole.error
             : home
-                ? MarkRole.success
-                : MarkRole.primary,
+            ? MarkRole.success
+            : MarkRole.primary,
         inset: 0.10,
       );
       // Cross brace, so a box reads as a crate and not a filled cell.

@@ -41,7 +41,7 @@ final class ChoconaNotifierProvider
   }
 }
 
-String _$choconaNotifierHash() => r'efe88154aed1cc2ed552af0173f24f36657813a1';
+String _$choconaNotifierHash() => r'9a8e1d6106fafeaf1cc19a4b288fa9a5ebecdae3';
 
 abstract class _$ChoconaNotifier extends $Notifier<ChoconaState> {
   ChoconaState build();

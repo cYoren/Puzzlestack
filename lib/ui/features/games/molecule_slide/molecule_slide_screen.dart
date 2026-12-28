@@ -51,10 +51,7 @@ class MoleculeSlideScreen extends ConsumerWidget {
       title: l10n.moleculeSlideTitle,
       subtitle: l10n.moleculeSlideSubtitle,
       actions: [
-        BoardGameActions(
-          onHint: notifier.hint,
-          onReset: notifier.newGame,
-        ),
+        BoardGameActions(onHint: notifier.hint, onReset: notifier.newGame),
       ],
       hud: [
         GameStat(

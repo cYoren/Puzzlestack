@@ -29,8 +29,11 @@ void main() {
       expect(puzzle.isWall(i * 7 + 6), isTrue, reason: 'right border $i');
     }
     for (final cell in puzzle.start) {
-      expect(puzzle.isWall(cell), isFalse,
-          reason: 'no atom starts inside a wall');
+      expect(
+        puzzle.isWall(cell),
+        isFalse,
+        reason: 'no atom starts inside a wall',
+      );
     }
   });
 
@@ -38,15 +41,24 @@ void main() {
     final rng = Random(12);
     for (var i = 0; i < 12; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(puzzle.par, greaterThanOrEqualTo(MoleculeSlideEngine.minPar),
-          reason: 'board #$i must not be trivial');
+      expect(
+        puzzle.par,
+        greaterThanOrEqualTo(MoleculeSlideEngine.minPar),
+        reason: 'board #$i must not be trivial',
+      );
       // The solver re-derives an answer from walls and start alone.
       final again = engine.solve(puzzle.walls.toSet(), puzzle.start);
       expect(again, isNotNull, reason: 'board #$i must be solvable');
-      expect(again!.length, puzzle.par,
-          reason: 'board #$i: par is the shortest slide count');
-      expect(engine.isAssembled(puzzle.start), isFalse,
-          reason: 'board #$i must not start assembled');
+      expect(
+        again!.length,
+        puzzle.par,
+        reason: 'board #$i: par is the shortest slide count',
+      );
+      expect(
+        engine.isAssembled(puzzle.start),
+        isFalse,
+        reason: 'board #$i must not start assembled',
+      );
     }
   });
 
@@ -57,12 +69,18 @@ void main() {
       var positions = puzzle.start;
       for (final move in puzzle.solution) {
         final next = engine.applySlide(puzzle, positions, move);
-        expect(next, isNotNull,
-            reason: 'board #$i: every solution slide must move');
+        expect(
+          next,
+          isNotNull,
+          reason: 'board #$i: every solution slide must move',
+        );
         positions = next!;
       }
-      expect(engine.isSolved(puzzle, positions), isTrue,
-          reason: 'board #$i: H-O-H in a horizontal line');
+      expect(
+        engine.isSolved(puzzle, positions),
+        isTrue,
+        reason: 'board #$i: H-O-H in a horizontal line',
+      );
     }
   });
 
@@ -81,7 +99,11 @@ void main() {
     // including play, and an agent cannot play. The catalog records the
     // verdict.
     final profile = gameProfiles['molecule_slide'];
-    expect(profile, isNotNull, reason: 'molecule_slide missing from the catalog');
+    expect(
+      profile,
+      isNotNull,
+      reason: 'molecule_slide missing from the catalog',
+    );
     expect(profile!.tier, GameTier.library);
     expect(profile.kind, CardKind.think);
     expect(profile.origin, GameOrigin.puzzle);

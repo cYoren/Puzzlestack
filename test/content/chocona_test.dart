@@ -45,8 +45,11 @@ void main() {
     );
     expect(puzzle.shadedInSolution(0), 4);
     expect(puzzle.clues[0], 4);
-    expect(puzzle.clues[0], isNot(2),
-        reason: 'the number is not a rectangle count');
+    expect(
+      puzzle.clues[0],
+      isNot(2),
+      reason: 'the number is not a rectangle count',
+    );
     // The 2x2 rectangle crosses the border between region 0 and region
     // 1, and both numbers count only their own part of it.
     expect(puzzle.shadedInSolution(1), 2);
@@ -55,10 +58,7 @@ void main() {
       isTrue,
     );
     // An L shape is not a rectangle, however it is clued.
-    expect(
-      shadedGroupsAreRectangles(ChoconaSize.small, [0, 1, 5]),
-      isFalse,
-    );
+    expect(shadedGroupsAreRectangles(ChoconaSize.small, [0, 1, 5]), isFalse);
   });
 
   test('every dealt board is a clean partition with true clues', () {
@@ -69,22 +69,31 @@ void main() {
       final seen = <int>{};
       for (var region = 0; region < puzzle.regions.length; region++) {
         final cells = puzzle.regions[region];
-        expect(cells.length, inInclusiveRange(3, 6),
-            reason: '#$i region $region size');
+        expect(
+          cells.length,
+          inInclusiveRange(3, 6),
+          reason: '#$i region $region size',
+        );
         expect(
           choconaComponents(ChoconaSize.small, cells),
           hasLength(1),
           reason: '#$i region $region must be connected',
         );
         for (final cell in cells) {
-          expect(seen.add(cell), isTrue,
-              reason: '#$i cell $cell in two regions');
+          expect(
+            seen.add(cell),
+            isTrue,
+            reason: '#$i cell $cell in two regions',
+          );
           expect(puzzle.regionOf[cell], region);
         }
         final clue = puzzle.clues[region];
         if (clue != null) {
-          expect(clue, puzzle.shadedInSolution(region),
-              reason: '#$i region $region clue counts shaded cells');
+          expect(
+            clue,
+            puzzle.shadedInSolution(region),
+            reason: '#$i region $region clue counts shaded cells',
+          );
         }
       }
       expect(seen, hasLength(25), reason: '#$i regions cover the board');
@@ -106,17 +115,28 @@ void main() {
       final puzzle = engine.generate(ChoconaSize.small, random: rng);
       // The exact solver re-derives the answer from the clues alone.
       final answers = engine.exactSolutions(puzzle, limit: 2);
-      expect(answers, hasLength(1),
-          reason: '#$i must have exactly one shading');
-      expect(answers.single, puzzle.solution,
-          reason: '#$i unique answer is the dealt one');
+      expect(
+        answers,
+        hasLength(1),
+        reason: '#$i must have exactly one shading',
+      );
+      expect(
+        answers.single,
+        puzzle.solution,
+        reason: '#$i unique answer is the dealt one',
+      );
       final result = engine.propagate(puzzle);
-      expect(result.solved, isTrue,
-          reason: '#$i needs a guess, so it cannot ship');
+      expect(
+        result.solved,
+        isTrue,
+        reason: '#$i needs a guess, so it cannot ship',
+      );
       for (var cell = 0; cell < puzzle.cellCount; cell++) {
-        expect(result.marks[cell],
-            choconaMarkOfSolution(puzzle.solution[cell]),
-            reason: '#$i cell $cell');
+        expect(
+          result.marks[cell],
+          choconaMarkOfSolution(puzzle.solution[cell]),
+          reason: '#$i cell $cell',
+        );
       }
     }
   });

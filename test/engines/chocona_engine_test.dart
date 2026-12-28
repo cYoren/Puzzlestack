@@ -15,12 +15,17 @@ void main() {
       final rng = Random(3);
       for (var i = 0; i < 6; i++) {
         final puzzle = engine.generate(ChoconaSize.small, random: rng);
-        expect(engine.countSolutions(puzzle, limit: 2), 1,
-            reason: '#$i must have one answer');
-        expect(puzzle.fill, inInclusiveRange(0.24, 0.56),
-            reason: '#$i fill');
-        expect(puzzle.regionSizes.every((s) => s >= 3 && s <= 6), isTrue,
-            reason: '#$i region sizes stay 3 to 6');
+        expect(
+          engine.countSolutions(puzzle, limit: 2),
+          1,
+          reason: '#$i must have one answer',
+        );
+        expect(puzzle.fill, inInclusiveRange(0.24, 0.56), reason: '#$i fill');
+        expect(
+          puzzle.regionSizes.every((s) => s >= 3 && s <= 6),
+          isTrue,
+          reason: '#$i region sizes stay 3 to 6',
+        );
       }
     });
 
@@ -48,8 +53,11 @@ void main() {
         final puzzle = engine.generate(ChoconaSize.small, random: rng);
         final result = engine.propagate(puzzle);
         expect(result.consistent, isTrue, reason: '#$i');
-        expect(result.solved, isTrue,
-            reason: '#$i needs a guess, so it cannot ship');
+        expect(
+          result.solved,
+          isTrue,
+          reason: '#$i needs a guess, so it cannot ship',
+        );
       }
     });
 
@@ -59,8 +67,7 @@ void main() {
       for (var region = 0; region < puzzle.regions.length; region++) {
         final clue = puzzle.clues[region];
         if (clue == null) continue;
-        expect(clue, puzzle.shadedInSolution(region),
-            reason: 'region $region');
+        expect(clue, puzzle.shadedInSolution(region), reason: 'region $region');
         // The printed number sits on one cell of its region.
         expect(puzzle.clueAt(puzzle.clueCells[region]), clue);
         expect(puzzle.regionOf[puzzle.clueCells[region]], region);
@@ -91,8 +98,7 @@ void main() {
       final flipped = [
         for (final isBlack in puzzle.solution) choconaMarkOfSolution(isBlack),
       ];
-      flipped[0] =
-          flipped[0] == kChoconaBlack ? kChoconaWhite : kChoconaBlack;
+      flipped[0] = flipped[0] == kChoconaBlack ? kChoconaWhite : kChoconaBlack;
       expect(puzzle.isSolvedMarks(flipped), isFalse);
       // The answer itself, judged by the rule, is solved.
       final answer = [
@@ -124,7 +130,10 @@ void main() {
         final marks = List<int>.filled(puzzle.cellCount, kChoconaUnknown);
         final found = engine.hint(puzzle, marks);
         expect(found, isNotNull, reason: 'a fair board always has a step');
-        expect(found!.value, choconaMarkOfSolution(puzzle.solution[found.cell]));
+        expect(
+          found!.value,
+          choconaMarkOfSolution(puzzle.solution[found.cell]),
+        );
       }
     });
 
@@ -145,8 +154,11 @@ void main() {
 
       notifier.hint();
       final second = container.read(choconaProvider);
-      expect(second.hintCell, isNot(cell),
-          reason: 'a second hint is about a different cell');
+      expect(
+        second.hintCell,
+        isNot(cell),
+        reason: 'a second hint is about a different cell',
+      );
     });
 
     test('a board can be finished through the ordinary tap input', () {

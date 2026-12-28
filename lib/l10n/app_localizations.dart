@@ -12358,6 +12358,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every neighbouring pair of regions is stitched.'**
   String get stitchesWinMessage;
+
+  /// No description provided for @reconnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get reconnectTitle;
+
+  /// No description provided for @reconnectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate tiles so every wire joins one network.'**
+  String get reconnectSubtitle;
+
+  /// No description provided for @reconnectConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get reconnectConnected;
+
+  /// No description provided for @reconnectClockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'Clockwise'**
+  String get reconnectClockwise;
+
+  /// No description provided for @reconnectCounterclockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'Counterclockwise'**
+  String get reconnectCounterclockwise;
+
+  /// No description provided for @reconnectWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ONE NETWORK!'**
+  String get reconnectWinTitle;
+
+  /// No description provided for @reconnectWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every wire joined, nothing dangling.'**
+  String get reconnectWinMessage;
+
+  /// No description provided for @countryRoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Country Road'**
+  String get countryRoadTitle;
+
+  /// No description provided for @countryRoadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw one loop through every region once.'**
+  String get countryRoadSubtitle;
+
+  /// No description provided for @countryRoadLoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Loop'**
+  String get countryRoadLoop;
+
+  /// No description provided for @countryRoadWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ONE LOOP!'**
+  String get countryRoadWinTitle;
+
+  /// No description provided for @countryRoadWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every region visited once, every number met.'**
+  String get countryRoadWinMessage;
+
+  /// No description provided for @spokesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spokes'**
+  String get spokesTitle;
+
+  /// No description provided for @spokesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match every hub number. One connected network.'**
+  String get spokesSubtitle;
+
+  /// No description provided for @spokesHubs.
+  ///
+  /// In en, this message translates to:
+  /// **'Hubs matched'**
+  String get spokesHubs;
+
+  /// No description provided for @spokesWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NETWORK CONNECTED!'**
+  String get spokesWinTitle;
+
+  /// No description provided for @spokesWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every hub holds exactly its number of spokes.'**
+  String get spokesWinMessage;
+
+  /// No description provided for @pushBoxesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Push Boxes'**
+  String get pushBoxesTitle;
+
+  /// No description provided for @pushBoxesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Push every box onto a target square.'**
+  String get pushBoxesSubtitle;
+
+  /// No description provided for @pushBoxesBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes home'**
+  String get pushBoxesBoxes;
+
+  /// No description provided for @pushBoxesPushes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushes'**
+  String get pushBoxesPushes;
+
+  /// No description provided for @pushBoxesDeadlock.
+  ///
+  /// In en, this message translates to:
+  /// **'That box is stuck. This room cannot be finished from here. Undo or restart.'**
+  String get pushBoxesDeadlock;
+
+  /// No description provided for @pushBoxesWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EVERY BOX HOME!'**
+  String get pushBoxesWinTitle;
+
+  /// No description provided for @pushBoxesWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every box sits on a target square.'**
+  String get pushBoxesWinMessage;
+
+  /// No description provided for @moleculeSlideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Molecule Slide'**
+  String get moleculeSlideTitle;
+
+  /// No description provided for @moleculeSlideSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide atoms into the molecule.'**
+  String get moleculeSlideSubtitle;
+
+  /// No description provided for @moleculeSlideSlides.
+  ///
+  /// In en, this message translates to:
+  /// **'Slides'**
+  String get moleculeSlideSlides;
+
+  /// No description provided for @moleculeSlideTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get moleculeSlideTarget;
+
+  /// No description provided for @moleculeSlideWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MOLECULE BUILT!'**
+  String get moleculeSlideWinTitle;
+
+  /// No description provided for @moleculeSlideWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'H-O-H, assembled. The atoms hold together.'**
+  String get moleculeSlideWinMessage;
+
+  /// No description provided for @linePanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Panel'**
+  String get linePanelTitle;
+
+  /// No description provided for @linePanelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate black from white with one line.'**
+  String get linePanelSubtitle;
+
+  /// No description provided for @linePanelDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots'**
+  String get linePanelDots;
+
+  /// No description provided for @linePanelWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PANEL SOLVED!'**
+  String get linePanelWinTitle;
+
+  /// No description provided for @linePanelWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'One line, every dot visited, black and white apart.'**
+  String get linePanelWinMessage;
+
+  /// No description provided for @choconaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chocona'**
+  String get choconaTitle;
+
+  /// No description provided for @choconaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade rectangles. Numbers count shaded cells in each room.'**
+  String get choconaSubtitle;
+
+  /// No description provided for @choconaDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get choconaDecided;
+
+  /// No description provided for @choconaWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RECTANGLES COMPLETE!'**
+  String get choconaWinTitle;
+
+  /// No description provided for @choconaWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every number counts the shaded cells in its room.'**
+  String get choconaWinMessage;
 }
 
 class _AppLocalizationsDelegate
@@ -12457,49 +12697,4 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
-}
-
-/// Wave 4 Library-first keys. Keys exist in app_en.arb. Replace this
-/// extension with generated getters after flutter gen-l10n.
-extension Wave4Localizations on AppLocalizations {
-  String get reconnectTitle => "Reconnect";
-  String get reconnectSubtitle => "Rotate tiles so every wire joins one network.";
-  String get reconnectConnected => "Connected";
-  String get reconnectClockwise => "Clockwise";
-  String get reconnectCounterclockwise => "Counterclockwise";
-  String get reconnectWinTitle => "ONE NETWORK!";
-  String get reconnectWinMessage => "Every wire joined, nothing dangling.";
-  String get countryRoadTitle => "Country Road";
-  String get countryRoadSubtitle => "Draw one loop through every region once.";
-  String get countryRoadLoop => "Loop";
-  String get countryRoadWinTitle => "ONE LOOP!";
-  String get countryRoadWinMessage => "Every region visited once, every number met.";
-  String get spokesTitle => "Spokes";
-  String get spokesSubtitle => "Match every hub number. One connected network.";
-  String get spokesHubs => "Hubs matched";
-  String get spokesWinTitle => "NETWORK CONNECTED!";
-  String get spokesWinMessage => "Every hub holds exactly its number of spokes.";
-  String get pushBoxesTitle => "Push Boxes";
-  String get pushBoxesSubtitle => "Push every box onto a target square.";
-  String get pushBoxesBoxes => "Boxes home";
-  String get pushBoxesPushes => "Pushes";
-  String get pushBoxesDeadlock => "That box is stuck. This room cannot be finished from here. Undo or restart.";
-  String get pushBoxesWinTitle => "EVERY BOX HOME!";
-  String get pushBoxesWinMessage => "Every box sits on a target square.";
-  String get moleculeSlideTitle => "Molecule Slide";
-  String get moleculeSlideSubtitle => "Slide atoms into the molecule.";
-  String get moleculeSlideSlides => "Slides";
-  String get moleculeSlideTarget => "Target";
-  String get moleculeSlideWinTitle => "MOLECULE BUILT!";
-  String get moleculeSlideWinMessage => "H-O-H, assembled. The atoms hold together.";
-  String get linePanelTitle => "Line Panel";
-  String get linePanelSubtitle => "Separate black from white with one line.";
-  String get linePanelDots => "Dots";
-  String get linePanelWinTitle => "PANEL SOLVED!";
-  String get linePanelWinMessage => "One line, every dot visited, black and white apart.";
-  String get choconaTitle => "Chocona";
-  String get choconaSubtitle => "Shade rectangles. Numbers count shaded cells in each room.";
-  String get choconaDecided => "Decided";
-  String get choconaWinTitle => "RECTANGLES COMPLETE!";
-  String get choconaWinMessage => "Every number counts the shaded cells in its room.";
 }

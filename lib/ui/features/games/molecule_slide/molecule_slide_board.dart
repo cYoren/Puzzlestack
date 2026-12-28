@@ -37,9 +37,9 @@ class MoleculeSlideBoard extends GridBoard<MoleculeSlideState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (final cell in state.positions)
-          ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (final cell in state.positions)
+      ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   @override
   List<PuzzleMove<MoleculeSlideState>> movesFor(ElementRef element) {
@@ -51,8 +51,7 @@ class MoleculeSlideBoard extends GridBoard<MoleculeSlideState> {
       final row = element.a + direction.rowStep;
       final col = element.b + direction.colStep;
       if (!inBounds(row, col)) continue;
-      if (_engine.slideTarget(state.puzzle, state.positions, atom,
-              direction) ==
+      if (_engine.slideTarget(state.puzzle, state.positions, atom, direction) ==
           null) {
         continue;
       }
@@ -109,13 +108,12 @@ class MoleculeSlideBoard extends GridBoard<MoleculeSlideState> {
     return 'select an atom first';
   }
 
-  MarkDirection _markDirection(SlideDirection direction) =>
-      switch (direction) {
-        SlideDirection.up => MarkDirection.up,
-        SlideDirection.right => MarkDirection.right,
-        SlideDirection.down => MarkDirection.down,
-        SlideDirection.left => MarkDirection.left,
-      };
+  MarkDirection _markDirection(SlideDirection direction) => switch (direction) {
+    SlideDirection.up => MarkDirection.up,
+    SlideDirection.right => MarkDirection.right,
+    SlideDirection.down => MarkDirection.down,
+    SlideDirection.left => MarkDirection.left,
+  };
 
   /// True when [cell] sits beside the selected atom in a direction it
   /// can actually slide, so the arrow never promises a dead tap.
@@ -127,8 +125,12 @@ class MoleculeSlideBoard extends GridBoard<MoleculeSlideState> {
       final row = from ~/ cols + direction.rowStep;
       final col = from % cols + direction.colStep;
       if (!inBounds(row, col) || row * cols + col != cell) continue;
-      if (_engine.slideTarget(state.puzzle, state.positions, selected,
-              direction) !=
+      if (_engine.slideTarget(
+            state.puzzle,
+            state.positions,
+            selected,
+            direction,
+          ) !=
           null) {
         return direction;
       }
@@ -173,8 +175,8 @@ class MoleculeSlideBoard extends GridBoard<MoleculeSlideState> {
       color: state.isSolved
           ? canvas.palette.success
           : oxygen
-              ? canvas.palette.primary
-              : canvas.palette.structure,
+          ? canvas.palette.primary
+          : canvas.palette.structure,
     );
     canvas.text(
       oxygen ? 'O' : 'H',

@@ -41,7 +41,8 @@ final class CountryRoadNotifierProvider
   }
 }
 
-String _$countryRoadNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$countryRoadNotifierHash() =>
+    r'2d00a406526d086a93221bb6523b41f0c0222ec3';
 
 abstract class _$CountryRoadNotifier extends $Notifier<CountryRoadState> {
   CountryRoadState build();

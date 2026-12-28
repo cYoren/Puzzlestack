@@ -41,7 +41,7 @@ final class ReconnectNotifierProvider
   }
 }
 
-String _$reconnectNotifierHash() => r'0000000000000000000000000000000000000000';
+String _$reconnectNotifierHash() => r'dda7c23a13bc9b6e9e1d6b685e5cd9a48ae62025';
 
 abstract class _$ReconnectNotifier extends $Notifier<ReconnectState> {
   ReconnectState build();

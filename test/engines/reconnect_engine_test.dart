@@ -25,8 +25,11 @@ void main() {
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
         // The exact solver re-derives the answer from tile shapes alone.
-        expect(engine.countSolutions(puzzle, limit: 2), 1,
-            reason: 'board #$i must have one answer');
+        expect(
+          engine.countSolutions(puzzle, limit: 2),
+          1,
+          reason: 'board #$i must have one answer',
+        );
       }
     });
 
@@ -35,10 +38,16 @@ void main() {
       for (var i = 0; i < 12; i++) {
         final puzzle = engine.generate(random: rng);
         final result = engine.solve(puzzle.solution);
-        expect(result.propagationSolved, isTrue,
-            reason: 'board #$i needs a guess, so it cannot ship');
-        expect(result.provedMasks, puzzle.solution,
-            reason: 'board #$i: the proof must land on the stored answer');
+        expect(
+          result.propagationSolved,
+          isTrue,
+          reason: 'board #$i needs a guess, so it cannot ship',
+        );
+        expect(
+          result.provedMasks,
+          puzzle.solution,
+          reason: 'board #$i: the proof must land on the stored answer',
+        );
       }
     });
 
@@ -64,14 +73,20 @@ void main() {
       );
       final dangling = List<int>.of(solved);
       dangling[endpoint] = reconnectRotateMask(solved[endpoint], 1);
-      expect(engine.isLegalMasks(dangling), isFalse,
-          reason: 'a stub meeting no matching stub is not solved');
+      expect(
+        engine.isLegalMasks(dangling),
+        isFalse,
+        reason: 'a stub meeting no matching stub is not solved',
+      );
 
       // Point a corner tile off the board.
       final offBoard = List<int>.of(solved);
       offBoard[0] = (1 << kReconnectNorth) | (1 << kReconnectWest);
-      expect(engine.isLegalMasks(offBoard), isFalse,
-          reason: 'no stub may point off the board');
+      expect(
+        engine.isLegalMasks(offBoard),
+        isFalse,
+        reason: 'no stub may point off the board',
+      );
 
       // Two matched pairs and nothing else is not one network, even
       // with no dangling ends inside the pairs. Built by hand on the
@@ -81,8 +96,11 @@ void main() {
       final island = List<int>.filled(25, 0);
       island[0] = 1 << kReconnectEast;
       island[1] = 1 << kReconnectWest;
-      expect(engine.connectedCells(island).length, 1,
-          reason: 'the centre reaches nothing in a corner island');
+      expect(
+        engine.connectedCells(island).length,
+        1,
+        reason: 'the centre reaches nothing in a corner island',
+      );
       expect(engine.isLegalMasks(island), isFalse);
     });
 
@@ -128,10 +146,16 @@ void main() {
       notifier.setClockwise(false);
       notifier.tapCell(0);
       state = container.read(reconnectProvider);
-      expect(state.rotations[0], start.rotations[0],
-          reason: 'counterclockwise undoes the clockwise tap');
-      expect(state.history.length, 2,
-          reason: 'flipping direction is not a board move');
+      expect(
+        state.rotations[0],
+        start.rotations[0],
+        reason: 'counterclockwise undoes the clockwise tap',
+      );
+      expect(
+        state.history.length,
+        2,
+        reason: 'flipping direction is not a board move',
+      );
     });
 
     test('undo, restart and new game behave', () {
@@ -151,13 +175,18 @@ void main() {
       state = container.read(reconnectProvider);
       expect(state.rotations, start.puzzle.initialRotations);
       expect(state.isSolved, isFalse);
-      expect(state.puzzle, same(start.puzzle),
-          reason: 'restart keeps the same board');
+      expect(
+        state.puzzle,
+        same(start.puzzle),
+        reason: 'restart keeps the same board',
+      );
 
       notifier.undo();
-      expect(container.read(reconnectProvider).rotations[1],
-          (start.rotations[1] + 1) % 4,
-          reason: 'restart is undoable');
+      expect(
+        container.read(reconnectProvider).rotations[1],
+        (start.rotations[1] + 1) % 4,
+        reason: 'restart is undoable',
+      );
 
       notifier.newGame();
       state = container.read(reconnectProvider);
@@ -200,8 +229,11 @@ void main() {
           notifier.tapCell(cell);
         }
       }
-      expect(container.read(reconnectProvider).isSolved, isTrue,
-          reason: 'the ordinary tap path must be able to finish');
+      expect(
+        container.read(reconnectProvider).isSolved,
+        isTrue,
+        reason: 'the ordinary tap path must be able to finish',
+      );
     });
   });
 }

@@ -78,8 +78,7 @@ class CountryRoadNotifier extends _$CountryRoadNotifier {
   void restart() {
     state = CountryRoadState(
       puzzle: state.puzzle,
-      pieces:
-          List<int>.filled(state.puzzle.cellCount, kCountryRoadUntouched),
+      pieces: List<int>.filled(state.puzzle.cellCount, kCountryRoadUntouched),
     );
   }
 

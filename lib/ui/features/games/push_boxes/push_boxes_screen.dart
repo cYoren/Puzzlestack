@@ -52,10 +52,7 @@ class PushBoxesScreen extends ConsumerWidget {
       title: l10n.pushBoxesTitle,
       subtitle: l10n.pushBoxesSubtitle,
       actions: [
-        BoardGameActions(
-          onHint: notifier.hint,
-          onReset: notifier.newGame,
-        ),
+        BoardGameActions(onHint: notifier.hint, onReset: notifier.newGame),
       ],
       hud: [
         GameStat(

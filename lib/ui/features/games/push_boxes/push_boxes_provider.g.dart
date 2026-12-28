@@ -26,7 +26,7 @@ final class PushBoxesNotifierProvider
       );
 
   @override
-  String debugGetCreateSourceHash() => _$push_boxesNotifierHash();
+  String debugGetCreateSourceHash() => _$pushBoxesNotifierHash();
 
   @$internal
   @override
@@ -41,7 +41,7 @@ final class PushBoxesNotifierProvider
   }
 }
 
-String _$push_boxesNotifierHash() => r'push-boxes-placeholder-regenerate-with-build-runner';
+String _$pushBoxesNotifierHash() => r'd370d75a6373751e9654c6c2c355152a70cf4b7a';
 
 abstract class _$PushBoxesNotifier extends $Notifier<PushBoxesState> {
   PushBoxesState build();

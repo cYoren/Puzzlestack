@@ -40,9 +40,9 @@ class ReconnectBoard extends GridBoard<ReconnectState> {
 
   @override
   List<ElementRef> get celebrationElements => [
-        for (var cell = 0; cell < state.puzzle.cellCount; cell++)
-          ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
-      ];
+    for (var cell = 0; cell < state.puzzle.cellCount; cell++)
+      ElementRef(GridBoard.cellKind, cell ~/ cols, cell % cols),
+  ];
 
   int _index(ElementRef element) => element.a * cols + element.b;
 

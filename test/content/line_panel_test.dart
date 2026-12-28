@@ -38,33 +38,47 @@ void main() {
         1,
         reason: 'panel #$i must have exactly one path',
       );
-      expect(engine.isSolved(puzzle, puzzle.solution.toSet()), isTrue,
-          reason: 'panel #$i: the stored answer obeys the rule');
+      expect(
+        engine.isSolved(puzzle, puzzle.solution.toSet()),
+        isTrue,
+        reason: 'panel #$i: the stored answer obeys the rule',
+      );
     }
   });
 
-  test('the clue floor holds: broken edges, squares, dots, both colours',
-      () {
+  test('the clue floor holds: broken edges, squares, dots, both colours', () {
     final rng = Random(13);
     for (var i = 0; i < 6; i++) {
       final puzzle = engine.generate(random: rng);
-      expect(puzzle.brokenCount, greaterThan(0),
-          reason: 'panel #$i: broken edges are mandatory');
-      expect(puzzle.squares.length,
-          greaterThanOrEqualTo(LinePanelEngine.minSquares),
-          reason: 'panel #$i: the minimiser may not strip the squares');
-      expect(puzzle.dots.length,
-          greaterThanOrEqualTo(LinePanelEngine.minDots),
-          reason: 'panel #$i: at least one dot');
-      expect(puzzle.squares.values.toSet(), {true, false},
-          reason: 'panel #$i: both square colours appear');
+      expect(
+        puzzle.brokenCount,
+        greaterThan(0),
+        reason: 'panel #$i: broken edges are mandatory',
+      );
+      expect(
+        puzzle.squares.length,
+        greaterThanOrEqualTo(LinePanelEngine.minSquares),
+        reason: 'panel #$i: the minimiser may not strip the squares',
+      );
+      expect(
+        puzzle.dots.length,
+        greaterThanOrEqualTo(LinePanelEngine.minDots),
+        reason: 'panel #$i: at least one dot',
+      );
+      expect(puzzle.squares.values.toSet(), {
+        true,
+        false,
+      }, reason: 'panel #$i: both square colours appear');
       for (final dot in puzzle.dots) {
         expect(dot, isNot(LinePanelEngine.start));
         expect(dot, isNot(LinePanelEngine.exit));
       }
       for (final edge in puzzle.solution) {
-        expect(puzzle.isPresent(edge), isTrue,
-            reason: 'panel #$i: the answer never uses a broken edge');
+        expect(
+          puzzle.isPresent(edge),
+          isTrue,
+          reason: 'panel #$i: the answer never uses a broken edge',
+        );
       }
     }
   });
@@ -83,12 +97,16 @@ void main() {
         1,
         reason: 'fallback #$i must have exactly one path',
       );
-      expect(engine.isSolved(puzzle, puzzle.solution.toSet()), isTrue,
-          reason: 'fallback #$i');
-      expect(puzzle.squares.length,
-          greaterThanOrEqualTo(LinePanelEngine.minSquares));
-      expect(puzzle.dots.length,
-          greaterThanOrEqualTo(LinePanelEngine.minDots));
+      expect(
+        engine.isSolved(puzzle, puzzle.solution.toSet()),
+        isTrue,
+        reason: 'fallback #$i',
+      );
+      expect(
+        puzzle.squares.length,
+        greaterThanOrEqualTo(LinePanelEngine.minSquares),
+      );
+      expect(puzzle.dots.length, greaterThanOrEqualTo(LinePanelEngine.minDots));
       expect(puzzle.brokenCount, greaterThan(0));
     }
   });

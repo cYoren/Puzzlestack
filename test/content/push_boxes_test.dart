@@ -39,10 +39,16 @@ void main() {
       );
       expect(solved, isNotNull, reason: 'level #$i');
       expect(solved!.par, puzzle.par, reason: 'level #$i');
-      expect(engine.deadBoxes(puzzle, puzzle.startBoxes), isEmpty,
-          reason: 'level #$i');
-      expect(engine.isSolved(puzzle, puzzle.startBoxes), isFalse,
-          reason: 'level #$i');
+      expect(
+        engine.deadBoxes(puzzle, puzzle.startBoxes),
+        isEmpty,
+        reason: 'level #$i',
+      );
+      expect(
+        engine.isSolved(puzzle, puzzle.startBoxes),
+        isFalse,
+        reason: 'level #$i',
+      );
     }
   });
 
@@ -55,8 +61,11 @@ void main() {
       // Every goal is live by construction, and every dead square is a
       // floor square, never a wall or a goal.
       for (final goal in puzzle.goals) {
-        expect(puzzle.deadSquares.contains(goal), isFalse,
-            reason: 'level #$i goal $goal');
+        expect(
+          puzzle.deadSquares.contains(goal),
+          isFalse,
+          reason: 'level #$i goal $goal',
+        );
       }
       for (final dead in puzzle.deadSquares) {
         expect(puzzle.walls.contains(dead), isFalse, reason: 'level #$i');

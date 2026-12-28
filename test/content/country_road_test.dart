@@ -24,13 +24,20 @@ void main() {
     expect(puzzle.cols, 5);
     expect(puzzle.regions.length, 25);
     for (var region = 0; region < kCountryRoadRegions; region++) {
-      expect(puzzle.cellsOfRegion(region).length, inInclusiveRange(3, 8),
-          reason: 'region $region size');
+      expect(
+        puzzle.cellsOfRegion(region).length,
+        inInclusiveRange(3, 8),
+        reason: 'region $region size',
+      );
     }
-    expect(puzzle.loopLength,
-        inInclusiveRange(kCountryRoadMinLoop, kCountryRoadMaxLoop));
-    expect(puzzle.clueCount,
-        inInclusiveRange(kCountryRoadMinClues, kCountryRoadMaxClues));
+    expect(
+      puzzle.loopLength,
+      inInclusiveRange(kCountryRoadMinLoop, kCountryRoadMaxLoop),
+    );
+    expect(
+      puzzle.clueCount,
+      inInclusiveRange(kCountryRoadMinClues, kCountryRoadMaxClues),
+    );
   });
 
   test('a dealt board is proven unique', () {
@@ -39,10 +46,16 @@ void main() {
       final puzzle = engine.generate(random: rng);
       final result = engine.solve(puzzle.regions, puzzle.clues, limit: 2);
       expect(result.complete, isTrue, reason: 'board #$i proof finished');
-      expect(result.solutions.length, 1,
-          reason: 'board #$i must have exactly one loop');
-      expect(result.solutions.first, puzzle.solution,
-          reason: 'board #$i: the proof must land on the stored answer');
+      expect(
+        result.solutions.length,
+        1,
+        reason: 'board #$i must have exactly one loop',
+      );
+      expect(
+        result.solutions.first,
+        puzzle.solution,
+        reason: 'board #$i: the proof must land on the stored answer',
+      );
     }
   });
 
@@ -55,13 +68,19 @@ void main() {
             .cellsOfRegion(entry.key)
             .where((cell) => puzzle.solution[cell] != 0)
             .length;
-        expect(entry.value, counted,
-            reason: 'board #$i region ${entry.key} number');
+        expect(
+          entry.value,
+          counted,
+          reason: 'board #$i region ${entry.key} number',
+        );
         // Dropping any remaining number must break uniqueness.
         final trial = Map<int, int>.of(puzzle.clues)..remove(entry.key);
         final result = engine.solve(puzzle.regions, trial, limit: 2);
-        expect(result.isUnique, isFalse,
-            reason: 'board #$i region ${entry.key} number is not needed');
+        expect(
+          result.isUnique,
+          isFalse,
+          reason: 'board #$i region ${entry.key} number is not needed',
+        );
       }
     }
   });
@@ -81,7 +100,8 @@ void main() {
           expect(
             puzzle.solution[cell] == 0 && puzzle.solution[next] == 0,
             isFalse,
-            reason: 'board #$i cells $cell and $next are unused '
+            reason:
+                'board #$i cells $cell and $next are unused '
                 'across a region border',
           );
         }
@@ -93,11 +113,16 @@ void main() {
     for (var i = 0; i < kCountryRoadFallbackBoards.length; i++) {
       final puzzle = engine.fallbackBoard(i);
       expect(puzzle.isLegal(puzzle.solution), isTrue, reason: 'fallback $i');
-      expect(engine.countSolutions(puzzle, limit: 2), 1,
-          reason: 'fallback $i must have exactly one loop');
-      expect(puzzle.clueCount,
-          inInclusiveRange(kCountryRoadMinClues, kCountryRoadMaxClues),
-          reason: 'fallback $i numbers');
+      expect(
+        engine.countSolutions(puzzle, limit: 2),
+        1,
+        reason: 'fallback $i must have exactly one loop',
+      );
+      expect(
+        puzzle.clueCount,
+        inInclusiveRange(kCountryRoadMinClues, kCountryRoadMaxClues),
+        reason: 'fallback $i numbers',
+      );
     }
   });
 
@@ -117,8 +142,7 @@ void main() {
     // verdict. Integration must add the catalog entry and regenerate
     // game_profiles.dart for this assertion to run.
     final profile = gameProfiles['country_road'];
-    expect(profile, isNotNull,
-        reason: 'country_road missing from the catalog');
+    expect(profile, isNotNull, reason: 'country_road missing from the catalog');
     expect(profile!.tier, GameTier.library);
     expect(profile.kind, CardKind.think);
     expect(profile.origin, GameOrigin.puzzle);

@@ -68,12 +68,21 @@ void main() {
           puzzle.startBoxes,
         );
         expect(solved, isNotNull, reason: 'level #$i must be solvable');
-        expect(solved!.par, puzzle.par,
-            reason: 'level #$i par is the push-optimal count');
-        expect(engine.isSolved(puzzle, puzzle.startBoxes), isFalse,
-            reason: 'level #$i does not start finished');
-        expect(engine.deadBoxes(puzzle, puzzle.startBoxes), isEmpty,
-            reason: 'level #$i does not start dead');
+        expect(
+          solved!.par,
+          puzzle.par,
+          reason: 'level #$i par is the push-optimal count',
+        );
+        expect(
+          engine.isSolved(puzzle, puzzle.startBoxes),
+          isFalse,
+          reason: 'level #$i does not start finished',
+        );
+        expect(
+          engine.deadBoxes(puzzle, puzzle.startBoxes),
+          isEmpty,
+          reason: 'level #$i does not start dead',
+        );
       }
     });
 
@@ -86,8 +95,11 @@ void main() {
         var pushes = 0;
         while (!engine.isSolved(puzzle, boxes)) {
           final found = engine.hint(puzzle, player, boxes);
-          expect(found, isNotNull,
-              reason: 'level #$i hint #$pushes must exist');
+          expect(
+            found,
+            isNotNull,
+            reason: 'level #$i hint #$pushes must exist',
+          );
           player = found!.player;
           boxes = found.boxes;
           pushes++;
@@ -144,8 +156,11 @@ void main() {
         isNull,
         reason: 'a cornered box really is unsolvable',
       );
-      expect(engine.hint(corner, cell(3, 3), {cell(1, 1)}), isNull,
-          reason: 'no hint out of a dead room');
+      expect(
+        engine.hint(corner, cell(3, 3), {cell(1, 1)}),
+        isNull,
+        reason: 'no hint out of a dead room',
+      );
 
       // Box flat against the top wall, goal not on that wall: it can slide
       // along the wall but never leave it.
@@ -191,10 +206,11 @@ void main() {
         player: cell(4, 4),
         boxes: {cell(2, 2), cell(3, 2), cell(3, 3)},
       );
-      expect(
-        engine.deadBoxes(frozen, {cell(2, 2), cell(3, 2), cell(3, 3)}),
-        {cell(2, 2), cell(3, 2), cell(3, 3)},
-      );
+      expect(engine.deadBoxes(frozen, {cell(2, 2), cell(3, 2), cell(3, 3)}), {
+        cell(2, 2),
+        cell(3, 2),
+        cell(3, 3),
+      });
     });
 
     test('the generator throws rather than deal an unproved room', () {
@@ -213,8 +229,7 @@ void main() {
       final start = container.read(pushBoxesProvider);
       int? legalDir;
       for (var dir = 0; dir < 4; dir++) {
-        if (engine.move(start.puzzle, start.player, start.boxes, dir) !=
-            null) {
+        if (engine.move(start.puzzle, start.player, start.boxes, dir) != null) {
           legalDir = dir;
           break;
         }
@@ -229,8 +244,11 @@ void main() {
       expect(back.player, start.player);
       expect(back.boxes, start.boxes);
       notifier.undo();
-      expect(container.read(pushBoxesProvider).player, start.player,
-          reason: 'undo with no history is a no-op');
+      expect(
+        container.read(pushBoxesProvider).player,
+        start.player,
+        reason: 'undo with no history is a no-op',
+      );
     });
 
     test('the hint is applied, and hinting to the end finishes at par', () {
@@ -242,8 +260,11 @@ void main() {
       var state = container.read(pushBoxesProvider);
       expect(state.pushes, 1);
       expect(state.hintBox, isNotNull);
-      expect(state.boxes, contains(state.hintBox),
-          reason: 'the pushed box is written into the state');
+      expect(
+        state.boxes,
+        contains(state.hintBox),
+        reason: 'the pushed box is written into the state',
+      );
       for (var i = 1; i < start.puzzle.par; i++) {
         notifier.hint();
       }
@@ -264,8 +285,7 @@ void main() {
         player: cell(3, 3),
         boxes: {cell(1, 1)},
       );
-      expect(dead.isDead, isTrue,
-          reason: 'the screen warning reads this flag');
+      expect(dead.isDead, isTrue, reason: 'the screen warning reads this flag');
       expect(dead.deadBoxes, {cell(1, 1)});
 
       final container = ProviderContainer();
@@ -280,11 +300,17 @@ void main() {
       expect(cleared.player, cleared.puzzle.startPlayer);
       expect(cleared.pushes, 0);
       expect(cleared.isSolved, isFalse);
-      expect(cleared.puzzle, same(solved.puzzle),
-          reason: 'restart keeps the same room');
+      expect(
+        cleared.puzzle,
+        same(solved.puzzle),
+        reason: 'restart keeps the same room',
+      );
       notifier.undo();
-      expect(container.read(pushBoxesProvider).isSolved, isTrue,
-          reason: 'restart itself is undoable');
+      expect(
+        container.read(pushBoxesProvider).isSolved,
+        isTrue,
+        reason: 'restart itself is undoable',
+      );
     });
   });
 }

@@ -134,8 +134,8 @@ class SpokesBoard extends GridBoard<SpokesState> {
       role: have == need
           ? MarkRole.success
           : have > need
-              ? MarkRole.error
-              : MarkRole.ink,
+          ? MarkRole.error
+          : MarkRole.ink,
       fraction: 0.42,
       weight: FontWeight.w900,
     );

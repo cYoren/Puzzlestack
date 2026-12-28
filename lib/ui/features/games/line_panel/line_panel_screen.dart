@@ -52,10 +52,7 @@ class LinePanelScreen extends ConsumerWidget {
       title: l10n.linePanelTitle,
       subtitle: l10n.linePanelSubtitle,
       actions: [
-        BoardGameActions(
-          onHint: notifier.hint,
-          onReset: notifier.newGame,
-        ),
+        BoardGameActions(onHint: notifier.hint, onReset: notifier.newGame),
       ],
       hud: [
         GameStat(

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "docs/CATALOG.md, lib/data/game_guides.dart, lib/l10n/app_en.arb",
-  "count": 201,
+  "count": 208,
   "games": [
     {
       "id": "change_blindness",
@@ -324,6 +324,27 @@
       ]
     },
     {
+      "id": "chocona",
+      "slug": "chocona",
+      "title": "Chocona",
+      "subtitle": "Shade rectangles. Numbers count shaded cells in each room.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Shade rectangles. Numbers count shaded cells in each room.",
+      "controls": "Tap a cell to cycle shaded, white, untouched.",
+      "walkthrough": [
+        "Step 1: Every shaded group must be a solid rectangle. Two rectangles never touch side to side, but they may touch at a corner.",
+        "Step 2: A number counts the shaded cells inside its room. It does not count rectangles, and a rectangle may cross into the next room.",
+        "Step 3: A 0 room is all white. A room whose number equals its size is all shaded.",
+        "Step 4: Three shaded cells in a 2 by 2 square force the fourth shaded, or the shape is not a rectangle.",
+        "Step 5: Decide every cell."
+      ],
+      "strategies": [
+        "Count cells, not rectangles: one room can hold parts of two rectangles.",
+        "A shaded group must fill its bounding box. A white cell inside the box breaks it."
+      ]
+    },
+    {
       "id": "clusters",
       "slug": "clusters",
       "title": "Clusters",
@@ -365,6 +386,26 @@
         "Always pick the color that absorbs the maximum number of new tiles.",
         "Look ahead to see which color will open up large sections.",
         "Work towards the edges of the board."
+      ]
+    },
+    {
+      "id": "country_road",
+      "slug": "country-road",
+      "title": "Country Road",
+      "subtitle": "Draw one loop through every region once.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Draw one loop through every region once. A number counts the loop cells in its region.",
+      "controls": "Drag between neighbouring cells to lay or lift a loop segment. Tap a cell to mark it unused.",
+      "walkthrough": [
+        "Step 1: The loop enters each region once and leaves once, so exactly two loop segments cross each region border.",
+        "Step 2: Two unused cells may not touch across a region border. If a cell is unused, its neighbours in other regions must carry loop.",
+        "Step 3: A number counts how many cells of its region the loop uses. Unnumbered regions are still visited.",
+        "Step 4: Close the loop with no branches and no second loop."
+      ],
+      "strategies": [
+        "A region with only two border crossings available has both doors forced.",
+        "Most cells carry loop. Mark a cell unused only when the rules force it."
       ]
     },
     {
@@ -788,6 +829,29 @@
       ]
     },
     {
+      "id": "line_panel",
+      "slug": "line-panel",
+      "title": "Line Panel",
+      "subtitle": "Separate black from white with one line.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Draw one line that separates black squares from white squares.",
+      "controls": "Tap an edge to draw or erase it, or drag from one point to the next.",
+      "walkthrough": [
+        "Step 1: Draw one path from the filled start point at the bottom left to the ringed exit at the top right.",
+        "Step 2: Broken edges with a cross are missing. The path can never use them.",
+        "Step 3: The path must pass through every ringed dot.",
+        "Step 4: Your line cuts the panel into regions. No region may hold both a black square and a white square.",
+        "Step 5: Squares of the same colour may share a region or sit apart. Only mixing is forbidden."
+      ],
+      "strategies": [
+        "Where a black and a white square touch, the line must pass between them.",
+        "A dot in a corner of the lattice has few ways through. Route those first.",
+        "Broken edges are information: they force the line around the gap.",
+        "If the line reaches the exit but a region still mixes colours, reroute around the offending square, not the whole panel."
+      ]
+    },
+    {
       "id": "linjat",
       "slug": "linjat",
       "title": "Linjat",
@@ -968,6 +1032,29 @@
       "strategies": [
         "If a '1' touches only one unrevealed tile, that tile MUST be a mine.",
         "Once you've flagged the correct number of mines around a number, all its other adjacent tiles are safe."
+      ]
+    },
+    {
+      "id": "molecule_slide",
+      "slug": "molecule-slide",
+      "title": "Molecule Slide",
+      "subtitle": "Slide atoms into the molecule.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Slide the atoms into the H-O-H molecule.",
+      "controls": "Tap an atom, then tap an arrow or a cell in its row or column. Dragging an atom also slides it.",
+      "walkthrough": [
+        "Step 1: Tap an atom. Arrows show the directions it can slide.",
+        "Step 2: A sliding atom does not stop where you tap. It travels until a wall or another atom stops it.",
+        "Step 3: Use atoms as stoppers for each other: park one atom where the next atom needs to halt.",
+        "Step 4: Build H-O-H in a horizontal line, oxygen in the middle, anywhere on the board.",
+        "Step 5: The counter shows your slides against par, the fewest possible. Undo and restart are always there."
+      ],
+      "strategies": [
+        "Plan the last slide first: the molecule needs three free cells in a row with a stopper at one end.",
+        "An atom against a wall is a reliable stopper. An atom in open space is a moving one.",
+        "If an atom overshoots, slide it back against a different stopper instead of restarting.",
+        "The two H atoms are interchangeable. Either one can take either side of the O."
       ]
     },
     {
@@ -1204,6 +1291,47 @@
       ]
     },
     {
+      "id": "push_boxes",
+      "slug": "push-boxes",
+      "title": "Push Boxes",
+      "subtitle": "Push every box onto a target square.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Push every box onto a target square. You can only push, never pull, and only one box at a time.",
+      "controls": "Tap a square next to you to step or push that way. Tapping the box beside you pushes it. Undo and restart are always under the board.",
+      "walkthrough": [
+        "Step 1: Stand behind a box and tap it to push it one square. The square beyond the box must be free.",
+        "Step 2: A box in a corner or flat against a wall can never come back, unless its target is there. The game warns you the moment a box is stuck for good.",
+        "Step 3: Think about the order: a box pushed home early can block the others.",
+        "Step 4: Par is the fewest pushes the room can be finished in. Finishing at all counts."
+      ],
+      "strategies": [
+        "Keep boxes off walls until they are sliding along the wall toward their target.",
+        "Before a push, check where you will be standing after it.",
+        "Undo is part of the game, not a failure."
+      ]
+    },
+    {
+      "id": "reconnect",
+      "slug": "reconnect",
+      "title": "Reconnect",
+      "subtitle": "Rotate tiles so every wire joins one network.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Rotate tiles so every wire joins one network.",
+      "controls": "Tap a tile to rotate it. Use the direction chips to switch between clockwise and counterclockwise.",
+      "walkthrough": [
+        "Step 1: Every wire end must meet a wire end on the next tile. Nothing may point off the board.",
+        "Step 2: Tiles lit from the centre tile are connected to it. Grow the lit region until it covers the board.",
+        "Step 3: Corner tiles and endpoints on the edge have few legal turns. Start there.",
+        "Step 4: The board is done when all 25 tiles are lit and no wire dangles."
+      ],
+      "strategies": [
+        "An endpoint on the edge can never point outward, which fixes its turn early.",
+        "A tee has exactly one missing side. Find which neighbour must stay unwired."
+      ]
+    },
+    {
       "id": "seismic",
       "slug": "seismic",
       "title": "Ripple Effect",
@@ -1417,6 +1545,27 @@
         "A '0' means no lines can surround it; mark them with 'x' to visually eliminate them.",
         "Adjacent '3's always have parallel lines on their outer edges and a line between them.",
         "The loop cannot branch or intersect itself, which helps logically force paths."
+      ]
+    },
+    {
+      "id": "spokes",
+      "slug": "spokes",
+      "title": "Spokes",
+      "subtitle": "Match every hub number. One connected network.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Connect the hubs with spokes so every hub holds exactly its number of spokes and all hubs form one connected network. A spoke may only join a pair of hubs marked with a socket dot.",
+      "controls": "Drag from a hub to a neighbouring hub to lay or lift a spoke. Tapping a hub, then a neighbour, does the same. Diagonals never cross.",
+      "walkthrough": [
+        "Step 1: Find a hub whose number equals its socket dots. Every socket around it must carry a spoke.",
+        "Step 2: A hub that reaches its number is done: every other socket around it stays empty.",
+        "Step 3: A diagonal spoke rules out the diagonal that would cross it.",
+        "Step 4: Watch for a group of hubs that could be cut off. The network must stay in one piece."
+      ],
+      "strategies": [
+        "Start at the corners and edges, where hubs have fewer sockets.",
+        "A hub numbered 1 is a dead end: its one spoke is forced once the other sockets are ruled out.",
+        "If a hub goes over its number it turns red. Lift a spoke; nothing here is permanent."
       ]
     },
     {

@@ -59,8 +59,7 @@ class SpokesState extends PuzzleState {
       puzzle: puzzle,
       spokes: spokes ?? this.spokes,
       history: history ?? this.history,
-      selectedHub:
-          clearSelected ? null : (selectedHub ?? this.selectedHub),
+      selectedHub: clearSelected ? null : (selectedHub ?? this.selectedHub),
       hintEdge: clearHint ? null : (hintEdge ?? this.hintEdge),
       isSolved: isSolved ?? this.isSolved,
     );
@@ -154,18 +153,13 @@ class SpokesNotifier extends _$SpokesNotifier {
     _apply({...state.puzzle.solution}, clearSelected: true);
   }
 
-  void _apply(
-    Set<int> spokes, {
-    bool clearSelected = false,
-    int? hintEdge,
-  }) {
+  void _apply(Set<int> spokes, {bool clearSelected = false, int? hintEdge}) {
     final history = [...state.history, state.spokes];
     state = state.copyWith(
       spokes: spokes,
-      history:
-          history.length > 200
-              ? history.sublist(history.length - 200)
-              : history,
+      history: history.length > 200
+          ? history.sublist(history.length - 200)
+          : history,
       clearSelected: clearSelected,
       hintEdge: hintEdge,
       clearHint: hintEdge == null,
