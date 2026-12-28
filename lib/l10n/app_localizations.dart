@@ -11908,6 +11908,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore purchase'**
   String get plusRestore;
+
+  /// No description provided for @palisadeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Palisade'**
+  String get palisadeTitle;
+
+  /// No description provided for @palisadeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall off regions of five. Numbers count a cell\'s walls.'**
+  String get palisadeSubtitle;
+
+  /// No description provided for @palisadeRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions'**
+  String get palisadeRegions;
+
+  /// No description provided for @palisadeWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'REGIONS WALLED!'**
+  String get palisadeWinTitle;
+
+  /// No description provided for @palisadeWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every region holds five cells, every number counts its walls.'**
+  String get palisadeWinMessage;
+
+  /// No description provided for @yinYangTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yin-Yang'**
+  String get yinYangTitle;
+
+  /// No description provided for @yinYangSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade so each colour is one connected shape. No 2x2 block.'**
+  String get yinYangSubtitle;
+
+  /// No description provided for @yinYangDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get yinYangDecided;
+
+  /// No description provided for @yinYangWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'TWO SHAPES, ONE BOARD!'**
+  String get yinYangWinTitle;
+
+  /// No description provided for @yinYangWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Each colour is one connected shape, and no 2x2 block.'**
+  String get yinYangWinMessage;
+
+  /// No description provided for @edgeMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge Match'**
+  String get edgeMatchTitle;
+
+  /// No description provided for @edgeMatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match every touching number.'**
+  String get edgeMatchSubtitle;
+
+  /// No description provided for @edgeMatchPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiles placed'**
+  String get edgeMatchPlaced;
+
+  /// No description provided for @edgeMatchWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EVERY EDGE MATCHES!'**
+  String get edgeMatchWinTitle;
+
+  /// No description provided for @edgeMatchWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every touching pair shows the same number.'**
+  String get edgeMatchWinMessage;
+
+  /// No description provided for @castleWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Castle Wall'**
+  String get castleWallTitle;
+
+  /// No description provided for @castleWallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall in the white clues. Keep black clues out.'**
+  String get castleWallSubtitle;
+
+  /// No description provided for @castleWallSegments.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall segments'**
+  String get castleWallSegments;
+
+  /// No description provided for @castleWallWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WALL CLOSED!'**
+  String get castleWallWinTitle;
+
+  /// No description provided for @castleWallWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'White clues inside, black clues outside, arrows counted.'**
+  String get castleWallWinMessage;
+
+  /// No description provided for @stitchesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitches'**
+  String get stitchesTitle;
+
+  /// No description provided for @stitchesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One stitch between neighbouring regions'**
+  String get stitchesSubtitle;
+
+  /// No description provided for @stitchesPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitched'**
+  String get stitchesPlaced;
+
+  /// No description provided for @stitchesWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sewn up'**
+  String get stitchesWinTitle;
+
+  /// No description provided for @stitchesWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every neighbouring pair of regions is stitched.'**
+  String get stitchesWinMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -200,6 +200,11 @@ import '../ui/features/games/yajilin/yajilin_metadata.dart';
 import '../ui/features/games/polyomino_tiling/polyomino_tiling_metadata.dart';
 
 import '../ui/features/games/conundrum_anagram/conundrum_anagram_metadata.dart';
+import '../ui/features/games/palisade/palisade_metadata.dart';
+import '../ui/features/games/yin_yang/yin_yang_metadata.dart';
+import '../ui/features/games/edge_match/edge_match_metadata.dart';
+import '../ui/features/games/castle_wall/castle_wall_metadata.dart';
+import '../ui/features/games/stitches/stitches_metadata.dart';
 
 List<GameMetadata>? _cachedGames;
 
@@ -396,5 +401,10 @@ List<GameMetadata> _buildGameList() {
     netslideMetadata,
     signpostMetadata,
     twiddleMetadata,
+    palisadeMetadata,
+    yinYangMetadata,
+    edgeMatchMetadata,
+    castleWallMetadata,
+    stitchesMetadata,
   ];
 }

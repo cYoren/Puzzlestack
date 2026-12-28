@@ -4,7 +4,7 @@ Status: current, checked 2026-12-26. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 189 visible games (103 Deck, 86 Library)
+Coverage: all 194 visible games (103 Deck, 91 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -29,8 +29,8 @@ listed five unported Tatham puzzles and missed Net for the same reason.
 
 ## Simon Tatham's Portable Puzzle Collection: all 40
 
-32 in app as the same decision, 4 as a variant, 4 absent:
-Black Box, Net, Palisade, Undead. Mosaic and Tracks entered Library in Wave 1, 2026-12-27.
+33 in app as the same decision, 4 as a variant, 3 absent:
+Black Box, Net, Undead. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, 2026-12-27.
 
 | Canonical | Status | In app as | Also called | Note |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Black Box, Net, Palisade, Undead. Mosaic and Tracks entered Library in Wave 1, 2
 | Mosaic | in_app | `mosaic` | mosaic | Clue counts black cells in 3x3 block. |
 | Net | absent | - | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Pipes in app is NOT this, see Numberlink. |
 | Netslide | in_app | `netslide` (Netslide) | net slide | Slide rows/columns to reconnect network. |
-| Palisade | absent | - | palisade | Divide into equal areas, clue counts border edges. |
+| Palisade | in_app | `palisade` | palisade | Divide into equal areas, clue counts border edges. |
 | Pattern | in_app | `nonogram` (Nonogram) | nonogram, picross, griddlers, paint by numbers, hanjie |  |
 | Pearl | in_app | `masyu` (Masyu Loop) | masyu, pearl |  |
 | Pegs | in_app | `pegs` (Pegs) | peg solitaire |  |
@@ -120,17 +120,17 @@ Brand names stay out of app titles: use the app name in the third column.
 | Einstein Riddle | in_app | `einstein_riddle` (House Logic) | zebra puzzle, einstein riddle, house logic |  |
 | Aquarium | in_app | `aquarium` | aquarium, water tanks | Tanks, water level, row/column counts. |
 | Suguru | in_app | `suguru` | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
-| Yin-Yang | absent | - | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
+| Yin-Yang | in_app | `yin_yang` | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
 | LITS | absent | - | lits | Shade tetrominoes, no 2x2, connected. |
 | Shakashaka | absent | - | shakashaka | Place triangles, white regions rectangular. |
 | Aqre | absent | - | aqre |  |
 | Country Road | absent | - | country road | Loop through regions, counts per region. |
-| Castle Wall | absent | - | castle wall | Loop, clues inside/outside. |
+| Castle Wall | in_app | `castle_wall` | castle wall | Loop, clues inside/outside. |
 | Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
 | Chocona | absent | - | chocona | Shade rectangles, region counts. |
 | Creek | absent | - | creek | Corner clues, shade land, one river. |
-| Stitches | absent | - | stitches | Join touching regions with one stitch each. |
-| Tetravex | absent | - | tetravex, edge matching tiles |  |
+| Stitches | in_app | `stitches` | stitches | Join touching regions with one stitch each. |
+| Tetravex | in_app | `edge_match` | tetravex, edge matching tiles, edge match | Shipped as Edge Match. |
 | Atomix | absent | - | atomix, katomic | Slide atoms to form molecule. |
 | Hexalate | absent | - | hexalate | Rotate hex tiles, touching colours match. |
 | Sokoban | absent | - | sokoban, push boxes, boxoban | Brand check, app name would be Push Boxes. |

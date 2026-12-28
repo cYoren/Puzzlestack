@@ -1,6 +1,6 @@
 {
   "generatedFrom": "docs/CATALOG.md, lib/data/game_guides.dart, lib/l10n/app_en.arb",
-  "count": 189,
+  "count": 194,
   "games": [
     {
       "id": "change_blindness",
@@ -262,6 +262,26 @@
       ]
     },
     {
+      "id": "castle_wall",
+      "slug": "castle-wall",
+      "title": "Castle Wall",
+      "subtitle": "Wall in the white clues. Keep black clues out.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Draw one loop walling in white clues and keeping black clues out. Arrows count wall segments running parallel in that direction.",
+      "controls": "Tap an edge to lay or lift wall. Tap a cell to note inside or outside.",
+      "walkthrough": [
+        "Step 1: The loop never enters a clue cell.",
+        "Step 2: White inside, black outside, grey either.",
+        "Step 3: An arrow counts collinear wall segments past other clues, perpendicular wall does not count.",
+        "Step 4: Close one loop."
+      ],
+      "strategies": [
+        "This is not Yajilin: arrows count wall, not cells seen.",
+        "The loop turns at every visited cell, never branches."
+      ]
+    },
+    {
       "id": "clusters",
       "slug": "clusters",
       "title": "Clusters",
@@ -366,6 +386,26 @@
         "Look for pairs that can only be formed in one specific location.",
         "Work from the edges and corners inward.",
         "Keep track of which dominoes (e.g., 2-3, 4-4) you have already placed."
+      ]
+    },
+    {
+      "id": "edge_match",
+      "slug": "edge-match",
+      "title": "Edge Match",
+      "subtitle": "Match every touching number.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Place every tile so touching edges match numbers.",
+      "controls": "Tap a tray tile then tap a cell, or drag it. Tap a placed tile to return it.",
+      "walkthrough": [
+        "Step 1: Tiles never rotate.",
+        "Step 2: A mismatched placement is refused.",
+        "Step 3: Rare numbers narrow where a tile can go.",
+        "Step 4: Fill the board, every edge matching."
+      ],
+      "strategies": [
+        "Start from the rarest edge number.",
+        "Return a tile freely, nothing is locked."
       ]
     },
     {
@@ -996,6 +1036,26 @@
       ]
     },
     {
+      "id": "palisade",
+      "slug": "palisade",
+      "title": "Palisade",
+      "subtitle": "Wall off regions of five. Numbers count a cell's walls.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Wall off regions of five cells. Each number counts walls around its cell, outer border included.",
+      "controls": "Tap an edge to build or remove a wall.",
+      "walkthrough": [
+        "Step 1: Every region holds exactly five cells.",
+        "Step 2: A corner number starts at 2, the outer border counts.",
+        "Step 3: A satisfied number opens its remaining edges.",
+        "Step 4: Close every region at five."
+      ],
+      "strategies": [
+        "Regions never exceed five cells.",
+        "Walls never leave a region split in two."
+      ]
+    },
+    {
       "id": "path_finder",
       "slug": "path-finder",
       "title": "Path Finder",
@@ -1251,6 +1311,26 @@
         "A '0' means no lines can surround it; mark them with 'x' to visually eliminate them.",
         "Adjacent '3's always have parallel lines on their outer edges and a line between them.",
         "The loop cannot branch or intersect itself, which helps logically force paths."
+      ]
+    },
+    {
+      "id": "stitches",
+      "slug": "stitches",
+      "title": "Stitches",
+      "subtitle": "One stitch between neighbouring regions",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Stitch each pair of neighbouring regions once. Numbers count holes in the row or column.",
+      "controls": "Drag from a cell to a neighbour to lay or lift a stitch, or tap both cells.",
+      "walkthrough": [
+        "Step 1: Regions touching at a corner need no stitch.",
+        "Step 2: Each cell holds at most one hole.",
+        "Step 3: Row and column numbers count holes exactly.",
+        "Step 4: Stitch every neighbouring pair once."
+      ],
+      "strategies": [
+        "A full row or column takes no more holes.",
+        "A pair already stitched needs no second stitch."
       ]
     },
     {
@@ -1512,6 +1592,26 @@
       "strategies": [
         "Clue cells cannot be visited by the loop and cannot be shaded black.",
         "If a cell is shaded black, the loop must travel around it."
+      ]
+    },
+    {
+      "id": "yin_yang",
+      "slug": "yin-yang",
+      "title": "Yin-Yang",
+      "subtitle": "Shade so each colour is one connected shape. No 2x2 block.",
+      "category": "logic",
+      "tier": "library",
+      "objective": "Shade cells black or white so each colour is one connected shape and no 2 by 2 block is one colour.",
+      "controls": "Tap a cell to cycle black, white, untouched.",
+      "walkthrough": [
+        "Step 1: Given cells are fixed.",
+        "Step 2: Three of one colour in a 2 by 2 block forces the fourth.",
+        "Step 3: Keep each colour connected, never strand a pocket.",
+        "Step 4: Decide every cell."
+      ],
+      "strategies": [
+        "Border colours form two arcs.",
+        "A colour cut in two can never reconnect."
       ]
     },
     {
