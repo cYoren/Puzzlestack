@@ -638,8 +638,7 @@ class L10nGameHelpers {
   }
 
   /// Subtitles that name a touch gesture, in their mouse-and-keyboard wording.
-  static final Map<String, String Function(AppLocalizations)>
-  _desktopSubtitleMap = {
+  static final Map<String, String Function(AppLocalizations)> _desktopSubtitleMap = {
     'lights_out': (l) => l.lightsOutSubtitleDesktop,
     'prime_hunter': (l) => l.primeHunterSubtitleDesktop,
     'divisibility_dash': (l) => l.divisibilityDashSubtitleDesktop,
@@ -652,11 +651,8 @@ class L10nGameHelpers {
   static String getGameSubtitle(BuildContext context, String gameId) {
     final l10n = AppLocalizations.of(context)!;
     // Mouse and keyboard platforms get "click" where phones get "tap".
-    final factory =
-        (usesPointer(context) ? _desktopSubtitleMap[gameId] : null) ??
+    final factory = (usesPointer(context) ? _desktopSubtitleMap[gameId] : null) ??
         _subtitleMap[gameId];
-    return factory != null
-        ? factory(l10n)
-        : 'CHALLENGE AND TRAIN YOUR COGNITIVE SKILLS.';
+    return factory != null ? factory(l10n) : 'CHALLENGE AND TRAIN YOUR COGNITIVE SKILLS.';
   }
 }

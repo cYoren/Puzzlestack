@@ -1801,7 +1801,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aqreSubtitle =>
-      'Shade one connected group. Never four in a row, either colour.';
+      'One shaded group. Never four in a row of either colour.';
 
   @override
   String get aqreDecided => 'Decided';

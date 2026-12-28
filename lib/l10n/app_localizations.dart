@@ -3500,7 +3500,7 @@ abstract class AppLocalizations {
   /// No description provided for @aqreSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Shade one connected group. Never four in a row, either colour.'**
+  /// **'One shaded group. Never four in a row of either colour.'**
   String get aqreSubtitle;
 
   /// No description provided for @aqreDecided.

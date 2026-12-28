@@ -5146,7 +5146,7 @@ const Map<String, GameGuide> gameGuides = {
   "aqre": GameGuide(
     title: "Aqre",
     category: "LOGIC",
-    objective: "Shade one connected group. Never four in a row, either colour.",
+    objective: "One shaded group. Never four in a row of either colour.",
     controls: "Tap a cell to cycle shaded, white, untouched.",
     walkthrough: [
       "Step 1: A number counts the shaded cells in its whole region. The numbered cell may itself be shaded.",

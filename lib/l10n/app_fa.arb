@@ -560,7 +560,7 @@
   "creekWinTitle": "ONE CREEK!",
   "creekWinMessage": "Every corner counts its black cells, and the white creek runs as one.",
   "aqreTitle": "Aqre",
-  "aqreSubtitle": "Shade one connected group. Never four in a row, either colour.",
+  "aqreSubtitle": "One shaded group. Never four in a row of either colour.",
   "aqreDecided": "Decided",
   "aqreWinTitle": "NO FOUR IN A ROW!",
   "aqreWinMessage": "One connected group, every count met, no four in a row.",
