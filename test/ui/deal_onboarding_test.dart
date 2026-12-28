@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:puzzle/data/deal_preferences.dart';
 import 'package:puzzle/data/key_value_store.dart';
+import 'package:puzzle/data/game_profiles.dart';
 import 'package:puzzle/data/models/user_data.dart';
 import 'package:puzzle/data/repositories/game_stats_repository.dart';
 import 'package:puzzle/data/repositories/user_repository.dart';
@@ -134,6 +135,108 @@ void main() {
 
   tearDown(() async {
     await Hive.close();
+  });
+
+  testWidgets('narrow hint cards keep both groups of actions reachable', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(280, 740));
+    await tester.pumpWidget(
+      _app(
+        home: const FeedScreen(startGameId: 'futoshiki'),
+        store: _storeWith(const DealPreferences(onboardingCompleted: true)),
+      ),
+    );
+    await tester.pump();
+    final hint = tester.getRect(find.byTooltip('Hint'));
+    final hide = tester.getRect(find.byTooltip('Hide from the deal'));
+    expect(hide.top, greaterThanOrEqualTo(hint.bottom));
+    expect(hide.right, lessThanOrEqualTo(280));
+    expect(hide.size, const Size(44, 44));
+    expect(tester.takeException(), isNull);
+    await _teardown(tester);
+  });
+
+  testWidgets('the opening goal wraps on a narrow phone', (tester) async {
+    _sizeTo(tester, const Size(360, 740));
+    await tester.pumpWidget(
+      _app(
+        home: const FeedScreen(startGameId: 'water_sort'),
+        store: _storeWith(),
+      ),
+    );
+    await tester.pump();
+    final goal = find.byKey(const ValueKey('feed_goal_water_sort'));
+    expect(tester.widget<Text>(goal).maxLines, 2);
+    expect(tester.getSize(goal).height, greaterThan(20));
+    await _teardown(tester);
+  });
+
+  testWidgets('Hide replaces the current card and Undo restores eligibility', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(360, 740));
+    final repository = _FakeUserRepository();
+    final store = _storeWith(const DealPreferences(onboardingCompleted: true));
+    await tester.pumpWidget(
+      _app(
+        home: const FeedScreen(startGameId: 'water_sort'),
+        store: store,
+        repository: repository,
+      ),
+    );
+    await tester.pump();
+    final water = find.byKey(const ValueKey('feed_goal_water_sort'));
+    expect(water, findsOneWidget);
+    await tester.tap(find.byTooltip('Hide from the deal'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(water, findsNothing);
+    expect(repository.data!.hiddenGameIds, contains('water_sort'));
+    expect(find.text(' / ${deckIds.length - 1}'), findsOneWidget);
+    expect(_readPrefs(store).quickSkips, isEmpty);
+    final undo = AppLocalizations.of(
+      tester.element(find.byType(FeedScreen)),
+    )!.undo;
+    expect(
+      tester.getBottomLeft(find.byType(SnackBarAction)).dy,
+      lessThan(tester.getTopLeft(find.text("NEXT")).dy),
+    );
+    await tester.tap(find.text(undo));
+    await tester.pump();
+    expect(repository.data!.hiddenGameIds, isEmpty);
+    expect(find.text(' / ${deckIds.length}'), findsOneWidget);
+    expect(water, findsNothing);
+    await _teardown(tester);
+  });
+
+  testWidgets('restoring a game hidden before launch updates the live deck', (
+    tester,
+  ) async {
+    _sizeTo(tester, const Size(400, 800));
+    final repository = _FakeUserRepository(
+      UserData.initial().copyWith(hiddenGameIds: ['sudoku']),
+    );
+    await tester.pumpWidget(
+      _app(
+        home: const FeedScreen(),
+        store: _storeWith(),
+        repository: repository,
+      ),
+    );
+    await tester.pump();
+    expect(find.text(' / ${deckIds.length - 1}'), findsOneWidget);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(FeedScreen)),
+      listen: false,
+    );
+    final notifier = container.read(userDataProvider.notifier);
+    notifier.setGameHidden('sudoku', value: false);
+    notifier.setGameHidden('sudoku', value: false);
+    await tester.pump();
+    expect(find.text(' / ${deckIds.length}'), findsOneWidget);
+    expect(repository.data!.hiddenGameIds, isEmpty);
+    await _teardown(tester);
   });
 
   testWidgets('fresh install shows DealTunerCard on the Deal', (tester) async {
@@ -377,8 +480,10 @@ void main() {
 
   const List<Size> sizes = <Size>[
     Size(320, 640),
+    Size(360, 740),
     Size(400, 800),
     Size(800, 1024),
+    Size(1280, 800),
   ];
 
   for (final Size size in sizes) {
@@ -422,6 +527,20 @@ void main() {
         expect(
           find.byKey(const ValueKey<String>('feed_dislike_futoshiki')),
           findsOneWidget,
+        );
+        for (final action in [
+          find.byTooltip('Add to favourites'),
+          find.byTooltip('Less like this'),
+          find.byTooltip('Hide from the deal'),
+        ]) {
+          final target = tester.getSize(action);
+          expect(target.width, greaterThanOrEqualTo(44));
+          expect(target.height, greaterThanOrEqualTo(44));
+        }
+        final next = find.byIcon(Icons.keyboard_arrow_down_rounded);
+        expect(
+          tester.getCenter(next).dy,
+          lessThan(tester.getTopLeft(find.byTooltip('Less like this')).dy),
         );
         expect(tester.takeException(), isNull);
         await _teardown(tester);

@@ -94,7 +94,7 @@ class SpotlightTrackScreen extends ConsumerWidget {
                   radius: DesignSystem.radiusSM,
                   child: Text(
                     'SCORE: ${state.score}',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: DesignSystem.primary),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: DesignSystem.accent(context)),
                   ),
                 ),
               ],

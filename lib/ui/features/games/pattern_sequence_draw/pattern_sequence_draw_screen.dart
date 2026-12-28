@@ -201,7 +201,7 @@ class _PatternSequenceDrawScreenState extends ConsumerState<PatternSequenceDrawS
             child: Text(
               '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: DesignSystem.primary,
+                    color: DesignSystem.accent(context),
                     fontWeight: FontWeight.bold,
                   ),
             ),
@@ -246,7 +246,7 @@ class _PatternSequenceDrawScreenState extends ConsumerState<PatternSequenceDrawS
                       final isUserTapped = !_isPlayingSequence && _userSequence.contains(index);
 
                       Color dotColor = isDark ? Colors.white24 : Colors.black12;
-                      if (isTargetActive) dotColor = DesignSystem.primary;
+                      if (isTargetActive) dotColor = DesignSystem.accent(context);
                       if (isUserTapped) dotColor = DesignSystem.gameGreen;
 
                       return GestureDetector(
@@ -265,7 +265,7 @@ class _PatternSequenceDrawScreenState extends ConsumerState<PatternSequenceDrawS
                             boxShadow: isTargetActive || isUserTapped
                                 ? [
                                     BoxShadow(
-                                      color: (isTargetActive ? DesignSystem.primary : DesignSystem.gameGreen)
+                                      color: (isTargetActive ? DesignSystem.accent(context) : DesignSystem.gameGreen)
                                           .withValues(alpha: 0.4),
                                       blurRadius: 8,
                                       offset: const Offset(0, 2),

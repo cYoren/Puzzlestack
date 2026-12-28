@@ -172,7 +172,7 @@ class _WordAssociationRecallScreenState extends ConsumerState<WordAssociationRec
         Text(
           'Pair ${_studyIndex + 1} of ${_pairs.length}',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
         ),
         const SizedBox(height: DesignSystem.spaceMD),
@@ -241,7 +241,7 @@ class _WordAssociationRecallScreenState extends ConsumerState<WordAssociationRec
         Text(
           'Question ${_recallIndex + 1} of ${_pairs.length}',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
         ),
         const SizedBox(height: DesignSystem.spaceMD),

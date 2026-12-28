@@ -113,7 +113,7 @@ class _ArithmeticChainScreenState extends ConsumerState<ArithmeticChainScreen> {
     if (state.phase == GamePhase.sequence) {
       if (state.currentOpIndex == -1) {
         text = state.startValue.toString();
-        color = DesignSystem.primary;
+        color = DesignSystem.accent(context);
       } else {
         final op = state.operations[state.currentOpIndex];
         text = '${op['op']} ${op['val']}';
@@ -162,7 +162,7 @@ class _ArithmeticChainScreenState extends ConsumerState<ArithmeticChainScreen> {
     switch (op) {
       case '+': return DesignSystem.success;
       case '-': return DesignSystem.error;
-      case '×': return DesignSystem.primary;
+      case '×': return DesignSystem.accent(context);
       case '÷': return DesignSystem.accentBerry;
       default: return Theme.of(context).colorScheme.onSurface;
     }

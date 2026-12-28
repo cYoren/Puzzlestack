@@ -104,7 +104,7 @@ class _RunningMemorySpanScreenState extends ConsumerState<RunningMemorySpanScree
 
   Widget _buildPhaseIndicator(RunningMemorySpanState state, AppLocalizations l10n) {
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == RunningSpanPhase.instruction) {
       text = l10n.runningSpanPrepareRecall(state.recallCount);
       color = DesignSystem.accentAmber;
@@ -150,10 +150,10 @@ class _RunningMemorySpanScreenState extends ConsumerState<RunningMemorySpanScree
         child: state.currentCharacter.isNotEmpty
             ? Text(
                 state.currentCharacter,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 128,
                   fontWeight: FontWeight.w900,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
               )
             : const SizedBox(),
@@ -227,7 +227,7 @@ class _RunningMemorySpanScreenState extends ConsumerState<RunningMemorySpanScree
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.timeLeft.toUpperCase(), '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.timeLeft.toUpperCase(), '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.runningSpanNItems.toUpperCase(), '${state.recallCount}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.score.toUpperCase(), '${state.score}', DesignSystem.success, isSmall),
         ],

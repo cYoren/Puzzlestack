@@ -164,7 +164,7 @@ class BoardGameChip extends StatelessWidget {
     final onSurface = Theme.of(context).colorScheme.onSurface;
     return TangibleButton(
       color: selected
-          ? DesignSystem.primary
+          ? DesignSystem.accent(context)
           : Theme.of(context).colorScheme.surface,
       shadowColor: Theme.of(context).colorScheme.outline,
       depth: selected ? 2 : 3,
@@ -182,7 +182,7 @@ class BoardGameChip extends StatelessWidget {
           fontSize: DesignSystem.fontSizeXS,
           fontWeight: FontWeight.w800,
           letterSpacing: 0.6,
-          color: selected ? Colors.white : onSurface,
+          color: selected ? DesignSystem.onAccent(context) : onSurface,
         ),
       ),
     );

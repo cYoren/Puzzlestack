@@ -106,7 +106,7 @@ class _ObjectDisplacementScreenState extends ConsumerState<ObjectDisplacementScr
   Widget _buildPhaseIndicator(ObjectDisplacementState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == DisplacementPhase.memorize) {
       text = l10n.phaseMemorizePlacements;
       color = DesignSystem.accentAmber;
@@ -225,7 +225,7 @@ class _ObjectDisplacementScreenState extends ConsumerState<ObjectDisplacementScr
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statItems, '${state.itemCount}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

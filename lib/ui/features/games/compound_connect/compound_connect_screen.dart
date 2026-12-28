@@ -86,22 +86,22 @@ class _CompoundConnectScreenState extends ConsumerState<CompoundConnectScreen> {
                     children: [
                       TangibleContainer(
                         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-                        color: DesignSystem.gameIndigo,
-                        shadowColor: const Color(0xFF4F46E5),
+                        color: DesignSystem.accent(context),
+                        shadowColor: DesignSystem.primaryShadow,
                         depth: 4,
                         child: Text(
                           state.prefix,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 32,
                             fontWeight: FontWeight.w900,
-                            color: Colors.white,
+                            color: DesignSystem.onAccent(context),
                             letterSpacing: 2,
                           ),
                         ),
                       ),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: DesignSystem.spaceMD),
-                        child: Icon(Icons.add_rounded, size: 32, color: DesignSystem.gameIndigo),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceMD),
+                        child: Icon(Icons.add_rounded, size: 32, color: DesignSystem.accent(context)),
                       ),
                       TangibleContainer(
                         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -145,10 +145,10 @@ class _CompoundConnectScreenState extends ConsumerState<CompoundConnectScreen> {
                         child: Center(
                           child: Text(
                             option,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w800,
-                              color: DesignSystem.gameIndigo,
+                              color: DesignSystem.accent(context),
                             ),
                           ),
                         ),

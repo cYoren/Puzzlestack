@@ -95,11 +95,11 @@ class _MentalMappingScreenState extends ConsumerState<MentalMappingScreen> {
             HapticFeedbackUtil.heavyImpact();
             notifier.startGame();
           },
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
           padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
-          child: const Text(
+          child: Text(
             "I'M READY",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+            style: TextStyle(color: DesignSystem.onAccent(context), fontWeight: FontWeight.bold, fontSize: 18),
           ),
         ),
       ],
@@ -124,10 +124,10 @@ class _MentalMappingScreenState extends ConsumerState<MentalMappingScreen> {
           bool isStart = r == state.startRow && c == state.startCol;
           return Container(
             decoration: BoxDecoration(
-              color: isStart ? DesignSystem.primary : Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
+              color: isStart ? DesignSystem.accent(context) : Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(2),
             ),
-            child: isStart ? const Icon(Icons.star, color: Colors.white, size: 12) : null,
+            child: isStart ? Icon(Icons.star, color: DesignSystem.onAccent(context), size: 12) : null,
           );
         },
       ),
@@ -147,9 +147,9 @@ class _MentalMappingScreenState extends ConsumerState<MentalMappingScreen> {
       decoration: BoxDecoration(
         color: DesignSystem.primary.withValues(alpha: 0.1),
         shape: BoxShape.circle,
-        border: Border.all(color: DesignSystem.primary),
+        border: Border.all(color: DesignSystem.accent(context)),
       ),
-      child: Icon(icon, color: DesignSystem.primary, size: 24),
+      child: Icon(icon, color: DesignSystem.accent(context), size: 24),
     );
   }
 
@@ -196,7 +196,7 @@ class _MentalMappingScreenState extends ConsumerState<MentalMappingScreen> {
                       cellColor = DesignSystem.error.withValues(alpha: 0.3);
                     }
                   } else if (isSelected) {
-                    cellColor = DesignSystem.primary.withValues(alpha: 0.2);
+                    cellColor = DesignSystem.accent(context).withValues(alpha: 0.2);
                   }
 
                   return TangibleButton(

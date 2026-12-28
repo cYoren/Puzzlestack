@@ -96,7 +96,7 @@ class BinaryPuzzleScreen extends ConsumerWidget {
               } else if (isFixed) {
                 textColor = Theme.of(context).colorScheme.onSurface;
               } else {
-                textColor = DesignSystem.primary;
+                textColor = DesignSystem.accent(context);
               }
 
               return TangibleContainer(

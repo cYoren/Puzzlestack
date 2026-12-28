@@ -255,7 +255,7 @@ class _CryptoArithmeticScreenState extends ConsumerState<CryptoArithmeticScreen>
                   child: Text(
                     '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           fontWeight: FontWeight.bold,
                         ),
                   ),
@@ -285,7 +285,7 @@ class _CryptoArithmeticScreenState extends ConsumerState<CryptoArithmeticScreen>
                         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                               letterSpacing: 2,
-                              color: DesignSystem.primary,
+                              color: DesignSystem.accent(context),
                             ),
                       ),
                     ],

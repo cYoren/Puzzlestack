@@ -137,7 +137,7 @@ class _StaircaseMemoryScreenState extends ConsumerState<StaircaseMemoryScreen> {
               shape: BoxShape.circle,
               border: Border.all(color: Theme.of(context).colorScheme.outline, width: 4),
             ),
-            child: Icon(icon, size: 80, color: DesignSystem.primary),
+            child: Icon(icon, size: 80, color: DesignSystem.accent(context)),
           ),
         ),
       ],

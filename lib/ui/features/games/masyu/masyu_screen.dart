@@ -383,7 +383,7 @@ class _MasyuScreenState extends ConsumerState<MasyuScreen> {
   }
 
   Widget _buildTrackWidget(int type, bool isDark) {
-    Color trackColor = DesignSystem.primary;
+    Color trackColor = isDark ? DesignSystem.signalDark : DesignSystem.primary;
 
     switch (type) {
       case 1: // H
@@ -485,9 +485,13 @@ class _MasyuScreenState extends ConsumerState<MasyuScreen> {
                                   Container(
                                     width: 18,
                                     height: 18,
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       color: Colors.black,
                                       shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: Theme.of(context).colorScheme.onSurface,
+                                        width: 2,
+                                      ),
                                     ),
                                   ),
                               ],

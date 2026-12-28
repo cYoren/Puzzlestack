@@ -161,7 +161,7 @@ class _VectorGridAlignmentScreenState extends ConsumerState<VectorGridAlignmentS
               child: Text(
                 'Aligned: $_score / $_targetScore',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                       fontWeight: FontWeight.bold,
                     ),
               ),
@@ -249,7 +249,7 @@ class _VectorGridAlignmentScreenState extends ConsumerState<VectorGridAlignmentS
                 onPressed: _checkAlignment,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: DesignSystem.gameGreen,
-                  foregroundColor: Colors.white,
+                  foregroundColor: DesignSystem.onColor(DesignSystem.gameGreen),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(DesignSystem.radiusMD),
                   ),
@@ -284,8 +284,8 @@ class _VectorGridAlignmentScreenState extends ConsumerState<VectorGridAlignmentS
           Expanded(
             child: SliderTheme(
               data: SliderThemeData(
-                activeTrackColor: DesignSystem.primary,
-                thumbColor: DesignSystem.primary,
+                activeTrackColor: DesignSystem.accent(context),
+                thumbColor: DesignSystem.accent(context),
                 trackHeight: 3,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
               ),
@@ -357,12 +357,13 @@ class _VectorAlignmentPainter extends CustomPainter {
     canvas.rotate(userRot);
     canvas.scale(userScale);
 
+    final userColor = isDark ? DesignSystem.signalDark : DesignSystem.primary;
     final userPaint = Paint()
-      ..color = DesignSystem.primary.withValues(alpha: 0.4)
+      ..color = userColor.withValues(alpha: 0.4)
       ..style = PaintingStyle.fill;
 
     final userOutlinePaint = Paint()
-      ..color = DesignSystem.primary
+      ..color = userColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.5;
 

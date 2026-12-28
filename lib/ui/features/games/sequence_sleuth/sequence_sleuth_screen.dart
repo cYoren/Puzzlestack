@@ -97,10 +97,10 @@ class _SequenceSleuthScreenState extends ConsumerState<SequenceSleuthScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
                     child: Text(
                       state.currentInput.isEmpty ? '?' : state.currentInput,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 40,
                         fontWeight: FontWeight.w900,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                       ),
                     ),
                   ),
@@ -157,14 +157,14 @@ class _SequenceSleuthScreenState extends ConsumerState<SequenceSleuthScreen> {
         bool isQuestion = n == "?";
         return TangibleContainer(
           depth: isQuestion ? 4.0 : 2.0,
-          color: isQuestion ? DesignSystem.primary : Theme.of(context).colorScheme.onSurface,
+          color: isQuestion ? DesignSystem.accent(context) : Theme.of(context).colorScheme.onSurface,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Text(
             n,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w900,
-              color: isQuestion ? Colors.white : Theme.of(context).colorScheme.surface,
+              color: isQuestion ? DesignSystem.onAccent(context) : Theme.of(context).colorScheme.surface,
             ),
           ),
         );
@@ -263,7 +263,7 @@ class _PadKey extends StatelessWidget {
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: color != null && color != Theme.of(context).colorScheme.surface
-                  ? Colors.white
+                  ? DesignSystem.onColor(color!, over: Theme.of(context).colorScheme.surface)
                   : Theme.of(context).colorScheme.onSurface,
             ),
           ),

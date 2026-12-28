@@ -133,7 +133,7 @@ class _MagicSquaresScreenState extends ConsumerState<MagicSquaresScreen> {
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w900,
-                                  color: isFixed ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7) : DesignSystem.primary,
+                                  color: isFixed ? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7) : DesignSystem.accent(context),
                                 ),
                               ),
                             ),
@@ -191,7 +191,7 @@ class _MagicSquaresScreenState extends ConsumerState<MagicSquaresScreen> {
             color: DesignSystem.error,
             shadowColor: const Color(0xFFB91C1C),
             child: Center(
-              child: Text(AppLocalizations.of(context)!.magicSquaresText, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
+              child: Text(AppLocalizations.of(context)!.magicSquaresText, style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900)),
             ),
           ),
         ],

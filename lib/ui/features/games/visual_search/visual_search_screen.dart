@@ -98,7 +98,7 @@ class _VisualSearchScreenState extends ConsumerState<VisualSearchScreen> {
                     'SCORE: ${state.score}',
                     style: TextStyle(
                       fontWeight: FontWeight.w900,
-                      color: DesignSystem.primary,
+                      color: DesignSystem.accent(context),
                     ),
                   ),
                 ),

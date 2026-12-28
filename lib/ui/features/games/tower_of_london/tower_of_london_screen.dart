@@ -178,7 +178,7 @@ class _TowerOfLondonScreenState extends ConsumerState<TowerOfLondonScreen> {
               height: pegHeight,
               decoration: BoxDecoration(
                 color: isSelected
-                    ? DesignSystem.primary
+                    ? DesignSystem.accent(context)
                     : Theme.of(context)
                         .colorScheme
                         .onSurface
@@ -235,7 +235,7 @@ class _TowerOfLondonScreenState extends ConsumerState<TowerOfLondonScreen> {
         color = DesignSystem.success;
         break;
       case 3:
-        color = DesignSystem.primary;
+        color = DesignSystem.accent(context);
         break;
       default:
         color = Colors.grey;

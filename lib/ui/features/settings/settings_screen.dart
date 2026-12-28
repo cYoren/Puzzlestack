@@ -153,11 +153,7 @@ class SettingsScreen extends ConsumerWidget {
                             context,
                             '${l10n.hiddenGames} (${visibleHiddenIds.length})',
                             Icons.visibility_off_outlined,
-                            () => _showHiddenGamesDialog(
-                              context,
-                              ref,
-                              visibleHiddenIds,
-                            ),
+                            () => _showHiddenGamesDialog(context, releaseIds),
                           ),
                         ]),
                       ],
@@ -569,43 +565,57 @@ class SettingsScreen extends ConsumerWidget {
   /// every browse surface, so this row is the one way back.
   Future<void> _showHiddenGamesDialog(
     BuildContext context,
-    WidgetRef ref,
-    List<String> hiddenIds,
+    Set<String> releaseIds,
   ) async {
     await showDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Hidden games'),
-        content: SizedBox(
-          width: 320,
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: hiddenIds.length,
-            itemBuilder: (context, i) {
-              final id = hiddenIds[i];
-              return ListTile(
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(
-                  L10nGameHelpers.getGameTitle(context, id),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                trailing: IconButton(
-                  icon: const Icon(Icons.restore_rounded, size: 20),
-                  onPressed: () =>
-                      ref.read(userDataProvider.notifier).toggleHideGame(id),
-                ),
-              );
-            },
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Close'),
-          ),
-        ],
+      builder: (dialogContext) => Consumer(
+        builder: (context, ref, _) {
+          final hiddenIds =
+              (ref.watch(userDataProvider.select((s) => s.hiddenGameIds)) ??
+                      const <String>[])
+                  .where(releaseIds.contains)
+                  .toList();
+          return AlertDialog(
+            title: const Text('Hidden games'),
+            content: SizedBox(
+              width: 320,
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: hiddenIds.length,
+                itemBuilder: (context, i) {
+                  final id = hiddenIds[i];
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    title: Text(
+                      L10nGameHelpers.getGameTitle(context, id),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.restore_rounded, size: 20),
+                      onPressed: () {
+                        ref
+                            .read(userDataProvider.notifier)
+                            .setGameHidden(id, value: false);
+                        if (hiddenIds.length == 1) {
+                          Navigator.of(dialogContext).pop();
+                        }
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text('Close'),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

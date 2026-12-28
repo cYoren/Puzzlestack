@@ -113,7 +113,7 @@ class PegsScreen extends ConsumerWidget {
               Icon(
                 Icons.circle,
                 size: 10,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
               const SizedBox(width: 6),
               Text(
@@ -166,7 +166,7 @@ class _DifficultyRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: TangibleButton(
                   color: difficulty == selected
-                      ? DesignSystem.primary
+                      ? DesignSystem.accent(context)
                       : Theme.of(context).colorScheme.surface,
                   shadowColor: Theme.of(context).colorScheme.outline,
                   depth: difficulty == selected ? 2 : 3,
@@ -182,7 +182,7 @@ class _DifficultyRow extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.6,
                       color: difficulty == selected
-                          ? Colors.white
+                          ? DesignSystem.onAccent(context)
                           : Theme.of(context).colorScheme.onSurface,
                     ),
                   ),

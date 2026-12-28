@@ -98,7 +98,11 @@ class _BaseShiftScreenState extends ConsumerState<BaseShiftScreen> {
                   Text(
                     level.expression,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w900),
+                    style: TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w900,
+                      color: colorScheme.onSurface,
+                    ),
                   ),
                 ],
               ),
@@ -131,7 +135,13 @@ class _BaseShiftScreenState extends ConsumerState<BaseShiftScreen> {
             TangibleButton(
               onTap: () => ref.read(baseShiftProvider.notifier).submitAnswer(_controller.text),
               color: colorScheme.primary,
-              child: Text(l10n.baseShiftSubmit, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              child: Text(
+                l10n.baseShiftSubmit,
+                style: TextStyle(
+                  color: DesignSystem.onAccent(context),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
             const SizedBox(height: DesignSystem.spaceXL),
             TangibleContainer(

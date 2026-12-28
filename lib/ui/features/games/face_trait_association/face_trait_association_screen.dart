@@ -78,9 +78,9 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: DesignSystem.spaceSM),
-                      _buildTraitRow(Icons.work_rounded, face.occupation, fontSize: 12, iconSize: 14),
+                      _buildTraitRow(context, Icons.work_rounded, face.occupation, fontSize: 12, iconSize: 14),
                       const SizedBox(height: 4),
-                      _buildTraitRow(Icons.favorite_rounded, face.hobby, fontSize: 12, iconSize: 14),
+                      _buildTraitRow(context, Icons.favorite_rounded, face.hobby, fontSize: 12, iconSize: 14),
                     ],
                   ),
                   ),
@@ -108,11 +108,11 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildTraitRow(IconData icon, String text, {double fontSize = 18, double iconSize = 20}) {
+  Widget _buildTraitRow(BuildContext context, IconData icon, String text, {double fontSize = 18, double iconSize = 20}) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: iconSize, color: DesignSystem.primary),
+        Icon(icon, size: iconSize, color: DesignSystem.accent(context)),
         const SizedBox(width: 4),
         Flexible(
           child: Text(
@@ -134,7 +134,7 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
         children: [
           Text(
             l10n.faceTraitAssociationPersonOf(state.currentIndex + 1, state.trials.length),
-            style: const TextStyle(fontWeight: FontWeight.w900, color: DesignSystem.primary),
+            style: TextStyle(fontWeight: FontWeight.w900, color: DesignSystem.accent(context)),
           ),
           const SizedBox(height: DesignSystem.spaceLG),
           TangibleContainer(
@@ -162,9 +162,9 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
               return TangibleButton(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 depth: isSelected ? 0.0 : 4.0,
-                color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
+                color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.surface,
                 onTap: () => ref.read(faceTraitAssociationProvider.notifier).selectOccupation(opt),
-                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? Colors.white : null)),
+                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? DesignSystem.onAccent(context) : null)),
               );
             }).toList(),
           ),
@@ -180,9 +180,9 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
               return TangibleButton(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 depth: isSelected ? 0.0 : 4.0,
-                color: isSelected ? DesignSystem.primary : Theme.of(context).colorScheme.surface,
+                color: isSelected ? DesignSystem.accent(context) : Theme.of(context).colorScheme.surface,
                 onTap: () => ref.read(faceTraitAssociationProvider.notifier).selectHobby(opt),
-                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? Colors.white : null)),
+                child: Text(opt, style: TextStyle(fontSize: 14, color: isSelected ? DesignSystem.onAccent(context) : null)),
               );
             }).toList(),
           ),
@@ -200,7 +200,10 @@ class FaceTraitAssociationScreen extends ConsumerWidget {
             child: Center(
               child: Text(
                 l10n.finish.toUpperCase(),
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: DesignSystem.onColor(DesignSystem.accentGreen),
+                ),
               ),
             ),
           ),

@@ -101,7 +101,7 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
   Widget _buildPhaseIndicator(SymmetrySpanState state) {
     final l10n = AppLocalizations.of(context)!;
     String text = '';
-    Color color = DesignSystem.primary;
+    Color color = DesignSystem.accent(context);
     if (state.phase == SymSpanPhase.showingGrid) {
       text = l10n.phaseMemorizeRedCell;
       color = DesignSystem.error;
@@ -163,7 +163,7 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
               depth: isRed ? 1.0 : 3.0,
               child: Center(
                 child: isTapped
-                    ? const Icon(Icons.check_rounded, color: DesignSystem.primary, size: 24)
+                    ? Icon(Icons.check_rounded, color: DesignSystem.accent(context), size: 24)
                     : null,
               ),
             );
@@ -215,10 +215,10 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
                     },
                     color: DesignSystem.error,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         'NO',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.error), fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
                   ),
@@ -232,10 +232,10 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
                     },
                     color: DesignSystem.success,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         'YES',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16),
+                        style: TextStyle(color: DesignSystem.onColor(DesignSystem.success), fontWeight: FontWeight.w900, fontSize: 16),
                       ),
                     ),
                   ),
@@ -264,7 +264,7 @@ class _SymmetrySpanScreenState extends ConsumerState<SymmetrySpanScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statLength, '${state.currentLength}', DesignSystem.accentAmber, isSmall),
           _buildStat(l10n.statScore, '${state.score}', DesignSystem.success, isSmall),
         ],

@@ -100,8 +100,8 @@ class _PangramSprintScreenState extends ConsumerState<PangramSprintScreen> {
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                               child: Text(
                                 state.selectedWords[index],
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: DesignSystem.onColor(DesignSystem.gameBlue),
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -187,7 +187,9 @@ class _AlphabetGrid extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: isUsed ? Colors.white : colorScheme.onSurface.withValues(alpha: 0.3),
+                  color: isUsed
+                      ? DesignSystem.onColor(DesignSystem.gameGreen)
+                      : colorScheme.onSurface.withValues(alpha: 0.65),
                 ),
               ),
             ),

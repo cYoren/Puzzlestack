@@ -241,7 +241,7 @@ class _FactBinderScreenState extends ConsumerState<FactBinderScreen> {
                           child: Icon(
                             Icons.person_rounded,
                             size: 48,
-                            color: DesignSystem.primary,
+                            color: DesignSystem.accent(context),
                           ),
                         ),
                         const SizedBox(height: DesignSystem.spaceLG),

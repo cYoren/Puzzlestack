@@ -59,7 +59,7 @@ class MentalCalendarScreen extends ConsumerWidget {
         Text(
           '${state.totalTrials + 1} / 10',
           style: DesignSystem.theme.textTheme.labelLarge?.copyWith(
-            color: DesignSystem.primary,
+            color: DesignSystem.accent(context),
             fontWeight: FontWeight.w900,
             fontSize: 16,
           ),
@@ -73,7 +73,7 @@ class MentalCalendarScreen extends ConsumerWidget {
                 dateStr,
                 style: DesignSystem.theme.textTheme.displayLarge?.copyWith(
                   fontSize: 32,
-                  color: DesignSystem.primary,
+                  color: DesignSystem.accent(context),
                 ),
                 textAlign: TextAlign.center,
               ),

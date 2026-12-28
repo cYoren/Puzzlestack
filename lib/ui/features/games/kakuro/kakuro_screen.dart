@@ -170,7 +170,7 @@ class KakuroScreen extends ConsumerWidget {
                         '${cell.vClue}',
                         style: TextStyle(
                           fontWeight: FontWeight.w900,
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                         ),
                       ),
                     ),
@@ -191,8 +191,8 @@ class KakuroScreen extends ConsumerWidget {
     double depth = 2.0;
 
     if (isSelected) {
-      cellColor = DesignSystem.primary;
-      shadowColor = DesignSystem.primary.withValues(alpha: 0.5);
+      cellColor = DesignSystem.accent(context);
+      shadowColor = DesignSystem.accent(context).withValues(alpha: 0.5);
       depth = 2.0;
     }
 
@@ -214,7 +214,7 @@ class KakuroScreen extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
-                color: isSelected ? Colors.white : colorScheme.onSurface,
+                color: isSelected ? DesignSystem.onAccent(context) : colorScheme.onSurface,
               ),
             ),
           ),

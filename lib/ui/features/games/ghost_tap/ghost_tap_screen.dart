@@ -178,7 +178,7 @@ class _GhostTapScreenState extends ConsumerState<GhostTapScreen>
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color:
-                          _isGhostMode ? Colors.orange : DesignSystem.primary,
+                          _isGhostMode ? Colors.orange : DesignSystem.accent(context),
                     ),
                   ),
                 ),
@@ -194,7 +194,7 @@ class _GhostTapScreenState extends ConsumerState<GhostTapScreen>
                     'Score: $_score / $_targetScore',
                     style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: DesignSystem.primary),
+                        color: DesignSystem.accent(context)),
                   ),
                 ),
               ],
@@ -227,7 +227,7 @@ class _GhostTapScreenState extends ConsumerState<GhostTapScreen>
                             color: DesignSystem.primary.withValues(alpha: 0.15),
                             shape: BoxShape.circle,
                             border: Border.all(
-                                color: DesignSystem.primary, width: 4),
+                                color: DesignSystem.accent(context), width: 4),
                             boxShadow: [
                               BoxShadow(
                                 color:
@@ -242,7 +242,7 @@ class _GhostTapScreenState extends ConsumerState<GhostTapScreen>
                             _isGhostMode
                                 ? Icons.lens_blur_rounded
                                 : Icons.radar_rounded,
-                            color: DesignSystem.primary,
+                            color: DesignSystem.accent(context),
                             size: 48 * scale,
                           ),
                         ),

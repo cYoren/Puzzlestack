@@ -230,10 +230,10 @@ class _FibonacciMergeScreenState extends ConsumerState<FibonacciMergeScreen> {
           ),
           Text(
             score.toString(), 
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w900, 
-              color: DesignSystem.primary
+              color: DesignSystem.accent(context)
             )
           ),
         ],
@@ -336,7 +336,7 @@ class _AnimatedTileState extends State<_AnimatedTile> with SingleTickerProviderS
               style: TextStyle(
                 fontSize: _getFontSize(tile.value),
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: _getTileTextColor(context, tile.value),
               ),
             ),
           ),
@@ -351,14 +351,20 @@ class _AnimatedTileState extends State<_AnimatedTile> with SingleTickerProviderS
     return 16;
   }
 
+  Color _getTileTextColor(BuildContext context, int value) =>
+      DesignSystem.onColor(_getTileColor(context, value));
+
   Color _getTileColor(BuildContext context, int value) {
-    if (value <= 2) return DesignSystem.primary.withValues(alpha: 0.6);
-    if (value <= 3) return DesignSystem.primary;
-    if (value <= 5) return DesignSystem.accentEmerald.withValues(alpha: 0.7);
+    final Color surface = Theme.of(context).colorScheme.surface;
+    Color blend(Color color, double alpha) =>
+        Color.alphaBlend(color.withValues(alpha: alpha), surface);
+    if (value <= 2) return blend(DesignSystem.accent(context), 0.6);
+    if (value <= 3) return DesignSystem.accent(context);
+    if (value <= 5) return blend(DesignSystem.accentEmerald, 0.7);
     if (value <= 8) return DesignSystem.accentEmerald;
-    if (value <= 13) return DesignSystem.accentAmber.withValues(alpha: 0.7);
+    if (value <= 13) return blend(DesignSystem.accentAmber, 0.7);
     if (value <= 21) return DesignSystem.accentAmber;
-    if (value <= 34) return DesignSystem.accentBerry.withValues(alpha: 0.7);
+    if (value <= 34) return blend(DesignSystem.accentBerry, 0.7);
     if (value <= 55) return DesignSystem.accentBerry;
     if (value <= 89) return const Color(0xFF6366F1);
     if (value <= 144) return const Color(0xFF8B5CF6);

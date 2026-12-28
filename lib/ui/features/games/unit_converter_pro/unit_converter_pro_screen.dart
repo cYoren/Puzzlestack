@@ -256,7 +256,7 @@ class _UnitConverterProScreenState extends ConsumerState<UnitConverterProScreen>
                 child: Text(
                   '${AppLocalizations.of(context)!.statScore}: $_score / $_targetScore',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         fontWeight: FontWeight.bold,
                       ),
                 ),
@@ -279,7 +279,7 @@ class _UnitConverterProScreenState extends ConsumerState<UnitConverterProScreen>
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                       ),
                 ),
               ),

@@ -209,7 +209,7 @@ class _BinaryCodeScreenState extends ConsumerState<BinaryCodeScreen> {
                           fontSize: 64,
                           fontWeight: FontWeight.w900,
                           fontFamily: "monospace",
-                          color: DesignSystem.primary,
+                          color: DesignSystem.accent(context),
                           letterSpacing: 8.0,
                         ),
                       ),

@@ -184,19 +184,19 @@ class _MissingVowelsScreenState extends ConsumerState<MissingVowelsScreen> {
                       flex: 3,
                       child: TangibleButton(
                         onTap: notifier.submitGuess,
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         depth: 4,
                         padding: EdgeInsets.zero,
                         child: Container(
                           height: 40,
                           alignment: Alignment.center,
-                          child: const Text(
+                          child: Text(
                             'SUBMIT',
                             style: TextStyle(
                               fontWeight: FontWeight.w900, 
                               fontSize: 16,
                               letterSpacing: 1.2,
-                              color: Colors.white,
+                              color: DesignSystem.onAccent(context),
                             ),
                           ),
                         ),

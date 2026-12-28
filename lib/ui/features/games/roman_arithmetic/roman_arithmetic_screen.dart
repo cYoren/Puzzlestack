@@ -107,7 +107,7 @@ class RomanArithmeticScreen extends ConsumerWidget {
           const SizedBox(width: DesignSystem.spaceMD),
           Expanded(
               child: _buildStatCard(
-                  context, l10n.romanArithmeticBest, state.bestScore.toString(), DesignSystem.primary)),
+                  context, l10n.romanArithmeticBest, state.bestScore.toString(), DesignSystem.accent(context))),
         ],
       ),
     );
@@ -166,7 +166,7 @@ class RomanArithmeticScreen extends ConsumerWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.account_balance_rounded, size: 80, color: DesignSystem.primary),
+        Icon(Icons.account_balance_rounded, size: 80, color: DesignSystem.accent(context)),
         const SizedBox(height: DesignSystem.spaceLG),
         Text(
           l10n.romanArithmeticSeconds,
@@ -264,8 +264,8 @@ class RomanArithmeticScreen extends ConsumerWidget {
                       child: FittedBox(
                         child: Text(
                           option.toString(),
-                          style: const TextStyle(
-                            color: DesignSystem.primary,
+                          style: TextStyle(
+                            color: DesignSystem.accent(context),
                             fontWeight: FontWeight.w900,
                             fontSize: 24,
                           ),

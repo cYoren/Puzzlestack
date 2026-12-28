@@ -117,10 +117,10 @@ class _RhymeMasterScreenState extends ConsumerState<RhymeMasterScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
             child: Text(
               state.puzzle!.targetWord,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: DesignSystem.onColor(DesignSystem.gameAmber),
                 letterSpacing: 2,
               ),
             ),
@@ -153,9 +153,12 @@ class _RhymeMasterScreenState extends ConsumerState<RhymeMasterScreen> {
                     _controller.clear();
                   },
                   color: DesignSystem.gameAmber,
-                  child: const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Icon(Icons.send_rounded, color: Colors.white),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Icon(
+                      Icons.send_rounded,
+                      color: DesignSystem.onColor(DesignSystem.gameAmber),
+                    ),
                   ),
                 ),
               ],
@@ -182,7 +185,9 @@ class _RhymeMasterScreenState extends ConsumerState<RhymeMasterScreen> {
                       isFound ? rhyme : '?',
                       style: TextStyle(
                         fontWeight: FontWeight.w900,
-                        color: isFound ? Colors.white : colorScheme.onSurface.withValues(alpha: 0.5),
+                        color: isFound
+                            ? DesignSystem.onColor(DesignSystem.gameGreen)
+                            : colorScheme.onSurface.withValues(alpha: 0.5),
                       ),
                     ),
                   ),

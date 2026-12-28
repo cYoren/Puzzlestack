@@ -73,7 +73,7 @@ class BridgesScreen extends ConsumerWidget {
               child: Stack(
                 children: [
                   // Draw bridges
-                  ...state.connections.map((conn) => _buildBridge(conn, state.board.islands, cellSize)),
+                  ...state.connections.map((conn) => _buildBridge(context, conn, state.board.islands, cellSize)),
                   
                   // Draw islands
                   ...state.board.islands.map((island) => _buildIsland(context, island, cellSize, state, ref)),
@@ -87,7 +87,7 @@ class BridgesScreen extends ConsumerWidget {
   }
 
 
-  Widget _buildBridge(BridgesConnection conn, List<BridgesIsland> islands, double cellSize) {
+  Widget _buildBridge(BuildContext context, BridgesConnection conn, List<BridgesIsland> islands, double cellSize) {
     final i1 = islands.firstWhere((i) => i.id == conn.island1Id);
     final i2 = islands.firstWhere((i) => i.id == conn.island2Id);
 
@@ -102,15 +102,16 @@ class BridgesScreen extends ConsumerWidget {
     return Stack(
       children: [
         if (conn.count == 2) ...[
-          _buildLine(x1, y1, x2, y2, isHorizontal, offset),
-          _buildLine(x1, y1, x2, y2, isHorizontal, -offset),
+          _buildLine(context, x1, y1, x2, y2, isHorizontal, offset),
+          _buildLine(context, x1, y1, x2, y2, isHorizontal, -offset),
         ] else
-          _buildLine(x1, y1, x2, y2, isHorizontal, 0, color: DesignSystem.primary),
+          _buildLine(context, x1, y1, x2, y2, isHorizontal, 0),
       ],
     );
   }
 
-  Widget _buildLine(double x1, double y1, double x2, double y2, bool isHorizontal, double offset, {Color color = DesignSystem.primary}) {
+  Widget _buildLine(BuildContext context, double x1, double y1, double x2, double y2, bool isHorizontal, double offset, {Color? color}) {
+    final lineColor = color ?? DesignSystem.accent(context);
     return Positioned(
       left: min(x1, x2) + (isHorizontal ? 0 : offset),
       top: min(y1, y2) + (isHorizontal ? offset : 0),
@@ -118,7 +119,7 @@ class BridgesScreen extends ConsumerWidget {
         width: isHorizontal ? (x1 - x2).abs() : 3,
         height: isHorizontal ? 3 : (y1 - y2).abs(),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.8),
+          color: lineColor.withValues(alpha: 0.8),
           borderRadius: BorderRadius.circular(2),
         ),
       ),
@@ -132,7 +133,7 @@ class BridgesScreen extends ConsumerWidget {
     final isOver = currentBridges > island.count;
 
     final color = isSelected 
-        ? DesignSystem.primary 
+        ? DesignSystem.accent(context) 
         : (isOver ? DesignSystem.error : (isComplete ? DesignSystem.success : Theme.of(context).colorScheme.surface));
     
     final shadowColor = isSelected 
@@ -161,7 +162,7 @@ class BridgesScreen extends ConsumerWidget {
                 child: Text(
                   '${island.count}',
                   style: TextStyle(
-                    color: isSelected || isComplete ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                    color: DesignSystem.onColor(color),
                     fontWeight: FontWeight.w900,
                     fontSize: 16, // Reduced from 18
                   ),

@@ -128,7 +128,7 @@ class MemoryPalaceScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: displayText != null ? DesignSystem.primary : Colors.transparent,
+                      color: displayText != null ? DesignSystem.accent(context) : Colors.transparent,
                     ),
                   ),
                 ),
@@ -180,7 +180,7 @@ class MemoryPalaceScreen extends ConsumerWidget {
                         maxLines: 1,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: isSelected ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                          color: isSelected ? DesignSystem.onColor(DesignSystem.accentEmerald) : Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),

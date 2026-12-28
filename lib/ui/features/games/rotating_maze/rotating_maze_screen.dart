@@ -191,7 +191,7 @@ class _RotatingMazeScreenState extends ConsumerState<RotatingMazeScreen> {
                             children: [
                               Icon(
                                 Icons.loop_rounded,
-                                color: state.movesUntilRotation <= 2 ? DesignSystem.error : DesignSystem.primary,
+                                color: state.movesUntilRotation <= 2 ? DesignSystem.error : DesignSystem.accent(context),
                                 size: 18,
                               ),
                               const SizedBox(width: 8),

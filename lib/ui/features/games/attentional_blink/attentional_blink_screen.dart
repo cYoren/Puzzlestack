@@ -69,9 +69,9 @@ class _AttentionalBlinkScreenState extends ConsumerState<AttentionalBlinkScreen>
           depth: 2,
           child: Text(
             '${state.timeLeft}S',
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w900,
-              color: DesignSystem.primary,
+              color: DesignSystem.accent(context),
               fontFamily: 'JetBrainsMono',
             ),
           ),
@@ -113,10 +113,10 @@ class _AttentionalBlinkScreenState extends ConsumerState<AttentionalBlinkScreen>
     if (state.phase == ABPhase.sequence && state.currentIndex >= 0) {
       return Text(
         state.sequence[state.currentIndex],
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 120,
           fontWeight: FontWeight.w900,
-          color: DesignSystem.primary,
+          color: DesignSystem.accent(context),
         ),
       );
     }

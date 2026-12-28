@@ -133,10 +133,10 @@ class _ChoiceReactionTimeScreenState extends ConsumerState<ChoiceReactionTimeScr
             padding: const EdgeInsets.all(DesignSystem.spaceMD),
             child: Text(
               'Taps: ${state.reactionTimes.length}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
-                color: DesignSystem.primary,
+                color: DesignSystem.accent(context),
               ),
             ),
           ),

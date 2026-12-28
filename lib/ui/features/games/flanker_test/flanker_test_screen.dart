@@ -135,9 +135,9 @@ class _FlankerTestScreenState extends ConsumerState<FlankerTestScreen> {
                               },
                               child: Column(
                                 children: [
-                                  Icon(Icons.arrow_back_rounded, size: 32, color: DesignSystem.primary),
+                                  Icon(Icons.arrow_back_rounded, size: 32, color: DesignSystem.accent(context)),
                                   SizedBox(height: 4),
-                                  Text(l10n.flankerTestLeft, style: TextStyle(color: DesignSystem.primary, fontSize: 12, fontWeight: FontWeight.w900)),
+                                  Text(l10n.flankerTestLeft, style: TextStyle(color: DesignSystem.accent(context), fontSize: 12, fontWeight: FontWeight.w900)),
                                 ],
                               ),
                             ),
@@ -153,9 +153,9 @@ class _FlankerTestScreenState extends ConsumerState<FlankerTestScreen> {
                               },
                               child: Column(
                                 children: [
-                                  Icon(Icons.arrow_forward_rounded, size: 32, color: DesignSystem.primary),
+                                  Icon(Icons.arrow_forward_rounded, size: 32, color: DesignSystem.accent(context)),
                                   SizedBox(height: 4),
-                                  Text(l10n.flankerTestRight, style: TextStyle(color: DesignSystem.primary, fontSize: 12, fontWeight: FontWeight.w900)),
+                                  Text(l10n.flankerTestRight, style: TextStyle(color: DesignSystem.accent(context), fontSize: 12, fontWeight: FontWeight.w900)),
                                 ],
                               ),
                             ),

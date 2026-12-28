@@ -256,7 +256,7 @@ class _NarrativeRecallScreenState extends ConsumerState<NarrativeRecallScreen> {
           onPressed: _startQuizPhase,
           style: ElevatedButton.styleFrom(
             backgroundColor: DesignSystem.gameRose,
-            foregroundColor: Colors.white,
+            foregroundColor: DesignSystem.onColor(DesignSystem.gameRose),
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
           ),
           child: Text(AppLocalizations.of(context)!.btnImReadyToAnswer, style: TextStyle(fontWeight: FontWeight.bold)),

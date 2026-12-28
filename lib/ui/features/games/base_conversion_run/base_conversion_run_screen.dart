@@ -173,7 +173,7 @@ class _BaseConversionRunScreenState extends ConsumerState<BaseConversionRunScree
                 child: Text(
                   'Score: $_score / $_targetScore',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: DesignSystem.primary,
+                        color: DesignSystem.accent(context),
                         fontWeight: FontWeight.bold,
                       ),
                 ),
@@ -202,7 +202,7 @@ class _BaseConversionRunScreenState extends ConsumerState<BaseConversionRunScree
                       _srcValueStr,
                       style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                             fontWeight: FontWeight.bold,
-                            color: DesignSystem.primary,
+                            color: DesignSystem.accent(context),
                             letterSpacing: 2,
                           ),
                     ),

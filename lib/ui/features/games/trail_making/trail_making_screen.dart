@@ -98,7 +98,7 @@ class _TrailMakingScreenState extends ConsumerState<TrailMakingScreen> {
                                   radius: 25,
                                   color: isCompleted 
                                       ? DesignSystem.success 
-                                      : (isNext ? DesignSystem.primary : colorScheme.surface),
+                                      : (isNext ? DesignSystem.accent(context) : colorScheme.surface),
                                   padding: EdgeInsets.zero,
                                   child: Container(
                                     width: 50,
@@ -106,7 +106,7 @@ class _TrailMakingScreenState extends ConsumerState<TrailMakingScreen> {
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
                                       border: Border.all(
-                                        color: isNext ? Colors.white : colorScheme.outline.withValues(alpha: 0.5),
+                                        color: isNext ? DesignSystem.onAccent(context) : colorScheme.outline.withValues(alpha: 0.5),
                                         width: 2,
                                       ),
                                     ),
@@ -115,7 +115,9 @@ class _TrailMakingScreenState extends ConsumerState<TrailMakingScreen> {
                                         point.label,
                                         style: TextStyle(
                                           fontWeight: FontWeight.w900,
-                                          color: isCompleted || isNext ? Colors.white : colorScheme.onSurface,
+                                          color: isCompleted
+                                              ? DesignSystem.onColor(DesignSystem.success)
+                                              : (isNext ? DesignSystem.onAccent(context) : colorScheme.onSurface),
                                         ),
                                       ),
                                     ),
@@ -141,7 +143,7 @@ class _TrailMakingScreenState extends ConsumerState<TrailMakingScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.primary, isSmall),
+          _buildStat(l10n.statTime, '${state.timeLeft}s', state.timeLeft < 10 ? DesignSystem.error : DesignSystem.accent(context), isSmall),
           _buildStat(l10n.statTrails, '${state.score}', DesignSystem.success, isSmall),
         ],
       ),

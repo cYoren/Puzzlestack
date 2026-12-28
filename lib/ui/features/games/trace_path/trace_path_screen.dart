@@ -95,7 +95,13 @@ class _TracePathScreenState extends ConsumerState<TracePathScreen> {
                 onPointerMove: (event) => notifier.onPointerMove(event.localPosition),
                 onPointerUp: (event) => notifier.onPointerUp(),
                 child: CustomPaint(
-                  painter: _PathPainter(state.targetPath, state.userPath, state.accuracy, state.isGameOver),
+                  painter: _PathPainter(
+                    state.targetPath,
+                    state.userPath,
+                    state.accuracy,
+                    state.isGameOver,
+                    colorScheme.primary,
+                  ),
                   size: Size.infinite,
                 ),
               ),
@@ -125,31 +131,39 @@ class _PathPainter extends CustomPainter {
   final double accuracy;
   final bool isGameOver;
 
-  _PathPainter(this.targetPath, this.userPath, this.accuracy, this.isGameOver);
+  _PathPainter(
+    this.targetPath,
+    this.userPath,
+    this.accuracy,
+    this.isGameOver,
+    this.primary,
+  );
+
+  final Color primary;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (targetPath.isEmpty) return;
 
     final targetPaint = Paint()
-      ..color = DesignSystem.primary.withValues(alpha: 0.15)
+      ..color = primary.withValues(alpha: 0.15)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 50
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
     final guidelinePaint = Paint()
-      ..color = DesignSystem.primary.withValues(alpha: 0.4)
+      ..color = primary.withValues(alpha: 0.4)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
 
     final markerPaint = Paint()
-      ..color = DesignSystem.primary.withValues(alpha: 0.6)
+      ..color = primary.withValues(alpha: 0.6)
       ..style = PaintingStyle.fill;
 
     final userPaint = Paint()
-      ..color = isGameOver ? (accuracy >= 0.7 ? DesignSystem.success : DesignSystem.error) : DesignSystem.primary
+      ..color = isGameOver ? (accuracy >= 0.7 ? DesignSystem.success : DesignSystem.error) : primary
       ..style = PaintingStyle.stroke
       ..strokeWidth = 10
       ..strokeCap = StrokeCap.round
