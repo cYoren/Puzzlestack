@@ -4,7 +4,7 @@ Status: current, checked 2026-12-26. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 189 visible games (103 Deck, 86 Library)
+Coverage: all 194 visible games (103 Deck, 91 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
