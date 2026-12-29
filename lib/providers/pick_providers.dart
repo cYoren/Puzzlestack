@@ -128,6 +128,9 @@ class DailySolveNotifier extends Notifier<int> {
     state = today.count;
   }
 
+  /// Done when every count that has started is written.
+  Future<void> get settled => _writes;
+
   /// Records one real solve today and returns the new count.
   ///
   /// Re-reads today's row first, so a solve just after midnight resets the

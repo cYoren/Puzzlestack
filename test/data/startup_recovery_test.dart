@@ -61,7 +61,6 @@ void main() {
     await repository.init();
 
     expect(StorageHealth.instance.damaged, isTrue);
-    expect(StorageHealth.instance.damaged, isTrue);
     expect(repository.getUserData().xp, 0);
     // The readable streak is still there.
     expect(repository.getGameStreak('sudoku').currentStreak, 4);
@@ -133,7 +132,6 @@ void main() {
     final UserRepository repository = UserRepository();
     await repository.init();
 
-    expect(StorageHealth.instance.damaged, isTrue);
     expect(StorageHealth.instance.damaged, isTrue);
     expect(repository.getUserData().xp, 0);
     final List<File> copies = dir

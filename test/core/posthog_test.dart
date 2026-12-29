@@ -420,6 +420,20 @@ void main() {
     expect(wire.bodies, isEmpty);
   });
 
+  test('a stored choice that is neither on nor off counts as off', () async {
+    final _FakeWire wire = _FakeWire();
+    final PostHog analytics = _postHog(wire);
+    await _start(
+      analytics,
+      storage: MemoryPostHogStorage(<String, String>{'posthog.consent': 'fal'}),
+    );
+    await pumpEventQueue();
+    expect(wire.bodies, isEmpty);
+    expect(analytics.consent, isFalse);
+    expect(analytics.consentProblem, isTrue);
+    expect(analytics.installId, isEmpty);
+  });
+
   test('the default for a missing consent row stays on', () async {
     final _FakeWire wire = _FakeWire();
     final MemoryPostHogStorage storage = MemoryPostHogStorage();

@@ -34,7 +34,9 @@ class PlayerDataManager {
     DateTime Function()? now,
     Future<bool> Function(String boxName)? clearSettingsBox,
     Object? Function(String boxName, String key)? readSetting,
-  }) : _now = now ?? DateTime.now,
+    List<UnfinishedCompletion> Function()? unfinished,
+  }) : _unfinished = unfinished ?? users.getUnfinishedCompletions,
+       _now = now ?? DateTime.now,
        _clearSettingsBox = clearSettingsBox,
        _readSetting = readSetting;
 
@@ -53,6 +55,9 @@ class PlayerDataManager {
   final KeyValueStore plusStore;
   final GameTierStore tierStore;
   final DateTime Function() _now;
+
+  /// The finishes that still wait, also when even their list is not on disk.
+  final List<UnfinishedCompletion> Function() _unfinished;
   final Future<bool> Function(String boxName)? _clearSettingsBox;
   final Object? Function(String boxName, String key)? _readSetting;
 
@@ -93,8 +98,7 @@ class PlayerDataManager {
           'seenGames': statsRows['seenGames'],
           'tiers': tiers,
           'unfinished': <Object?>[
-            for (final UnfinishedCompletion finish
-                in users.getUnfinishedCompletions())
+            for (final UnfinishedCompletion finish in _unfinished())
               finish.toJson(),
           ],
         },
@@ -142,7 +146,8 @@ class PlayerDataManager {
 
   /// Deletes progress, streaks, statistics, Daily Five and settings, with every
   /// damaged copy kept aside, and gives usage data a new identity. Plus, today's
-  /// pick and hint rows and the choice about usage data stay.
+  /// pick and hint rows and the choice about usage data stay. The app calls it
+  /// through `fullResetProvider`, which keeps running saves out of the way.
   Future<bool> resetAll({required PostHog analytics}) async {
     final beforePlus = PlusStore(plusStore).read();
     final Future<bool> Function(String) clearBox =

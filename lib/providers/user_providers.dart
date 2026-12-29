@@ -46,10 +46,12 @@ class UserDataNotifier extends _$UserDataNotifier {
     return turn;
   }
 
-  /// Re-reads after a full reset.
-  void reload() {
+  /// Runs [work] with no save of this row in flight, then reads the row again.
+  Future<T> resetWith<T>(Future<T> Function() work) => _serialize(() async {
+    final T result = await work();
     state = ref.read(userRepositoryProvider).getUserData();
-  }
+    return result;
+  });
 
   int calculateLevel(int xp) {
     if (xp <= 0) return 1;
@@ -254,7 +256,6 @@ unsavedFinishesProvider =
 class GameStreakNotifier extends _$GameStreakNotifier {
   Future<void> _queue = Future<void>.value();
 
-  /// Every finish that is not completely on disk, oldest first.
   late List<UnfinishedCompletion> _unfinished;
 
   /// The last finish per game, so that one board reported twice counts once.
@@ -273,12 +274,23 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     return turn;
   }
 
-  /// Re-reads after a full reset.
-  void reload() {
+  /// Every finish that is not completely on disk, oldest first.
+  List<UnfinishedCompletion> get unfinished => List.unmodifiable(_unfinished);
+
+  /// Runs [clear] once every save that has started is through, then reads the
+  /// rows again. A save that is still running cannot bring deleted progress
+  /// back this way.
+  Future<T> resetWith<T>(Future<T> Function() clear) => _serialize(() async {
+    // Counted by a finish in this queue, but written on its own.
+    await ref.read(dailySolveProvider.notifier).settled;
+    final T result = await ref
+        .read(userDataProvider.notifier)
+        .resetWith(clear);
     _lastFinish.clear();
     ref.read(unsavedFinishesProvider.notifier).show(const []);
     state = build();
-  }
+    return result;
+  });
 
   GameStreak getStreak(String gameId) {
     return state[gameId] ?? GameStreak.initial(gameId);
@@ -303,7 +315,7 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     final Duration? elapsed = GameClock.stop(gameId);
     final UnfinishedCompletion finish = UnfinishedCompletion(
       gameId: gameId,
-      xpAmount: xpAmount,
+      xpAmount: max(0, xpAmount),
       assisted: GameAssist.consumeAssisted(gameId),
       elapsed: elapsed == null || elapsed.inMilliseconds <= 0 ? null : elapsed,
       at: now,

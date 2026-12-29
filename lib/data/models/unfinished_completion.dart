@@ -77,11 +77,15 @@ class UnfinishedCompletion {
     if (game is! String ||
         game.isEmpty ||
         xp is! int ||
+        xp < 0 ||
         assisted is! bool ||
         ms is! int? ||
+        (ms ?? 1) <= 0 ||
         day == null ||
         total is! int? ||
-        solves is! int?) {
+        (total ?? 1) <= 0 ||
+        solves is! int? ||
+        (solves ?? 1) <= 0) {
       return null;
     }
     return UnfinishedCompletion(

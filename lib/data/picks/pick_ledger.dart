@@ -99,6 +99,9 @@ class PickLedger {
     await _rows.write(openedKey, opened.toList());
   }
 
+  /// After a full reset. Today's count stays, saved or not.
+  void forgetOpened() => _rows.forget(openedKey);
+
   /// A damaged list keeps every id that can still be read, plus the games the
   /// statistics have seen. So a game that was played is not free again, and one
   /// that never was still is.

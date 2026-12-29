@@ -86,6 +86,7 @@ void main() {
       expect(container.read(userDataProvider).totalSolved, 0);
 
       // Still full: the offer comes back instead of going away in silence.
+      await tester.pump(const Duration(milliseconds: 500));
       await tester.tap(find.byType(SnackBarAction));
       await tester.pumpAndSettle(
         const Duration(milliseconds: 100),

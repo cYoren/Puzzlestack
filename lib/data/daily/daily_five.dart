@@ -313,6 +313,9 @@ class DailyFiveStore {
     return day != null && pickDayKey(day) == key;
   }
 
+  /// Runs [clear] with no save of a day in flight.
+  Future<T> resetWith<T>(Future<T> Function() clear) => _serialize(clear);
+
   /// Whether [slot] of [dayKey] exists, so that it can ever be saved.
   static bool isSlot(String dayKey, int slot) =>
       _isDay(dayKey) && slot >= 0 && slot < 5;

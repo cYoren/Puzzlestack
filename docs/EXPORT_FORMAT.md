@@ -40,7 +40,8 @@ All fields are optional. Readers should tolerate missing or null values.
 - `progress.unfinished`: finished puzzles whose progress is not completely saved
   yet, usually empty. Each has `game`, `at` (local time), `xp`, `assisted` and
   `ms`. `total` and `solves` are the counts it leads to: when `totalSolved` or
-  the game's `solves` is already that high, that half is in.
+  the game's `solves` is already that high, that half is in. A Daily Five result
+  that is still waiting for storage is not in the file.
 - `dailyFive`: the stored Daily Five map keyed by local day (`YYYY-MM-DD`), with
   `day`, `times`, `badges` and `hand` (the five game ids when recorded).
 - `picks.day`: today's free pick row (`day`, `used`).
@@ -65,6 +66,6 @@ on the device.
 
 Settings > Your data > Reset all data deletes progress, streaks, statistics,
 Daily Five results, settings and every damaged copy the app kept of them, and
-gives the install a new statistics id. The usage data choice, the Plus row and
+gives the install a new statistics id if usage data is on. The usage data choice, the Plus row and
 today's free pick and hint rows stay, so a reset never turns usage data back on,
 removes a paid purchase or hands out new free uses for the same day.

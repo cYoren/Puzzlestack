@@ -101,10 +101,11 @@ Builds older than that have no updater in them and make no such request.
 ## Deleting your data
 
 Settings > Your data > Reset all data deletes your progress, streaks,
-statistics, Daily Five results and settings, and gives this install a new random
-id. Your choice about usage data stays as it is. So do Puzzlestack Plus and
-today's free pick and hint counters, so a reset never removes a paid purchase or
-hands out new free uses for the same day.
+statistics, Daily Five results and settings. Your choice about usage data stays
+as it is: if it is on, this install gets a new random id, and if it is off there
+is no id. Puzzlestack Plus stays too, and so do today's free pick and hint
+counters, so a reset never removes a paid purchase or hands out new free uses
+for the same day.
 
 Uninstalling the app, or clearing its storage through your device's settings,
 deletes everything listed above from the device. A copy in your phone's backup

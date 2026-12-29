@@ -18,6 +18,7 @@ import 'package:puzzle/data/storage_health.dart';
 import 'package:puzzle/providers/daily_five_providers.dart';
 import 'package:puzzle/providers/game_stats_provider.dart';
 import 'package:puzzle/providers/pick_providers.dart';
+import 'package:puzzle/providers/player_data_providers.dart';
 import 'package:puzzle/providers/user_providers.dart';
 import 'package:puzzle/utils/game_assist_state.dart';
 import 'package:puzzle/utils/game_clock.dart';
@@ -30,7 +31,11 @@ class _Disk extends UserRepository {
   /// Runs once, right after the last save that worked.
   Future<void> Function()? onFull;
 
+  /// Holds every save back until it completes.
+  Completer<void>? gate;
+
   Future<void> _use(Future<void> Function() save) async {
+    await gate?.future;
     final int? left = savesLeft;
     if (left == null) return save();
     if (left <= 0) throw const FileSystemException('disk full');
@@ -531,6 +536,109 @@ void main() {
       Hive.box<dynamic>('app_meta').get('app_meta.unfinished_completions_damaged'),
       row,
     );
+  });
+
+  test('impossible numbers in the waiting list are damage, not progress',
+      () async {
+    for (final Map<String, Object?> bad in <Map<String, Object?>>[
+      {'xp': -1000},
+      {'ms': -5},
+      {'total': -1},
+      {'solves': 0},
+    ]) {
+      final Map<String, Object?> row = <String, Object?>{
+        ...UnfinishedCompletion(
+          gameId: 'sudoku',
+          xpAmount: 20,
+          assisted: false,
+          elapsed: const Duration(seconds: 50),
+          at: day20,
+        ).toJson(),
+        ...bad,
+      };
+      expect(UnfinishedCompletion.fromJson(row), isNull, reason: '$bad');
+    }
+    await released();
+    final String stored = jsonEncode(<Object?>[
+      {
+        'game': 'sudoku',
+        'xp': -1000,
+        'assisted': false,
+        'ms': null,
+        'at': '2026-12-20T10:00:00.000',
+        'total': null,
+        'solves': null,
+      },
+    ]);
+    await Hive.box<dynamic>('app_meta').put('unfinished_completions', stored);
+    final _Launch app = await launch(day20);
+    await app.games.refreshStatus();
+    expect(app.user.xp, 4820);
+    expect(app.disk.getUserData().xp, 4820);
+    expect(StorageHealth.instance.damaged, isTrue);
+    await app.finish('sudoku', day20);
+    expect(
+      Hive.box<dynamic>('app_meta').get('app_meta.unfinished_completions_damaged'),
+      stored,
+    );
+  });
+
+  test('a reset waits for a running save, so nothing comes back', () async {
+    await released();
+    final _Launch app = await launch(day20);
+    final Completer<void> gate = app.disk.gate = Completer<void>();
+    final Future<bool> finish = app.finish('sudoku', day20);
+    final Future<void> setting =
+        app.container.read(userDataProvider.notifier).setTrialMode(true);
+    await pumpEventQueue();
+    final Future<bool> reset = app.container.read(fullResetProvider)();
+    await pumpEventQueue();
+    gate.complete();
+    expect(await finish, isTrue);
+    await setting;
+    await reset;
+    await pumpEventQueue();
+
+    expect(app.user.totalSolved, 0);
+    expect(app.user.xp, 0);
+    expect(app.container.read(gameStreakProvider), isEmpty);
+    expect(app.stat('sudoku').solves, 0);
+    expect(app.container.read(dailySolveProvider), 0);
+    final _Launch next = await launch(day20);
+    expect(next.user.totalSolved, 0);
+    expect(next.user.xp, 0);
+    expect(next.disk.getAllGameStreaks(), isEmpty);
+    expect(next.disk.getUnfinishedCompletions(), isEmpty);
+    expect(next.stat('sudoku').solves, 0);
+
+    // The next finish starts from zero.
+    expect(await next.finish('sudoku', day20), isTrue);
+    expect(next.user.totalSolved, 1);
+  });
+
+  test('a reset drops the opened games the disk could not save', () async {
+    final _FlakyStore rows = _FlakyStore()..failWrites = true;
+    final PickLedger ledger = PickLedger(rows, now: () => day20);
+    await ledger.markOpened('akari');
+    await ledger.spend();
+    ledger.forgetOpened();
+    expect(ledger.hasOpened('akari'), isFalse);
+    expect(ledger.remainingToday(), 2, reason: 'the used pick stays used');
+  });
+
+  test('the export holds a finish that is nowhere on disk', () async {
+    await released();
+    final _Launch app = await launch(day20);
+    app.disk.savesLeft = 0;
+    expect(await app.finish('sudoku', day20), isFalse);
+    expect(app.disk.getUnfinishedCompletions(), isEmpty);
+    final Map<String, Object?> data = app.container
+        .read(playerDataManagerProvider)
+        .buildExport()['data']! as Map<String, Object?>;
+    final List<Object?> waiting =
+        (data['progress']! as Map<String, Object?>)['unfinished']!
+            as List<Object?>;
+    expect((waiting.single! as Map<String, Object?>)['game'], 'sudoku');
   });
 
   test('reset refresh drops today\'s solve count for the session', () async {

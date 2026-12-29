@@ -317,7 +317,10 @@ class PostHog {
     final PostHogStorage? rows = _storage;
     if (rows == null) return;
     try {
-      final bool on = rows.read(_consentRow) != 'false';
+      final String? choice = rows.read(_consentRow);
+      // Not a choice this app ever wrote, so it cannot be read as a yes.
+      if (choice != null && choice != 'true' && choice != 'false') return;
+      final bool on = choice != 'false';
       final String storedId = rows.read(_installIdRow) ?? '';
       if (!on) {
         // Off keeps no identity, also when a restored backup brings one.

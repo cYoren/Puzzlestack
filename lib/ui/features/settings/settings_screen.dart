@@ -9,11 +9,8 @@ import '../../../core/posthog.dart';
 import '../../../data/deal_preferences.dart';
 import '../../../data/game_registry.dart';
 import '../../../data/player_data.dart';
-import '../../../providers/daily_five_providers.dart';
 import '../../../providers/deal_preferences_provider.dart';
-import '../../../providers/game_stats_provider.dart';
 import '../../../providers/locale_provider.dart';
-import '../../../providers/pick_providers.dart';
 import '../../../providers/player_data_providers.dart';
 import '../../../providers/theme_provider.dart';
 
@@ -435,11 +432,12 @@ class SettingsScreen extends ConsumerWidget {
           subtitle: l10n.shareUsageDataDescription,
           value: enabled,
           onChanged: (bool value) async {
+            // Read first: the player can leave Settings during the save.
+            final consent = ref.read(analyticsConsentProvider.notifier);
+            final problem = ref.read(analyticsConsentProblemProvider.notifier);
             await setAnalyticsConsent(value);
-            ref.read(analyticsConsentProvider.notifier).set(postHog.consent);
-            ref
-                .read(analyticsConsentProblemProvider.notifier)
-                .set(postHog.consentProblem);
+            consent.set(postHog.consent);
+            problem.set(postHog.consentProblem);
           },
         ),
         if (problem) ...[
@@ -813,10 +811,7 @@ class SettingsScreen extends ConsumerWidget {
     if (confirmed != true || !context.mounted) return;
     final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
 
-    final bool ok = await ref
-        .read(playerDataManagerProvider)
-        .resetAll(analytics: postHog);
-    await _reloadAfterReset(ref);
+    final bool ok = await ref.read(fullResetProvider)();
     final String message = ok ? l10n.resetDataDone : l10n.resetDataFailed;
     if (messenger != null && messenger.mounted) {
       messenger
@@ -829,24 +824,6 @@ class SettingsScreen extends ConsumerWidget {
           ),
         );
     }
-  }
-
-  Future<void> _reloadAfterReset(WidgetRef ref) async {
-    ref.read(userDataProvider.notifier).reload();
-    ref.read(gameStreakProvider.notifier).reload();
-    ref.read(gameStatsProvider.notifier).reload();
-    ref.read(dealPreferencesProvider.notifier).reload();
-    ref.read(dailyFiveProvider.notifier).reload();
-    ref.read(freeAllowanceProvider.notifier).refresh();
-    await ref.read(dailySolveProvider.notifier).refresh(force: true);
-    ref.read(analyticsConsentProvider.notifier).set(postHog.consent);
-    ref
-        .read(analyticsConsentProblemProvider.notifier)
-        .set(postHog.consentProblem);
-    // Theme and language last: a language change rebuilds the shell, so no
-    // provider is read after these two start.
-    unawaited(ref.read(themeProvider.notifier).setThemeMode(AppThemeMode.system));
-    unawaited(ref.read(localeProvider.notifier).setLocale(null));
   }
 
   Future<void> _launchUrl(String url) async {

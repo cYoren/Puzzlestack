@@ -36,6 +36,12 @@ class LedgerRows {
     return _save(key, value);
   }
 
+  /// Drops what the disk could not save of [key].
+  void forget(String key) {
+    _unsaved.remove(key);
+    _damaged.remove(key);
+  }
+
   /// Replaces a damaged row with [repaired] and keeps the original.
   void repair(String key, Object damaged, Object repaired) {
     StorageHealth.instance.reportDamaged();

@@ -576,20 +576,22 @@ void main() {
         expect(failed, findsOneWidget);
         expect(find.text('1 / 5'), findsOneWidget);
 
-        // Closing the screen and coming back keeps the result. Try again saves
-        // it.
+        // Closing the screen and coming back keeps the result. Try again works
+        // as often as it takes, and then the day moves on.
         await show(const SizedBox());
         await show(const DailyFiveScreen());
         await settle();
         expect(failed, findsOneWidget);
+        await tester.tap(find.text('Try Again'));
+        await settle();
+        expect(failed, findsOneWidget);
+        expect(onDisk(), isEmpty);
         rows.full = false;
         await tester.tap(find.text('Try Again'));
         await settle();
         expect(onDisk(), <int>{0});
 
         // A result that waits is not replaced by the next one.
-        FeedSession.current!.next();
-        await settle();
         expect(find.text('2 / 5'), findsOneWidget);
         rows.full = true;
         FeedSession.current!.onSolved!(null);
@@ -603,6 +605,21 @@ void main() {
         await settle();
         expect(onDisk(), <int>{0, 1, 2});
         expect(find.text('4 / 5'), findsOneWidget);
+
+        // The last result is saved on the way back in: the day is finished.
+        await root
+            .read(dailyFiveProvider.notifier)
+            .recordSlot(dayKey: dayKey, slot: 4, elapsedMs: 5000);
+        rows.full = true;
+        FeedSession.current!.onSolved!(null);
+        await settle();
+        await show(const SizedBox());
+        rows.full = false;
+        await show(const DailyFiveScreen());
+        await settle();
+        expect(onDisk(), hasLength(5));
+        expect(find.text('DAILY FIVE COMPLETE'), findsOneWidget);
+        expect(tester.takeException(), isNull);
 
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(milliseconds: 100));

@@ -72,7 +72,7 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ref.read(dailyFiveProvider.notifier).refresh();
-      unawaited(_saveFinished());
+      unawaited(_saveWaiting());
     });
   }
 
@@ -208,6 +208,17 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
     );
   }
 
+  /// Saves what waited since an earlier visit. When that was the slot on screen,
+  /// the day moves on instead of asking for the same puzzle again.
+  Future<void> _saveWaiting() async {
+    if (!await _saveFinished(advances: true) || !mounted || _showSummary) {
+      return;
+    }
+    final DailyFiveProgress day =
+        ref.read(dailyFiveProvider).progressFor(_dayKey);
+    if (day.timesMs.containsKey(_slot)) _advanceSlot();
+  }
+
   /// Answers whether every finished slot is saved, and offers another try when
   /// not. That try [advances] too when it came from Next.
   Future<bool> _saveFinished({bool advances = false}) async {
@@ -225,9 +236,13 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
       ?..clearSnackBars()
       ..showSnackBar(
         SnackBar(
-          key: const ValueKey<String>('daily_five_save_failed'),
           behavior: SnackBarBehavior.floating,
-          content: Text(l10n.dailyFiveSaveFailed),
+          // The key is on the text: a key on the message would reuse its button,
+          // which works only once.
+          content: Text(
+            l10n.dailyFiveSaveFailed,
+            key: const ValueKey<String>('daily_five_save_failed'),
+          ),
           duration: const Duration(seconds: 7),
           action: SnackBarAction(
             label: l10n.errorTryAgain,

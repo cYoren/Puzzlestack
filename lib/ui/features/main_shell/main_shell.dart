@@ -122,10 +122,14 @@ class _MainShellState extends ConsumerState<MainShell>
         ..clearSnackBars()
         ..showSnackBar(
           SnackBar(
-            key: const ValueKey<String>('completion_save_failed'),
             behavior: SnackBarBehavior.floating,
             duration: const Duration(seconds: 7),
-            content: Text(l10n.dailyFiveSaveFailed),
+            // The key is on the text: a key on the message would reuse its button,
+            // which works only once.
+            content: Text(
+              l10n.dailyFiveSaveFailed,
+              key: const ValueKey<String>('completion_save_failed'),
+            ),
             action: SnackBarAction(
               label: l10n.errorTryAgain,
               onPressed: () async {

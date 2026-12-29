@@ -72,10 +72,12 @@ class DailyFiveController extends Notifier<DailyFiveSummaryState> {
     );
   }
 
-  /// Re-reads after a full reset.
-  void reload() {
+  /// Drops what waits and runs [clear] with no save of a day in flight.
+  Future<T> resetWith<T>(Future<T> Function() clear) async {
     _unsaved.clear();
+    final T result = await ref.read(dailyFiveStoreProvider).resetWith(clear);
     refresh();
+    return result;
   }
 
   /// Saves the day's hand once, so a later language change cannot deal a
