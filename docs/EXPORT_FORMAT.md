@@ -37,6 +37,10 @@ All fields are optional. Readers should tolerate missing or null values.
   `unassistedTimes` (when recorded).
 - `progress.seenGames`: list of game ids opened from the Stack.
 - `progress.tiers`: map of game id to the last chosen size tier id.
+- `progress.unfinished`: finished puzzles whose progress is not completely saved
+  yet, usually empty. Each has `game`, `at` (local time), `xp`, `assisted` and
+  `ms`. `total` and `solves` are the counts it leads to: when `totalSolved` or
+  the game's `solves` is already that high, that half is in.
 - `dailyFive`: the stored Daily Five map keyed by local day (`YYYY-MM-DD`), with
   `day`, `times`, `badges` and `hand` (the five game ids when recorded).
 - `picks.day`: today's free pick row (`day`, `used`).

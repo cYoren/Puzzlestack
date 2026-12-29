@@ -10,6 +10,7 @@ import 'damaged_box_copy.dart';
 import 'deal_preferences.dart';
 import 'game_tiers.dart';
 import 'models/game_streak.dart';
+import 'models/unfinished_completion.dart';
 import 'key_value_store.dart';
 import 'picks/hint_ledger.dart';
 import 'picks/pick_ledger.dart';
@@ -91,6 +92,11 @@ class PlayerDataManager {
           'stats': statsRows['stats'],
           'seenGames': statsRows['seenGames'],
           'tiers': tiers,
+          'unfinished': <Object?>[
+            for (final UnfinishedCompletion finish
+                in users.getUnfinishedCompletions())
+              finish.toJson(),
+          ],
         },
         'dailyFive': pickStore.read(DailyFiveStore.storageKey),
         'picks': <String, Object?>{

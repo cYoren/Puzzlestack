@@ -836,7 +836,7 @@ class SettingsScreen extends ConsumerWidget {
     ref.read(gameStreakProvider.notifier).reload();
     ref.read(gameStatsProvider.notifier).reload();
     ref.read(dealPreferencesProvider.notifier).reload();
-    ref.read(dailyFiveProvider.notifier).refresh();
+    ref.read(dailyFiveProvider.notifier).reload();
     ref.read(freeAllowanceProvider.notifier).refresh();
     await ref.read(dailySolveProvider.notifier).refresh(force: true);
     ref.read(analyticsConsentProvider.notifier).set(postHog.consent);

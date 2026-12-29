@@ -26,7 +26,8 @@ app can remember your progress between sessions:
 Puzzlestack has no server, so we never receive this data and neither does anyone
 else from us. If the backup of your phone is on (Google on Android, iCloud on
 iPhone and iPad), the system keeps its own copy in your account and can bring
-your progress, Plus and the choices you made in Settings to a new phone.
+your progress, Plus and the choices you made in Settings to a new phone. The
+random install id described below moves with them.
 Settings > Your data > Export data writes your progress to a file, and you
 choose where it goes. The games you open and finish are counted anonymously;
 that is the next section.

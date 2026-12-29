@@ -313,6 +313,10 @@ class DailyFiveStore {
     return day != null && pickDayKey(day) == key;
   }
 
+  /// Whether [slot] of [dayKey] exists, so that it can ever be saved.
+  static bool isSlot(String dayKey, int slot) =>
+      _isDay(dayKey) && slot >= 0 && slot < 5;
+
   /// Every day that can be read. Damage is reported here and kept aside by the
   /// next [_save], so reading never writes.
   Map<String, DailyFiveProgress> readAll() {
@@ -395,7 +399,7 @@ class DailyFiveStore {
     String localeCode = 'en',
   }) {
     return _serialize(() async {
-      if (!_isDay(dayKey) || slot < 0 || slot >= 5) return null;
+      if (!isSlot(dayKey, slot)) return null;
       final DailyFiveProgress day = progressFor(dayKey);
       if (day.timesMs.containsKey(slot)) return day;
       final DailyFiveProgress next = day

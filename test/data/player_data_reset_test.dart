@@ -11,6 +11,7 @@ import 'package:puzzle/data/deal_preferences.dart';
 import 'package:puzzle/data/game_tiers.dart';
 import 'package:puzzle/data/key_value_store.dart';
 import 'package:puzzle/data/models/game_streak.dart';
+import 'package:puzzle/data/models/unfinished_completion.dart';
 import 'package:puzzle/data/models/user_data.dart';
 import 'package:puzzle/data/picks/hint_ledger.dart';
 import 'package:puzzle/data/picks/pick_ledger.dart';
@@ -135,6 +136,15 @@ void main() {
     );
     await Hive.box<dynamic>('theme_settings').put('theme_mode', 'dark');
     await Hive.box<dynamic>('app_settings').put('locale_code', 'pt');
+    await users.saveUnfinishedCompletions(<UnfinishedCompletion>[
+      UnfinishedCompletion(
+        gameId: 'cube',
+        xpAmount: 20,
+        assisted: false,
+        elapsed: const Duration(seconds: 9),
+        at: now,
+      ),
+    ]);
     final PostHog analytics = await seededPostHog();
 
     final PlayerDataManager manager = PlayerDataManager(
@@ -159,6 +169,7 @@ void main() {
     expect((progress['streaks'] as Map)['sudoku'], isNotNull);
     expect((progress['stats'] as Map)['sudoku'], isNotNull);
     expect(progress['seenGames'], ['sudoku']);
+    expect(((progress['unfinished'] as List).single as Map)['game'], 'cube');
     expect((progress['tiers'] as Map)['cube'], 'hard');
     expect(data['dailyFive'], isNotNull);
     expect((data['picks'] as Map)['day'], isNotNull);

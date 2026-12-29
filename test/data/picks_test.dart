@@ -34,6 +34,15 @@ class _StuckDisk extends MemoryKeyValueStore {
   Future<bool> write(String key, Object? value) => Completer<bool>().future;
 }
 
+/// Saves every row except the copy of a damaged one.
+class _NoCopyStore extends MemoryKeyValueStore {
+  _NoCopyStore(super.seed);
+
+  @override
+  Future<bool> write(String key, Object? value) async =>
+      !key.endsWith('_damaged') && await super.write(key, value);
+}
+
 void main() {
   late MemoryKeyValueStore rows;
   late DateTime now;
@@ -410,6 +419,15 @@ void main() {
         now = DateTime(2026, 11, 17, 9);
         expect(PickLedger(rows, now: () => now).remainingToday(), 3);
       }
+    });
+
+    test('a damaged row stays until its copy is on disk', () async {
+      final _NoCopyStore disk = _NoCopyStore({PickLedger.dayKey: 'nonsense'});
+      final PickLedger ledger = PickLedger(disk, now: () => now);
+      expect(ledger.remainingToday(), 1);
+      await ledger.spend();
+      expect(disk.read(PickLedger.dayKey), 'nonsense');
+      expect(ledger.remainingToday(), 0, reason: 'counted for the session');
     });
 
     test('a damaged row of a finished day is just a finished day', () {

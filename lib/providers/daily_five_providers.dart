@@ -38,7 +38,20 @@ class DailyFiveSummaryState {
   DailyFiveProgress get today => progressFor(todayKey);
 }
 
+/// One finished Daily Five puzzle that is not on disk yet.
+typedef _FinishedSlot = ({
+  String dayKey,
+  int slot,
+  int elapsedMs,
+  String? badge,
+  String localeCode,
+});
+
 class DailyFiveController extends Notifier<DailyFiveSummaryState> {
+  /// Finished slots that are not saved, oldest first. They wait here and not in
+  /// the screen, so another slot, another day or a closed screen loses none.
+  final List<_FinishedSlot> _unsaved = <_FinishedSlot>[];
+
   @override
   DailyFiveSummaryState build() => _load(
         ref.watch(dailyFiveStoreProvider),
@@ -59,6 +72,12 @@ class DailyFiveController extends Notifier<DailyFiveSummaryState> {
     );
   }
 
+  /// Re-reads after a full reset.
+  void reload() {
+    _unsaved.clear();
+    refresh();
+  }
+
   /// Saves the day's hand once, so a later language change cannot deal a
   /// different hand for the same day.
   Future<void> ensureDay(String dayKey, String localeCode) async {
@@ -68,8 +87,9 @@ class DailyFiveController extends Notifier<DailyFiveSummaryState> {
     if (ref.mounted) refresh();
   }
 
-  /// Records a finished slot. Returns the saved progress, or null when nothing
-  /// could be saved: then nothing is shown or counted as finished either.
+  /// Records a finished slot. Returns the saved progress, or null when it could
+  /// not be saved: then nothing is shown or counted as finished, and the slot
+  /// waits for [saveFinished].
   Future<DailyFiveProgress?> recordSlot({
     required String dayKey,
     required int slot,
@@ -77,20 +97,43 @@ class DailyFiveController extends Notifier<DailyFiveSummaryState> {
     String? badge,
     String localeCode = 'en',
   }) async {
-    final bool wasComplete = state.progressFor(dayKey).isComplete;
-    final DailyFiveProgress? saved = await ref
-        .read(dailyFiveStoreProvider)
-        .recordSlot(
-          dayKey: dayKey,
-          slot: slot,
-          elapsedMs: elapsedMs,
-          badge: badge,
-          localeCode: localeCode,
-        );
-    if (saved == null) return null;
-    refresh();
-    if (!wasComplete && saved.isComplete) postHog.capture('daily_completed');
-    return saved;
+    if (!DailyFiveStore.isSlot(dayKey, slot)) return null;
+    // The first finish of a slot counts, a replay does not replace it.
+    if (!_unsaved.any((f) => f.dayKey == dayKey && f.slot == slot)) {
+      _unsaved.add((
+        dayKey: dayKey,
+        slot: slot,
+        elapsedMs: elapsedMs,
+        badge: badge,
+        localeCode: localeCode,
+      ));
+    }
+    return await saveFinished() ? state.progressFor(dayKey) : null;
+  }
+
+  /// Saves every finished slot that is still waiting and answers whether all of
+  /// them are on disk.
+  Future<bool> saveFinished() async {
+    while (_unsaved.isNotEmpty) {
+      final _FinishedSlot next = _unsaved.first;
+      final bool wasComplete = state.progressFor(next.dayKey).isComplete;
+      final DailyFiveProgress? saved = await ref
+          .read(dailyFiveStoreProvider)
+          .recordSlot(
+            dayKey: next.dayKey,
+            slot: next.slot,
+            elapsedMs: next.elapsedMs,
+            badge: next.badge,
+            localeCode: next.localeCode,
+          );
+      if (saved == null || !ref.mounted) return false;
+      // Two calls can save the same slot, which the store records once. Only
+      // the call that takes it off the list reports the finished day.
+      if (!_unsaved.remove(next)) continue;
+      refresh();
+      if (!wasComplete && saved.isComplete) postHog.capture('daily_completed');
+    }
+    return true;
   }
 }
 
