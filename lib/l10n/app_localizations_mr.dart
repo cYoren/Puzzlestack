@@ -7292,7 +7292,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'यामुळे तुमची प्रगती, स्ट्रीक, आकडेवारी, साठवलेले खेळ, Daily Five, सेटिंग्ज, वापर संमती आणि आकडेवारी ओळख हटते. Puzzlestack Plus या डिव्हाइसवर राहतो.';
+      'यामुळे तुमची प्रगती, स्ट्रीक, आकडेवारी, Daily Five चे निकाल आणि सेटिंग्ज हटतात. Puzzlestack Plus आणि वापर डेटाबद्दलची तुमची निवड या डिव्हाइसवर राहते.';
 
   @override
   String get resetDataConfirm => 'रीसेट करा';

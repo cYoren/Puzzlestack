@@ -7344,7 +7344,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'To usunie postępy, serie, statystyki, zapisane gry, Daily Five, ustawienia, zgodę na użytkowanie i identyfikator statystyk. Puzzlestack Plus pozostanie na tym urządzeniu.';
+      'To usunie postępy, serie, statystyki, wyniki Daily Five i ustawienia. Puzzlestack Plus i twój wybór dotyczący danych o użytkowaniu pozostaną na tym urządzeniu.';
 
   @override
   String get resetDataConfirm => 'Zresetuj';

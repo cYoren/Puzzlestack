@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
+import '../damaged_box_copy.dart';
+import '../key_value_store.dart';
 import '../safe_hive_open.dart';
 import '../storage_health.dart';
 
@@ -128,27 +130,6 @@ class GameStat {
   }
 }
 
-class _DecodedStats {
-  const _DecodedStats(this.stats, {this.damaged = false});
-
-  final Map<String, GameStat> stats;
-  final bool damaged;
-}
-
-class _DecodedGameStat {
-  const _DecodedGameStat(this.stat, {this.damaged = false});
-
-  final GameStat stat;
-  final bool damaged;
-}
-
-class _DecodedSeen {
-  const _DecodedSeen(this.seen, {this.damaged = false});
-
-  final Set<String> seen;
-  final bool damaged;
-}
-
 /// The stats and first-play store.
 ///
 /// A plain Hive box of JSON strings rather than a typed adapter: adding a field
@@ -167,68 +148,24 @@ class GameStatsRepository {
 
   Map<String, GameStat> _stats = const {};
   Set<String> _seen = <String>{};
-  bool _loaded = false;
-  bool _hadDamage = false;
-  bool _writesBlocked = false;
-  Future<void>? _writes;
+  KeyValueStore? _rows;
+  Future<void> _writes = Future<void>.value();
 
-  bool get isReady => _loaded;
+  /// Whether the stored rows are known. Until then a count from here is not the
+  /// player's count, so nothing may be recorded on top of it.
+  bool get isReady => _rows != null;
 
-  /// Whether a saved row was repaired or could not be read this session.
-  bool get hadDamagedData => _hadDamage;
-
-  void _markDamaged() {
-    _hadDamage = true;
-    StorageHealth.instance.reportDamaged();
-  }
-
+  /// Reads the rows. A box that will not open leaves this store empty and not
+  /// ready: the app still works, it just cannot remember.
   Future<void> init() async {
-    try {
-      final SafeHiveOpen<dynamic> opened =
-          await openHiveBoxSafely<dynamic>(boxName);
-      final box = opened.box;
-      if (opened.damaged) _markDamaged();
-      final Object? rawStats = box.get(_statsKey);
-      final Object? rawSeen = box.get(_seenKey);
-      final _DecodedStats decodedStats = _decodeStats(rawStats);
-      final _DecodedSeen decodedSeen = _decodeSeen(rawSeen);
-      _stats = decodedStats.stats;
-      _seen = decodedSeen.seen;
-      if (decodedStats.damaged) {
-        _markDamaged();
-        final bool kept = await _quarantine(box, _statsKey, rawStats);
-        if (!kept) _writesBlocked = true;
-      }
-      if (decodedSeen.damaged) {
-        _markDamaged();
-        final bool kept = await _quarantine(box, _seenKey, rawSeen);
-        if (!kept) _writesBlocked = true;
-      }
-      _loaded = true;
-    } catch (error) {
-      // No Hive (a widget test, a first run that failed to open storage): the
-      // app still works, it just cannot remember.
-      debugPrint('GameStatsRepository init error: $error');
-      _stats = const {};
-      _seen = <String>{};
-      _loaded = false;
-      _markDamaged();
-    }
-  }
-
-  Future<bool> _quarantine(Box<dynamic> box, String key, Object? raw) async {
-    if (raw == null) return true;
-    try {
-      String target = '${key}_damaged';
-      if (box.get(target) != null) {
-        target = '${target}_${DateTime.now().microsecondsSinceEpoch}';
-      }
-      await box.put(target, raw);
-      await box.flush();
-      return box.get(target) == raw;
-    } catch (error) {
-      debugPrint('GameStatsRepository could not keep damaged row aside: $error');
-      return false;
+    final Box<dynamic>? box = await openHiveBoxSafely<dynamic>(boxName);
+    _rows = box == null ? null : HiveKeyValueStore(box);
+    final Object? rawStats = _rows?.read(_statsKey);
+    final Object? rawSeen = _rows?.read(_seenKey);
+    _stats = _decodeStats(rawStats);
+    _seen = _decodeSeen(rawSeen);
+    if (_isDamaged(_statsKey, rawStats) || _isDamaged(_seenKey, rawSeen)) {
+      StorageHealth.instance.reportDamaged();
     }
   }
 
@@ -244,120 +181,72 @@ class GameStatsRepository {
   bool get hasAnySeen => _seen.isNotEmpty;
 
   Future<T> _serialize<T>(Future<T> Function() work) {
-    final Future<void> tail = _writes ?? Future<void>.value();
-    final Future<T> turn = tail.then((_) => work());
-    late final Future<void> queued;
-    queued = turn.then<void>((_) {}, onError: (Object _) {}).whenComplete(() {
-      if (identical(_writes, queued)) _writes = null;
-    });
-    _writes = queued;
+    final Future<T> turn = _writes.then((_) => work());
+    _writes = turn.then<void>((_) {}, onError: (Object _) {});
     return turn;
   }
 
+  /// A game that was opened counts as seen for the session, saved or not.
   Future<void> markSeen(String gameId) async {
-    if (_seen.contains(gameId)) return;
-    await _serialize(() async {
-      if (_seen.contains(gameId)) return;
-      final Set<String> candidate = <String>{..._seen, gameId};
-      final bool saved = await _writeNow(_seenKey, candidate.toList());
-      if (saved) _seen = candidate;
-    });
+    if (!_seen.add(gameId)) return;
+    await _serialize(() => _write(_seenKey, _seen.toList()));
   }
 
-  Future<GameStat?> recordChecked(
+  /// Records one solve and answers whether it is on disk. Only a saved solve
+  /// changes what this store shows.
+  ///
+  /// [solvesAfter] is the game's solve count once this solve is in. A row that
+  /// is already there holds it, so trying the same finish again is safe.
+  Future<bool> record(
     String gameId,
     Duration elapsed, {
     bool assisted = false,
+    int? solvesAfter,
   }) {
-    final int milliseconds = elapsed.inMilliseconds;
-    if (milliseconds <= 0) return Future<GameStat?>.value(statFor(gameId));
     return _serialize(() async {
-      if (milliseconds <= 0) return statFor(gameId);
-      // Storage that never opened cannot remember stats; the rest of the app
-      // still runs, so this is not a failed completion.
-      if (!_loaded) return statFor(gameId);
-      final GameStat next = statFor(gameId).record(
-        milliseconds,
-        assisted: assisted,
-      );
-      final Map<String, GameStat> candidate = {..._stats, gameId: next};
-      final bool saved = await _writeNow(_statsKey, {
-        for (final entry in candidate.entries) entry.key: entry.value.toJson(),
-      });
-      if (!saved) return null;
-      _stats = candidate;
-      return next;
-    });
-  }
-
-  Future<GameStat> record(
-    String gameId,
-    Duration elapsed, {
-    bool assisted = false,
-  }) async {
-    final GameStat? next = await recordChecked(
-      gameId,
-      elapsed,
-      assisted: assisted,
-    );
-    return next ?? statFor(gameId);
-  }
-
-  Future<bool> _writeNow(String key, Object value) async {
-    if (!_loaded || _writesBlocked) return false;
-    try {
-      final box = Hive.box<dynamic>(boxName);
-      final String encoded = jsonEncode(value);
-      await box.put(key, encoded);
-      await box.flush();
-      return box.get(key) == encoded;
-    } catch (error) {
-      debugPrint('GameStatsRepository write error: $error');
-      return false;
-    }
-  }
-
-  /// Puts one game's previous stat row back after a failed completion.
-  Future<bool> restoreStat(String gameId, GameStat oldStat) {
-    return _serialize(() async {
-      if (!_loaded) return true;
-      final Map<String, GameStat> candidate = Map<String, GameStat>.of(_stats);
-      if (oldStat.solves == 0 && oldStat.assisted == 0 && oldStat.times.isEmpty) {
-        candidate.remove(gameId);
-      } else {
-        candidate[gameId] = oldStat;
-      }
-      final bool saved = await _writeNow(_statsKey, {
-        for (final entry in candidate.entries) entry.key: entry.value.toJson(),
-      });
-      if (!saved) return false;
-      _stats = candidate;
+      if (!isReady) return false;
+      final GameStat old = statFor(gameId);
+      if (solvesAfter != null && old.solves >= solvesAfter) return true;
+      final Map<String, GameStat> next = <String, GameStat>{
+        ..._stats,
+        gameId: old.record(elapsed.inMilliseconds, assisted: assisted),
+      };
+      if (!await _write(_statsKey, _encodeStats(next))) return false;
+      _stats = next;
       return true;
     });
   }
 
-  /// Exports the readable rows for the player's backup file.
+  /// The only write. A damaged row is kept aside first, or it stays.
+  Future<bool> _write(String key, Object value) async {
+    final KeyValueStore? rows = _rows;
+    if (rows == null) return false;
+    final Object? old = rows.read(key);
+    if (_isDamaged(key, old) && !await keepDamagedRow(rows, key, old!)) {
+      return false;
+    }
+    return rows.write(key, jsonEncode(value));
+  }
+
+  /// Exports the readable rows for the player's own file.
   Map<String, dynamic> exportRows() => <String, dynamic>{
-    'stats': <String, dynamic>{
-      for (final entry in _stats.entries) entry.key: entry.value.toJson(),
-    },
+    'stats': _encodeStats(_stats),
     'seenGames': _seen.toList()..sort(),
   };
 
-  /// Clears every statistics row, seen game and tier in this box.
+  /// Clears every statistics row, seen game and tier in this box, with every
+  /// copy kept aside, and answers whether all of it is gone.
   Future<bool> resetAll() {
     return _serialize(() async {
       try {
-        final Box<dynamic> box = Hive.isBoxOpen(boxName)
-            ? Hive.box<dynamic>(boxName)
-            : (await openHiveBoxSafely<dynamic>(boxName)).box;
+        final Box<dynamic>? box = await openHiveBoxSafely<dynamic>(boxName);
+        if (box == null) return false;
         await box.clear();
         await box.flush();
+        _rows = HiveKeyValueStore(box);
         _stats = const {};
         _seen = <String>{};
-        _writesBlocked = false;
-        _loaded = true;
-        return true;
+        return await deleteDamagedBoxFiles(boxName);
       } catch (error) {
         debugPrint('GameStatsRepository reset error: $error');
         return false;
@@ -365,90 +254,52 @@ class GameStatsRepository {
     });
   }
 
-  _DecodedStats _decodeStats(Object? raw) {
-    if (raw == null || (raw is String && raw.isEmpty)) {
-      return const _DecodedStats(<String, GameStat>{});
-    }
-    if (raw is! String) {
-      return const _DecodedStats(<String, GameStat>{}, damaged: true);
-    }
+  static Map<String, dynamic> _encodeStats(Map<String, GameStat> stats) =>
+      <String, dynamic>{
+        for (final entry in stats.entries) entry.key: entry.value.toJson(),
+      };
+
+  /// A row is damaged when reading it lost something.
+  static bool _isDamaged(String key, Object? raw) {
+    if (raw == null || raw == '') return false;
     try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) {
-        return const _DecodedStats(<String, GameStat>{}, damaged: true);
-      }
-      bool damaged = false;
-      final Map<String, GameStat> out = <String, GameStat>{};
-      for (final entry in decoded.entries) {
-        if (entry.key is! String || entry.value is! Map) {
-          damaged = true;
-          continue;
-        }
-        final _DecodedGameStat parsed =
-            _decodeGameStat(entry.value as Map);
-        if (parsed.damaged) damaged = true;
-        out[entry.key as String] = parsed.stat;
-      }
-      return _DecodedStats(out, damaged: damaged);
+      return !sameRow(
+        jsonDecode(raw as String),
+        key == _statsKey
+            ? _encodeStats(_decodeStats(raw))
+            : _decodeSeen(raw).toList(),
+      );
     } catch (_) {
-      return const _DecodedStats(<String, GameStat>{}, damaged: true);
+      return true;
     }
   }
 
-  _DecodedGameStat _decodeGameStat(Map raw) {
-    bool damaged = false;
-    final Object? solvesRaw = raw['solves'];
-    if (solvesRaw is! int || solvesRaw < 0 || solvesRaw > (1 << 30)) {
-      damaged = true;
-    }
-    final Object? assistedRaw = raw['assisted'];
-    if (assistedRaw is! int ||
-        assistedRaw < 0 ||
-        (solvesRaw is int && solvesRaw >= 0 && assistedRaw > solvesRaw)) {
-      damaged = true;
-    }
-    void checkTimes(Object? value, {required bool allowNull}) {
-      if (value == null && allowNull) return;
-      if (value is! List) {
-        damaged = true;
-        return;
-      }
-      for (final Object? item in value) {
-        if (item is! int || item <= 0 || item >= 24 * 60 * 60 * 1000) {
-          damaged = true;
-        }
-      }
-    }
-
-    checkTimes(raw['times'], allowNull: false);
-    checkTimes(raw['unassistedTimes'], allowNull: true);
-    return _DecodedGameStat(GameStat.fromJson(raw), damaged: damaged);
-  }
-
-  _DecodedSeen _decodeSeen(Object? raw) {
-    if (raw == null || (raw is String && raw.isEmpty)) {
-      return const _DecodedSeen(<String>{});
-    }
-    if (raw is! String) {
-      return const _DecodedSeen(<String>{}, damaged: true);
-    }
+  static Map<String, GameStat> _decodeStats(Object? raw) {
+    if (raw is! String || raw.isEmpty) return const {};
     try {
       final decoded = jsonDecode(raw);
-      if (decoded is! List) {
-        return const _DecodedSeen(<String>{}, damaged: true);
-      }
-      bool damaged = false;
-      final Set<String> out = <String>{};
-      for (final Object? item in decoded) {
-        if (item is String && item.isNotEmpty) {
-          out.add(item);
-        } else {
-          damaged = true;
-        }
-      }
-      return _DecodedSeen(out, damaged: damaged);
+      if (decoded is! Map) return const {};
+      return {
+        for (final entry in decoded.entries)
+          if (entry.key is String && entry.value is Map)
+            entry.key as String: GameStat.fromJson(entry.value),
+      };
     } catch (_) {
-      return const _DecodedSeen(<String>{}, damaged: true);
+      return const {};
+    }
+  }
+
+  static Set<String> _decodeSeen(Object? raw) {
+    if (raw is! String || raw.isEmpty) return <String>{};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return <String>{};
+      return {
+        for (final item in decoded)
+          if (item is String) item,
+      };
+    } catch (_) {
+      return <String>{};
     }
   }
 }

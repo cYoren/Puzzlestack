@@ -30,17 +30,17 @@
   <p class="lede">Puzzlestack is a collection of offline brain puzzles. It does not sell your data, does not ask who you are, and has no accounts and no advertising. The things it sends are the anonymous usage described below, which you can switch off, and an update check once a release carries the updater.</p>
 
   <h2>What Puzzlestack stores</h2>
-  <p>Puzzlestack stores a small amount of data <strong>locally on your device only</strong>, so the app can remember your progress between sessions:</p>
+  <p>Puzzlestack stores a small amount of data <strong>on your device</strong>, so the app can remember your progress between sessions:</p>
   <ul>
     <li>Your experience points, level, solve times and total puzzles solved.</li>
     <li>Per-puzzle streaks, Daily Five completion times and streaks, and daily free pick and hint counters.</li>
     <li>Your favourite and hidden puzzles, saved difficulty choices, app settings such as theme, and whether your device owns Puzzlestack Plus.</li>
   </ul>
-  <p>This data never leaves your device. It is not uploaded to us or to anyone else, because Puzzlestack has no server to upload it to. Android cloud backup and device transfer keep your progress and Plus, and leave out the usage consent and statistics install id. Settings &gt; Your data &gt; Export data writes a copy of your progress to a file you choose. The games you open and finish are counted anonymously; that is the next section.</p>
+  <p>Puzzlestack has no server, so we never receive this data and neither does anyone else from us. If the backup of your phone is on (Google on Android, iCloud on iPhone and iPad), the system keeps its own copy in your account and can bring your progress, Plus and the choices you made in Settings to a new phone. Settings &gt; Your data &gt; Export data writes your progress to a file, and you choose where it goes. The games you open and finish are counted anonymously; that is the next section.</p>
 
   <h2>Usage analytics</h2>
   <p>We use PostHog (PostHog, Inc., USA) to understand how Puzzlestack is used, for example which puzzles are opened and where people stop. PostHog receives anonymous usage events, never your name, your email, anything you type or a board. The app does not send your IP address; PostHog sees the connection address as any server does, and we do not use it to identify anyone. Data is transferred to the USA under the EU Standard Contractual Clauses. You can turn this off in Settings, under Privacy, with &quot;Share anonymous usage data&quot;.</p>
-  <p>The events are a short list: the app was opened, a puzzle was opened, a puzzle was finished, today's Daily Five was finished, the first puzzle you ever finished, the Plus sheet was shown, and what came of a purchase. They carry a random identifier made on this device, the app version, the platform and the language. A finished puzzle adds a rough duration bucket, how many hints it took and whether it was helped. Never a board, a seed or an answer.</p>
+  <p>The events are a short list: the app was opened, a puzzle was opened, a puzzle was finished, a result was shared, today's Daily Five was finished, the first puzzle you ever finished, the Plus sheet or a note about Plus was shown, and what came of a purchase. They carry a random identifier made on this device, the app version, the platform and the language. A finished puzzle adds a rough duration bucket, how many hints it took and whether it was helped. Never a board, a seed or an answer.</p>
   <p>Outside the store's own billing, the review prompt and the update check described further down, this is the only network call the app makes. The rest of Puzzlestack plays with no connection at all.</p>
 
   <h2>The website</h2>
@@ -62,9 +62,9 @@
   </ul>
 
   <h2 id="deleting-your-data">Deleting your data</h2>
-  <p>All your progress is held in the app's own private storage. Uninstalling the app, or clearing its storage through your device's settings, permanently deletes everything listed above. No copy of it is retained anywhere else.</p>
-  <p>Settings &gt; Your data &gt; Reset all data deletes your progress, streaks, statistics, saved game state, Daily Five, settings, usage consent and the statistics identity. Puzzlestack Plus and today's free pick and hint counters stay, so a reset never removes a paid purchase or hands out new free uses for the same day.</p>
-  <p>The usage events are different. They carry only the random install id, never a name or an email, and no screen in the app shows that id, so a request cannot be matched to a stored event. If you ask us to erase them, we answer as best we can with nothing to look up. What does stop the events is in your hands: switching analytics off in Settings stops everything further, and uninstalling removes the id from the device. Reset all data in Settings clears your local progress and starts a new statistics identity. There is no web form.</p>
+  <p>Settings &gt; Your data &gt; Reset all data deletes your progress, streaks, statistics, Daily Five results and settings, and gives this install a new random id. Your choice about usage data stays as it is. So do Puzzlestack Plus and today's free pick and hint counters, so a reset never removes a paid purchase or hands out new free uses for the same day.</p>
+  <p>Uninstalling the app, or clearing its storage through your device's settings, deletes everything listed above from the device. A copy in your phone's backup is not deleted with it and can come back when you install the app again. You remove that copy in the backup settings of your Google or Apple account. We hold no copy.</p>
+  <p>The usage events are different. They carry only the random install id, never a name or an email, and no screen in the app shows that id, so a request cannot be matched to a stored event. If you ask us to erase them, we answer as best we can with nothing to look up. What does stop the events is in your hands: switching analytics off in Settings stops everything further, and uninstalling removes the id from the device. There is no web form.</p>
 
   <h2>Links to other sites</h2>
   <p>Some screens link out to external pages, such as the project's source repository on GitHub or its store listing. Opening one hands off to your browser or store app, and those services have their own privacy policies. This policy covers the app and its own website, not the pages they link to.</p>

@@ -7309,7 +7309,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'Bu işlem ilerlemeni, serilerini, istatistiklerini, kayıtlı oyunlarını, Daily Five\'ı, ayarlarını, kullanım iznini ve istatistik kimliğini siler. Puzzlestack Plus bu cihazda kalır.';
+      'Bu işlem ilerlemeni, serilerini, istatistiklerini, Daily Five sonuçlarını ve ayarlarını siler. Puzzlestack Plus ve kullanım verileriyle ilgili seçimin bu cihazda kalır.';
 
   @override
   String get resetDataConfirm => 'Sıfırla';

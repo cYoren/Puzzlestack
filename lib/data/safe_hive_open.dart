@@ -4,38 +4,36 @@ import 'package:hive_ce/hive.dart';
 import 'damaged_box_copy.dart';
 import 'storage_health.dart';
 
-/// A box opened without letting Hive silently truncate a damaged file first.
-class SafeHiveOpen<E> {
-  const SafeHiveOpen(this.box, {required this.damaged});
-
-  final Box<E> box;
-  final bool damaged;
-}
-
-/// Opens [name] with crash recovery off first. When the file is damaged, the
-/// original bytes are copied aside before Hive recovers the readable frames.
-Future<SafeHiveOpen<E>> openHiveBoxSafely<E>(String name) async {
+/// Opens [name], or returns null when storage cannot be used. Never throws.
+///
+/// Hive repairs a damaged file by cutting it off at the first unreadable byte,
+/// so its own recovery only runs on a file whose bytes were copied aside first.
+/// Without that copy the file stays as it is and the caller runs from memory.
+/// Everything but a clean open is reported to the player.
+Future<Box<E>?> openHiveBoxSafely<E>(String name) async {
   try {
-    final Box<E> box = await Hive.openBox<E>(name, crashRecovery: false);
-    return SafeHiveOpen<E>(box, damaged: false);
+    return await Hive.openBox<E>(name, crashRecovery: false);
   } catch (error) {
     debugPrint('Hive could not open "$name" cleanly: $error');
-    final bool kept = await _preserveBoxFile(name);
-    if (!kept) throw error;
-    StorageHealth.instance.reportDamaged();
-    final Box<E> box = await Hive.openBox<E>(name);
-    return SafeHiveOpen<E>(box, damaged: true);
   }
-}
-
-Future<bool> _preserveBoxFile(String name) async {
+  StorageHealth.instance.reportDamaged();
+  if (!await keepDamagedBoxFile(name)) return null;
   try {
-    final String? home = (Hive as dynamic).homePath as String?;
-    if (home == null || home.isEmpty) return false;
-    final String? copy =
-        await copyDamagedBoxFile(name, '$home/${name.toLowerCase()}.hive');
-    return copy != null;
-  } catch (_) {
-    return false;
+    return await Hive.openBox<E>(name);
+  } on HiveError catch (error) {
+    // Damage in the first row: Hive will never read this file again. It moves
+    // aside whole, so the player can save progress from here on.
+    debugPrint('Hive could not recover "$name": $error');
+  } catch (error) {
+    // The file system failed, not the file. It may open on the next launch.
+    debugPrint('Hive could not open "$name": $error');
+    return null;
+  }
+  if (Hive.isBoxOpen(name) || !await moveDamagedBoxFile(name)) return null;
+  try {
+    return await Hive.openBox<E>(name);
+  } catch (error) {
+    debugPrint('Hive could not start "$name" again: $error');
+    return null;
   }
 }

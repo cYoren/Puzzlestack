@@ -2127,7 +2127,7 @@
   "exportFailed": "No se pudo crear el archivo de exportación. Inténtalo de nuevo.",
   "resetAllData": "Restablecer todos los datos",
   "resetDataTitle": "¿Restablecer todos los datos?",
-  "resetDataBody": "Esto borra tu progreso, rachas, estadísticas, partidas guardadas, Daily Five, ajustes, consentimiento de uso e identidad de estadísticas. Puzzlestack Plus se queda en este dispositivo.",
+  "resetDataBody": "Esto borra tu progreso, rachas, estadísticas, resultados de Daily Five y ajustes. Puzzlestack Plus y tu elección sobre los datos de uso se quedan en este dispositivo.",
   "resetDataConfirm": "Restablecer",
   "cancelAction": "Cancelar",
   "resetDataDone": "Se restablecieron todos los datos.",

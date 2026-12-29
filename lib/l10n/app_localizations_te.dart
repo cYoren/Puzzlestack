@@ -7346,7 +7346,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'ఇది మీ పురోగతి, స్ట్రీక్‌లు, గణాంకాలు, సేవ్ చేసిన గేమ్‌లు, Daily Five, సెట్టింగ్‌లు, వినియోగ అనుమతి మరియు గణాంక గుర్తింపును తొలగిస్తుంది. Puzzlestack Plus ఈ పరికరంలోనే ఉంటుంది.';
+      'ఇది మీ పురోగతి, స్ట్రీక్‌లు, గణాంకాలు, Daily Five ఫలితాలు మరియు సెట్టింగ్‌లను తొలగిస్తుంది. Puzzlestack Plus మరియు వినియోగ డేటాపై మీ ఎంపిక ఈ పరికరంలోనే ఉంటాయి.';
 
   @override
   String get resetDataConfirm => 'రీసెట్';

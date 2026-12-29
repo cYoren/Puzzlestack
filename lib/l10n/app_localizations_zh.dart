@@ -6961,7 +6961,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      '这会删除你的进度、连续记录、统计、已保存的游戏、Daily Five、设置、使用同意和统计身份。Puzzlestack Plus 会保留在此设备上。';
+      '这会删除你的进度、连续记录、统计、Daily Five 成绩和设置。Puzzlestack Plus 和你对使用数据的选择会保留在此设备上。';
 
   @override
   String get resetDataConfirm => '重置';

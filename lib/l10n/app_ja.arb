@@ -2127,7 +2127,7 @@
   "exportFailed": "書き出しファイルを作成できませんでした。もう一度お試しください。",
   "resetAllData": "すべてのデータをリセット",
   "resetDataTitle": "すべてのデータをリセットしますか？",
-  "resetDataBody": "進行状況、連続記録、統計、保存されたゲーム、Daily Five、設定、利用の同意、統計の識別子が削除されます。Puzzlestack Plus はこの端末に残ります。",
+  "resetDataBody": "進行状況、連続記録、統計、Daily Five の結果、設定が削除されます。Puzzlestack Plus と利用データについての選択はこの端末に残ります。",
   "resetDataConfirm": "リセット",
   "cancelAction": "キャンセル",
   "resetDataDone": "すべてのデータをリセットしました。",

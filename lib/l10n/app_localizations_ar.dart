@@ -7212,7 +7212,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'سيؤدي هذا إلى حذف تقدمك وسلاسلك وإحصاءاتك وألعابك المحفوظة وDaily Five وإعداداتك وموافقة الاستخدام وهوية الإحصاءات. سيبقى Puzzlestack Plus على هذا الجهاز.';
+      'سيؤدي هذا إلى حذف تقدمك وسلاسلك وإحصاءاتك ونتائج Daily Five وإعداداتك. سيبقى Puzzlestack Plus واختيارك بشأن بيانات الاستخدام على هذا الجهاز.';
 
   @override
   String get resetDataConfirm => 'إعادة تعيين';

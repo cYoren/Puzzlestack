@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/models/unfinished_completion.dart';
 import '../../../data/storage_health.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/daily_five_providers.dart';
@@ -112,6 +113,34 @@ class _MainShellState extends ConsumerState<MainShell>
       );
   }
 
+  /// Offers another try until every finish is saved.
+  void _showUnsavedFinish() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final AppLocalizations l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            key: const ValueKey<String>('completion_save_failed'),
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 7),
+            content: Text(l10n.dailyFiveSaveFailed),
+            action: SnackBarAction(
+              label: l10n.errorTryAgain,
+              onPressed: () async {
+                final bool saved = await ref
+                    .read(gameStreakProvider.notifier)
+                    .retryUnsaved();
+                if (!saved) _showUnsavedFinish();
+              },
+            ),
+          ),
+        );
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
@@ -136,31 +165,11 @@ class _MainShellState extends ConsumerState<MainShell>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(completionSaveFailureProvider, (int? previous, int next) {
-      if (previous == null || next <= previous) return;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        final AppLocalizations? l10n = AppLocalizations.of(context);
-        final ScaffoldMessengerState? messenger =
-            ScaffoldMessenger.maybeOf(context);
-        if (l10n == null || messenger == null) return;
-        messenger
-          ..clearSnackBars()
-          ..showSnackBar(
-            SnackBar(
-              key: const ValueKey<String>('completion_save_failed'),
-              behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 7),
-              content: Text(l10n.dailyFiveSaveFailed),
-              action: SnackBarAction(
-                label: l10n.errorTryAgain,
-                onPressed: () {
-                  ref.read(gameStreakProvider.notifier).retryPendingCompletion();
-                },
-              ),
-            ),
-          );
-      });
+    ref.listen<List<UnfinishedCompletion>>(unsavedFinishesProvider, (
+      List<UnfinishedCompletion>? before,
+      List<UnfinishedCompletion> now,
+    ) {
+      if (now.length > (before?.length ?? 0)) _showUnsavedFinish();
     });
     final Size size = MediaQuery.sizeOf(context);
     final bool wide = size.width > 600;

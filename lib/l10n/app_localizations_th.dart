@@ -7210,7 +7210,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'การทำเช่นนี้จะลบความคืบหน้า สตรีค สถิติ เกมที่บันทึกไว้ Daily Five การตั้งค่า ความยินยอมในการใช้งาน และตัวระบุสถิติ Puzzlestack Plus จะยังอยู่บนอุปกรณ์นี้';
+      'การทำเช่นนี้จะลบความคืบหน้า สตรีค สถิติ ผลของ Daily Five และการตั้งค่า ส่วน Puzzlestack Plus และตัวเลือกของคุณเรื่องข้อมูลการใช้งานจะยังอยู่บนอุปกรณ์นี้';
 
   @override
   String get resetDataConfirm => 'รีเซ็ต';

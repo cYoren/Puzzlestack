@@ -227,7 +227,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(l10n.resetDataTitle), findsOneWidget);
     expect(find.text(l10n.resetDataBody), findsOneWidget);
-    expect(l10n.resetDataBody, contains('Puzzlestack Plus stays'));
+    expect(l10n.resetDataBody, contains('Puzzlestack Plus and your choice about usage data stay'));
 
     // Cancel changes nothing.
     await tester.tap(find.byKey(const ValueKey<String>('reset_data_cancel')));

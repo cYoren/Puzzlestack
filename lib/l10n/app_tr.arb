@@ -2127,7 +2127,7 @@
   "exportFailed": "Dışa aktarma dosyası oluşturulamadı. Tekrar dene.",
   "resetAllData": "Tüm verileri sıfırla",
   "resetDataTitle": "Tüm veriler sıfırlansın mı?",
-  "resetDataBody": "Bu işlem ilerlemeni, serilerini, istatistiklerini, kayıtlı oyunlarını, Daily Five'ı, ayarlarını, kullanım iznini ve istatistik kimliğini siler. Puzzlestack Plus bu cihazda kalır.",
+  "resetDataBody": "Bu işlem ilerlemeni, serilerini, istatistiklerini, Daily Five sonuçlarını ve ayarlarını siler. Puzzlestack Plus ve kullanım verileriyle ilgili seçimin bu cihazda kalır.",
   "resetDataConfirm": "Sıfırla",
   "cancelAction": "İptal",
   "resetDataDone": "Tüm veriler sıfırlandı.",

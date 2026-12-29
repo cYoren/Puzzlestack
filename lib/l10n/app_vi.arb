@@ -2127,7 +2127,7 @@
   "exportFailed": "Không thể tạo tệp xuất. Hãy thử lại.",
   "resetAllData": "Đặt lại toàn bộ dữ liệu",
   "resetDataTitle": "Đặt lại toàn bộ dữ liệu?",
-  "resetDataBody": "Thao tác này xóa tiến độ, chuỗi ngày, thống kê, trò chơi đã lưu, Daily Five, cài đặt, sự đồng ý sử dụng và danh tính thống kê. Puzzlestack Plus vẫn ở trên thiết bị này.",
+  "resetDataBody": "Thao tác này xóa tiến độ, chuỗi ngày, thống kê, kết quả Daily Five và cài đặt. Puzzlestack Plus và lựa chọn của bạn về dữ liệu sử dụng vẫn ở trên thiết bị này.",
   "resetDataConfirm": "Đặt lại",
   "cancelAction": "Hủy",
   "resetDataDone": "Đã đặt lại toàn bộ dữ liệu.",

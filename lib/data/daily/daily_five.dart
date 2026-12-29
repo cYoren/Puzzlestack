@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -242,7 +241,7 @@ class DailyFiveProgress {
           'badges': <String, String>{
             for (final entry in badges.entries) '${entry.key}': entry.value,
           },
-        if (hand != null && hand!.length == 5) 'hand': hand,
+        if (hand != null) 'hand': hand,
       };
 
   static DailyFiveProgress? fromJson(Object? raw) {
@@ -289,15 +288,6 @@ class DailyFiveProgress {
   }
 }
 
-class _DailyRead {
-  const _DailyRead(this.days, {this.raw});
-
-  final Map<String, DailyFiveProgress> days;
-  final Object? raw;
-
-  Object? get damagedRaw => raw;
-}
-
 /// Persistence and streak calculation for Daily Five.
 ///
 /// The streak counts days with a finished Daily Five and nothing else
@@ -306,70 +296,67 @@ class DailyFiveStore {
   DailyFiveStore(this._store);
 
   static const String storageKey = 'daily_five_days';
-  static final RegExp _dayPattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
   final KeyValueStore _store;
   final Map<String, List<String>> _sessionHands = <String, List<String>>{};
-  Future<void>? _writes;
+  Future<void> _writes = Future<void>.value();
 
   Future<T> _serialize<T>(Future<T> Function() work) {
-    final Future<void> tail = _writes ?? Future<void>.value();
-    final Future<T> turn = tail.then((_) => work());
-    late final Future<void> queued;
-    queued = turn.then<void>((_) {}, onError: (Object _) {}).whenComplete(() {
-      if (identical(_writes, queued)) _writes = null;
-    });
-    _writes = queued;
+    final Future<T> turn = _writes.then((_) => work());
+    _writes = turn.then<void>((_) {}, onError: (Object _) {});
     return turn;
   }
 
-  String _nextDamagedKey() {
-    const String base = '${storageKey}_damaged';
-    if (_store.read(base) == null) return base;
-    return '${base}_${DateTime.now().microsecondsSinceEpoch}';
+  /// Whether [key] names a day that exists: `2026-02-30` does not.
+  static bool _isDay(String key) {
+    final DateTime? day = DateTime.tryParse(key);
+    return day != null && pickDayKey(day) == key;
   }
 
-  Future<bool> _quarantine(Object? raw) async {
-    if (raw == null) return true;
-    try {
-      return await _store.write(_nextDamagedKey(), raw);
-    } catch (_) {
+  /// Every day that can be read. Damage is reported here and kept aside by the
+  /// next [_save], so reading never writes.
+  Map<String, DailyFiveProgress> readAll() {
+    final Object? raw = _store.read(storageKey);
+    final Map<String, DailyFiveProgress> days = _parse(raw);
+    if (_isDamaged(raw, days)) StorageHealth.instance.reportDamaged();
+    return days;
+  }
+
+  static Map<String, DailyFiveProgress> _parse(Object? raw) {
+    if (raw is! Map) return <String, DailyFiveProgress>{};
+    final Map<String, DailyFiveProgress> days = <String, DailyFiveProgress>{};
+    raw.forEach((Object? key, Object? value) {
+      final DailyFiveProgress? day = DailyFiveProgress.fromJson(value);
+      if (key is String && _isDay(key) && day?.dayKey == key) days[key] = day!;
+    });
+    return days;
+  }
+
+  static Map<String, dynamic> _encode(Map<String, DailyFiveProgress> days) =>
+      <String, dynamic>{
+        for (final entry in days.entries) entry.key: entry.value.toJson(),
+      };
+
+  /// The stored map is damaged when reading it lost anything at all: a day, a
+  /// time, a badge or a hand.
+  static bool _isDamaged(Object? raw, Map<String, DailyFiveProgress> days) =>
+      raw != null && !sameRow(raw, _encode(days));
+
+  /// The only write: puts [day] into the stored map and answers whether it is
+  /// there. A damaged map is kept aside first, or nothing changes.
+  ///
+  /// When storage never opened, the player already knows that nothing is saved,
+  /// and the session row still counts so the day can be played to the end.
+  Future<bool> _save(DailyFiveProgress day) async {
+    final Object? raw = _store.read(storageKey);
+    final Map<String, DailyFiveProgress> days = readAll();
+    if (_isDamaged(raw, days) &&
+        !await keepDamagedRow(_store, storageKey, raw!)) {
       return false;
     }
-  }
-
-  _DailyRead _readDetailed() {
-    final Object? raw = _store.read(storageKey);
-    if (raw == null) {
-      return const _DailyRead(<String, DailyFiveProgress>{});
-    }
-    if (raw is! Map) {
-      return _DailyRead(const <String, DailyFiveProgress>{}, raw: raw);
-    }
-    bool damaged = false;
-    final Map<String, DailyFiveProgress> out = <String, DailyFiveProgress>{};
-    raw.forEach((Object? k, Object? v) {
-      if (k is! String || !_dayPattern.hasMatch(k)) {
-        damaged = true;
-        return;
-      }
-      final DailyFiveProgress? parsed = DailyFiveProgress.fromJson(v);
-      if (parsed == null || parsed.dayKey != k) {
-        damaged = true;
-      } else {
-        out[k] = parsed;
-      }
-    });
-    return _DailyRead(out, raw: damaged ? raw : null);
-  }
-
-  Map<String, DailyFiveProgress> readAll() {
-    final _DailyRead read = _readDetailed();
-    if (read.damagedRaw != null) {
-      StorageHealth.instance.reportDamaged();
-      unawaited(_quarantine(read.damagedRaw));
-    }
-    return read.days;
+    days[day.dayKey] = day;
+    final bool saved = await _store.write(storageKey, _encode(days));
+    return saved || _store is SessionKeyValueStore;
   }
 
   DailyFiveProgress progressFor(String dayKey) =>
@@ -378,101 +365,43 @@ class DailyFiveStore {
   /// Today's hand, fixed once per day. A hand already stored for the day, or
   /// shown earlier this session, wins over a fresh calculation from the
   /// current language.
-  List<String> handFor(String dayKey, {String localeCode = 'en'}) {
-    final List<String>? cached = _sessionHands[dayKey];
-    if (cached != null) return cached;
-    final List<String>? stored = readAll()[dayKey]?.hand;
-    if (stored != null && stored.length == 5) {
-      _sessionHands[dayKey] = stored;
-      return stored;
-    }
-    final List<String> computed = dailyFiveForDate(
-      dayKey,
-      localeCode: localeCode,
-    );
-    _sessionHands[dayKey] = computed;
-    return computed;
-  }
+  List<String> handFor(String dayKey, {String localeCode = 'en'}) =>
+      progressFor(dayKey).hand ??
+      (_sessionHands[dayKey] ??= dailyFiveForDate(
+        dayKey,
+        localeCode: localeCode,
+      ));
 
-  /// Creates the day's hand once and saves it, keeping any recorded slots.
-  Future<List<String>> ensureHand(
-    String dayKey, {
-    required String localeCode,
-  }) {
+  /// Saves the day's hand once, keeping any recorded slots, and answers whether
+  /// it is saved. A hand that is not stays the hand of this session, and
+  /// [recordSlot] saves it again with the first finished slot.
+  Future<bool> ensureHand(String dayKey, {required String localeCode}) {
     return _serialize(() async {
-    final List<String> hand = handFor(dayKey, localeCode: localeCode);
-    if (!_dayPattern.hasMatch(dayKey)) return hand;
-    final _DailyRead read = _readDetailed();
-    if (read.damagedRaw != null) {
-      StorageHealth.instance.reportDamaged();
-      final bool kept = await _quarantine(read.damagedRaw);
-      if (!kept) return hand;
-    }
-    final DailyFiveProgress? existing = read.days[dayKey];
-    if (existing?.hand != null && existing!.hand!.length == 5) {
-      return existing.hand!;
-    }
-    final DailyFiveProgress updated =
-        (existing ?? DailyFiveProgress(dayKey: dayKey)).copyWith(hand: hand);
-    final Map<String, DailyFiveProgress> all = Map.of(read.days);
-    all[dayKey] = updated;
-    await _store.write(storageKey, <String, dynamic>{
-      for (final entry in all.entries) entry.key: entry.value.toJson(),
-    });
-    return hand;
+      if (!_isDay(dayKey)) return false;
+      final DailyFiveProgress day = progressFor(dayKey);
+      if (day.hand != null) return true;
+      return _save(day.copyWith(hand: handFor(dayKey, localeCode: localeCode)));
     });
   }
 
-  /// Records one finished slot once. Returns the reloaded progress when it is
-  /// durable, or null when nothing was saved. An already recorded slot returns
-  /// the stored progress unchanged.
+  /// Records one finished slot once. Returns the saved progress, or null when
+  /// nothing was saved. An already recorded slot returns the stored progress
+  /// unchanged.
   Future<DailyFiveProgress?> recordSlot({
     required String dayKey,
     required int slot,
     required int elapsedMs,
     String? badge,
-    String? localeCode,
-    List<String>? hand,
+    String localeCode = 'en',
   }) {
     return _serialize(() async {
-    if (!_dayPattern.hasMatch(dayKey)) return null;
-    if (slot < 0 || slot >= 5) return null;
-    if (elapsedMs <= 0) return null;
-
-    final _DailyRead read = _readDetailed();
-    if (read.damagedRaw != null) {
-      StorageHealth.instance.reportDamaged();
-      final bool kept = await _quarantine(read.damagedRaw);
-      if (!kept) return null;
-    }
-    final Map<String, DailyFiveProgress> all = Map.of(read.days);
-    final DailyFiveProgress existing =
-        all[dayKey] ?? DailyFiveProgress(dayKey: dayKey);
-    if (existing.timesMs.containsKey(slot)) return existing;
-
-    final List<String> chosenHand =
-        existing.hand ??
-        (hand != null && hand.length == 5 ? hand : null) ??
-        _sessionHands[dayKey] ??
-        dailyFiveForDate(dayKey, localeCode: localeCode ?? 'en');
-    final DailyFiveProgress updated = existing
-        .copyWith(hand: chosenHand)
-        .recordSlot(slot, elapsedMs: elapsedMs, badge: badge);
-    all[dayKey] = updated;
-
-    final bool written = await _store.write(storageKey, <String, dynamic>{
-      for (final entry in all.entries) entry.key: entry.value.toJson(),
-    });
-    if (!written) return null;
-
-    final DailyFiveProgress? saved = _readDetailed().days[dayKey];
-    if (saved == null ||
-        saved.timesMs[slot] != updated.timesMs[slot] ||
-        saved.solvedCount < updated.solvedCount) {
-      return null;
-    }
-    _sessionHands[dayKey] = chosenHand;
-    return saved;
+      if (!_isDay(dayKey) || slot < 0 || slot >= 5) return null;
+      final DailyFiveProgress day = progressFor(dayKey);
+      if (day.timesMs.containsKey(slot)) return day;
+      final DailyFiveProgress next = day
+          .copyWith(hand: handFor(dayKey, localeCode: localeCode))
+          .recordSlot(slot, elapsedMs: elapsedMs, badge: badge);
+      return await _save(next) ? next : null;
     });
   }
 

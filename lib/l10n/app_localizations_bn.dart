@@ -7316,7 +7316,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'এটি আপনার অগ্রগতি, স্ট্রিক, পরিসংখ্যান, সংরক্ষিত খেলা, Daily Five, সেটিংস, ব্যবহারের সম্মতি এবং পরিসংখ্যান পরিচয় মুছে দেবে। Puzzlestack Plus এই ডিভাইসে থাকবে।';
+      'এটি আপনার অগ্রগতি, স্ট্রিক, পরিসংখ্যান, Daily Five-এর ফলাফল এবং সেটিংস মুছে দেবে। Puzzlestack Plus এবং ব্যবহারের ডেটা নিয়ে আপনার পছন্দ এই ডিভাইসে থাকবে।';
 
   @override
   String get resetDataConfirm => 'রিসেট';

@@ -7395,7 +7395,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'இது உங்கள் முன்னேற்றம், தொடர் நாட்கள், புள்ளிவிவரங்கள், சேமித்த விளையாட்டுகள், Daily Five, அமைப்புகள், பயன்பாட்டு ஒப்புதல் மற்றும் புள்ளிவிவர அடையாளத்தை நீக்கும். Puzzlestack Plus இந்தச் சாதனத்தில் இருக்கும்.';
+      'இது உங்கள் முன்னேற்றம், தொடர் நாட்கள், புள்ளிவிவரங்கள், Daily Five முடிவுகள் மற்றும் அமைப்புகளை நீக்கும். Puzzlestack Plus மற்றும் பயன்பாட்டுத் தரவு பற்றிய உங்கள் தேர்வு இந்தச் சாதனத்தில் இருக்கும்.';
 
   @override
   String get resetDataConfirm => 'மீட்டமை';

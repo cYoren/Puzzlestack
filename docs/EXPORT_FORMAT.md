@@ -26,7 +26,7 @@ import it yet.
 
 ## `data`
 
-All fields are optional readers should tolerate missing or null values.
+All fields are optional. Readers should tolerate missing or null values.
 
 - `progress.user`: the saved profile row: `xp`, `level`, `superStreak`,
   `lastSuperStreakDate`, `totalSolved`, `favoriteGameIds`,
@@ -60,7 +60,7 @@ on the device.
 ## Reset
 
 Settings > Your data > Reset all data deletes progress, streaks, statistics,
-saved game state, Daily Five, settings, usage consent and the statistics
-identity, and starts a fresh statistics identity under the default consent.
-The Plus row and today's free pick and hint rows are kept, so a reset never
+Daily Five results, settings and every damaged copy the app kept of them, and
+gives the install a new statistics id. The usage data choice, the Plus row and
+today's free pick and hint rows stay, so a reset never turns usage data back on,
 removes a paid purchase or hands out new free uses for the same day.

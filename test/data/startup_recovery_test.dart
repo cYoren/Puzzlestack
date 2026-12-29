@@ -9,6 +9,7 @@ import 'package:puzzle/data/models/game_streak.dart';
 import 'package:puzzle/data/models/user_data.dart';
 import 'package:puzzle/data/repositories/game_stats_repository.dart';
 import 'package:puzzle/data/repositories/user_repository.dart';
+import 'package:puzzle/data/safe_hive_open.dart';
 import 'package:puzzle/data/storage_health.dart';
 
 Future<bool> _hasFileStarting(Directory dir, String prefix) async {
@@ -59,12 +60,14 @@ void main() {
     final UserRepository repository = UserRepository();
     await repository.init();
 
-    expect(repository.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
     expect(StorageHealth.instance.damaged, isTrue);
     expect(repository.getUserData().xp, 0);
     // The readable streak is still there.
     expect(repository.getGameStreak('sudoku').currentStreak, 4);
-    // The original file was kept aside, not overwritten.
+    // The first save keeps the original file aside before it replaces the row.
+    await repository.saveUserData(UserData.initial().copyWith(xp: 20));
+    expect(repository.getUserData().xp, 20);
     expect(
       await _hasFileStarting(dir, 'user_data.hive.damaged'),
       isTrue,
@@ -98,20 +101,25 @@ void main() {
     final UserRepository repository = UserRepository();
     await repository.init();
 
-    expect(repository.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
     // Readable values survive: xp and totalSolved are kept, level clamped.
     final UserData data = repository.getUserData();
     expect(data.xp, 120);
     expect(data.level, 100);
     expect(data.totalSolved, 8);
     expect(repository.getGameStreak('akari').currentStreak, 0);
-    // The original rows are kept in the meta box.
-    final Box<dynamic> meta = await Hive.openBox<dynamic>('app_meta');
-    final List<String> damagedKeys = meta.keys
-        .whereType<String>()
-        .where((key) => key.startsWith('damaged_'))
-        .toList();
-    expect(damagedKeys.length, greaterThanOrEqualTo(2));
+    // Reading changed nothing on disk. The first save keeps the original.
+    final Box<dynamic> meta = Hive.box<dynamic>('app_meta');
+    expect(Hive.box<UserData>('user_data').get('current')!.level, 150);
+    expect(meta.keys, ['schema_version']);
+    await repository.saveUserData(data.copyWith(xp: 140));
+    await repository.saveGameStreak(repository.getGameStreak('akari'));
+    expect((meta.get('user_data.current_damaged') as Map)['level'], 150);
+    expect(
+      (meta.get('game_streaks.akari_damaged') as Map)['currentStreak'],
+      -3,
+    );
+    expect(repository.getUserData().xp, 140);
   });
 
 
@@ -125,7 +133,7 @@ void main() {
     final UserRepository repository = UserRepository();
     await repository.init();
 
-    expect(repository.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
     expect(StorageHealth.instance.damaged, isTrue);
     expect(repository.getUserData().xp, 0);
     final List<File> copies = dir
@@ -172,12 +180,16 @@ void main() {
 
     await GameStatsRepository.instance.init();
 
-    expect(GameStatsRepository.instance.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
     final Box<dynamic> reopened = await Hive.openBox<dynamic>(
       GameStatsRepository.boxName,
     );
-    expect(reopened.get('_stats_damaged'), isNotNull);
     expect(GameStatsRepository.instance.statFor('sudoku').solves, 0);
+    await GameStatsRepository.instance.record(
+      'sudoku',
+      const Duration(seconds: 9),
+    );
+    expect(reopened.get('_stats_damaged'), contains('oops'));
   });
 
   test('an already-current schema still validates and repairs damaged rows',
@@ -202,7 +214,7 @@ void main() {
     final UserRepository repository = UserRepository();
     await repository.init();
 
-    expect(repository.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
     expect(repository.getGameStreak('sudoku').currentStreak, 0);
   });
 
@@ -214,14 +226,9 @@ void main() {
     final UserRepository repository = UserRepository();
     await repository.init();
 
-    expect(repository.hadDamagedData, isTrue);
-    expect(StorageHealth.instance.damaged, isTrue);
-    final Box<dynamic> reopened = await Hive.openBox<dynamic>('app_meta');
-    expect(reopened.get('schema_version'), 1);
-    expect(
-      reopened.keys.whereType<String>().any((k) => k.startsWith('damaged_')),
-      isTrue,
-    );
+    expect(Hive.box<dynamic>('app_meta').get('schema_version'), 1);
+    await repository.saveUserData(UserData.initial().copyWith(xp: 20));
+    expect(repository.getUserData().xp, 20);
   });
 
   test('corrupt stats are put aside while seen games and other rows survive',
@@ -235,13 +242,13 @@ void main() {
 
     await GameStatsRepository.instance.init();
 
-    expect(GameStatsRepository.instance.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
     expect(GameStatsRepository.instance.playedGameIds, {'sudoku', 'nonogram'});
     expect(GameStatsRepository.instance.stats, isEmpty);
     final Box<dynamic> reopened = await Hive.openBox<dynamic>(
       GameStatsRepository.boxName,
     );
-    expect(reopened.get('_stats_damaged'), '{not valid json');
+    expect(reopened.get('_stats'), '{not valid json');
 
     await GameStatsRepository.instance.record(
       'akari',
@@ -275,11 +282,16 @@ void main() {
     await GameStatsRepository.instance.init();
 
     expect(GameStatsRepository.instance.statFor('sudoku').solves, 7);
-    expect(GameStatsRepository.instance.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
     final Box<dynamic> reopened = await Hive.openBox<dynamic>(
       GameStatsRepository.boxName,
     );
-    expect(reopened.get('_stats_damaged'), isNotNull);
+    await GameStatsRepository.instance.record(
+      'akari',
+      const Duration(seconds: 9),
+    );
+    expect(reopened.get('_stats_damaged'), contains('not a map'));
+    expect(GameStatsRepository.instance.statFor('sudoku').solves, 7);
   });
 
   test('damaged Daily Five days are set aside and readable days survive',
@@ -324,6 +336,116 @@ void main() {
     );
     expect(next, isNull);
     expect(rows.read(DailyFiveStore.storageKey), {'broken': 1});
+  });
+
+  test('damaged fields inside a day are kept aside, once', () async {
+    for (final Map<String, Object?> fields in <Map<String, Object?>>[
+      {'times': {'0': 'bad', '1': 2000}},
+      {'times': {'7': 2000}},
+      {'times': {'0': 2000}, 'badges': {'0': 3}},
+      {'times': {'0': 2000}, 'hand': ['sudoku', 4]},
+      {'times': 'bad'},
+    ]) {
+      StorageHealth.instance.reset();
+      final Map<String, Object?> stored = {
+        '2026-12-01': {'day': '2026-12-01', ...fields},
+      };
+      final MemoryKeyValueStore rows = MemoryKeyValueStore({
+        DailyFiveStore.storageKey: stored,
+      });
+      final DailyFiveStore store = DailyFiveStore(rows);
+      store
+        ..readAll()
+        ..readAll();
+      expect(StorageHealth.instance.damaged, isTrue, reason: '$fields');
+      expect(rows.read(DailyFiveStore.storageKey), stored);
+      expect(rows.read('daily_five_days_damaged'), isNull);
+      await store.recordSlot(dayKey: '2026-12-03', slot: 0, elapsedMs: 4000);
+      expect(rows.read('daily_five_days_damaged'), stored);
+    }
+  });
+
+  test('a day that does not exist is damage, and is never recorded', () async {
+    final MemoryKeyValueStore rows = MemoryKeyValueStore({
+      DailyFiveStore.storageKey: <String, dynamic>{
+        '2026-99-99': {'day': '2026-99-99', 'times': {'0': 2000}},
+        '2026-02-28': {'day': '2026-02-28', 'times': {'0': 2000}},
+      },
+    });
+    final DailyFiveStore store = DailyFiveStore(rows);
+    expect(store.readAll().keys, ['2026-02-28']);
+    expect(StorageHealth.instance.damaged, isTrue);
+    expect(
+      await store.recordSlot(dayKey: '2026-02-30', slot: 0, elapsedMs: 4000),
+      isNull,
+    );
+  });
+
+  test('damage in the first row starts a new file and keeps the old', () async {
+    final Box<UserData> users = await Hive.openBox<UserData>('user_data');
+    await users.put('current', UserData.initial().copyWith(xp: 900));
+    await users.close();
+    final File file = File('${dir.path}/user_data.hive');
+    final List<int> bytes = await file.readAsBytes();
+    bytes[bytes.length - 6] ^= 0xff;
+    await file.writeAsBytes(bytes);
+
+    final UserRepository repository = UserRepository();
+    await repository.init();
+    expect(StorageHealth.instance.damaged, isTrue);
+    // The player can save again, now and on the next launch.
+    await repository.saveUserData(UserData.initial().copyWith(xp: 20));
+    await Hive.close();
+    Hive.init(dir.path);
+    StorageHealth.instance.reset();
+    await repository.init();
+    expect(StorageHealth.instance.damaged, isFalse);
+    expect(repository.getUserData().xp, 20);
+    final List<File> copies = <File>[
+      for (final FileSystemEntity f in dir.listSync())
+        if (f is File && f.path.contains('user_data.hive.damaged')) f,
+    ];
+    expect(copies, isNotEmpty);
+    expect(await copies.first.readAsBytes(), bytes);
+  });
+
+  test('a damaged file that cannot be copied is left as it is', () async {
+    // A folder stands in for a file that can be neither read nor copied.
+    final Directory blocked = Directory('${dir.path}/theme_settings.hive');
+    await blocked.create();
+    expect(await openHiveBoxSafely<dynamic>('theme_settings'), isNull);
+    expect(StorageHealth.instance.damaged, isTrue);
+    expect(blocked.existsSync(), isTrue);
+  });
+
+  test('a damaged row that cannot be kept aside is not replaced', () async {
+    final Box<UserData> users = await Hive.openBox<UserData>('user_data');
+    await users.put('current', const UserData(xp: 120, level: 150));
+    await users.close();
+    final UserRepository repository = UserRepository();
+    await repository.init();
+    await Hive.box<dynamic>('app_meta').close();
+    await File('${dir.path}/user_data.hive').rename('${dir.path}/away');
+    await expectLater(
+      repository.saveUserData(repository.getUserData()),
+      throwsStateError,
+    );
+    expect(Hive.box<UserData>('user_data').get('current')!.level, 150);
+  });
+
+  test('rows of a newer version are shown and never changed', () async {
+    final Box<dynamic> meta = await Hive.openBox<dynamic>('app_meta');
+    await meta.put('schema_version', 2);
+    final Box<UserData> users = await Hive.openBox<UserData>('user_data');
+    await users.put('current', UserData.initial().copyWith(xp: 900));
+    final UserRepository repository = UserRepository();
+    await repository.init();
+    expect(repository.getUserData().xp, 900);
+    await expectLater(
+      repository.saveUserData(UserData.initial()),
+      throwsStateError,
+    );
+    expect(meta.get('schema_version'), 2);
   });
 }
 

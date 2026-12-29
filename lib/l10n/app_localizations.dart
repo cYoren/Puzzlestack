@@ -12908,7 +12908,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetDataBody.
   ///
   /// In en, this message translates to:
-  /// **'This deletes your progress, streaks, statistics, saved games, Daily Five, settings, usage consent and statistics identity. Puzzlestack Plus stays on this device.'**
+  /// **'This deletes your progress, streaks, statistics, Daily Five results and settings. Puzzlestack Plus and your choice about usage data stay on this device.'**
   String get resetDataBody;
 
   /// No description provided for @resetDataConfirm.

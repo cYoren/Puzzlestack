@@ -7313,7 +7313,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'اس سے آپ کی پیش رفت، سلسلے، اعدادوشمار، محفوظ کھیل، Daily Five، ترتیبات، استعمال کی رضامندی اور اعدادوشمار کی شناخت مٹ جائے گی۔ Puzzlestack Plus اس ڈیوائس پر رہے گا۔';
+      'اس سے آپ کی پیش رفت، سلسلے، اعدادوشمار، Daily Five کے نتائج اور ترتیبات مٹ جائیں گی۔ Puzzlestack Plus اور استعمال کے ڈیٹا کے بارے میں آپ کا انتخاب اس ڈیوائس پر رہے گا۔';
 
   @override
   String get resetDataConfirm => 'ری سیٹ کریں';

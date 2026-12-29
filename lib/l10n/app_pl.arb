@@ -2127,7 +2127,7 @@
   "exportFailed": "Nie udało się utworzyć pliku eksportu. Spróbuj ponownie.",
   "resetAllData": "Zresetuj wszystkie dane",
   "resetDataTitle": "Zresetować wszystkie dane?",
-  "resetDataBody": "To usunie postępy, serie, statystyki, zapisane gry, Daily Five, ustawienia, zgodę na użytkowanie i identyfikator statystyk. Puzzlestack Plus pozostanie na tym urządzeniu.",
+  "resetDataBody": "To usunie postępy, serie, statystyki, wyniki Daily Five i ustawienia. Puzzlestack Plus i twój wybór dotyczący danych o użytkowaniu pozostaną na tym urządzeniu.",
   "resetDataConfirm": "Zresetuj",
   "cancelAction": "Anuluj",
   "resetDataDone": "Wszystkie dane zostały zresetowane.",

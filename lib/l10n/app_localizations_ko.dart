@@ -6990,7 +6990,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      '진행 상황, 연속 기록, 통계, 저장된 게임, Daily Five, 설정, 이용 동의, 통계 식별자가 삭제됩니다. Puzzlestack Plus는 이 기기에 유지됩니다.';
+      '진행 상황, 연속 기록, 통계, Daily Five 결과, 설정이 삭제됩니다. Puzzlestack Plus와 사용 데이터에 대한 선택은 이 기기에 유지됩니다.';
 
   @override
   String get resetDataConfirm => '초기화';

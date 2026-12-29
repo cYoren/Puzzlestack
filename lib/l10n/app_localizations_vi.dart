@@ -7312,7 +7312,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'Thao tác này xóa tiến độ, chuỗi ngày, thống kê, trò chơi đã lưu, Daily Five, cài đặt, sự đồng ý sử dụng và danh tính thống kê. Puzzlestack Plus vẫn ở trên thiết bị này.';
+      'Thao tác này xóa tiến độ, chuỗi ngày, thống kê, kết quả Daily Five và cài đặt. Puzzlestack Plus và lựa chọn của bạn về dữ liệu sử dụng vẫn ở trên thiết bị này.';
 
   @override
   String get resetDataConfirm => 'Đặt lại';

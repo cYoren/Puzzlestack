@@ -7286,7 +7286,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'این کار پیشرفت، زنجیره‌ها، آمار، بازی‌های ذخیره‌شده، Daily Five، تنظیمات، رضایت استفاده و شناسه آمار را پاک می‌کند. Puzzlestack Plus روی این دستگاه می‌ماند.';
+      'این کار پیشرفت، زنجیره‌ها، آمار، نتیجه‌های Daily Five و تنظیمات را پاک می‌کند. Puzzlestack Plus و انتخاب شما درباره داده‌های استفاده روی این دستگاه می‌مانند.';
 
   @override
   String get resetDataConfirm => 'بازنشانی';

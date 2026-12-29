@@ -6,6 +6,7 @@ import '../core/posthog.dart';
 import '../core/review_prompt_service.dart';
 import 'daily/daily_five.dart';
 import 'daily/daily_solves.dart';
+import 'damaged_box_copy.dart';
 import 'deal_preferences.dart';
 import 'game_tiers.dart';
 import 'models/game_streak.dart';
@@ -15,6 +16,7 @@ import 'picks/pick_ledger.dart';
 import 'purchase/plus_store.dart';
 import 'repositories/game_stats_repository.dart';
 import 'repositories/user_repository.dart';
+import 'safe_hive_open.dart';
 
 /// The documented export envelope and the full reset.
 ///
@@ -122,40 +124,39 @@ class PlayerDataManager {
 
   Future<bool> _clearBox(String boxName) async {
     try {
-      final Box<dynamic> box = Hive.isBoxOpen(boxName)
-          ? Hive.box<dynamic>(boxName)
-          : await Hive.openBox<dynamic>(boxName);
+      final Box<dynamic>? box = await openHiveBoxSafely<dynamic>(boxName);
+      if (box == null) return false;
       await box.clear();
       await box.flush();
-      return true;
+      return await deleteDamagedBoxFiles(boxName);
     } catch (_) {
       return false;
     }
   }
 
-  /// Clears progress, streaks, statistics, saved game state, Daily Five,
-  /// settings, consent and the statistics identity. Keeps Plus and today's
-  /// pick and hint rows.
+  /// Deletes progress, streaks, statistics, Daily Five and settings, with every
+  /// damaged copy kept aside, and gives usage data a new identity. Plus, today's
+  /// pick and hint rows and the choice about usage data stay.
   Future<bool> resetAll({required PostHog analytics}) async {
     final beforePlus = PlusStore(plusStore).read();
-    bool ok = true;
-
-    ok = await users.resetAll() && ok;
-    ok = await stats.resetAll() && ok;
-    ok = await clearKeyValueStoreExcept(pickStore, <String>{
-          PickLedger.dayKey,
-          HintLedger.dayKey,
-        }) &&
-        ok;
     final Future<bool> Function(String) clearBox =
         _clearSettingsBox ?? _clearBox;
-    ok = await clearBox(_themeBox) && ok;
-    ok = await clearBox(_localeBox) && ok;
-    ok = await ReviewPromptService.reset() && ok;
-    ok = await analytics.resetIdentity() && ok;
+    final List<bool> done = <bool>[
+      await users.resetAll(),
+      await stats.resetAll(),
+      await clearKeyValueStoreExcept(pickStore, <String>{
+        PickLedger.dayKey,
+        HintLedger.dayKey,
+      }),
+      await deleteDamagedBoxFiles(PickLedger.boxName),
+      await clearBox(_themeBox),
+      await clearBox(_localeBox),
+      await ReviewPromptService.reset(),
+      await analytics.resetIdentity(),
+    ];
+    final bool ok = !done.contains(false);
 
     // The Plus row is never touched; verify it survived this reset.
-    if (PlusStore(plusStore).read() != beforePlus) ok = false;
-    return ok;
+    return ok && PlusStore(plusStore).read() == beforePlus;
   }
 }

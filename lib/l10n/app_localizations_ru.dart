@@ -7316,7 +7316,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'Это удалит прогресс, серии, статистику, сохранённые игры, Daily Five, настройки, согласие на использование и идентификатор статистики. Puzzlestack Plus останется на этом устройстве.';
+      'Это удалит прогресс, серии, статистику, результаты Daily Five и настройки. Puzzlestack Plus и ваш выбор о данных использования останутся на этом устройстве.';
 
   @override
   String get resetDataConfirm => 'Сбросить';

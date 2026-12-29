@@ -33,14 +33,6 @@ class _FailOnceStorage extends MemoryPostHogStorage {
   }
 }
 
-class _ConsentKeyFailingStorage extends MemoryPostHogStorage {
-  @override
-  Future<bool> write(String key, String value) async {
-    if (key == 'posthog.consent') return false;
-    return super.write(key, value);
-  }
-}
-
 class _SlowWriteStorage extends MemoryPostHogStorage {
   Completer<void>? gate;
 
@@ -458,27 +450,6 @@ void main() {
     await _start(first, storage: storage);
     expect(await first.setConsent(false), isTrue);
     expect(first.consent, isFalse);
-
-    final _FakeWire wire = _FakeWire();
-    final PostHog second = PostHog(
-      apiKey: 'phc_test',
-      sender: wire.send,
-      clock: () => DateTime.utc(2026, 11, 22, 12),
-      newId: () => 'new-id',
-    );
-    await _start(second, storage: storage);
-    await pumpEventQueue();
-    expect(second.consent, isFalse);
-    expect(second.installId, isEmpty);
-    expect(wire.bodies, isEmpty);
-  });
-
-  test('off survives a relaunch when the primary consent key fails to write',
-      () async {
-    final _ConsentKeyFailingStorage storage = _ConsentKeyFailingStorage();
-    final PostHog first = _postHog(_FakeWire());
-    await _start(first, storage: storage);
-    expect(await first.setConsent(false), isTrue);
 
     final _FakeWire wire = _FakeWire();
     final PostHog second = PostHog(

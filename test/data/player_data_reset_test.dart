@@ -353,23 +353,40 @@ void main() {
     expect(sample['version'], 1);
   });
 
-  test('backup rules keep progress and Plus and leave out consent and id', () {
+  test('the Android backup moves everything to a new phone', () {
+    // Progress, streaks, Plus and the usage data choice all move today. Leaving
+    // the preferences file out would turn usage data back on for a player who
+    // turned it off, so no file may be excluded.
     final String manifest = File(
       'android/app/src/main/AndroidManifest.xml',
     ).readAsStringSync();
-    expect(manifest, contains('android:fullBackupContent="@xml/backup_rules"'));
-    expect(
-      manifest,
-      contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
-    );
-    for (final String file in <String>[
-      'android/app/src/main/res/xml/backup_rules.xml',
-      'android/app/src/main/res/xml/data_extraction_rules.xml',
+    expect(manifest, isNot(contains('allowBackup="false"')));
+    expect(manifest, isNot(contains('fullBackupContent')));
+    expect(manifest, isNot(contains('dataExtractionRules')));
+  });
+
+  test('reset deletes the damaged copies but never those of Plus', () async {
+    for (final String box in <String>[
+      'user_data', 'game_streaks', 'app_meta', 'game_stats', //
+      'picks', 'theme_settings', 'app_settings', 'plus',
     ]) {
-      final String rules = File(file).readAsStringSync();
-      expect(rules, contains('FlutterSharedPreferences'));
-      expect(rules, isNot(contains('exclude domain="file" path="."')));
+      await File('${dir.path}/$box.hive.damaged-1').writeAsString('old');
     }
+    final PlayerDataManager manager = PlayerDataManager(
+      users: users,
+      stats: GameStatsRepository.instance,
+      pickStore: pickRows,
+      plusStore: plusRows,
+      tierStore: tiers,
+    );
+    expect(await manager.resetAll(analytics: await seededPostHog()), isTrue);
+    expect(
+      <String>[
+        for (final FileSystemEntity f in dir.listSync())
+          if (f.path.contains('.damaged-')) f.uri.pathSegments.last,
+      ],
+      ['plus.hive.damaged-1'],
+    );
   });
 
   test('release and privacy docs do not describe removed analytics', () {
@@ -397,6 +414,10 @@ void main() {
       expect(copy, isNot(contains('no delete button')));
       expect(copy, contains('Reset all data'));
       expect(copy, contains('Export data'));
+      // The phone's backup is a copy outside the device, so neither claim holds.
+      expect(copy, isNot(contains('never leaves your device')));
+      expect(copy, isNot(contains('retained anywhere else')));
+      expect(copy, contains('iCloud'));
     }
   });
 }

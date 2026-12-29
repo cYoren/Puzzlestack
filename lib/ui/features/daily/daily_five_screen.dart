@@ -60,8 +60,10 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
   FeedSession? _session;
   String? _slotWatchKey;
   final Stopwatch _slotWatch = Stopwatch();
-  Future<void>? _pendingRecord;
-  bool _lastRecordFailed = false;
+
+  /// Saves the last finished slot. Kept until it worked, so Next tries again.
+  Future<bool> Function()? _unsavedSlot;
+  Future<bool>? _savingSlot;
 
   @override
   void initState() {
@@ -74,7 +76,6 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ref.read(dailyFiveProvider.notifier).refresh();
-      unawaited(_ensureHand(_dayKey));
     });
   }
 
@@ -197,56 +198,56 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
             : _slotWatch.elapsedMilliseconds;
     final int elapsedMs = measuredMs.clamp(1000, 3600000);
     final String localeCode = _localeCode();
-    _lastRecordFailed = false;
-    _pendingRecord = ref
-        .read(dailyFiveProvider.notifier)
-        .recordSlot(
-          dayKey: dayKey,
-          slot: slot,
-          elapsedMs: elapsedMs,
-          badge: detail,
-          localeCode: localeCode,
-          hand: hand,
-        )
-        .then((DailyFiveProgress? saved) {
-          if (saved == null) _lastRecordFailed = true;
-          if (!mounted || saved != null) return;
-          final AppLocalizations? l10n = AppLocalizations.of(context);
-          final ScaffoldMessengerState? messenger =
-              ScaffoldMessenger.maybeOf(context);
-          if (l10n == null || messenger == null) return;
-          messenger
-            ..clearSnackBars()
-            ..showSnackBar(
-              SnackBar(
-                key: const ValueKey<String>('daily_five_save_failed'),
-                behavior: SnackBarBehavior.floating,
-                content: Text(l10n.dailyFiveSaveFailed),
-                duration: const Duration(seconds: 5),
-              ),
-            );
-        });
+    final DailyFiveController daily = ref.read(dailyFiveProvider.notifier);
+    _unsavedSlot = () async {
+      final DailyFiveProgress? saved = await daily.recordSlot(
+        dayKey: dayKey,
+        slot: slot,
+        elapsedMs: elapsedMs,
+        badge: detail,
+        localeCode: localeCode,
+      );
+      return saved != null;
+    };
+    unawaited(_saveSlot());
+  }
+
+  /// Answers whether the last finished slot is saved, and says so when not.
+  Future<bool> _saveSlot() =>
+      _savingSlot ??= _trySaveSlot().whenComplete(() => _savingSlot = null);
+
+  Future<bool> _trySaveSlot() async {
+    final Future<bool> Function()? save = _unsavedSlot;
+    if (save == null) return true;
+    if (await save()) {
+      _unsavedSlot = null;
+      return true;
+    }
+    if (!mounted) return false;
+    ScaffoldMessenger.maybeOf(context)
+      ?..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          key: const ValueKey<String>('daily_five_save_failed'),
+          behavior: SnackBarBehavior.floating,
+          content: Text(AppLocalizations.of(context)!.dailyFiveSaveFailed),
+          duration: const Duration(seconds: 5),
+        ),
+      );
+    return false;
   }
 
   void _advanceSlot() {
-    unawaited(_advanceSlotAfterRecord());
+    unawaited(_advanceWhenSaved());
   }
 
-  Future<void> _advanceSlotAfterRecord() async {
-    final Future<void>? pending = _pendingRecord;
-    bool failed = false;
-    if (pending != null) {
-      await pending;
-      if (identical(_pendingRecord, pending)) _pendingRecord = null;
-      failed = _lastRecordFailed;
-    }
-    if (!mounted) return;
+  Future<void> _advanceWhenSaved() async {
+    // A slot that is not saved stays open, and the next tap tries again.
+    if (!await _saveSlot() || !mounted) return;
     // Never mark an unsolved or lost slot as solved here: only [onSolved]
     // (invoked strictly when `isVictory == true`) records a completed slot.
     final DailyFiveProgress after =
         ref.read(dailyFiveProvider).progressFor(_dayKey);
-    // A save that failed leaves the slot open so the player can retry it.
-    if (failed) return;
     if (after.isComplete) {
       setState(() => _showSummary = true);
       return;
@@ -269,14 +270,9 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
     setState(() => _restartEpoch += 1);
   }
 
-  List<String> _handForDay(BuildContext context) {
-    final List<String>? stored =
-        ref.read(dailyFiveProvider).progressFor(_dayKey).hand;
-    if (stored != null && stored.length == 5) return stored;
-    return ref
-        .read(dailyFiveStoreProvider)
-        .handFor(_dayKey, localeCode: _localeCode());
-  }
+  List<String> _handForDay(BuildContext context) => ref
+      .read(dailyFiveStoreProvider)
+      .handFor(_dayKey, localeCode: _localeCode());
 
   Future<void> _selectDay(String targetDayKey) async {
     ref.read(dailyFiveProvider.notifier).refresh();

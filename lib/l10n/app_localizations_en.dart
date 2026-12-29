@@ -7301,7 +7301,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      'This deletes your progress, streaks, statistics, saved games, Daily Five, settings, usage consent and statistics identity. Puzzlestack Plus stays on this device.';
+      'This deletes your progress, streaks, statistics, Daily Five results and settings. Puzzlestack Plus and your choice about usage data stay on this device.';
 
   @override
   String get resetDataConfirm => 'Reset';

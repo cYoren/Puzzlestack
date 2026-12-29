@@ -59,48 +59,38 @@ class DailyFiveController extends Notifier<DailyFiveSummaryState> {
     );
   }
 
-  /// Creates today's hand once and saves it so a later language change cannot
-  /// deal a different hand for the same day.
+  /// Saves the day's hand once, so a later language change cannot deal a
+  /// different hand for the same day.
   Future<void> ensureDay(String dayKey, String localeCode) async {
     await ref
         .read(dailyFiveStoreProvider)
         .ensureHand(dayKey, localeCode: localeCode);
-    refresh();
+    if (ref.mounted) refresh();
   }
 
-  /// Records a finished slot after the write is durable. Returns the reloaded
-  /// progress, or null when nothing could be saved (no completion event).
+  /// Records a finished slot. Returns the saved progress, or null when nothing
+  /// could be saved: then nothing is shown or counted as finished either.
   Future<DailyFiveProgress?> recordSlot({
     required String dayKey,
     required int slot,
     required int elapsedMs,
     String? badge,
-    String? localeCode,
-    List<String>? hand,
+    String localeCode = 'en',
   }) async {
-    final DailyFiveStore store = ref.read(dailyFiveStoreProvider);
     final bool wasComplete = state.progressFor(dayKey).isComplete;
-    final DailyFiveProgress? saved = await store.recordSlot(
-      dayKey: dayKey,
-      slot: slot,
-      elapsedMs: elapsedMs,
-      badge: badge,
-      localeCode: localeCode,
-      hand: hand,
-    );
+    final DailyFiveProgress? saved = await ref
+        .read(dailyFiveStoreProvider)
+        .recordSlot(
+          dayKey: dayKey,
+          slot: slot,
+          elapsedMs: elapsedMs,
+          badge: badge,
+          localeCode: localeCode,
+        );
     if (saved == null) return null;
-    final DailyFiveSummaryState next =
-        _load(store, ref.read(dailyFiveClockProvider));
-    final DailyFiveProgress reloaded = next.progressFor(dayKey);
-    if (!reloaded.timesMs.containsKey(slot) ||
-        reloaded.solvedCount < saved.solvedCount) {
-      return null;
-    }
-    state = next;
-    if (!wasComplete && reloaded.isComplete && saved.isComplete) {
-      postHog.capture('daily_completed');
-    }
-    return reloaded;
+    refresh();
+    if (!wasComplete && saved.isComplete) postHog.capture('daily_completed');
+    return saved;
   }
 }
 

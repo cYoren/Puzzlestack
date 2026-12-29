@@ -2127,7 +2127,7 @@
   "exportFailed": "File ekspor tidak dapat dibuat. Coba lagi.",
   "resetAllData": "Atur ulang semua data",
   "resetDataTitle": "Atur ulang semua data?",
-  "resetDataBody": "Ini menghapus kemajuan, rentetan, statistik, game tersimpan, Daily Five, pengaturan, persetujuan penggunaan, dan identitas statistik. Puzzlestack Plus tetap di perangkat ini.",
+  "resetDataBody": "Ini menghapus kemajuan, rentetan, statistik, hasil Daily Five, dan pengaturan. Puzzlestack Plus dan pilihanmu tentang data penggunaan tetap di perangkat ini.",
   "resetDataConfirm": "Atur ulang",
   "cancelAction": "Batal",
   "resetDataDone": "Semua data telah diatur ulang.",

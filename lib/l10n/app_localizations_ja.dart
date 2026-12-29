@@ -6990,7 +6990,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get resetDataBody =>
-      '進行状況、連続記録、統計、保存されたゲーム、Daily Five、設定、利用の同意、統計の識別子が削除されます。Puzzlestack Plus はこの端末に残ります。';
+      '進行状況、連続記録、統計、Daily Five の結果、設定が削除されます。Puzzlestack Plus と利用データについての選択はこの端末に残ります。';
 
   @override
   String get resetDataConfirm => 'リセット';

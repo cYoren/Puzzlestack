@@ -35,6 +35,44 @@ Future<bool> clearKeyValueStoreExcept(
   return false;
 }
 
+/// Whether two JSON-like values hold the same data, whatever the key order.
+///
+/// A row that differs from what this version would write back has lost
+/// something on the way in, which is how the stores notice damage.
+bool sameRow(Object? a, Object? b) {
+  if (a is Map && b is Map) {
+    return a.length == b.length &&
+        a.keys.every(
+          (Object? key) => b.containsKey(key) && sameRow(a[key], b[key]),
+        );
+  }
+  if (a is List && b is List) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (!sameRow(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  return a == b;
+}
+
+/// Copies the damaged row [raw] of [key] to a row of its own, and answers
+/// whether it is there. A caller may only replace the damaged row after a true.
+Future<bool> keepDamagedRow(KeyValueStore store, String key, Object raw) async {
+  String target = '${key}_damaged';
+  final Object? kept = store.read(target);
+  if (kept != null) {
+    if (sameRow(kept, raw)) return true;
+    target = '${target}_${DateTime.now().microsecondsSinceEpoch}';
+  }
+  try {
+    return await store.write(target, raw);
+  } catch (error) {
+    debugPrint('Could not keep the damaged row "$key": $error');
+    return false;
+  }
+}
+
 /// A store in memory only. The default in tests, and the fallback when storage
 /// could not be opened: the app still works, it just cannot remember.
 ///
@@ -97,14 +135,8 @@ class HiveKeyValueStore implements KeyValueStore {
   /// cannot be opened is not an error the player should ever see: the store
   /// behind it falls back to memory.
   static Future<HiveKeyValueStore?> open(String name) async {
-    try {
-      final SafeHiveOpen<dynamic> opened =
-          await openHiveBoxSafely<dynamic>(name);
-      return HiveKeyValueStore(opened.box);
-    } catch (error) {
-      debugPrint('Hive could not open "$name": $error');
-      return null;
-    }
+    final Box<dynamic>? box = await openHiveBoxSafely<dynamic>(name);
+    return box == null ? null : HiveKeyValueStore(box);
   }
 
   @override

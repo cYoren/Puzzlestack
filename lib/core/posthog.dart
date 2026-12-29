@@ -93,7 +93,6 @@ typedef PostHogSender = Future<bool> Function(Uri endpoint, String body);
 
 const String _installIdRow = 'posthog.install_id';
 const String _consentRow = 'posthog.consent';
-const String _consentFallbackRow = 'posthog.consent_fallback';
 
 /// Any property whose key looks like something a person typed or owns is
 /// dropped before the payload is built. It is applied to the properties a call
@@ -303,67 +302,39 @@ class PostHog {
     _nativeVersion = nativeVersion != null && nativeVersion.isNotEmpty
         ? nativeVersion
         : (nativeVersion == null ? await _readNativeVersion() : null);
-    _consentProblem = false;
-    _installId = '';
-
-    final PostHogStorage? rows = _storage;
-    if (rows == null) {
-      // A storage that cannot open cannot remember "off", so fail closed and
-      // let Settings show that the choice is unavailable on this launch.
-      _consent = false;
-      _consentProblem = true;
-      capture('app_opened');
-      return;
-    }
-
-    String? storedConsent;
-    String? fallbackConsent;
-    try {
-      storedConsent = rows.read(_consentRow);
-      fallbackConsent = rows.read(_consentFallbackRow);
-    } catch (_) {
-      _consent = false;
-      _consentProblem = true;
-      capture('app_opened');
-      return;
-    }
-    // Today's default stays: a missing row means on for new and existing
-    // players. An explicit "false" in either row is off, including a fallback
-    // saved when the first write failed.
-    _consent =
-        storedConsent != 'false' && fallbackConsent != 'false';
-
-    if (!_consent) {
-      // Off: keep the identity removed, never mint one while off.
-      final bool removed = await _boundedDelete(rows, _installIdRow);
-      if (!removed) _consentProblem = true;
-      capture('app_opened');
-      return;
-    }
-
-    String? storedId;
-    try {
-      storedId = rows.read(_installIdRow);
-    } catch (_) {
-      _consent = false;
-      _consentProblem = true;
-      capture('app_opened');
-      return;
-    }
-    if (storedId != null && storedId.isNotEmpty) {
-      _installId = storedId;
-    } else {
-      final String fresh = _newId();
-      final bool saved = await _boundedWrite(rows, _installIdRow, fresh);
-      if (!saved) {
-        _consent = false;
-        _consentProblem = true;
-      } else {
-        _installId = fresh;
-      }
-    }
+    await _readChoice();
 
     capture('app_opened');
+  }
+
+  /// Reads the switch and the install id. A missing switch means on, as it
+  /// always has. A switch or an id that cannot be read or kept means off for
+  /// this launch, and Settings says so.
+  Future<void> _readChoice() async {
+    _installId = '';
+    _consent = false;
+    _consentProblem = true;
+    final PostHogStorage? rows = _storage;
+    if (rows == null) return;
+    try {
+      final bool on = rows.read(_consentRow) != 'false';
+      final String storedId = rows.read(_installIdRow) ?? '';
+      if (!on) {
+        // Off keeps no identity, also when a restored backup brings one.
+        _consentProblem =
+            storedId.isNotEmpty && !await _boundedDelete(rows, _installIdRow);
+        return;
+      }
+      final String id = storedId.isNotEmpty ? storedId : _newId();
+      if (storedId.isEmpty && !await _boundedWrite(rows, _installIdRow, id)) {
+        return;
+      }
+      _installId = id;
+      _consent = true;
+      _consentProblem = false;
+    } catch (_) {
+      // Still off, still a problem.
+    }
   }
 
   /// The installed app's own release, so a patch cannot claim to be newer than
@@ -409,120 +380,44 @@ class PostHog {
     }
   }
 
-  /// The Settings switch.
+  /// The Settings switch. Answers whether the choice is saved.
   ///
-  /// Turning off stops everything at once, saves "false" first and then removes
-  /// the install id. Turning on again saves a brand new id and only then turns
-  /// events on. Any failed read or save stays off and answers false so Settings
-  /// can say so.
+  /// Off stops everything at once, then saves the choice and removes the
+  /// install id. On saves a brand new id and the choice first. Whatever cannot
+  /// be saved leaves the switch off, and Settings says so.
   Future<bool> setConsent(bool enabled) async {
     if (_consent == enabled && !_consentProblem) return true;
+    _consent = false;
+    _consentProblem = true;
+    _installId = '';
     final PostHogStorage? rows = _storage;
-    if (rows == null) {
-      _consent = false;
-      _consentProblem = true;
-      return false;
-    }
+    if (rows == null) return false;
     if (!enabled) {
-      _consent = false;
-      bool saved = await _boundedWrite(rows, _consentRow, 'false');
-      if (!saved) {
-        // A transient write failure gets one retry, then a fallback row so
-        // the next launch still reads off instead of resurrecting consent.
-        saved = await _boundedWrite(rows, _consentRow, 'false');
-      }
-      if (saved) {
-        await _boundedDelete(rows, _consentFallbackRow);
-      } else {
-        saved = await _boundedWrite(rows, _consentFallbackRow, 'false');
-      }
+      final bool saved = await _boundedWrite(rows, _consentRow, 'false');
       final bool removed = await _boundedDelete(rows, _installIdRow);
-      _installId = '';
       _consentProblem = !saved || !removed;
       return !_consentProblem;
     }
-
-    // Off to on: start a new identity, then save consent on.
-    final String fresh = _newId();
-    final bool idSaved = await _boundedWrite(rows, _installIdRow, fresh);
-    if (!idSaved) {
-      _consent = false;
-      _consentProblem = true;
+    final String id = _newId();
+    if (!await _boundedWrite(rows, _installIdRow, id) ||
+        !await _boundedWrite(rows, _consentRow, 'true')) {
       return false;
     }
-    final bool consentSaved = await _boundedWrite(rows, _consentRow, 'true');
-    if (!consentSaved) {
-      _consent = false;
-      _consentProblem = true;
-      _installId = '';
-      await _boundedDelete(rows, _installIdRow);
-      return false;
-    }
-    bool fallbackCleared = await _boundedDelete(rows, _consentFallbackRow);
-    if (!fallbackCleared) {
-      fallbackCleared = await _boundedWrite(rows, _consentFallbackRow, 'true');
-    }
-    if (!fallbackCleared) {
-      _consent = false;
-      _consentProblem = true;
-      _installId = '';
-      return false;
-    }
-    _installId = fresh;
+    _installId = id;
     _consent = true;
     _consentProblem = false;
     return true;
   }
 
-  /// Resets the statistics identity for a full data reset. An explicit off
-  /// stays off with no identity; when analytics is on, the rows are removed
-  /// and a fresh identity is saved under the same on choice.
+  /// Gives this install a new identity for a full reset. The choice about usage
+  /// data stays what it was: a reset must not turn it back on.
   Future<bool> resetIdentity() async {
     final PostHogStorage? rows = _storage;
-    if (rows == null) {
-      _consent = false;
-      _consentProblem = true;
-      _installId = '';
-      return false;
-    }
-    if (!_consent) {
-      bool saved = await _boundedWrite(rows, _consentRow, 'false');
-      if (!saved) {
-        saved = await _boundedWrite(rows, _consentFallbackRow, 'false');
-      }
-      final bool idDeleted = await _boundedDelete(rows, _installIdRow);
-      _installId = '';
-      _consent = false;
-      _consentProblem = !saved || !idDeleted;
-      return !_consentProblem;
-    }
-
-    final bool consentDeleted = await _boundedDelete(rows, _consentRow);
-    final bool fallbackDeleted =
-        await _boundedDelete(rows, _consentFallbackRow);
-    final bool idDeleted = await _boundedDelete(rows, _installIdRow);
-    if (!consentDeleted || !fallbackDeleted || !idDeleted) {
-      await _boundedWrite(rows, _consentRow, 'true');
-      _consent = false;
-      _consentProblem = true;
-      _installId = '';
-      return false;
-    }
-    final String fresh = _newId();
-    final bool idSaved = await _boundedWrite(rows, _installIdRow, fresh);
-    final bool consentSaved =
-        idSaved && await _boundedWrite(rows, _consentRow, 'true');
-    if (!idSaved || !consentSaved) {
-      await _boundedWrite(rows, _consentRow, 'true');
-      _consent = false;
-      _consentProblem = true;
-      _installId = '';
-      await _boundedDelete(rows, _installIdRow);
-      return false;
-    }
-    _installId = fresh;
-    _consent = true;
-    _consentProblem = false;
+    if (rows == null) return false;
+    if (!_consent) return _boundedDelete(rows, _installIdRow);
+    final String id = _newId();
+    if (!await _boundedWrite(rows, _installIdRow, id)) return false;
+    _installId = id;
     return true;
   }
 

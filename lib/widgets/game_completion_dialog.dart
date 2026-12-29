@@ -678,12 +678,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
     final plus = ref.watch(plusProvider);
     final int solvesToday = ref.watch(dailySolveProvider);
     final StreakHit? streakHit = ref.watch(lastStreakHitProvider);
-    final PendingCompletion? pendingCompletion = ref.watch(
-      completionPendingProvider,
-    );
-    final bool completionPending =
-        pendingCompletion != null &&
-        pendingCompletion.gameId == GameClock.lastGameId;
+    final bool completionPending = ref
+        .watch(unsavedFinishesProvider)
+        .any((finish) => finish.gameId == GameClock.lastGameId);
     final DailyFiveSummaryState dailyFive = ref.watch(dailyFiveProvider);
     final SecondLookState secondLook = ref.watch(secondLookProvider);
     final String? price = plus.price;
@@ -994,7 +991,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                         onPressed: () {
                           ref
                               .read(gameStreakProvider.notifier)
-                              .retryPendingCompletion();
+                              .retryUnsaved();
                         },
                         child: Text(l10n.errorTryAgain),
                       ),
