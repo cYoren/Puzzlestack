@@ -281,8 +281,18 @@ class _PrimeFactorTreesScreenState extends ConsumerState<PrimeFactorTreesScreen>
 }
 
 class TreeConnectorPainter extends CustomPainter {
+  TreeConnectorPainter(this.nodes) : visibleMask = _visibilityMask(nodes);
+
   final Map<int, FactorNode> nodes;
-  TreeConnectorPainter(this.nodes);
+  final int visibleMask;
+
+  static int _visibilityMask(Map<int, FactorNode> nodes) {
+    int mask = 0;
+    for (final entry in nodes.entries) {
+      if (entry.value.isVisible) mask |= 1 << entry.key;
+    }
+    return mask;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -332,5 +342,6 @@ class TreeConnectorPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant TreeConnectorPainter oldDelegate) =>
+      visibleMask != oldDelegate.visibleMask;
 }

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
@@ -298,9 +299,9 @@ class PizzaPainter extends CustomPainter {
 
   PizzaPainter({
     required this.totalSlices,
-    required this.selectedSlices,
+    required Set<int> selectedSlices,
     required this.isDark,
-  });
+  }) : selectedSlices = Set<int>.unmodifiable(selectedSlices);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -348,5 +349,8 @@ class PizzaPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant PizzaPainter oldDelegate) =>
+      totalSlices != oldDelegate.totalSlices ||
+      isDark != oldDelegate.isDark ||
+      !setEquals(selectedSlices, oldDelegate.selectedSlices);
 }

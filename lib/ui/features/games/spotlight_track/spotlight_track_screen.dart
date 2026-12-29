@@ -421,6 +421,16 @@ class _SpotlightPainter extends CustomPainter {
     }
   }
 
+  static bool _samePoint(Point2D? a, Point2D? b) =>
+      identical(a, b) || (a != null && b != null && a.x == b.x && a.y == b.y);
+
   @override
-  bool shouldRepaint(covariant _SpotlightPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _SpotlightPainter oldDelegate) =>
+      status != oldDelegate.status ||
+      spotlightRadius != oldDelegate.spotlightRadius ||
+      isVisible != oldDelegate.isVisible ||
+      level != oldDelegate.level ||
+      !_samePoint(objPos, oldDelegate.objPos) ||
+      !_samePoint(spotPos, oldDelegate.spotPos) ||
+      !_samePoint(tapPos, oldDelegate.tapPos);
 }

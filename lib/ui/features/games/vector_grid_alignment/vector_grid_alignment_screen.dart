@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
@@ -386,5 +387,15 @@ class _VectorAlignmentPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _VectorAlignmentPainter oldDelegate) =>
+      targetRot != oldDelegate.targetRot ||
+      targetScale != oldDelegate.targetScale ||
+      targetTx != oldDelegate.targetTx ||
+      targetTy != oldDelegate.targetTy ||
+      userRot != oldDelegate.userRot ||
+      userScale != oldDelegate.userScale ||
+      userTx != oldDelegate.userTx ||
+      userTy != oldDelegate.userTy ||
+      isDark != oldDelegate.isDark ||
+      !listEquals(shapePoints, oldDelegate.shapePoints);
 }

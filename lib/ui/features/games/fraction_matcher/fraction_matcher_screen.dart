@@ -372,5 +372,9 @@ class PieChartPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant PieChartPainter oldDelegate) =>
+      slices != oldDelegate.slices ||
+      filled != oldDelegate.filled ||
+      filledColor != oldDelegate.filledColor ||
+      strokeColor != oldDelegate.strokeColor;
 }

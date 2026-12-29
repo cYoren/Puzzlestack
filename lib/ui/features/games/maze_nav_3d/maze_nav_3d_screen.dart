@@ -492,5 +492,11 @@ class _FirstPersonViewPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _FirstPersonViewPainter oldDelegate) =>
+      playerX != oldDelegate.playerX ||
+      playerY != oldDelegate.playerY ||
+      facing != oldDelegate.facing ||
+      gridSize != oldDelegate.gridSize ||
+      isDark != oldDelegate.isDark ||
+      !identical(mazeGrid, oldDelegate.mazeGrid);
 }

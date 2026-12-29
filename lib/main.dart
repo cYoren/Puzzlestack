@@ -7,13 +7,8 @@ import 'package:window_manager/window_manager.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 
 import 'hive_registrar.g.dart';
-import 'data/key_value_store.dart';
+import 'data/app_stores.dart';
 import 'data/storage_health.dart';
-import 'data/game_tiers.dart';
-import 'data/picks/pick_ledger.dart';
-import 'data/purchase/plus_store.dart';
-import 'data/repositories/game_stats_repository.dart';
-import 'data/repositories/user_repository.dart';
 import 'providers/pick_providers.dart';
 import 'providers/game_tier_provider.dart';
 import 'providers/plus_providers.dart';
@@ -67,7 +62,10 @@ void main() async {
   // with an empty key, or a player who switched it off, sends nothing.
   // Bounded on purpose: analytics may never delay the first frame, and a step
   // that times out simply reports nothing (the module fails closed).
-  await postHog
+  // Runs alongside storage startup: neither the storage open nor the launch
+  // event waits for the other, and main awaits analyticsReady before runApp
+  // (up to the 2s bound above; on timeout PostHog stays fail-closed).
+  final Future<void> analyticsReady = postHog
       .start(
         platform: kIsWeb ? 'web' : defaultTargetPlatform.name,
         locale:
@@ -112,34 +110,11 @@ void main() async {
     StorageHealth.instance.reportDamaged();
   }
 
-  final userRepository = UserRepository();
-  await userRepository.init();
-
-  // Per-game times and the first-play flag. Storage failure is not fatal: the
-  // app falls back to a session without a memory.
-  await GameStatsRepository.instance.init();
-
-  // The Plus row. Opened before the first frame because the pick gate reads it
-  // while a screen builds. A device whose storage will not open still runs: the
-  // launch check asks the store again, and Plus lasts until the app closes.
-  final KeyValueStore plusStore =
-      await HiveKeyValueStore.open(PlusStore.boxName) ??
-      SessionKeyValueStore();
-
-  // Today's picks. The gate reads it before a screen builds, so it is opened
-  // here; a device that cannot store anything gets three free picks every
-  // launch rather than none.
-  final KeyValueStore pickStore =
-      await HiveKeyValueStore.open(PickLedger.boxName) ??
-      SessionKeyValueStore();
-
-  // The size last chosen per game. The rows share the stats box, which is
-  // already open, so this reads synchronously while a board builds; a device
-  // that cannot store anything still plays, at each game's default size.
-  final GameTierStore gameTierStore = GameTierStore(
-    await HiveKeyValueStore.open(GameTierStore.boxName) ??
-        SessionKeyValueStore(),
-  );
+  // Every store the first frame reads, opened in parallel. Storage failure is
+  // not fatal: a box that cannot open falls back to a session store so the app
+  // still runs, it just cannot remember.
+  final AppStores stores = await openAppStores();
+  await analyticsReady;
 
   // Log app startup time
   stopwatch.stop();
@@ -156,10 +131,10 @@ void main() async {
   runApp(
     ProviderScope(
       overrides: [
-        userRepositoryProvider.overrideWithValue(userRepository),
-        plusStoreProvider.overrideWithValue(plusStore),
-        pickStoreProvider.overrideWithValue(pickStore),
-        gameTierStoreProvider.overrideWithValue(gameTierStore),
+        userRepositoryProvider.overrideWithValue(stores.userRepository),
+        plusStoreProvider.overrideWithValue(stores.plusStore),
+        pickStoreProvider.overrideWithValue(stores.pickStore),
+        gameTierStoreProvider.overrideWithValue(stores.gameTierStore),
       ],
       child: ErrorBoundary(child: MyApp(startGameId: startGameId)),
     ),

@@ -405,5 +405,8 @@ class SolidPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant SolidPainter oldDelegate) =>
+      solid != oldDelegate.solid ||
+      orientation != oldDelegate.orientation ||
+      theme.colorScheme != oldDelegate.theme.colorScheme;
 }

@@ -1,6 +1,7 @@
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'pipes_engine.dart';
@@ -249,5 +250,21 @@ class PipesPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant PipesPainter oldDelegate) => true;
+  bool shouldRepaint(covariant PipesPainter oldDelegate) {
+    if (cellSize != oldDelegate.cellSize ||
+        gridColor != oldDelegate.gridColor ||
+        state.activeColorIndex != oldDelegate.state.activeColorIndex ||
+        state.isSolved != oldDelegate.state.isSolved ||
+        !identical(state.level, oldDelegate.state.level) ||
+        !listEquals(pipeColors, oldDelegate.pipeColors) ||
+        state.paths.length != oldDelegate.state.paths.length) {
+      return true;
+    }
+    for (int i = 0; i < state.paths.length; i++) {
+      if (!listEquals(state.paths[i], oldDelegate.state.paths[i])) {
+        return true;
+      }
+    }
+    return false;
+  }
 }

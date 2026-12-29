@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
@@ -323,7 +324,11 @@ class _YajilinEdgePainter extends CustomPainter {
   final double step;
   final ColorScheme colorScheme;
 
-  _YajilinEdgePainter({required this.edges, required this.step, required this.colorScheme});
+  _YajilinEdgePainter({
+    required Set<YajilinEdge> edges,
+    required this.step,
+    required this.colorScheme,
+  }) : edges = Set<YajilinEdge>.of(edges);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -342,5 +347,8 @@ class _YajilinEdgePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _YajilinEdgePainter oldDelegate) =>
+      step != oldDelegate.step ||
+      colorScheme != oldDelegate.colorScheme ||
+      !setEquals(edges, oldDelegate.edges);
 }

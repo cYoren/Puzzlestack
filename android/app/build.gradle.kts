@@ -65,12 +65,26 @@ android {
             // Never fall back to the debug key: without android/key.properties a
             // release build fails at the signing step instead of shipping.
             signingConfig = signingConfigs.getByName("release")
+            // Strip unreachable code and unused resources from the release
+            // artifact. proguard-rules.pro keeps the Flutter embedding, plugin
+            // entry points and Play Billing classes R8 cannot see.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
-    packagingOptions {
-        dex.useLegacyPackaging = true
-        jniLibs.useLegacyPackaging = true
+    packaging {
+        // Modern packaging stores dex and native libraries uncompressed and
+        // 16 KB page-aligned, which Android 15+ requires and which loads them
+        // faster than extracting compressed copies at install time. Legacy
+        // packaging (true) compressed them to shrink the download, at the cost
+        // of extraction on install and broken 16 KB alignment.
+        dex.useLegacyPackaging = false
+        jniLibs.useLegacyPackaging = false
     }
 }
 

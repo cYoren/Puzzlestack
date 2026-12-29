@@ -181,7 +181,12 @@ class MOTPainter extends CustomPainter {
   final MOTState state;
   final BuildContext context;
 
-  MOTPainter(this.state, this.context);
+  final ColorScheme colorScheme;
+  final bool isDark;
+
+  MOTPainter(this.state, this.context)
+      : colorScheme = Theme.of(context).colorScheme,
+        isDark = Theme.of(context).brightness == Brightness.dark;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -219,5 +224,23 @@ class MOTPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant MOTPainter oldDelegate) => true;
+  bool shouldRepaint(covariant MOTPainter oldDelegate) {
+    if (colorScheme != oldDelegate.colorScheme ||
+        isDark != oldDelegate.isDark ||
+        state.phase != oldDelegate.state.phase ||
+        state.balls.length != oldDelegate.state.balls.length) {
+      return true;
+    }
+    for (int i = 0; i < state.balls.length; i++) {
+      final ball = state.balls[i];
+      final old = oldDelegate.state.balls[i];
+      if (ball.id != old.id ||
+          ball.position != old.position ||
+          ball.isTarget != old.isTarget ||
+          ball.isSelected != old.isSelected) {
+        return true;
+      }
+    }
+    return false;
+  }
 }
