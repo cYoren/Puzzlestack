@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "برخی داده‌های ذخیره‌شده خوانده نشد و کنار گذاشته شد. پیشرفت دیگر شما سالم است.",
+  "dailyFiveSaveFailed": "این نتیجه ذخیره نشد. دوباره تلاش کنید.",
+  "analyticsConsentFailed": "داده‌های استفاده خاموش است چون این تنظیم خوانده یا ذخیره نشد.",
+  "yourData": "داده‌های شما",
+  "exportData": "خروجی گرفتن از داده‌ها",
+  "exportFailed": "فایل خروجی ساخته نشد. دوباره تلاش کنید.",
+  "resetAllData": "بازنشانی همه داده‌ها",
+  "resetDataTitle": "همه داده‌ها بازنشانی شوند؟",
+  "resetDataBody": "این کار پیشرفت، زنجیره‌ها، آمار، نتیجه‌های Daily Five و تنظیمات را پاک می‌کند. Puzzlestack Plus و انتخاب شما درباره داده‌های استفاده روی این دستگاه می‌مانند.",
+  "resetDataConfirm": "بازنشانی",
+  "cancelAction": "لغو",
+  "resetDataDone": "همه داده‌ها بازنشانی شد.",
+  "resetDataFailed": "همه داده‌ها بازنشانی نشد. دوباره تلاش کنید."
 }

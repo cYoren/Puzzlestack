@@ -7343,4 +7343,49 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'Algunos datos guardados no se pudieron leer y se apartaron. El resto de tu progreso está a salvo.';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'No se pudo guardar este resultado. Inténtalo de nuevo.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'Los datos de uso están desactivados porque no se pudo leer o guardar este ajuste.';
+
+  @override
+  String get yourData => 'Tus datos';
+
+  @override
+  String get exportData => 'Exportar datos';
+
+  @override
+  String get exportFailed =>
+      'No se pudo crear el archivo de exportación. Inténtalo de nuevo.';
+
+  @override
+  String get resetAllData => 'Restablecer todos los datos';
+
+  @override
+  String get resetDataTitle => '¿Restablecer todos los datos?';
+
+  @override
+  String get resetDataBody =>
+      'Esto borra tu progreso, rachas, estadísticas, resultados de Daily Five y ajustes. Puzzlestack Plus y tu elección sobre los datos de uso se quedan en este dispositivo.';
+
+  @override
+  String get resetDataConfirm => 'Restablecer';
+
+  @override
+  String get cancelAction => 'Cancelar';
+
+  @override
+  String get resetDataDone => 'Se restablecieron todos los datos.';
+
+  @override
+  String get resetDataFailed =>
+      'No se pudieron restablecer todos los datos. Inténtalo de nuevo.';
 }

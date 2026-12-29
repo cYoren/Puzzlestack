@@ -351,7 +351,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
                 ],
                 const SizedBox(height: DesignSystem.spaceSM),
                 Text(
-                  'No account, no subscription, nothing collected.',
+                  'No account and no subscription.',
                   style: TextStyle(
                     fontSize: DesignSystem.fontSize2XS,
                     color: muted.withValues(alpha: 0.8),

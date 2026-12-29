@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "Alcuni dati salvati non sono stati letti e sono stati messi da parte. Il resto dei tuoi progressi è al sicuro.",
+  "dailyFiveSaveFailed": "Non è stato possibile salvare questo risultato. Riprova.",
+  "analyticsConsentFailed": "I dati di utilizzo sono disattivati perché questa impostazione non è stata letta o salvata.",
+  "yourData": "I tuoi dati",
+  "exportData": "Esporta dati",
+  "exportFailed": "Non è stato possibile creare il file di esportazione. Riprova.",
+  "resetAllData": "Reimposta tutti i dati",
+  "resetDataTitle": "Reimpostare tutti i dati?",
+  "resetDataBody": "Questo cancella progressi, serie, statistiche, risultati di Daily Five e impostazioni. Puzzlestack Plus e la tua scelta sui dati di utilizzo restano su questo dispositivo.",
+  "resetDataConfirm": "Reimposta",
+  "cancelAction": "Annulla",
+  "resetDataDone": "Tutti i dati sono stati reimpostati.",
+  "resetDataFailed": "Non è stato possibile reimpostare tutti i dati. Riprova."
 }

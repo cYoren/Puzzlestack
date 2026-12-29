@@ -7285,4 +7285,49 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'Часть сохранённых данных не удалось прочитать, и она отложена отдельно. Остальной прогресс в безопасности.';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'Не удалось сохранить этот результат. Попробуйте снова.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'Данные об использовании выключены, потому что эту настройку не удалось прочитать или сохранить.';
+
+  @override
+  String get yourData => 'Ваши данные';
+
+  @override
+  String get exportData => 'Экспорт данных';
+
+  @override
+  String get exportFailed =>
+      'Не удалось создать файл экспорта. Попробуйте снова.';
+
+  @override
+  String get resetAllData => 'Сбросить все данные';
+
+  @override
+  String get resetDataTitle => 'Сбросить все данные?';
+
+  @override
+  String get resetDataBody =>
+      'Это удалит прогресс, серии, статистику, результаты Daily Five и настройки. Puzzlestack Plus и ваш выбор о данных использования останутся на этом устройстве.';
+
+  @override
+  String get resetDataConfirm => 'Сбросить';
+
+  @override
+  String get cancelAction => 'Отмена';
+
+  @override
+  String get resetDataDone => 'Все данные сброшены.';
+
+  @override
+  String get resetDataFailed =>
+      'Не удалось сбросить все данные. Попробуйте снова.';
 }

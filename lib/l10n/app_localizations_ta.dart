@@ -7364,4 +7364,49 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'சேமிக்கப்பட்ட சில தரவைப் படிக்க முடியவில்லை, அவை தனியாக வைக்கப்பட்டுள்ளன. உங்கள் மற்ற முன்னேற்றம் பாதுகாப்பாக உள்ளது.';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'இந்த முடிவைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'இந்த அமைப்பைப் படிக்கவோ சேமிக்கவோ முடியாததால் பயன்பாட்டுத் தரவு அணைக்கப்பட்டுள்ளது.';
+
+  @override
+  String get yourData => 'உங்கள் தரவு';
+
+  @override
+  String get exportData => 'தரவை ஏற்றுமதி செய்';
+
+  @override
+  String get exportFailed =>
+      'ஏற்றுமதிக் கோப்பை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get resetAllData => 'எல்லா தரவையும் மீட்டமை';
+
+  @override
+  String get resetDataTitle => 'எல்லா தரவையும் மீட்டமைக்கவா?';
+
+  @override
+  String get resetDataBody =>
+      'இது உங்கள் முன்னேற்றம், தொடர் நாட்கள், புள்ளிவிவரங்கள், Daily Five முடிவுகள் மற்றும் அமைப்புகளை நீக்கும். Puzzlestack Plus மற்றும் பயன்பாட்டுத் தரவு பற்றிய உங்கள் தேர்வு இந்தச் சாதனத்தில் இருக்கும்.';
+
+  @override
+  String get resetDataConfirm => 'மீட்டமை';
+
+  @override
+  String get cancelAction => 'ரத்து செய்';
+
+  @override
+  String get resetDataDone => 'எல்லா தரவும் மீட்டமைக்கப்பட்டது.';
+
+  @override
+  String get resetDataFailed =>
+      'எல்லா தரவையும் மீட்டமைக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.';
 }

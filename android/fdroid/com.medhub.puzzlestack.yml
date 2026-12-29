@@ -1,5 +1,7 @@
 Categories:
   - Puzzle Game
+AntiFeatures:
+  - Tracking
 License: GPL-3.0-or-later
 AuthorName: Gustavo Marcelino
 AuthorWebSite: https://github.com/cYoren

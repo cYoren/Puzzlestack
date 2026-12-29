@@ -2,7 +2,7 @@
 
 # Privacy Policy for Puzzlestack
 
-**Last updated: 23 November 2026**
+**Last updated: 29 December 2026**
 
 Published at <https://cyoren.github.io/Puzzlestack/privacy.html>. The published page is
 `docs/privacy.html`; change both together.
@@ -14,20 +14,23 @@ off, and an update check once a release carries the updater.
 
 ## What Puzzlestack stores
 
-Puzzlestack stores a small amount of data **locally on your device only**, so the
+Puzzlestack stores a small amount of data **on your device**, so the
 app can remember your progress between sessions:
 
-- A nickname you choose during onboarding (you may enter anything, including a
-  random one the app suggests).
 - Your experience points, level, solve times, and total puzzles solved.
 - Per-puzzle streaks, Daily Five completion times and streaks, and daily free
   pick and hint counters.
 - Your favourite and hidden puzzles, saved difficulty choices, app settings such
   as theme, and whether your device owns Puzzlestack Plus.
 
-This data never leaves your device. It is not uploaded to us or to anyone else,
-because Puzzlestack has no server to upload it to. The games you open and finish
-are counted anonymously; that is the next section.
+Puzzlestack has no server, so we never receive this data and neither does anyone
+else from us. If the backup of your phone is on (Google on Android, iCloud on
+iPhone and iPad), the system keeps its own copy in your account and can bring
+your progress, Plus and the choices you made in Settings to a new phone. The
+random install id described below moves with them.
+Settings > Your data > Export data writes your progress to a file, and you
+choose where it goes. The games you open and finish are counted anonymously;
+that is the next section.
 
 ## Usage analytics
 
@@ -40,12 +43,12 @@ transferred to the USA under the EU Standard Contractual Clauses. You can turn
 this off in Settings, under Privacy, with "Share anonymous usage data".
 
 The events are a short list: the app was opened, a puzzle was opened, a puzzle
-was finished, today's Daily Five was finished, the first puzzle you ever
-finished, the Plus sheet was shown, what came of a purchase, and the switch
-being turned off. They carry a random identifier made on this device, the app
-version, the platform and the language. A finished puzzle adds a rough duration
-bucket, its exact length in milliseconds, how many hints it took and whether it
-was helped. Never a board, a seed, an answer or your nickname.
+was finished, a result was shared, today's Daily Five was finished, the first
+puzzle you ever finished, the Plus sheet or a note about Plus was shown, and
+what came of a purchase. They carry a random identifier made on this device, the
+app version, the platform and the language. A finished puzzle adds a rough
+duration bucket, how many hints it took and whether it was helped. Never a
+board, a seed or an answer.
 
 Outside the store's own billing and review prompt, this is the only network
 call the app makes. The rest of Puzzlestack plays with no connection at all.
@@ -81,7 +84,7 @@ carries an install id: a random value generated on this device and kept in the
 app's own storage, unique to this app, never linked to you and shown nowhere
 in the app, and deleted when you uninstall the app or clear its data.
 Shorebird sees the connection address as any server sees it. No account, no
-nickname, no puzzle data, nothing you type or play. If a newer version exists
+puzzle data, nothing you type or play. If a newer version exists
 it is downloaded and applied the next time you open the app. Playing offline
 is unaffected: the check fails quietly and the installed build keeps working.
 Builds older than that have no updater in them and make no such request.
@@ -97,9 +100,18 @@ Builds older than that have no updater in them and make no such request.
 
 ## Deleting your data
 
-All your progress is held in the app's own private storage. Uninstalling the
-app, or clearing its storage through your device's settings, permanently
-deletes everything listed above. No copy of it is retained anywhere else.
+Settings > Your data > Reset all data deletes your progress, streaks,
+statistics, Daily Five results and settings. Your choice about usage data stays
+as it is: if it is on, this install gets a new random id, and if it is off there
+is no id. Puzzlestack Plus stays too, and so do today's free pick and hint
+counters, so a reset never removes a paid purchase or hands out new free uses
+for the same day.
+
+Uninstalling the app, or clearing its storage through your device's settings,
+deletes everything listed above from the device. A copy in your phone's backup
+is not deleted with it and can come back when you install the app again. You
+remove that copy in the backup settings of your Google or Apple account. We hold
+no copy.
 
 The usage events are different. They carry only the random install id, never a
 name or an email, and no screen in the app shows that id, so a request cannot be

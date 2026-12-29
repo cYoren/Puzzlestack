@@ -7279,4 +7279,47 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'Kaydedilen bazı veriler okunamadı ve ayrı tutuldu. Diğer ilerlemen güvende.';
+
+  @override
+  String get dailyFiveSaveFailed => 'Bu sonuç kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'Bu ayar okunamadığı veya kaydedilemediği için kullanım verileri kapalı.';
+
+  @override
+  String get yourData => 'Verilerin';
+
+  @override
+  String get exportData => 'Verileri dışa aktar';
+
+  @override
+  String get exportFailed =>
+      'Dışa aktarma dosyası oluşturulamadı. Tekrar dene.';
+
+  @override
+  String get resetAllData => 'Tüm verileri sıfırla';
+
+  @override
+  String get resetDataTitle => 'Tüm veriler sıfırlansın mı?';
+
+  @override
+  String get resetDataBody =>
+      'Bu işlem ilerlemeni, serilerini, istatistiklerini, Daily Five sonuçlarını ve ayarlarını siler. Puzzlestack Plus ve kullanım verileriyle ilgili seçimin bu cihazda kalır.';
+
+  @override
+  String get resetDataConfirm => 'Sıfırla';
+
+  @override
+  String get cancelAction => 'İptal';
+
+  @override
+  String get resetDataDone => 'Tüm veriler sıfırlandı.';
+
+  @override
+  String get resetDataFailed => 'Tüm veriler sıfırlanamadı. Tekrar dene.';
 }

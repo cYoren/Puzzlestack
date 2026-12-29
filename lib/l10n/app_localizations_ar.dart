@@ -7183,4 +7183,46 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'تعذرت قراءة بعض البيانات المحفوظة وتم وضعها جانباً. تقدمك الآخر آمن.';
+
+  @override
+  String get dailyFiveSaveFailed => 'تعذر حفظ هذه النتيجة. حاول مرة أخرى.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'بيانات الاستخدام متوقفة لأن هذا الإعداد تعذرت قراءته أو حفظه.';
+
+  @override
+  String get yourData => 'بياناتك';
+
+  @override
+  String get exportData => 'تصدير البيانات';
+
+  @override
+  String get exportFailed => 'تعذر إنشاء ملف التصدير. حاول مرة أخرى.';
+
+  @override
+  String get resetAllData => 'إعادة تعيين كل البيانات';
+
+  @override
+  String get resetDataTitle => 'إعادة تعيين كل البيانات؟';
+
+  @override
+  String get resetDataBody =>
+      'سيؤدي هذا إلى حذف تقدمك وسلاسلك وإحصاءاتك ونتائج Daily Five وإعداداتك. سيبقى Puzzlestack Plus واختيارك بشأن بيانات الاستخدام على هذا الجهاز.';
+
+  @override
+  String get resetDataConfirm => 'إعادة تعيين';
+
+  @override
+  String get cancelAction => 'إلغاء';
+
+  @override
+  String get resetDataDone => 'تمت إعادة تعيين كل البيانات.';
+
+  @override
+  String get resetDataFailed => 'تعذرت إعادة تعيين كل البيانات. حاول مرة أخرى.';
 }

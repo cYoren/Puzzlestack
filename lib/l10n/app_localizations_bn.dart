@@ -7286,4 +7286,47 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'সংরক্ষিত কিছু ডেটা পড়া যায়নি এবং আলাদা রাখা হয়েছে। আপনার বাকি অগ্রগতি নিরাপদ।';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'এই ফলাফল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get analyticsConsentFailed =>
+      'ব্যবহারের ডেটা বন্ধ আছে কারণ এই সেটিং পড়া বা সংরক্ষণ করা যায়নি।';
+
+  @override
+  String get yourData => 'আপনার ডেটা';
+
+  @override
+  String get exportData => 'ডেটা রপ্তানি করুন';
+
+  @override
+  String get exportFailed => 'রপ্তানি ফাইল তৈরি করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get resetAllData => 'সব ডেটা রিসেট করুন';
+
+  @override
+  String get resetDataTitle => 'সব ডেটা রিসেট করবেন?';
+
+  @override
+  String get resetDataBody =>
+      'এটি আপনার অগ্রগতি, স্ট্রিক, পরিসংখ্যান, Daily Five-এর ফলাফল এবং সেটিংস মুছে দেবে। Puzzlestack Plus এবং ব্যবহারের ডেটা নিয়ে আপনার পছন্দ এই ডিভাইসে থাকবে।';
+
+  @override
+  String get resetDataConfirm => 'রিসেট';
+
+  @override
+  String get cancelAction => 'বাতিল';
+
+  @override
+  String get resetDataDone => 'সব ডেটা রিসেট হয়েছে।';
+
+  @override
+  String get resetDataFailed => 'সব ডেটা রিসেট করা যায়নি। আবার চেষ্টা করুন।';
 }

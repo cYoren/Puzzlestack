@@ -7181,4 +7181,46 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'ข้อมูลที่บันทึกบางส่วนอ่านไม่ได้และถูกเก็บแยกไว้ ความคืบหน้าอื่นของคุณยังปลอดภัย';
+
+  @override
+  String get dailyFiveSaveFailed => 'บันทึกผลลัพธ์นี้ไม่ได้ โปรดลองอีกครั้ง';
+
+  @override
+  String get analyticsConsentFailed =>
+      'ข้อมูลการใช้งานปิดอยู่เพราะอ่านหรือบันทึกการตั้งค่านี้ไม่ได้';
+
+  @override
+  String get yourData => 'ข้อมูลของคุณ';
+
+  @override
+  String get exportData => 'ส่งออกข้อมูล';
+
+  @override
+  String get exportFailed => 'สร้างไฟล์ส่งออกไม่ได้ โปรดลองอีกครั้ง';
+
+  @override
+  String get resetAllData => 'รีเซ็ตข้อมูลทั้งหมด';
+
+  @override
+  String get resetDataTitle => 'รีเซ็ตข้อมูลทั้งหมดหรือไม่';
+
+  @override
+  String get resetDataBody =>
+      'การทำเช่นนี้จะลบความคืบหน้า สตรีค สถิติ ผลของ Daily Five และการตั้งค่า ส่วน Puzzlestack Plus และตัวเลือกของคุณเรื่องข้อมูลการใช้งานจะยังอยู่บนอุปกรณ์นี้';
+
+  @override
+  String get resetDataConfirm => 'รีเซ็ต';
+
+  @override
+  String get cancelAction => 'ยกเลิก';
+
+  @override
+  String get resetDataDone => 'รีเซ็ตข้อมูลทั้งหมดแล้ว';
+
+  @override
+  String get resetDataFailed => 'รีเซ็ตข้อมูลทั้งหมดไม่ได้ โปรดลองอีกครั้ง';
 }

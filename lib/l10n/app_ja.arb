@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "保存されたデータの一部を読み取れなかったため、別に保管しました。ほかの進行状況は安全です。",
+  "dailyFiveSaveFailed": "この結果を保存できませんでした。もう一度お試しください。",
+  "analyticsConsentFailed": "この設定を読み取れないか保存できないため、利用データはオフです。",
+  "yourData": "あなたのデータ",
+  "exportData": "データを書き出す",
+  "exportFailed": "書き出しファイルを作成できませんでした。もう一度お試しください。",
+  "resetAllData": "すべてのデータをリセット",
+  "resetDataTitle": "すべてのデータをリセットしますか？",
+  "resetDataBody": "進行状況、連続記録、統計、Daily Five の結果、設定が削除されます。Puzzlestack Plus と利用データについての選択はこの端末に残ります。",
+  "resetDataConfirm": "リセット",
+  "cancelAction": "キャンセル",
+  "resetDataDone": "すべてのデータをリセットしました。",
+  "resetDataFailed": "すべてのデータをリセットできませんでした。もう一度お試しください。"
 }

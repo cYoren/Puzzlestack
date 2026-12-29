@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "Kaydedilen bazı veriler okunamadı ve ayrı tutuldu. Diğer ilerlemen güvende.",
+  "dailyFiveSaveFailed": "Bu sonuç kaydedilemedi. Tekrar dene.",
+  "analyticsConsentFailed": "Bu ayar okunamadığı veya kaydedilemediği için kullanım verileri kapalı.",
+  "yourData": "Verilerin",
+  "exportData": "Verileri dışa aktar",
+  "exportFailed": "Dışa aktarma dosyası oluşturulamadı. Tekrar dene.",
+  "resetAllData": "Tüm verileri sıfırla",
+  "resetDataTitle": "Tüm veriler sıfırlansın mı?",
+  "resetDataBody": "Bu işlem ilerlemeni, serilerini, istatistiklerini, Daily Five sonuçlarını ve ayarlarını siler. Puzzlestack Plus ve kullanım verileriyle ilgili seçimin bu cihazda kalır.",
+  "resetDataConfirm": "Sıfırla",
+  "cancelAction": "İptal",
+  "resetDataDone": "Tüm veriler sıfırlandı.",
+  "resetDataFailed": "Tüm veriler sıfırlanamadı. Tekrar dene."
 }

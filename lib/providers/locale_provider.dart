@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../data/safe_hive_open.dart';
+
 part 'locale_provider.g.dart';
 
 /// Persists the user-selected app locale (or `null` for system default).
@@ -13,10 +15,10 @@ class LocaleNotifier extends _$LocaleNotifier {
   static const String _localeKey = 'locale_code';
   static Box? _cachedBox;
 
-  static Future<Box> _getBox() async {
-    if (_cachedBox != null && _cachedBox!.isOpen) return _cachedBox!;
-    _cachedBox = await Hive.openBox(_boxName);
-    return _cachedBox!;
+  /// Null when the box cannot be opened: the choice then lasts for the session.
+  static Future<Box<dynamic>?> _getBox() async {
+    if (_cachedBox != null && _cachedBox!.isOpen) return _cachedBox;
+    return _cachedBox = await openHiveBoxSafely<dynamic>(_boxName);
   }
 
   @override
@@ -28,7 +30,7 @@ class LocaleNotifier extends _$LocaleNotifier {
   Future<void> _loadLocale() async {
     try {
       final box = await _getBox();
-      final saved = box.get(_localeKey) as String?;
+      final saved = box?.get(_localeKey) as String?;
       final loaded = _decode(saved);
       if (state != loaded) state = loaded;
     } catch (_) {}
@@ -38,9 +40,9 @@ class LocaleNotifier extends _$LocaleNotifier {
     try {
       final box = await _getBox();
       if (locale == null) {
-        await box.delete(_localeKey);
+        await box?.delete(_localeKey);
       } else {
-        await box.put(_localeKey, _encode(locale));
+        await box?.put(_localeKey, _encode(locale));
       }
       state = locale;
     } catch (_) {}

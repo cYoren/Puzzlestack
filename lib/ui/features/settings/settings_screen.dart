@@ -8,8 +8,10 @@ import 'package:puzzle/l10n/app_localizations.dart';
 import '../../../core/posthog.dart';
 import '../../../data/deal_preferences.dart';
 import '../../../data/game_registry.dart';
+import '../../../data/player_data.dart';
 import '../../../providers/deal_preferences_provider.dart';
 import '../../../providers/locale_provider.dart';
+import '../../../providers/player_data_providers.dart';
 import '../../../providers/theme_provider.dart';
 
 import '../../../providers/user_providers.dart';
@@ -211,6 +213,25 @@ class SettingsScreen extends ConsumerWidget {
                       const SizedBox(height: DesignSystem.spaceSM),
                       _buildUsageToggle(context, ref, l10n),
                       const SizedBox(height: DesignSystem.spaceXL),
+                      _buildSectionTitle(context, l10n.yourData),
+                      const SizedBox(height: DesignSystem.spaceSM),
+                      _buildGroup(context, [
+                        _buildRow(
+                          context,
+                          l10n.exportData,
+                          Icons.file_download_outlined,
+                          () => _exportData(context, ref, l10n),
+                          key: const ValueKey<String>('settings_export_data'),
+                        ),
+                        _buildRow(
+                          context,
+                          l10n.resetAllData,
+                          Icons.delete_outline_rounded,
+                          () => _confirmReset(context, ref, l10n),
+                          key: const ValueKey<String>('settings_reset_data'),
+                        ),
+                      ]),
+                      const SizedBox(height: DesignSystem.spaceXL),
                       _buildSectionTitle(context, l10n.systemLegal),
                       const SizedBox(height: DesignSystem.spaceSM),
                       _buildGroup(context, [
@@ -293,9 +314,11 @@ class SettingsScreen extends ConsumerWidget {
     BuildContext context,
     String title,
     IconData icon,
-    VoidCallback onTap,
-  ) {
+    VoidCallback onTap, {
+    Key? key,
+  }) {
     return InkWell(
+      key: key,
       onTap: onTap,
       child: SizedBox(
         height: 52,
@@ -398,16 +421,38 @@ class SettingsScreen extends ConsumerWidget {
     AppLocalizations l10n,
   ) {
     final bool enabled = ref.watch(analyticsConsentProvider);
-    return _buildToggleRow(
-      context,
-      icon: Icons.insights_outlined,
-      title: l10n.shareUsageData,
-      subtitle: l10n.shareUsageDataDescription,
-      value: enabled,
-      onChanged: (bool value) {
-        ref.read(analyticsConsentProvider.notifier).set(value);
-        unawaited(setAnalyticsConsent(value));
-      },
+    final bool problem = ref.watch(analyticsConsentProblemProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildToggleRow(
+          context,
+          icon: Icons.insights_outlined,
+          title: l10n.shareUsageData,
+          subtitle: l10n.shareUsageDataDescription,
+          value: enabled,
+          onChanged: (bool value) async {
+            // Read first: the player can leave Settings during the save.
+            final consent = ref.read(analyticsConsentProvider.notifier);
+            final problem = ref.read(analyticsConsentProblemProvider.notifier);
+            await setAnalyticsConsent(value);
+            consent.set(postHog.consent);
+            problem.set(postHog.consentProblem);
+          },
+        ),
+        if (problem) ...[
+          const SizedBox(height: DesignSystem.spaceXS),
+          Text(
+            l10n.analyticsConsentFailed,
+            key: const ValueKey<String>('analytics_consent_problem'),
+            style: TextStyle(
+              fontSize: DesignSystem.fontSizeXS,
+              height: 1.3,
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        ],
+      ],
     );
   }
 
@@ -696,6 +741,89 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  void _showSnack(BuildContext context, String message) {
+    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
+    if (messenger == null) return;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(message),
+          duration: const Duration(seconds: 4),
+        ),
+      );
+  }
+
+  Future<void> _exportData(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    bool ok = false;
+    try {
+      final PlayerDataManager manager = ref.read(playerDataManagerProvider);
+      final String json = manager.buildExportJson();
+      final DateTime now = DateTime.now();
+      final String stamp =
+          '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+      ok = await ref.read(exportFileSaverProvider)(
+        json,
+        'puzzlestack-export-$stamp.json',
+      );
+    } catch (_) {
+      ok = false;
+    }
+    if (!context.mounted || ok) return;
+    _showSnack(context, l10n.exportFailed);
+  }
+
+  Future<void> _confirmReset(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        key: const ValueKey<String>('reset_data_dialog'),
+        title: Text(l10n.resetDataTitle),
+        content: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Text(l10n.resetDataBody),
+        ),
+        actions: [
+          TextButton(
+            key: const ValueKey<String>('reset_data_cancel'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancelAction),
+          ),
+          FilledButton(
+            key: const ValueKey<String>('reset_data_confirm'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.resetDataConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
+
+    final bool ok = await ref.read(fullResetProvider)();
+    final String message = ok ? l10n.resetDataDone : l10n.resetDataFailed;
+    if (messenger != null && messenger.mounted) {
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(message),
+            duration: const Duration(seconds: 4),
+          ),
+        );
+    }
   }
 
   Future<void> _launchUrl(String url) async {

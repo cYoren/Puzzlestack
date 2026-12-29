@@ -7309,4 +7309,48 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'Sebagian data tersimpan tidak dapat dibaca dan disisihkan. Perkembangan lainnya aman.';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'Hasil ini tidak dapat disimpan. Coba lagi.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'Data penggunaan dimatikan karena pengaturan ini tidak dapat dibaca atau disimpan.';
+
+  @override
+  String get yourData => 'Data Anda';
+
+  @override
+  String get exportData => 'Ekspor data';
+
+  @override
+  String get exportFailed => 'File ekspor tidak dapat dibuat. Coba lagi.';
+
+  @override
+  String get resetAllData => 'Atur ulang semua data';
+
+  @override
+  String get resetDataTitle => 'Atur ulang semua data?';
+
+  @override
+  String get resetDataBody =>
+      'Ini menghapus kemajuan, rentetan, statistik, hasil Daily Five, dan pengaturan. Puzzlestack Plus dan pilihanmu tentang data penggunaan tetap di perangkat ini.';
+
+  @override
+  String get resetDataConfirm => 'Atur ulang';
+
+  @override
+  String get cancelAction => 'Batal';
+
+  @override
+  String get resetDataDone => 'Semua data telah diatur ulang.';
+
+  @override
+  String get resetDataFailed =>
+      'Semua data tidak dapat diatur ulang. Coba lagi.';
 }

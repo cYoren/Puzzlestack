@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/models/unfinished_completion.dart';
+import '../../../data/storage_health.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/daily_five_providers.dart';
 import '../../../providers/pick_providers.dart';
@@ -43,13 +45,18 @@ class _MainShellState extends ConsumerState<MainShell>
 
   Timer? _dayCheckTimer;
   DateTime? _lastCheckedDate;
+  bool _noticeShown = false;
+  bool _noticeScheduled = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    StorageHealth.instance.addListener(_onStorageHealth);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       ref.read(gameStreakProvider.notifier).refreshStatus();
+      _showRecoveryNoticeIfNeeded();
     });
     _lastCheckedDate = DateTime.now();
     _dayCheckTimer = Timer.periodic(const Duration(minutes: 1), (_) {
@@ -74,8 +81,68 @@ class _MainShellState extends ConsumerState<MainShell>
   @override
   void dispose() {
     _dayCheckTimer?.cancel();
+    StorageHealth.instance.removeListener(_onStorageHealth);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  void _onStorageHealth() {
+    if (!mounted || _noticeScheduled) return;
+    _noticeScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _noticeScheduled = false;
+      _showRecoveryNoticeIfNeeded();
+    });
+  }
+
+  void _showRecoveryNoticeIfNeeded() {
+    if (!mounted || _noticeShown || !StorageHealth.instance.damaged) return;
+    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
+    final AppLocalizations? l10n = AppLocalizations.of(context);
+    if (messenger == null || l10n == null) return;
+    _noticeShown = true;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          key: const ValueKey<String>('storage_damage_notice'),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 7),
+          content: Text(l10n.storageDamageNotice),
+        ),
+      );
+  }
+
+  /// Offers another try until every finish is saved.
+  void _showUnsavedFinish() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final AppLocalizations l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 7),
+            // The key is on the text: a key on the message would reuse its button,
+            // which works only once.
+            content: Text(
+              l10n.dailyFiveSaveFailed,
+              key: const ValueKey<String>('completion_save_failed'),
+            ),
+            action: SnackBarAction(
+              label: l10n.errorTryAgain,
+              onPressed: () async {
+                final bool saved = await ref
+                    .read(gameStreakProvider.notifier)
+                    .retryUnsaved();
+                if (!saved) _showUnsavedFinish();
+              },
+            ),
+          ),
+        );
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   @override
@@ -102,6 +169,12 @@ class _MainShellState extends ConsumerState<MainShell>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<List<UnfinishedCompletion>>(unsavedFinishesProvider, (
+      List<UnfinishedCompletion>? before,
+      List<UnfinishedCompletion> now,
+    ) {
+      if (now.length > (before?.length ?? 0)) _showUnsavedFinish();
+    });
     final Size size = MediaQuery.sizeOf(context);
     final bool wide = size.width > 600;
     // A short phone cannot spare 58dp of board for a tab bar; the deal goes

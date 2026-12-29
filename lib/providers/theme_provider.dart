@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../data/safe_hive_open.dart';
+
 part 'theme_provider.g.dart';
 
 enum AppThemeMode {
@@ -16,10 +18,10 @@ class ThemeNotifier extends _$ThemeNotifier {
   static const String _themeKey = 'theme_mode';
   static Box? _cachedBox;
 
-  static Future<Box> _getBox() async {
-    if (_cachedBox != null && _cachedBox!.isOpen) return _cachedBox!;
-    _cachedBox = await Hive.openBox(_themeBoxName);
-    return _cachedBox!;
+  /// Null when the box cannot be opened: the choice then lasts for the session.
+  static Future<Box<dynamic>?> _getBox() async {
+    if (_cachedBox != null && _cachedBox!.isOpen) return _cachedBox;
+    return _cachedBox = await openHiveBoxSafely<dynamic>(_themeBoxName);
   }
 
   @override
@@ -31,7 +33,7 @@ class ThemeNotifier extends _$ThemeNotifier {
   Future<void> _loadThemeMode() async {
     try {
       final box = await _getBox();
-      final savedTheme = box.get(_themeKey, defaultValue: 'system');
+      final savedTheme = box?.get(_themeKey, defaultValue: 'system');
 
       final loaded = switch (savedTheme) {
         'light' => AppThemeMode.light,
@@ -48,7 +50,7 @@ class ThemeNotifier extends _$ThemeNotifier {
   Future<void> setThemeMode(AppThemeMode themeMode) async {
     try {
       final box = await _getBox();
-      await box.put(_themeKey, themeMode.name);
+      await box?.put(_themeKey, themeMode.name);
       state = themeMode;
     } catch (_) {}
   }

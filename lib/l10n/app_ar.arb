@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "تعذرت قراءة بعض البيانات المحفوظة وتم وضعها جانباً. تقدمك الآخر آمن.",
+  "dailyFiveSaveFailed": "تعذر حفظ هذه النتيجة. حاول مرة أخرى.",
+  "analyticsConsentFailed": "بيانات الاستخدام متوقفة لأن هذا الإعداد تعذرت قراءته أو حفظه.",
+  "yourData": "بياناتك",
+  "exportData": "تصدير البيانات",
+  "exportFailed": "تعذر إنشاء ملف التصدير. حاول مرة أخرى.",
+  "resetAllData": "إعادة تعيين كل البيانات",
+  "resetDataTitle": "إعادة تعيين كل البيانات؟",
+  "resetDataBody": "سيؤدي هذا إلى حذف تقدمك وسلاسلك وإحصاءاتك ونتائج Daily Five وإعداداتك. سيبقى Puzzlestack Plus واختيارك بشأن بيانات الاستخدام على هذا الجهاز.",
+  "resetDataConfirm": "إعادة تعيين",
+  "cancelAction": "إلغاء",
+  "resetDataDone": "تمت إعادة تعيين كل البيانات.",
+  "resetDataFailed": "تعذرت إعادة تعيين كل البيانات. حاول مرة أخرى."
 }

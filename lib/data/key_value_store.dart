@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
 
+import 'safe_hive_open.dart';
+
 /// Where a small store keeps its rows.
 ///
 /// Three stores need one row each: the Plus entitlement, today's picks, and the
@@ -20,6 +22,55 @@ abstract class KeyValueStore {
 
   /// Removes the row, and answers whether it will stay removed.
   Future<bool> delete(String key);
+}
+
+/// Removes every row of [store] except [keepKeys], and answers whether all of
+/// them are gone. Stores that cannot list rows answer false rather than guess.
+Future<bool> clearKeyValueStoreExcept(
+  KeyValueStore store,
+  Set<String> keepKeys,
+) async {
+  if (store is HiveKeyValueStore) return store.clearExcept(keepKeys);
+  if (store is MemoryKeyValueStore) return store.clearExcept(keepKeys);
+  return false;
+}
+
+/// Whether two JSON-like values hold the same data, whatever the key order.
+///
+/// A row that differs from what this version would write back has lost
+/// something on the way in, which is how the stores notice damage.
+bool sameRow(Object? a, Object? b) {
+  if (a is Map && b is Map) {
+    return a.length == b.length &&
+        a.keys.every(
+          (Object? key) => b.containsKey(key) && sameRow(a[key], b[key]),
+        );
+  }
+  if (a is List && b is List) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (!sameRow(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  return a == b;
+}
+
+/// Copies the damaged row [raw] of [key] to a row of its own, and answers
+/// whether it is there. A caller may only replace the damaged row after a true.
+Future<bool> keepDamagedRow(KeyValueStore store, String key, Object raw) async {
+  String target = '${key}_damaged';
+  final Object? kept = store.read(target);
+  if (kept != null) {
+    if (sameRow(kept, raw)) return true;
+    target = '${target}_${DateTime.now().microsecondsSinceEpoch}';
+  }
+  try {
+    return await store.write(target, raw);
+  } catch (error) {
+    debugPrint('Could not keep the damaged row "$key": $error');
+    return false;
+  }
 }
 
 /// A store in memory only. The default in tests, and the fallback when storage
@@ -44,6 +95,11 @@ class MemoryKeyValueStore implements KeyValueStore {
   @override
   Future<bool> delete(String key) async {
     _rows.remove(key);
+    return true;
+  }
+
+  Future<bool> clearExcept(Set<String> keepKeys) async {
+    _rows.removeWhere((String key, Object? _) => !keepKeys.contains(key));
     return true;
   }
 }
@@ -79,12 +135,8 @@ class HiveKeyValueStore implements KeyValueStore {
   /// cannot be opened is not an error the player should ever see: the store
   /// behind it falls back to memory.
   static Future<HiveKeyValueStore?> open(String name) async {
-    try {
-      return HiveKeyValueStore(await Hive.openBox<dynamic>(name));
-    } catch (error) {
-      debugPrint('Hive could not open "$name": $error');
-      return null;
-    }
+    final Box<dynamic>? box = await openHiveBoxSafely<dynamic>(name);
+    return box == null ? null : HiveKeyValueStore(box);
   }
 
   @override
@@ -119,6 +171,23 @@ class HiveKeyValueStore implements KeyValueStore {
       return true;
     } catch (error) {
       debugPrint('Hive could not delete "$key": $error');
+      return false;
+    }
+  }
+
+  Future<bool> clearExcept(Set<String> keepKeys) async {
+    try {
+      final List<dynamic> keys = _box.keys.toList();
+      for (final dynamic key in keys) {
+        if (key is String && keepKeys.contains(key)) continue;
+        await _box.delete(key);
+      }
+      await _box.flush();
+      return !_box.keys.any(
+        (dynamic key) => key is! String || !keepKeys.contains(key),
+      );
+    } catch (error) {
+      debugPrint('Hive could not clear rows: $error');
       return false;
     }
   }

@@ -57,6 +57,14 @@ class _FakeUserRepository extends UserRepository {
   Future<void> saveUserData(UserData data) async {}
 }
 
+class _FlakyStore extends MemoryKeyValueStore {
+  bool full = false;
+
+  @override
+  Future<bool> write(String key, Object? value) async =>
+      !full && await super.write(key, value);
+}
+
 void main() {
   group('dailyFiveForDate and seeded determinism', () {
     test('deals Think, Word, Think, Snap, Think identically for the same date',
@@ -504,5 +512,118 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(milliseconds: 100));
     });
+
+    for (final (String name, Size size) in <(String, Size)>[
+      ('phone', const Size(390, 844)),
+      ('tablet', const Size(900, 1600)),
+      ('desktop', const Size(1280, 720)),
+    ]) {
+      testWidgets('unsaved results wait for storage at $name size',
+          (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        const String dayKey = '2026-11-17';
+        final _FlakyStore rows = _FlakyStore();
+        final ProviderContainer root = ProviderContainer(
+          overrides: [
+            userRepositoryProvider.overrideWithValue(_FakeUserRepository()),
+            pickStoreProvider.overrideWithValue(rows),
+            dailyFiveClockProvider
+                .overrideWithValue(() => DateTime(2026, 11, 17, 12)),
+          ],
+        );
+        addTearDown(root.dispose);
+        Future<void> show(Widget home) async {
+          await tester.pumpWidget(
+            UncontrolledProviderScope(
+              container: root,
+              child: MaterialApp(
+                theme: DesignSystem.lightTheme,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: home,
+              ),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+        }
+
+        // An old message leaves before the new one comes in.
+        Future<void> settle() async {
+          for (int i = 0; i < 4; i++) {
+            await tester.pump(const Duration(milliseconds: 300));
+          }
+        }
+
+        Set<int> onDisk() =>
+            DailyFiveStore(rows).progressFor(dayKey).timesMs.keys.toSet();
+        final Finder failed =
+            find.byKey(const ValueKey<String>('daily_five_save_failed'));
+
+        await show(const DailyFiveScreen());
+        rows.full = true;
+        FeedSession.current!.onSolved!(null);
+        await settle();
+        expect(failed, findsOneWidget);
+        expect(tester.takeException(), isNull);
+        expect(onDisk(), isEmpty);
+
+        // Next does not move on, and says so again.
+        FeedSession.current!.next();
+        await settle();
+        expect(failed, findsOneWidget);
+        expect(find.text('1 / 5'), findsOneWidget);
+
+        // Closing the screen and coming back keeps the result. Try again works
+        // as often as it takes, and then the day moves on.
+        await show(const SizedBox());
+        await show(const DailyFiveScreen());
+        await settle();
+        expect(failed, findsOneWidget);
+        await tester.tap(find.text('Try Again'));
+        await settle();
+        expect(failed, findsOneWidget);
+        expect(onDisk(), isEmpty);
+        rows.full = false;
+        await tester.tap(find.text('Try Again'));
+        await settle();
+        expect(onDisk(), <int>{0});
+
+        // A result that waits is not replaced by the next one.
+        expect(find.text('2 / 5'), findsOneWidget);
+        rows.full = true;
+        FeedSession.current!.onSolved!(null);
+        await settle();
+        await root
+            .read(dailyFiveProvider.notifier)
+            .recordSlot(dayKey: dayKey, slot: 2, elapsedMs: 5000);
+        expect(onDisk(), <int>{0});
+        rows.full = false;
+        FeedSession.current!.next();
+        await settle();
+        expect(onDisk(), <int>{0, 1, 2});
+        expect(find.text('4 / 5'), findsOneWidget);
+
+        // The last result is saved on the way back in: the day is finished.
+        await root
+            .read(dailyFiveProvider.notifier)
+            .recordSlot(dayKey: dayKey, slot: 4, elapsedMs: 5000);
+        rows.full = true;
+        FeedSession.current!.onSolved!(null);
+        await settle();
+        await show(const SizedBox());
+        rows.full = false;
+        await show(const DailyFiveScreen());
+        await settle();
+        expect(onDisk(), hasLength(5));
+        expect(find.text('DAILY FIVE COMPLETE'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(milliseconds: 100));
+      });
+    }
   });
 }

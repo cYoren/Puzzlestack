@@ -12,10 +12,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v5.1.0
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           channel: 'stable'
           cache: true
@@ -30,7 +30,7 @@ jobs:
         run: flutter pub run msix:create
 
       - name: Upload MSIX Artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: puzzlestack-windows-msix
           path: build/windows/x64/runner/release/*.msix
@@ -41,7 +41,7 @@ jobs:
         shell: pwsh
 
       - name: Upload Windows Portable Artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: puzzlestack-windows-portable
           path: build/windows/x64/runner/release/puzzlestack-windows-portable.zip
@@ -54,7 +54,7 @@ jobs:
         shell: pwsh
 
       - name: Upload Windows Installer Artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: puzzlestack-windows-setup
           path: build/windows/x64/runner/release/installer/*.exe

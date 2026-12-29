@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "सहेजे गए कुछ डेटा पढ़े नहीं जा सके और उन्हें अलग रखा गया है। आपकी बाकी प्रगति सुरक्षित है।",
+  "dailyFiveSaveFailed": "यह परिणाम सहेजा नहीं जा सका। फिर से कोशिश करें।",
+  "analyticsConsentFailed": "उपयोग डेटा बंद है क्योंकि यह सेटिंग पढ़ी या सहेजी नहीं जा सकी।",
+  "yourData": "आपका डेटा",
+  "exportData": "डेटा निर्यात करें",
+  "exportFailed": "निर्यात फ़ाइल नहीं बनाई जा सकी। फिर से कोशिश करें।",
+  "resetAllData": "सारा डेटा रीसेट करें",
+  "resetDataTitle": "सारा डेटा रीसेट करें?",
+  "resetDataBody": "इससे आपकी प्रगति, स्ट्रीक, आँकड़े, Daily Five के नतीजे और सेटिंग मिट जाती हैं। Puzzlestack Plus और उपयोग डेटा के बारे में आपकी पसंद इस डिवाइस पर रहेंगे।",
+  "resetDataConfirm": "रीसेट करें",
+  "cancelAction": "रद्द करें",
+  "resetDataDone": "सारा डेटा रीसेट हो गया।",
+  "resetDataFailed": "सारा डेटा रीसेट नहीं हो सका। फिर से कोशिश करें।"
 }

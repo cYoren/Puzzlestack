@@ -7261,4 +7261,49 @@ class AppLocalizationsMr extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'साठवलेला काही डेटा वाचता आला नाही आणि तो बाजूला ठेवला आहे. तुमची उर्वरित प्रगती सुरक्षित आहे.';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'हा निकाल साठवता आला नाही. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'ही सेटिंग वाचता किंवा साठवता आली नाही म्हणून वापर डेटा बंद आहे.';
+
+  @override
+  String get yourData => 'तुमचा डेटा';
+
+  @override
+  String get exportData => 'डेटा निर्यात करा';
+
+  @override
+  String get exportFailed =>
+      'निर्यात फाइल तयार करता आली नाही. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get resetAllData => 'सर्व डेटा रीसेट करा';
+
+  @override
+  String get resetDataTitle => 'सर्व डेटा रीसेट करायचा का?';
+
+  @override
+  String get resetDataBody =>
+      'यामुळे तुमची प्रगती, स्ट्रीक, आकडेवारी, Daily Five चे निकाल आणि सेटिंग्ज हटतात. Puzzlestack Plus आणि वापर डेटाबद्दलची तुमची निवड या डिव्हाइसवर राहते.';
+
+  @override
+  String get resetDataConfirm => 'रीसेट करा';
+
+  @override
+  String get cancelAction => 'रद्द करा';
+
+  @override
+  String get resetDataDone => 'सर्व डेटा रीसेट झाला.';
+
+  @override
+  String get resetDataFailed =>
+      'सर्व डेटा रीसेट करता आला नाही. पुन्हा प्रयत्न करा.';
 }

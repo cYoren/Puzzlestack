@@ -8,6 +8,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 
 import 'hive_registrar.g.dart';
 import 'data/key_value_store.dart';
+import 'data/storage_health.dart';
 import 'data/game_tiers.dart';
 import 'data/picks/pick_ledger.dart';
 import 'data/purchase/plus_store.dart';
@@ -100,11 +101,16 @@ void main() async {
     };
   }
 
-  await Hive.initFlutter();
+  try {
+    await Hive.initFlutter();
 
-  // Every generated adapter, from the registrar hive_ce_generator writes, so a
-  // new persisted model cannot be added without being registered.
-  Hive.registerAdapters();
+    // Every generated adapter, from the registrar hive_ce_generator writes, so a
+    // new persisted model cannot be added without being registered.
+    Hive.registerAdapters();
+  } catch (error) {
+    debugPrint('Storage could not start: $error');
+    StorageHealth.instance.reportDamaged();
+  }
 
   final userRepository = UserRepository();
   await userRepository.init();
@@ -117,20 +123,22 @@ void main() async {
   // while a screen builds. A device whose storage will not open still runs: the
   // launch check asks the store again, and Plus lasts until the app closes.
   final KeyValueStore plusStore =
-      await HiveKeyValueStore.open(PlusStore.boxName) ?? SessionKeyValueStore();
+      await HiveKeyValueStore.open(PlusStore.boxName) ??
+      SessionKeyValueStore();
 
   // Today's picks. The gate reads it before a screen builds, so it is opened
   // here; a device that cannot store anything gets three free picks every
   // launch rather than none.
   final KeyValueStore pickStore =
-      await HiveKeyValueStore.open(PickLedger.boxName) ?? MemoryKeyValueStore();
+      await HiveKeyValueStore.open(PickLedger.boxName) ??
+      SessionKeyValueStore();
 
   // The size last chosen per game. The rows share the stats box, which is
   // already open, so this reads synchronously while a board builds; a device
   // that cannot store anything still plays, at each game's default size.
   final GameTierStore gameTierStore = GameTierStore(
     await HiveKeyValueStore.open(GameTierStore.boxName) ??
-        MemoryKeyValueStore(),
+        SessionKeyValueStore(),
   );
 
   // Log app startup time

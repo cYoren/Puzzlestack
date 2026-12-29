@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "சேமிக்கப்பட்ட சில தரவைப் படிக்க முடியவில்லை, அவை தனியாக வைக்கப்பட்டுள்ளன. உங்கள் மற்ற முன்னேற்றம் பாதுகாப்பாக உள்ளது.",
+  "dailyFiveSaveFailed": "இந்த முடிவைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "analyticsConsentFailed": "இந்த அமைப்பைப் படிக்கவோ சேமிக்கவோ முடியாததால் பயன்பாட்டுத் தரவு அணைக்கப்பட்டுள்ளது.",
+  "yourData": "உங்கள் தரவு",
+  "exportData": "தரவை ஏற்றுமதி செய்",
+  "exportFailed": "ஏற்றுமதிக் கோப்பை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "resetAllData": "எல்லா தரவையும் மீட்டமை",
+  "resetDataTitle": "எல்லா தரவையும் மீட்டமைக்கவா?",
+  "resetDataBody": "இது உங்கள் முன்னேற்றம், தொடர் நாட்கள், புள்ளிவிவரங்கள், Daily Five முடிவுகள் மற்றும் அமைப்புகளை நீக்கும். Puzzlestack Plus மற்றும் பயன்பாட்டுத் தரவு பற்றிய உங்கள் தேர்வு இந்தச் சாதனத்தில் இருக்கும்.",
+  "resetDataConfirm": "மீட்டமை",
+  "cancelAction": "ரத்து செய்",
+  "resetDataDone": "எல்லா தரவும் மீட்டமைக்கப்பட்டது.",
+  "resetDataFailed": "எல்லா தரவையும் மீட்டமைக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
 }

@@ -6962,4 +6962,45 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      '保存されたデータの一部を読み取れなかったため、別に保管しました。ほかの進行状況は安全です。';
+
+  @override
+  String get dailyFiveSaveFailed => 'この結果を保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get analyticsConsentFailed => 'この設定を読み取れないか保存できないため、利用データはオフです。';
+
+  @override
+  String get yourData => 'あなたのデータ';
+
+  @override
+  String get exportData => 'データを書き出す';
+
+  @override
+  String get exportFailed => '書き出しファイルを作成できませんでした。もう一度お試しください。';
+
+  @override
+  String get resetAllData => 'すべてのデータをリセット';
+
+  @override
+  String get resetDataTitle => 'すべてのデータをリセットしますか？';
+
+  @override
+  String get resetDataBody =>
+      '進行状況、連続記録、統計、Daily Five の結果、設定が削除されます。Puzzlestack Plus と利用データについての選択はこの端末に残ります。';
+
+  @override
+  String get resetDataConfirm => 'リセット';
+
+  @override
+  String get cancelAction => 'キャンセル';
+
+  @override
+  String get resetDataDone => 'すべてのデータをリセットしました。';
+
+  @override
+  String get resetDataFailed => 'すべてのデータをリセットできませんでした。もう一度お試しください。';
 }

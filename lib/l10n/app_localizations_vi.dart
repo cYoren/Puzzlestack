@@ -7283,4 +7283,47 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'Một số dữ liệu đã lưu không đọc được và đã được để riêng. Tiến độ còn lại của bạn vẫn an toàn.';
+
+  @override
+  String get dailyFiveSaveFailed => 'Không thể lưu kết quả này. Hãy thử lại.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'Dữ liệu sử dụng đang tắt vì không thể đọc hoặc lưu cài đặt này.';
+
+  @override
+  String get yourData => 'Dữ liệu của bạn';
+
+  @override
+  String get exportData => 'Xuất dữ liệu';
+
+  @override
+  String get exportFailed => 'Không thể tạo tệp xuất. Hãy thử lại.';
+
+  @override
+  String get resetAllData => 'Đặt lại toàn bộ dữ liệu';
+
+  @override
+  String get resetDataTitle => 'Đặt lại toàn bộ dữ liệu?';
+
+  @override
+  String get resetDataBody =>
+      'Thao tác này xóa tiến độ, chuỗi ngày, thống kê, kết quả Daily Five và cài đặt. Puzzlestack Plus và lựa chọn của bạn về dữ liệu sử dụng vẫn ở trên thiết bị này.';
+
+  @override
+  String get resetDataConfirm => 'Đặt lại';
+
+  @override
+  String get cancelAction => 'Hủy';
+
+  @override
+  String get resetDataDone => 'Đã đặt lại toàn bộ dữ liệu.';
+
+  @override
+  String get resetDataFailed =>
+      'Không thể đặt lại toàn bộ dữ liệu. Hãy thử lại.';
 }

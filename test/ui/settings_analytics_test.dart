@@ -91,6 +91,46 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+
+  testWidgets('Settings says when the usage setting could not be read or saved',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 3200);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    final PostHog saved = PostHog.instance;
+    PostHog.instance = PostHog(apiKey: '');
+    addTearDown(() => PostHog.instance = saved);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          userRepositoryProvider.overrideWithValue(_FakeRepository()),
+          analyticsConsentProvider.overrideWithBuild((ref, notifier) => false),
+          analyticsConsentProblemProvider.overrideWithBuild(
+            (ref, notifier) => true,
+          ),
+        ],
+        child: MaterialApp(
+          theme: DesignSystem.lightTheme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const SettingsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final String message = AppLocalizations.of(
+      tester.element(find.byType(SettingsScreen)),
+    )!.analyticsConsentFailed;
+    expect(find.text(message), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('analytics_consent_problem')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'hidden games dialog shows only release games without erasing archived prefs',
     (tester) async {

@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "సేవ్ చేసిన కొంత డేటా చదవలేకపోయాము, దాన్ని పక్కన ఉంచాము. మిగిలిన మీ పురోగతి సురక్షితంగా ఉంది.",
+  "dailyFiveSaveFailed": "ఈ ఫలితాన్ని సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+  "analyticsConsentFailed": "ఈ సెట్టింగ్ చదవలేకపోవడం లేదా సేవ్ చేయలేకపోవడం వల్ల వినియోగ డేటా ఆఫ్‌లో ఉంది.",
+  "yourData": "మీ డేటా",
+  "exportData": "డేటాను ఎగుమతి చేయి",
+  "exportFailed": "ఎగుమతి ఫైల్‌ను సృష్టించలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+  "resetAllData": "మొత్తం డేటాను రీసెట్ చేయి",
+  "resetDataTitle": "మొత్తం డేటాను రీసెట్ చేయాలా?",
+  "resetDataBody": "ఇది మీ పురోగతి, స్ట్రీక్‌లు, గణాంకాలు, Daily Five ఫలితాలు మరియు సెట్టింగ్‌లను తొలగిస్తుంది. Puzzlestack Plus మరియు వినియోగ డేటాపై మీ ఎంపిక ఈ పరికరంలోనే ఉంటాయి.",
+  "resetDataConfirm": "రీసెట్",
+  "cancelAction": "రద్దు చేయి",
+  "resetDataDone": "మొత్తం డేటా రీసెట్ అయింది.",
+  "resetDataFailed": "మొత్తం డేటాను రీసెట్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి."
 }

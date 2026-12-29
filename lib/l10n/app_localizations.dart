@@ -12856,6 +12856,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exact, cell for cell. Next task on the shelf.'**
   String get ruleGridsWinMessage;
+
+  /// No description provided for @storageDamageNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved data could not be read and was kept aside. Your other progress is safe.'**
+  String get storageDamageNotice;
+
+  /// No description provided for @dailyFiveSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this result. Try again.'**
+  String get dailyFiveSaveFailed;
+
+  /// No description provided for @analyticsConsentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage data is off because this setting could not be read or saved.'**
+  String get analyticsConsentFailed;
+
+  /// No description provided for @yourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get yourData;
+
+  /// No description provided for @exportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export data'**
+  String get exportData;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the export file. Try again.'**
+  String get exportFailed;
+
+  /// No description provided for @resetAllData.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all data'**
+  String get resetAllData;
+
+  /// No description provided for @resetDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all data?'**
+  String get resetDataTitle;
+
+  /// No description provided for @resetDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your progress, streaks, statistics, Daily Five results and settings. Puzzlestack Plus and your choice about usage data stay on this device.'**
+  String get resetDataBody;
+
+  /// No description provided for @resetDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetDataConfirm;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelAction;
+
+  /// No description provided for @resetDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All data was reset.'**
+  String get resetDataDone;
+
+  /// No description provided for @resetDataFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reset all data. Try again.'**
+  String get resetDataFailed;
 }
 
 class _AppLocalizationsDelegate

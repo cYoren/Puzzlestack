@@ -38,9 +38,12 @@ referenced by ~126 files and is never shown to users.
 ## Building
 
 Release artifacts are built by `.github/workflows/build.yml` (Actions → Build &
-Release → Run workflow, with a version tag). It produces a universal APK,
-per-ABI APKs, an AAB, and a Linux tarball, then attaches them to a GitHub
-release.
+Release → Run workflow, with a version tag matching `pubspec.yaml`). It fails
+before building when the tag does not match the pubspec version, when no tests
+are present, when analyze or the test suite fails, or when release signing
+secrets are missing. It produces a universal APK, per-ABI APKs, an AAB, and a
+Linux tarball, verifies the APK is not debug signed, then attaches them to a
+GitHub release.
 
 Signing comes from repository secrets, decoded into `android/key.properties` at
 build time:
@@ -51,9 +54,9 @@ build time:
 **Keep a durable backup of that keystore.** If it is lost, the app can never be
 updated under the same Play identity again.
 
-Locally, `flutter build appbundle --release` works but falls back to the debug
-signing key when `android/key.properties` is absent, so local artifacts are not
-uploadable. That is fine for verifying the release compile path.
+Locally, `flutter build appbundle --release` needs `android/key.properties`; it
+no longer falls back to the debug signing key, so a missing or incomplete
+signing setup fails the release build.
 
 ### Verified builds
 
@@ -91,7 +94,7 @@ and `1.1.1+18` are above it. Declare analytics for these releases.
 | Purpose | Analytics |
 | Linked to your identity | No. No account, no device id, no advertising id |
 | Encrypted in transit | Yes. HTTPS to `https://us.i.posthog.com/batch/` |
-| Deletion | Uninstalling the app or clearing its storage deletes the install id and the switch, so nothing further is sent. Events already sent carry only that random id, which no screen in the app displays, so a request to the contact address in `PRIVACY.md` is answered as best it can be with nothing to look up. There is no in app delete button and no web form |
+| Deletion | Uninstalling the app or clearing its storage deletes the install id and the switch, so nothing further is sent. Events already sent carry only that random id, which no screen in the app displays, so a request to the contact address in `PRIVACY.md` is answered as best it can be with nothing to look up. Settings > Your data > Reset all data deletes the local data and replaces the install id; the switch keeps its position. There is no web form |
 
 The Shorebird update check, from the first `shorebird release` build onward, is
 a second network call: the app id, the app version, the platform and
@@ -116,7 +119,7 @@ crash reporter. The body is:
     "locale": "en", "app_version": "1.1.0+17",
     "$process_person_profile": false, "game_id": "sudoku",
     "difficulty": "medium", "duration_bucket": "30_to_60s",
-    "duration_ms": 41520, "hints": "1", "assisted": false}}]}
+    "hints": "1", "assisted": false}}]}
 ```
 
 - **Identifier:** a random UUID v4, made on the device at first launch and kept
@@ -124,20 +127,20 @@ crash reporter. The body is:
   not an advertising id, not derived from anything about the player. It is sent
   as `distinct_id` and is what makes two events look like one install.
 - **Events:** `app_opened`, `puzzle_started`, `puzzle_completed`,
-  `first_value`, `daily_completed`, `paywall_viewed`, `purchase_started`,
-  `purchase_completed`, `purchase_restored`, `purchase_failed`, and
-  `settings_analytics_opt_out`.
-- **Properties:** `game_id`, `difficulty`, a duration bucket, the exact duration
-  in milliseconds, a hint count, `assisted`, the Plus sheet reason, and the
+  `first_value`, `daily_completed`, `solved_shared`, `plus_ask_viewed`,
+  `paywall_viewed`, `purchase_started`, `purchase_completed`,
+  `purchase_restored`, and `purchase_failed`.
+- **Properties:** `game_id`, `difficulty`, a duration bucket, a hint count,
+  `assisted`, the Plus sheet reason, where a Plus note was shown, and the
   purchase result. Every key is filtered: a key matching
   `email|name|token|password|secret|message|text|query|prompt|content|transcript|note`
   is dropped before the payload is built.
-- **Never sent:** a board, a seed, an answer, a nickname, an email, a streak, a
-  solve history, a screen recording, an IP address the app chose.
+- **Never sent:** a board, a seed, an answer, an email, a streak, a solve
+  history, a screen recording, an IP address the app chose.
 - **The switch:** on by default, off in Settings > Privacy > Share anonymous
-  usage data. Off is stored as `posthog.consent=false`; the next launch reads it
-  and sends nothing. Turning it off first sends one event that records the
-  choice, then stops.
+  usage data. Off stops events at once, saves `posthog.consent=false` and
+  removes the install id. On saves a new id first. A choice that cannot be read
+  or saved leaves the switch off and Settings says so. No opt-out event is sent.
 - **Key on or off:** the key is present in the build (`postHogKey`), so the
   capability ships. Sending is still gated on four conditions: the key is
   present, the build is not the web build, the installed version is above
@@ -148,10 +151,17 @@ crash reporter. The body is:
   is a project setting (GeoIP), not something the repo can prove, so turn that
   setting off. The policy in `PRIVACY.md` claims neither way.
 
-Everything else the app stores is local, via Hive and SharedPreferences:
-nickname, XP, level, solve times, totals, per game streaks, Daily Five progress
-and streaks, daily pick and hint counters, favourites, hidden puzzles,
-difficulty preferences, theme settings, and the local Puzzlestack Plus row.
+Everything else the app stores is local, via Hive and SharedPreferences: XP,
+level, solve times, totals, per game streaks, Daily Five progress and streaks,
+daily pick and hint counters, favourites, hidden puzzles, difficulty
+preferences, theme settings, and the local Puzzlestack Plus row. Settings >
+Your data can export progress and reset all local data while keeping Plus,
+today's free pick and hint rows, and the usage data choice.
+
+The phone's own backup (Google, iCloud) carries all of it to a new phone,
+including the install id and the usage data choice. Android has no exclusion for
+the preferences file on purpose: the choice lives in the same file, so leaving
+the file out would turn usage data back on for a player who turned it off.
 
 The website has its own analytics, under the same PostHog project and the name
 `puzzlestack-web` (`docs/js/analytics.js`). It is not part of this form, which

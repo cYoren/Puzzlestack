@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,6 +15,52 @@ const String _storeBuild = '1.1.0+17';
 const String _liveVersion = '1.1.0+16';
 
 /// Records what would have gone on the wire, without a socket.
+class _FailingReadStorage extends MemoryPostHogStorage {
+  @override
+  String? read(String key) => throw StateError('preferences unreadable');
+}
+
+class _FailOnceStorage extends MemoryPostHogStorage {
+  bool failed = false;
+
+  @override
+  Future<bool> write(String key, String value) async {
+    if (!failed) {
+      failed = true;
+      return false;
+    }
+    return super.write(key, value);
+  }
+}
+
+class _SlowWriteStorage extends MemoryPostHogStorage {
+  Completer<void>? gate;
+
+  @override
+  Future<bool> write(String key, String value) async {
+    final Completer<void>? waiting = gate;
+    if (waiting != null) await waiting.future;
+    return super.write(key, value);
+  }
+}
+
+class _FailingWriteStorage extends MemoryPostHogStorage {
+  bool failWrite = false;
+  bool failDelete = false;
+
+  @override
+  Future<bool> write(String key, String value) async {
+    if (failWrite) return false;
+    return super.write(key, value);
+  }
+
+  @override
+  Future<bool> delete(String key) async {
+    if (failDelete) return false;
+    return super.delete(key);
+  }
+}
+
 class _FakeWire {
   final List<Map<String, Object?>> bodies = <Map<String, Object?>>[];
 
@@ -134,6 +181,7 @@ void main() {
     // event in the wire is the launch `start()` reports.
     wire.bodies.clear();
     await _start(analytics, nativeVersion: _storeBuild);
+    await pumpEventQueue();
     expect(wire.bodies, hasLength(1));
     expect(wire.properties.single['app_version'], _storeBuild);
   });
@@ -208,6 +256,7 @@ void main() {
       'token': 'abc',
       'screen': 'settings',
     });
+    await pumpEventQueue();
 
     final List<String> events = wire.events
         .map((Map<String, Object?> e) => e['event'] as String)
@@ -238,7 +287,7 @@ void main() {
     expect(completed['game_id'], 'sudoku');
     expect(completed['difficulty'], 'easy');
     expect(completed['duration_bucket'], '30_to_60s');
-    expect(completed['duration_ms'], 47000);
+    expect(completed.containsKey('duration_ms'), isFalse);
     expect(completed['hints'], '1');
     expect(completed['assisted'], isFalse);
 
@@ -271,7 +320,7 @@ void main() {
     );
   });
 
-  test('turning the switch off sends the opt-out first, then nothing',
+  test('turning the switch off saves off, removes the id and sends nothing',
       () async {
     final _FakeWire wire = _FakeWire();
     final MemoryPostHogStorage storage = MemoryPostHogStorage();
@@ -279,15 +328,186 @@ void main() {
     await _start(analytics, storage: storage);
     wire.bodies.clear();
 
-    await analytics.setConsent(false);
+    expect(await analytics.setConsent(false), isTrue);
     analytics.boardStarted(gameId: 'akari');
 
     expect(analytics.active, isFalse);
+    expect(analytics.consent, isFalse);
     expect(storage.read('posthog.consent'), 'false');
-    expect(
-      wire.events.map((Map<String, Object?> e) => e['event']),
-      <String>['settings_analytics_opt_out'],
+    expect(storage.read('posthog.install_id'), isNull);
+    expect(analytics.installId, isEmpty);
+    expect(wire.bodies, isEmpty);
+  });
+
+  test('a failed consent read counts as off and is shown', () async {
+    final _FakeWire wire = _FakeWire();
+    final PostHog analytics = _postHog(wire);
+    await _start(analytics, storage: _FailingReadStorage());
+    analytics.capture('app_opened');
+
+    expect(analytics.consent, isFalse);
+    expect(analytics.consentProblem, isTrue);
+    expect(analytics.active, isFalse);
+    expect(analytics.installId, isEmpty);
+    expect(wire.bodies, isEmpty);
+  });
+
+  test('a failed consent save stays off, removes the id and is shown',
+      () async {
+    final _FakeWire wire = _FakeWire();
+    final _FailingWriteStorage storage = _FailingWriteStorage();
+    final PostHog analytics = _postHog(wire);
+    await _start(analytics, storage: storage);
+    wire.bodies.clear();
+
+    storage.failWrite = true;
+    expect(await analytics.setConsent(false), isFalse);
+    expect(analytics.consent, isFalse);
+    expect(analytics.consentProblem, isTrue);
+    expect(analytics.installId, isEmpty);
+    analytics.capture('after_off');
+    expect(wire.bodies, isEmpty);
+
+    // The switch is off, and a retry that succeeds clears the notice.
+    storage.failWrite = false;
+    expect(await analytics.setConsent(false), isTrue);
+    expect(analytics.consentProblem, isFalse);
+    expect(storage.read('posthog.consent'), 'false');
+    expect(storage.read('posthog.install_id'), isNull);
+  });
+
+  test('turning consent on again starts a brand new identity', () async {
+    final _FakeWire wire = _FakeWire();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage();
+    int ids = 0;
+    final PostHog analytics = PostHog(
+      apiKey: 'phc_test',
+      sender: wire.send,
+      clock: () => DateTime.utc(2026, 11, 22, 12),
+      newId: () => 'install-${++ids}',
     );
+    await _start(analytics, storage: storage);
+    expect(analytics.installId, 'install-1');
+    wire.bodies.clear();
+
+    await analytics.setConsent(false);
+    expect(storage.read('posthog.install_id'), isNull);
+    await analytics.setConsent(true);
+    expect(analytics.installId, 'install-2');
+    expect(storage.read('posthog.install_id'), 'install-2');
+    expect(storage.read('posthog.consent'), 'true');
+    analytics.capture('after_on');
+    await pumpEventQueue();
+    expect(wire.events.single['distinct_id'], 'install-2');
+  });
+
+  test('a relaunch while off mints no identity and sends nothing', () async {
+    final _FakeWire wire = _FakeWire();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage(
+      <String, String>{'posthog.consent': 'false'},
+    );
+    int ids = 0;
+    final PostHog analytics = PostHog(
+      apiKey: 'phc_test',
+      sender: wire.send,
+      newId: () => 'install-${++ids}',
+    );
+    await _start(analytics, storage: storage);
+    expect(analytics.consent, isFalse);
+    expect(analytics.installId, isEmpty);
+    expect(ids, 0);
+    expect(storage.read('posthog.install_id'), isNull);
+    expect(wire.bodies, isEmpty);
+  });
+
+  test('a stored choice that is neither on nor off counts as off', () async {
+    final _FakeWire wire = _FakeWire();
+    final PostHog analytics = _postHog(wire);
+    await _start(
+      analytics,
+      storage: MemoryPostHogStorage(<String, String>{'posthog.consent': 'fal'}),
+    );
+    await pumpEventQueue();
+    expect(wire.bodies, isEmpty);
+    expect(analytics.consent, isFalse);
+    expect(analytics.consentProblem, isTrue);
+    expect(analytics.installId, isEmpty);
+  });
+
+  test('the default for a missing consent row stays on', () async {
+    final _FakeWire wire = _FakeWire();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage();
+    final PostHog analytics = _postHog(wire);
+    await _start(analytics, storage: storage);
+    await pumpEventQueue();
+    expect(analytics.consent, isTrue);
+    expect(analytics.consentProblem, isFalse);
+    expect(wire.events.single['event'], 'app_opened');
+  });
+
+  test('a failed identity save keeps analytics off and is shown', () async {
+    final _FakeWire wire = _FakeWire();
+    final _FailingWriteStorage storage = _FailingWriteStorage()
+      ..failWrite = true;
+    final PostHog analytics = _postHog(wire);
+    await _start(analytics, storage: storage);
+    expect(analytics.consent, isFalse);
+    expect(analytics.consentProblem, isTrue);
+    expect(analytics.installId, isEmpty);
+    expect(wire.bodies, isEmpty);
+  });
+
+
+  test('off survives a relaunch after a transient write failure', () async {
+    final _FailOnceStorage storage = _FailOnceStorage();
+    final PostHog first = _postHog(_FakeWire());
+    await _start(first, storage: storage);
+    expect(await first.setConsent(false), isTrue);
+    expect(first.consent, isFalse);
+
+    final _FakeWire wire = _FakeWire();
+    final PostHog second = PostHog(
+      apiKey: 'phc_test',
+      sender: wire.send,
+      clock: () => DateTime.utc(2026, 11, 22, 12),
+      newId: () => 'new-id',
+    );
+    await _start(second, storage: storage);
+    await pumpEventQueue();
+    expect(second.consent, isFalse);
+    expect(second.installId, isEmpty);
+    expect(wire.bodies, isEmpty);
+  });
+
+  test('a capture queued before off is rechecked and dropped', () async {
+    final _FakeWire wire = _FakeWire();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage();
+    final PostHog analytics = _postHog(wire);
+    await _start(analytics, storage: storage);
+    await pumpEventQueue();
+    wire.bodies.clear();
+
+    analytics.capture('queued');
+    await analytics.setConsent(false);
+    await pumpEventQueue();
+    expect(wire.bodies, isEmpty);
+  });
+
+  test('a capture during a pending off is dropped', () async {
+    final _FakeWire wire = _FakeWire();
+    final _SlowWriteStorage storage = _SlowWriteStorage();
+    final PostHog analytics = _postHog(wire);
+    await _start(analytics, storage: storage);
+    wire.bodies.clear();
+
+    storage.gate = Completer<void>();
+    final Future<bool> turningOff = analytics.setConsent(false);
+    // Off is already in memory while the save is still in flight.
+    analytics.capture('during_off');
+    expect(wire.bodies, isEmpty);
+    storage.gate!.complete();
+    expect(await turningOff, isTrue);
+    expect(wire.bodies, isEmpty);
   });
 
   test('duration and hint buckets are stable', () {

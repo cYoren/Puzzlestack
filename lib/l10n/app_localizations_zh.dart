@@ -6934,4 +6934,44 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice => '部分已保存的数据无法读取，已另行保留。你的其他进度是安全的。';
+
+  @override
+  String get dailyFiveSaveFailed => '无法保存此结果。请重试。';
+
+  @override
+  String get analyticsConsentFailed => '无法读取或保存此设置，因此使用数据已关闭。';
+
+  @override
+  String get yourData => '你的数据';
+
+  @override
+  String get exportData => '导出数据';
+
+  @override
+  String get exportFailed => '无法创建导出文件。请重试。';
+
+  @override
+  String get resetAllData => '重置所有数据';
+
+  @override
+  String get resetDataTitle => '重置所有数据？';
+
+  @override
+  String get resetDataBody =>
+      '这会删除你的进度、连续记录、统计、Daily Five 成绩和设置。Puzzlestack Plus 和你对使用数据的选择会保留在此设备上。';
+
+  @override
+  String get resetDataConfirm => '重置';
+
+  @override
+  String get cancelAction => '取消';
+
+  @override
+  String get resetDataDone => '所有数据已重置。';
+
+  @override
+  String get resetDataFailed => '无法重置所有数据。请重试。';
 }

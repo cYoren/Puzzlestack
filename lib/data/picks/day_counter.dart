@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../key_value_store.dart';
+import '../storage_health.dart';
 
 /// The local date as a key, `2026-11-16`.
 String pickDayKey(DateTime at) {
@@ -22,7 +23,8 @@ class LedgerRows {
   final KeyValueStore _store;
   final Map<String, Object?> _unsaved = <String, Object?>{};
 
-  static String damagedKey(String key) => '${key}_damaged';
+  /// Damaged originals that still have to be copied aside.
+  final Map<String, Object> _damaged = <String, Object>{};
 
   Object? read(String key) =>
       _unsaved.containsKey(key) ? _unsaved[key] : _store.read(key);
@@ -34,13 +36,27 @@ class LedgerRows {
     return _save(key, value);
   }
 
+  /// Drops what the disk could not save of [key].
+  void forget(String key) {
+    _unsaved.remove(key);
+    _damaged.remove(key);
+  }
+
   /// Replaces a damaged row with [repaired] and keeps the original.
-  void repair(String key, Object? damaged, Object repaired) {
-    unawaited(_try(() => _store.write(damagedKey(key), damaged)));
+  void repair(String key, Object damaged, Object repaired) {
+    StorageHealth.instance.reportDamaged();
+    _damaged[key] = damaged;
     unawaited(write(key, repaired));
   }
 
+  /// A damaged row stays on disk until its copy is there. The new value then
+  /// counts for the session only.
   Future<void> _save(String key, Object value) async {
+    final Object? damaged = _damaged[key];
+    if (damaged != null) {
+      if (!await keepDamagedRow(_store, key, damaged)) return;
+      _damaged.remove(key);
+    }
     final bool saved = await _try(() => _store.write(key, value));
     if (saved && identical(_unsaved[key], value)) _unsaved.remove(key);
   }

@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "محفوظ کردہ کچھ ڈیٹا پڑھا نہیں جا سکا اور اسے الگ رکھا گیا ہے۔ آپ کی باقی پیش رفت محفوظ ہے۔",
+  "dailyFiveSaveFailed": "یہ نتیجہ محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+  "analyticsConsentFailed": "استعمال کا ڈیٹا بند ہے کیونکہ یہ ترتیب پڑھی یا محفوظ نہیں ہو سکی۔",
+  "yourData": "آپ کا ڈیٹا",
+  "exportData": "ڈیٹا برآمد کریں",
+  "exportFailed": "برآمد فائل نہیں بن سکی۔ دوبارہ کوشش کریں۔",
+  "resetAllData": "تمام ڈیٹا ری سیٹ کریں",
+  "resetDataTitle": "تمام ڈیٹا ری سیٹ کریں؟",
+  "resetDataBody": "اس سے آپ کی پیش رفت، سلسلے، اعدادوشمار، Daily Five کے نتائج اور ترتیبات مٹ جائیں گی۔ Puzzlestack Plus اور استعمال کے ڈیٹا کے بارے میں آپ کا انتخاب اس ڈیوائس پر رہے گا۔",
+  "resetDataConfirm": "ری سیٹ کریں",
+  "cancelAction": "منسوخ کریں",
+  "resetDataDone": "تمام ڈیٹا ری سیٹ ہو گیا۔",
+  "resetDataFailed": "تمام ڈیٹا ری سیٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
 }

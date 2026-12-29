@@ -15,6 +15,9 @@ class DealPreferencesNotifier extends Notifier<DealPreferences> {
   @override
   DealPreferences build() => ref.watch(dealPreferencesStoreProvider).read();
 
+  /// Re-reads after a full reset.
+  void reload() => state = ref.read(dealPreferencesStoreProvider).read();
+
   Future<void> _save(DealPreferences next) async {
     state = next;
     await ref.read(dealPreferencesStoreProvider).write(next);

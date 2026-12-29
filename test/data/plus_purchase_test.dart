@@ -160,6 +160,7 @@ void main() {
     test('a completed purchase unlocks Plus and is written down once',
         () async {
       final PlusNotice notice = await plus.buy();
+      await pumpEventQueue();
 
       expect(notice, PlusNotice.purchased);
       expect(plus.state.ownsPlus, isTrue);
@@ -824,6 +825,7 @@ void main() {
         storage: MemoryPostHogStorage(),
         nativeVersion: '1.1.0+17',
       );
+      await pumpEventQueue();
       sent.clear();
     });
 
@@ -838,6 +840,7 @@ void main() {
     test('one completed purchase sends started once and completed once',
         () async {
       final PlusNotice notice = await plus.buy();
+      await pumpEventQueue();
 
       expect(notice, PlusNotice.purchased);
       expect(names(), <String>['purchase_started', 'purchase_completed']);
@@ -881,6 +884,7 @@ void main() {
       store.restoreAnswer = RestoreAnswer.owned;
 
       await plus.restore();
+      await pumpEventQueue();
 
       expect(names(), <String>['purchase_restored']);
       expect(propertiesOf(sent.single)['product'], 'plus');

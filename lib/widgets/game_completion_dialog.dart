@@ -678,6 +678,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
     final plus = ref.watch(plusProvider);
     final int solvesToday = ref.watch(dailySolveProvider);
     final StreakHit? streakHit = ref.watch(lastStreakHitProvider);
+    final bool completionPending = ref
+        .watch(unsavedFinishesProvider)
+        .any((finish) => finish.gameId == GameClock.lastGameId);
     final DailyFiveSummaryState dailyFive = ref.watch(dailyFiveProvider);
     final SecondLookState secondLook = ref.watch(secondLookProvider);
     final String? price = plus.price;
@@ -962,6 +965,40 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   fontSize: 13.5,
                 ),
               ),
+              if (completionPending) ...[
+                const SizedBox(height: DesignSystem.spaceSM),
+                Container(
+                  key: const ValueKey<String>('completion_pending_banner'),
+                  padding: const EdgeInsets.all(DesignSystem.spaceSM),
+                  decoration: BoxDecoration(
+                    color: colorScheme.error.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(DesignSystem.radiusSM),
+                    border: Border.all(color: colorScheme.error),
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        l10n.dailyFiveSaveFailed,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: colorScheme.error,
+                          fontSize: DesignSystem.fontSizeXS,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      TextButton(
+                        key: const ValueKey<String>('completion_retry_save'),
+                        onPressed: () {
+                          ref
+                              .read(gameStreakProvider.notifier)
+                              .retryUnsaved();
+                        },
+                        child: Text(l10n.errorTryAgain),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               if (_paceLine() case final pace?) ...[
                 const SizedBox(height: DesignSystem.spaceSM),
                 Text(

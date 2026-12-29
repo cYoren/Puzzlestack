@@ -7351,4 +7351,49 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'Einige gespeicherte Daten konnten nicht gelesen werden und wurden beiseitegelegt. Dein anderer Fortschritt bleibt erhalten.';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'Dieses Ergebnis konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'Nutzungsdaten sind aus, weil diese Einstellung nicht gelesen oder gespeichert werden konnte.';
+
+  @override
+  String get yourData => 'Deine Daten';
+
+  @override
+  String get exportData => 'Daten exportieren';
+
+  @override
+  String get exportFailed =>
+      'Die Exportdatei konnte nicht erstellt werden. Versuche es erneut.';
+
+  @override
+  String get resetAllData => 'Alle Daten zurücksetzen';
+
+  @override
+  String get resetDataTitle => 'Alle Daten zurücksetzen?';
+
+  @override
+  String get resetDataBody =>
+      'Dies löscht deinen Fortschritt, Serien, Statistiken, Daily-Five-Ergebnisse und Einstellungen. Puzzlestack Plus und deine Wahl zu Nutzungsdaten bleiben auf diesem Gerät.';
+
+  @override
+  String get resetDataConfirm => 'Zurücksetzen';
+
+  @override
+  String get cancelAction => 'Abbrechen';
+
+  @override
+  String get resetDataDone => 'Alle Daten wurden zurückgesetzt.';
+
+  @override
+  String get resetDataFailed =>
+      'Alle Daten konnten nicht zurückgesetzt werden. Versuche es erneut.';
 }
