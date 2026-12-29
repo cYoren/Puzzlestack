@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,6 +60,8 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
   FeedSession? _session;
   String? _slotWatchKey;
   final Stopwatch _slotWatch = Stopwatch();
+  Future<void>? _pendingRecord;
+  bool _lastRecordFailed = false;
 
   @override
   void initState() {
@@ -70,7 +74,24 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ref.read(dailyFiveProvider.notifier).refresh();
+      unawaited(_ensureHand(_dayKey));
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    unawaited(_ensureHand(_dayKey));
+  }
+
+  String _localeCode() =>
+      Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
+
+  Future<void> _ensureHand(String dayKey) async {
+    if (!mounted) return;
+    await ref
+        .read(dailyFiveProvider.notifier)
+        .ensureDay(dayKey, _localeCode());
   }
 
   @override
@@ -165,7 +186,9 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
   void _recordCurrentSolve(String? detail) {
     final List<String> hand = _handForDay(context);
     if (_slot < 0 || _slot >= hand.length) return;
-    final String gameId = hand[_slot];
+    final int slot = _slot;
+    final String dayKey = _dayKey;
+    final String gameId = hand[slot];
     _slotWatch.stop();
     final Duration? gameClockDuration = GameClock.completedElapsed(gameId);
     final int measuredMs =
@@ -173,20 +196,57 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
             ? gameClockDuration.inMilliseconds
             : _slotWatch.elapsedMilliseconds;
     final int elapsedMs = measuredMs.clamp(1000, 3600000);
-    ref.read(dailyFiveProvider.notifier).recordSlot(
-          dayKey: _dayKey,
-          slot: _slot,
+    final String localeCode = _localeCode();
+    _lastRecordFailed = false;
+    _pendingRecord = ref
+        .read(dailyFiveProvider.notifier)
+        .recordSlot(
+          dayKey: dayKey,
+          slot: slot,
           elapsedMs: elapsedMs,
           badge: detail,
-        );
+          localeCode: localeCode,
+          hand: hand,
+        )
+        .then((DailyFiveProgress? saved) {
+          if (saved == null) _lastRecordFailed = true;
+          if (!mounted || saved != null) return;
+          final AppLocalizations? l10n = AppLocalizations.of(context);
+          final ScaffoldMessengerState? messenger =
+              ScaffoldMessenger.maybeOf(context);
+          if (l10n == null || messenger == null) return;
+          messenger
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                key: const ValueKey<String>('daily_five_save_failed'),
+                behavior: SnackBarBehavior.floating,
+                content: Text(l10n.dailyFiveSaveFailed),
+                duration: const Duration(seconds: 5),
+              ),
+            );
+        });
   }
 
   void _advanceSlot() {
+    unawaited(_advanceSlotAfterRecord());
+  }
+
+  Future<void> _advanceSlotAfterRecord() async {
+    final Future<void>? pending = _pendingRecord;
+    bool failed = false;
+    if (pending != null) {
+      await pending;
+      if (identical(_pendingRecord, pending)) _pendingRecord = null;
+      failed = _lastRecordFailed;
+    }
     if (!mounted) return;
     // Never mark an unsolved or lost slot as solved here: only [onSolved]
     // (invoked strictly when `isVictory == true`) records a completed slot.
     final DailyFiveProgress after =
         ref.read(dailyFiveProvider).progressFor(_dayKey);
+    // A save that failed leaves the slot open so the player can retry it.
+    if (failed) return;
     if (after.isComplete) {
       setState(() => _showSummary = true);
       return;
@@ -210,9 +270,12 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
   }
 
   List<String> _handForDay(BuildContext context) {
-    final String locale =
-        Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
-    return dailyFiveForDate(_dayKey, localeCode: locale);
+    final List<String>? stored =
+        ref.read(dailyFiveProvider).progressFor(_dayKey).hand;
+    if (stored != null && stored.length == 5) return stored;
+    return ref
+        .read(dailyFiveStoreProvider)
+        .handFor(_dayKey, localeCode: _localeCode());
   }
 
   Future<void> _selectDay(String targetDayKey) async {
@@ -232,6 +295,7 @@ class _DailyFiveScreenState extends ConsumerState<DailyFiveScreen> {
           ref.read(dailyFiveProvider).progressFor(targetDayKey).isComplete;
       _restartEpoch += 1;
     });
+    await _ensureHand(targetDayKey);
   }
 
   Future<void> _openArchiveSheet() async {

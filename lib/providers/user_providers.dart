@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -12,11 +13,16 @@ import '../core/posthog.dart';
 import '../core/review_prompt_service.dart';
 import '../utils/game_clock.dart';
 import '../utils/game_assist_state.dart';
+import '../utils/game_day.dart';
 import 'game_stats_provider.dart';
 import 'game_tier_provider.dart';
 import 'pick_providers.dart';
 
 part 'user_providers.g.dart';
+
+/// Clock used by completions and streaks, overridable in tests.
+final Provider<DateTime Function()> gameNowProvider =
+    Provider<DateTime Function()>((ref) => DateTime.now);
 
 @Riverpod(keepAlive: true)
 UserRepository userRepository(Ref ref) {
@@ -25,9 +31,17 @@ UserRepository userRepository(Ref ref) {
 
 @Riverpod(keepAlive: true)
 class UserDataNotifier extends _$UserDataNotifier {
+  Future<void> _writes = Future<void>.value();
+
   @override
   UserData build() {
     return ref.read(userRepositoryProvider).getUserData();
+  }
+
+  Future<T> _serialize<T>(Future<T> Function() work) {
+    final Future<T> turn = _writes.then((_) => work());
+    _writes = turn.then<void>((_) {}, onError: (Object _) {});
+    return turn;
   }
 
   int calculateLevel(int xp) {
@@ -58,72 +72,125 @@ class UserDataNotifier extends _$UserDataNotifier {
   }
 
   Future<void> addXp(int amount) async {
+    final UserData before = state;
     final newXp = max(0, state.xp + amount);
     final newLevel = calculateLevel(newXp);
     final newState = state.copyWith(xp: newXp, level: newLevel);
     state = newState;
-    await ref.read(userRepositoryProvider).saveUserData(newState);
+    await _serialize(() async {
+      final bool saved =
+          await ref.read(userRepositoryProvider).trySaveUserData(state);
+      if (!saved && state == newState) state = before;
+    });
   }
 
-  Future<void> incrementTotalSolved() async {
-    final newState = state.copyWith(totalSolved: (state.totalSolved ?? 0) + 1);
-    state = newState;
-    unawaited(ref.read(userRepositoryProvider).saveUserData(newState));
-  }
-
-  Future<void> updateSuperStreak(Map<String, GameStreak> streaks) async {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-
-    final lastSuperStreak = state.lastSuperStreakDate;
-    final lastNormalized = lastSuperStreak != null
-        ? DateTime(
-            lastSuperStreak.year,
-            lastSuperStreak.month,
-            lastSuperStreak.day,
-          )
-        : DateTime.fromMillisecondsSinceEpoch(0);
-
-    if (lastNormalized == today) return;
-
-    final solvedTodayCount = streaks.values.where((s) => s.solvedToday).length;
-    if (solvedTodayCount >= 1) {
-      int newStreak = 1;
-      if (today.difference(lastNormalized).inDays == 1) {
-        newStreak = (state.superStreak ?? 0) + 1;
-      }
-
-      final newState = state.copyWith(
-        superStreak: newStreak,
-        lastSuperStreakDate: now,
-      );
-      state = newState;
-      unawaited(ref.read(userRepositoryProvider).saveUserData(newState));
-    }
-  }
-
-  void refreshSuperStreak() {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-
-    final lastSuperStreak = state.lastSuperStreakDate;
-    if (lastSuperStreak == null) return;
-
-    final lastNormalized = DateTime(
-      lastSuperStreak.year,
-      lastSuperStreak.month,
-      lastSuperStreak.day,
+  Future<void> incrementTotalSolved() {
+    final UserData before = state;
+    final UserData newState = state.copyWith(
+      totalSolved: (state.totalSolved ?? 0) + 1,
     );
-    final daysSince = today.difference(lastNormalized).inDays;
+    state = newState;
+    return _serialize(() async {
+      final bool saved =
+          await ref.read(userRepositoryProvider).trySaveUserData(state);
+      if (!saved && state == newState) state = before;
+    });
+  }
 
-    if (daysSince > 1 && (state.superStreak ?? 0) > 0) {
-      final newState = state.copyWith(superStreak: 0);
-      state = newState;
-      ref.read(userRepositoryProvider).saveUserData(newState);
+  UserData _withSuperStreak(
+    UserData data,
+    Map<String, GameStreak> streaks,
+    DateTime now,
+  ) {
+    final DateTime today = dateOnly(now);
+    final DateTime? last = data.lastSuperStreakDate;
+    if (last != null) {
+      final DateTime lastDay = dateOnly(last);
+      if (calendarDaysBetween(lastDay, today) <= 0) return data;
     }
+    final bool solvedToday = streaks.values.any(
+      (GameStreak streak) =>
+          streak.solvedToday && sameLocalDay(streak.lastSolvedDate, today),
+    );
+    if (!solvedToday) return data;
+    final int newStreak;
+    if (last == null) {
+      newStreak = 1;
+    } else {
+      final int days = calendarDaysBetween(dateOnly(last), today);
+      newStreak = days == 1 ? (data.superStreak ?? 0) + 1 : 1;
+    }
+    return data.copyWith(superStreak: newStreak, lastSuperStreakDate: now);
+  }
+
+  Future<void> updateSuperStreak(Map<String, GameStreak> streaks) {
+    return _serialize(() async {
+      final DateTime now = ref.read(gameNowProvider)();
+      final UserData next = _withSuperStreak(state, streaks, now);
+      if (next == state) return;
+      final bool saved =
+          await ref.read(userRepositoryProvider).trySaveUserData(next);
+      if (!saved) return;
+      state = state.copyWith(
+        superStreak: next.superStreak,
+        lastSuperStreakDate: next.lastSuperStreakDate,
+      );
+    });
+  }
+
+  Future<void> refreshSuperStreak() {
+    return _serialize(() async {
+      final DateTime now = ref.read(gameNowProvider)();
+      final DateTime? last = state.lastSuperStreakDate;
+      if (last == null) return;
+      final int daysSince = calendarDaysBetween(dateOnly(last), dateOnly(now));
+      if (daysSince > 1 && (state.superStreak ?? 0) > 0) {
+        final UserData next = state.copyWith(superStreak: 0);
+        final bool saved =
+            await ref.read(userRepositoryProvider).trySaveUserData(next);
+        if (saved) state = state.copyWith(superStreak: 0);
+      }
+    });
+  }
+
+  /// Saves one finish: XP, total solved, super streak and the game's streak
+  /// row together, only once. Returns whether the rows are on disk.
+  Future<bool> commitCompletion({
+    required DateTime now,
+    required int xpAmount,
+    required bool assisted,
+    required GameStreak streak,
+    required Map<String, GameStreak> streaks,
+  }) {
+    return _serialize(() async {
+      final UserData current = state;
+      final int newTotal = (current.totalSolved ?? 0) + 1;
+      final int newXp = assisted ? current.xp : current.xp + xpAmount;
+      final int newLevel = calculateLevel(newXp);
+      UserData next = current.copyWith(
+        xp: newXp,
+        level: newLevel,
+        totalSolved: newTotal,
+      );
+      next = _withSuperStreak(next, streaks, now);
+      final bool saved = await ref
+          .read(userRepositoryProvider)
+          .trySaveGameCompletion(next, streak);
+      if (!saved) return false;
+      final UserData latest = state;
+      state = latest.copyWith(
+        xp: next.xp,
+        level: next.level,
+        totalSolved: next.totalSolved,
+        superStreak: next.superStreak,
+        lastSuperStreakDate: next.lastSuperStreakDate,
+      );
+      return true;
+    });
   }
 
   Future<void> toggleFavorite(String gameId) async {
+    final UserData before = state;
     final favorites = List<String>.from(state.favoriteGameIds ?? []);
     if (favorites.contains(gameId)) {
       favorites.remove(gameId);
@@ -132,10 +199,15 @@ class UserDataNotifier extends _$UserDataNotifier {
     }
     final newState = state.copyWith(favoriteGameIds: favorites);
     state = newState;
-    unawaited(ref.read(userRepositoryProvider).saveUserData(newState));
+    await _serialize(() async {
+      final bool saved =
+          await ref.read(userRepositoryProvider).trySaveUserData(state);
+      if (!saved && state == newState) state = before;
+    });
   }
 
   void setGameHidden(String gameId, {required bool value}) {
+    final UserData before = state;
     final hidden = List<String>.from(state.hiddenGameIds ?? []);
     if (hidden.contains(gameId) == value) return;
     if (!value) {
@@ -145,19 +217,35 @@ class UserDataNotifier extends _$UserDataNotifier {
     }
     final newState = state.copyWith(hiddenGameIds: hidden);
     state = newState;
-    unawaited(ref.read(userRepositoryProvider).saveUserData(newState));
+    unawaited(
+      _serialize(() async {
+        final bool saved =
+            await ref.read(userRepositoryProvider).trySaveUserData(state);
+        if (!saved && state == newState) state = before;
+      }),
+    );
   }
 
   Future<void> setTrialMode(bool enabled) async {
+    final UserData before = state;
     final newState = state.copyWith(isTrialModeEnabled: enabled);
     state = newState;
-    await ref.read(userRepositoryProvider).saveUserData(newState);
+    await _serialize(() async {
+      final bool saved =
+          await ref.read(userRepositoryProvider).trySaveUserData(state);
+      if (!saved && state == newState) state = before;
+    });
   }
 
   Future<void> setKeepScreenAwake(bool enabled) async {
+    final UserData before = state;
     final newState = state.copyWith(isKeepScreenAwakeEnabled: enabled);
     state = newState;
-    await ref.read(userRepositoryProvider).saveUserData(newState);
+    await _serialize(() async {
+      final bool saved =
+          await ref.read(userRepositoryProvider).trySaveUserData(state);
+      if (!saved && state == newState) state = before;
+    });
   }
 }
 
@@ -196,187 +284,242 @@ lastStreakHitProvider = NotifierProvider<LastStreakHitNotifier, StreakHit?>(
 
 @Riverpod(keepAlive: true)
 class GameStreakNotifier extends _$GameStreakNotifier {
+  Future<void> _queue = Future<void>.value();
+  final Map<String, Future<bool>> _inFlight = {};
+  final Map<String, DateTime> _recentFinishedAt = {};
+  final Map<String, DateTime> _recentFinishedTime = {};
+
   @override
   Map<String, GameStreak> build() {
     final streaks = ref.read(userRepositoryProvider).getAllGameStreaks();
     return {for (var s in streaks) s.gameId: s};
   }
 
-  void applyDailyReset() {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final List<GameStreak> toSave = [];
-    final Map<String, GameStreak> updated = Map.from(state);
+  Future<T> _serialize<T>(Future<T> Function() work) {
+    final Future<T> turn = _queue.then((_) => work());
+    _queue = turn.then<void>((_) {}, onError: (Object _) {});
+    return turn;
+  }
 
-    for (final entry in updated.entries) {
-      final gameId = entry.key;
-      final streak = entry.value;
+  Future<void> applyDailyReset() {
+    return _serialize(() async {
+      final DateTime now = ref.read(gameNowProvider)();
+      final DateTime today = dateOnly(now);
+      final List<GameStreak> toSave = [];
+      final Map<String, GameStreak> updated = Map.from(state);
 
-      if (!streak.solvedToday) continue;
+      for (final entry in updated.entries) {
+        final String gameId = entry.key;
+        final GameStreak streak = entry.value;
+        final DateTime lastNormalized = dateOnly(streak.lastSolvedDate);
+        final int daysSince = calendarDaysBetween(lastNormalized, today);
 
-      final lastNormalized = DateTime(
-        streak.lastSolvedDate.year,
-        streak.lastSolvedDate.month,
-        streak.lastSolvedDate.day,
-      );
+        // Today or a clock set backwards or ahead: the stored row stays as it
+        // is. A streak is only shortened when the stored date proves a whole
+        // calendar day was missed.
+        if (daysSince <= 0) continue;
 
-      if (lastNormalized == today) continue;
+        GameStreak finalStreak = streak.copyWith(solvedToday: false);
+        if (daysSince > 1 && finalStreak.currentStreak > 0) {
+          finalStreak = finalStreak.copyWith(currentStreak: 0);
+        }
+        if (finalStreak != streak) {
+          updated[gameId] = finalStreak;
+          toSave.add(finalStreak);
+        }
+      }
 
-      final changed = streak.copyWith(solvedToday: false);
-      final daysSince = today.difference(lastNormalized).inDays;
-      final finalStreak = daysSince > 1 && changed.currentStreak > 0
-          ? changed.copyWith(currentStreak: 0)
-          : changed;
-
-      updated[gameId] = finalStreak;
-      toSave.add(finalStreak);
-    }
-
-    if (toSave.isNotEmpty) {
-      ref.read(userRepositoryProvider).saveAllGameStreaks(toSave);
-      state = updated;
-    }
+      if (toSave.isNotEmpty) {
+        final bool saved = await ref
+            .read(userRepositoryProvider)
+            .trySaveAllGameStreaks(toSave);
+        if (saved) state = updated;
+      }
+    });
   }
 
   GameStreak getStreak(String gameId) {
     return state[gameId] ?? GameStreak.initial(gameId);
   }
 
-  Future<bool> completeGame(String gameId, {int xpAmount = 20}) async {
-    // Timing and the solve-for-me flag are read before the streak's own early
-    // return: a second solve on the same day still counts as a solve, even
-    // though it cannot extend a streak that is already safe.
-    final assisted = GameAssist.consumeAssisted(gameId);
-    final elapsed = GameClock.stop(gameId);
-    // Counted before the streak's early return: an assisted solve is still a
-    // finished board, it just is not the player's first real one.
-    final int solvedBefore = ref.read(userDataProvider).totalSolved ?? 0;
-    postHog.boardFinished(
-      gameId: gameId,
-      difficulty: ref.read(gameTierStoreProvider).startFor(gameId),
-      elapsed: elapsed,
-      assisted: assisted,
-      firstValue: solvedBefore == 0 && !assisted,
-    );
-    if (elapsed != null) {
-      unawaited(
-        ref
-            .read(gameStatsProvider.notifier)
-            .record(gameId, elapsed, assisted: assisted),
-      );
+  Future<bool> completeGame(
+    String gameId, {
+    int xpAmount = 20,
+    DateTime? at,
+  }) {
+    final Future<bool>? existing = _inFlight[gameId];
+    if (existing != null) return existing;
+
+    final DateTime now = at ?? ref.read(gameNowProvider)();
+    final DateTime? lastReal = _recentFinishedAt[gameId];
+    if (lastReal != null &&
+        DateTime.now().difference(lastReal) <
+            const Duration(milliseconds: 750)) {
+      final DateTime? lastAt = _recentFinishedTime[gameId];
+      if (at == null ||
+          lastAt == null ||
+          at.millisecondsSinceEpoch == lastAt.millisecondsSinceEpoch) {
+        return Future<bool>.value(true);
+      }
     }
+
+    // Timing and the solve-for-me flag are read at the finish, before the
+    // queue: a second solve on the same day still counts as one finish, and a
+    // clock set back cannot move the stored day backwards.
+    final bool assisted = GameAssist.consumeAssisted(gameId);
+    final Duration? elapsed = GameClock.stop(gameId);
     // A fresh board starts now, so the next solve is timed on its own.
     GameClock.start(gameId);
 
-    if (assisted) {
-      ref
-          .read(lastStreakHitProvider.notifier)
-          .record(
-            StreakHit(
-              gameId: gameId,
-              dayKey: pickDayKey(DateTime.now()),
-              streak: getStreak(gameId).currentStreak,
-              extended: false,
-            ),
-          );
-      return true;
-    }
+    late final Future<bool> future;
+    future = _serialize(
+      () => _completeInner(
+        gameId: gameId,
+        xpAmount: xpAmount,
+        assisted: assisted,
+        elapsed: elapsed,
+        now: now,
+      ),
+    ).then((bool ok) {
+      if (ok) {
+        _recentFinishedAt[gameId] = DateTime.now();
+        _recentFinishedTime[gameId] = now;
+      }
+      return ok;
+    }).whenComplete(() {
+      if (identical(_inFlight[gameId], future)) _inFlight.remove(gameId);
+    });
+    _inFlight[gameId] = future;
+    return future;
+  }
 
-    // Every real solve counts toward today's total, including a second solve
-    // of the same game, which is still a finished board.
-    unawaited(ref.read(dailySolveProvider.notifier).record());
-
-    final now = DateTime.now();
+  Future<bool> _completeInner({
+    required String gameId,
+    required int xpAmount,
+    required bool assisted,
+    required Duration? elapsed,
+    required DateTime now,
+  }) async {
+    final int solvedBefore = ref.read(userDataProvider).totalSolved ?? 0;
     final String dayKey = pickDayKey(now);
-    final today = DateTime(now.year, now.month, now.day);
+    final DateTime today = dateOnly(now);
+    final GameStreak currentStreak = getStreak(gameId);
+    final DateTime lastDate = currentStreak.lastSolvedDate;
+    final DateTime lastDay = dateOnly(lastDate);
+    final bool neverSolved = lastDate.millisecondsSinceEpoch <= 0;
+    final int daysSince = neverSolved
+        ? 0
+        : calendarDaysBetween(lastDay, today);
 
-    final currentStreak = getStreak(gameId);
-    final lastNormalized = DateTime(
-      currentStreak.lastSolvedDate.year,
-      currentStreak.lastSolvedDate.month,
-      currentStreak.lastSolvedDate.day,
-    );
-
-    if (currentStreak.solvedToday && lastNormalized == today) {
-      ref
-          .read(lastStreakHitProvider.notifier)
-          .record(
-            StreakHit(
-              gameId: gameId,
-              dayKey: dayKey,
-              streak: currentStreak.currentStreak,
-              extended: false,
-            ),
-          );
-      return true;
-    }
-
+    bool extended = false;
     int newStreakCount = currentStreak.currentStreak;
-    if (currentStreak.lastSolvedDate.millisecondsSinceEpoch == 0) {
+    late GameStreak candidate;
+
+    if (assisted) {
+      candidate = currentStreak;
+    } else if (neverSolved) {
       newStreakCount = 1;
-    } else if (today.difference(lastNormalized).inDays == 1) {
-      newStreakCount++;
-    } else if (today.difference(lastNormalized).inDays > 1) {
+      extended = true;
+      candidate = currentStreak.copyWith(
+        currentStreak: newStreakCount,
+        lastSolvedDate: now,
+        solvedToday: true,
+      );
+    } else if (daysSince <= 0) {
+      // Same day: the streak was already extended today. Clock set backwards:
+      // keep the stored date and count, never shorten or invent a day.
+      candidate = currentStreak;
+      extended = false;
+    } else if (daysSince == 1) {
+      newStreakCount = currentStreak.currentStreak <= 0
+          ? 1
+          : currentStreak.currentStreak + 1;
+      extended = true;
+      candidate = currentStreak.copyWith(
+        currentStreak: newStreakCount,
+        lastSolvedDate: now,
+        solvedToday: true,
+      );
+    } else {
       newStreakCount = 1;
+      extended = true;
+      candidate = currentStreak.copyWith(
+        currentStreak: newStreakCount,
+        lastSolvedDate: now,
+        solvedToday: true,
+      );
     }
 
-    final newStreak = currentStreak.copyWith(
-      currentStreak: newStreakCount,
-      lastSolvedDate: now,
-      solvedToday: true,
-    );
-
-    // Batch user data updates
-    final newXp = ref.read(userDataProvider).xp + xpAmount;
-    final newLevel = ref.read(userDataProvider.notifier).calculateLevel(newXp);
-    final newUserData = ref
-        .read(userDataProvider)
-        .copyWith(
-          xp: newXp,
-          level: newLevel,
-          totalSolved: (ref.read(userDataProvider).totalSolved ?? 0) + 1,
+    final Map<String, GameStreak> allStreaks = <String, GameStreak>{
+      ...state,
+      gameId: candidate,
+    };
+    final bool saved = await ref
+        .read(userDataProvider.notifier)
+        .commitCompletion(
+          now: now,
+          xpAmount: xpAmount,
+          assisted: assisted,
+          streak: candidate,
+          streaks: allStreaks,
         );
+    if (!saved) {
+      debugPrint('Completion for $gameId was not saved; try again later.');
+      return false;
+    }
 
-    state = {...state, gameId: newStreak};
+    state = <String, GameStreak>{...state, gameId: candidate};
     ref
         .read(lastStreakHitProvider.notifier)
         .record(
           StreakHit(
             gameId: gameId,
             dayKey: dayKey,
-            streak: newStreakCount,
-            extended: true,
+            streak: candidate.currentStreak,
+            extended: extended,
           ),
         );
 
-    // Single batched save
-    await ref
-        .read(userRepositoryProvider)
-        .saveGameCompletion(newUserData, newStreak);
-    ref.read(userDataProvider.notifier).state = newUserData;
-
-    await ref.read(userDataProvider.notifier).updateSuperStreak(state);
+    // One finish counts once in statistics, usage analytics and today's solve
+    // count, and only after the finish itself is durable.
+    final int solvedAfter = ref.read(userDataProvider).totalSolved ?? 0;
+    postHog.boardFinished(
+      gameId: gameId,
+      difficulty: ref.read(gameTierStoreProvider).startFor(gameId),
+      elapsed: elapsed,
+      assisted: assisted,
+      firstValue: solvedBefore == 0 && solvedAfter > 0 && !assisted,
+    );
+    if (elapsed != null) {
+      await ref
+          .read(gameStatsProvider.notifier)
+          .record(gameId, elapsed, assisted: assisted);
+    }
+    if (!assisted) {
+      await ref.read(dailySolveProvider.notifier).record();
+    }
 
     // Ask for a review only after XP, the streak and the super streak are all
     // persisted, so a prompt can never sit in front of a save. A headline
     // streak is the proudest moment here and is worth an ask on its own; an
-    // ordinary solve has to stack up with others first. The early return above
-    // means a second solve on the same day never reaches this.
+    // ordinary solve has to stack up with others first.
     const streakMilestones = {7, 30, 100};
-    final hitMilestone = streakMilestones.contains(newStreakCount);
-    unawaited(
-      ReviewPromptService.record(
-        hitMilestone ? ReviewMoment.peak : ReviewMoment.routine,
-        // Streaks are per game, so day 7 of each game counts once.
-        dedupeKey: hitMilestone ? 'streak-$gameId-$newStreakCount' : null,
-      ),
-    );
+    final bool hitMilestone = streakMilestones.contains(newStreakCount);
+    if (extended) {
+      unawaited(
+        ReviewPromptService.record(
+          hitMilestone ? ReviewMoment.peak : ReviewMoment.routine,
+          // Streaks are per game, so day 7 of each game counts once.
+          dedupeKey: hitMilestone ? 'streak-$gameId-$newStreakCount' : null,
+        ),
+      );
+    }
 
     return true;
   }
 
-  void refreshStatus() {
-    ref.read(userDataProvider.notifier).refreshSuperStreak();
-    applyDailyReset();
+  Future<void> refreshStatus() async {
+    await ref.read(userDataProvider.notifier).refreshSuperStreak();
+    await applyDailyReset();
   }
 }

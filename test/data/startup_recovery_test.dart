@@ -206,12 +206,12 @@ void main() {
     expect(store.progressFor('2026-12-01').solvedCount, 2);
     expect(StorageHealth.instance.damaged, isTrue);
 
-    final DailyFiveProgress next = await store.recordSlot(
+    final DailyFiveProgress? next = await store.recordSlot(
       dayKey: '2026-12-03',
       slot: 0,
       elapsedMs: 4000,
     );
-    expect(next.solvedCount, 1);
+    expect(next!.solvedCount, 1);
     expect(rows.read('${DailyFiveStore.storageKey}_damaged'), isNotNull);
     // The readable day was not dropped by the later write.
     expect(store.progressFor('2026-12-01').solvedCount, 2);
@@ -225,12 +225,12 @@ void main() {
     final DailyFiveStore store = DailyFiveStore(rows);
     rows.full = true;
 
-    final DailyFiveProgress next = await store.recordSlot(
+    final DailyFiveProgress? next = await store.recordSlot(
       dayKey: '2026-12-03',
       slot: 0,
       elapsedMs: 4000,
     );
-    expect(next.solvedCount, 0);
+    expect(next, isNull);
     expect(rows.read(DailyFiveStore.storageKey), {'broken': 1});
   });
 }

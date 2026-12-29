@@ -84,7 +84,7 @@ class UserRepository {
       await _quarantine(metaBox, _versionKey, rawVersion);
       rawVersion = 0;
     }
-    final int version = rawVersion as int;
+    final int version = rawVersion;
     if (version > _currentSchemaVersion) {
       // A newer app wrote this device. Opening it read-only keeps every newer
       // row untouched instead of downgrading it to this schema by accident.
@@ -323,6 +323,16 @@ class UserRepository {
     } catch (e) {
       debugPrint('saveAllGameStreaks error: $e');
       rethrow;
+    }
+  }
+
+  /// Saves repaired or reset streaks and answers whether they are durable.
+  Future<bool> trySaveAllGameStreaks(List<GameStreak> streaks) async {
+    try {
+      await saveAllGameStreaks(streaks);
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
