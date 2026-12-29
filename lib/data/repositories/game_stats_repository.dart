@@ -156,8 +156,10 @@ class GameStatsRepository {
   bool get isReady => _rows != null;
 
   /// Reads the rows. A box that will not open leaves this store empty and not
-  /// ready: the app still works, it just cannot remember.
+  /// ready: the app still works, it just cannot remember. Reading afresh also
+  /// starts a new write queue, so nothing waits behind an earlier session.
   Future<void> init() async {
+    _writes = Future<void>.value();
     final Box<dynamic>? box = await openHiveBoxSafely<dynamic>(boxName);
     _rows = box == null ? null : HiveKeyValueStore(box);
     final Object? rawStats = _rows?.read(_statsKey);
