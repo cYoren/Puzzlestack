@@ -119,11 +119,11 @@ class DailySolveNotifier extends Notifier<int> {
   ///
   /// Waits for in-flight writes first, and never moves the same day's count
   /// backwards, so a resume right after a solve cannot drop that solve.
-  Future<void> refresh() async {
+  Future<void> refresh({bool force = false}) async {
     await _writes;
     final DailySolveLedger ledger = ref.read(dailySolveLedgerProvider);
     final DailySolveCount today = ledger.readToday();
-    if (_dayKey == today.day && state > today.count) return;
+    if (!force && _dayKey == today.day && state > today.count) return;
     _dayKey = today.day;
     state = today.count;
   }

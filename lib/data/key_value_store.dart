@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
 
+import 'safe_hive_open.dart';
+
 /// Where a small store keeps its rows.
 ///
 /// Three stores need one row each: the Plus entitlement, today's picks, and the
@@ -96,7 +98,9 @@ class HiveKeyValueStore implements KeyValueStore {
   /// behind it falls back to memory.
   static Future<HiveKeyValueStore?> open(String name) async {
     try {
-      return HiveKeyValueStore(await Hive.openBox<dynamic>(name));
+      final SafeHiveOpen<dynamic> opened =
+          await openHiveBoxSafely<dynamic>(name);
+      return HiveKeyValueStore(opened.box);
     } catch (error) {
       debugPrint('Hive could not open "$name": $error');
       return null;

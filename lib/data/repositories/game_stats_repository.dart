@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive.dart';
+import '../safe_hive_open.dart';
 import '../storage_health.dart';
 
 /// One game's local record: how often it has been solved and how long the
@@ -134,6 +135,13 @@ class _DecodedStats {
   final bool damaged;
 }
 
+class _DecodedGameStat {
+  const _DecodedGameStat(this.stat, {this.damaged = false});
+
+  final GameStat stat;
+  final bool damaged;
+}
+
 class _DecodedSeen {
   const _DecodedSeen(this.seen, {this.damaged = false});
 
@@ -161,6 +169,7 @@ class GameStatsRepository {
   Set<String> _seen = <String>{};
   bool _loaded = false;
   bool _hadDamage = false;
+  bool _writesBlocked = false;
   Future<void>? _writes;
 
   bool get isReady => _loaded;
@@ -175,7 +184,10 @@ class GameStatsRepository {
 
   Future<void> init() async {
     try {
-      final box = await Hive.openBox<dynamic>(boxName);
+      final SafeHiveOpen<dynamic> opened =
+          await openHiveBoxSafely<dynamic>(boxName);
+      final box = opened.box;
+      if (opened.damaged) _markDamaged();
       final Object? rawStats = box.get(_statsKey);
       final Object? rawSeen = box.get(_seenKey);
       final _DecodedStats decodedStats = _decodeStats(rawStats);
@@ -184,11 +196,13 @@ class GameStatsRepository {
       _seen = decodedSeen.seen;
       if (decodedStats.damaged) {
         _markDamaged();
-        await _quarantine(box, _statsKey, rawStats);
+        final bool kept = await _quarantine(box, _statsKey, rawStats);
+        if (!kept) _writesBlocked = true;
       }
       if (decodedSeen.damaged) {
         _markDamaged();
-        await _quarantine(box, _seenKey, rawSeen);
+        final bool kept = await _quarantine(box, _seenKey, rawSeen);
+        if (!kept) _writesBlocked = true;
       }
       _loaded = true;
     } catch (error) {
@@ -202,8 +216,8 @@ class GameStatsRepository {
     }
   }
 
-  Future<void> _quarantine(Box<dynamic> box, String key, Object? raw) async {
-    if (raw == null) return;
+  Future<bool> _quarantine(Box<dynamic> box, String key, Object? raw) async {
+    if (raw == null) return true;
     try {
       String target = '${key}_damaged';
       if (box.get(target) != null) {
@@ -211,8 +225,10 @@ class GameStatsRepository {
       }
       await box.put(target, raw);
       await box.flush();
+      return box.get(target) == raw;
     } catch (error) {
       debugPrint('GameStatsRepository could not keep damaged row aside: $error');
+      return false;
     }
   }
 
@@ -288,7 +304,7 @@ class GameStatsRepository {
   }
 
   Future<bool> _writeNow(String key, Object value) async {
-    if (!_loaded) return false;
+    if (!_loaded || _writesBlocked) return false;
     try {
       final box = Hive.box<dynamic>(boxName);
       final String encoded = jsonEncode(value);
@@ -331,17 +347,16 @@ class GameStatsRepository {
   /// Clears every statistics row, seen game and tier in this box.
   Future<bool> resetAll() {
     return _serialize(() async {
-      if (!_loaded) {
-        _stats = const {};
-        _seen = <String>{};
-        return true;
-      }
       try {
-        final box = Hive.box<dynamic>(boxName);
+        final Box<dynamic> box = Hive.isBoxOpen(boxName)
+            ? Hive.box<dynamic>(boxName)
+            : (await openHiveBoxSafely<dynamic>(boxName)).box;
         await box.clear();
         await box.flush();
         _stats = const {};
         _seen = <String>{};
+        _writesBlocked = false;
+        _loaded = true;
         return true;
       } catch (error) {
         debugPrint('GameStatsRepository reset error: $error');
@@ -369,12 +384,45 @@ class GameStatsRepository {
           damaged = true;
           continue;
         }
-        out[entry.key as String] = GameStat.fromJson(entry.value);
+        final _DecodedGameStat parsed =
+            _decodeGameStat(entry.value as Map);
+        if (parsed.damaged) damaged = true;
+        out[entry.key as String] = parsed.stat;
       }
       return _DecodedStats(out, damaged: damaged);
     } catch (_) {
       return const _DecodedStats(<String, GameStat>{}, damaged: true);
     }
+  }
+
+  _DecodedGameStat _decodeGameStat(Map raw) {
+    bool damaged = false;
+    final Object? solvesRaw = raw['solves'];
+    if (solvesRaw is! int || solvesRaw < 0 || solvesRaw > (1 << 30)) {
+      damaged = true;
+    }
+    final Object? assistedRaw = raw['assisted'];
+    if (assistedRaw is! int ||
+        assistedRaw < 0 ||
+        (solvesRaw is int && solvesRaw >= 0 && assistedRaw > solvesRaw)) {
+      damaged = true;
+    }
+    void checkTimes(Object? value, {required bool allowNull}) {
+      if (value == null && allowNull) return;
+      if (value is! List) {
+        damaged = true;
+        return;
+      }
+      for (final Object? item in value) {
+        if (item is! int || item <= 0 || item >= 24 * 60 * 60 * 1000) {
+          damaged = true;
+        }
+      }
+    }
+
+    checkTimes(raw['times'], allowNull: false);
+    checkTimes(raw['unassistedTimes'], allowNull: true);
+    return _DecodedGameStat(GameStat.fromJson(raw), damaged: damaged);
   }
 
   _DecodedSeen _decodeSeen(Object? raw) {

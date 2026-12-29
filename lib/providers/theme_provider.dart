@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../data/safe_hive_open.dart';
+
 part 'theme_provider.g.dart';
 
 enum AppThemeMode {
@@ -18,7 +20,7 @@ class ThemeNotifier extends _$ThemeNotifier {
 
   static Future<Box> _getBox() async {
     if (_cachedBox != null && _cachedBox!.isOpen) return _cachedBox!;
-    _cachedBox = await Hive.openBox(_themeBoxName);
+    _cachedBox = (await openHiveBoxSafely<dynamic>(_themeBoxName)).box;
     return _cachedBox!;
   }
 

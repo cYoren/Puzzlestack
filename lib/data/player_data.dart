@@ -42,6 +42,7 @@ class PlayerDataManager {
   static const String _themeKey = 'theme_mode';
   static const String _localeBox = 'app_settings';
   static const String _localeKey = 'locale_code';
+  static const String _seedHistoryKey = 'feed.seed_history';
 
   final UserRepository users;
   final GameStatsRepository stats;
@@ -61,12 +62,17 @@ class PlayerDataManager {
       final String? tier = tierStore.tierFor(gameId);
       if (tier != null) tiers[gameId] = tier;
     }
-    final String? theme =
-        (_readSetting?.call(_themeBox, _themeKey) ??
-            _readOpenBox(_themeBox, _themeKey)) as String?;
+    final Object? rawTheme =
+        _readSetting?.call(_themeBox, _themeKey) ??
+        _readOpenBox(_themeBox, _themeKey);
+    final Object? rawLocale =
+        _readSetting?.call(_localeBox, _localeKey) ??
+        _readOpenBox(_localeBox, _localeKey);
+    final String theme = rawTheme == 'light' || rawTheme == 'dark'
+        ? rawTheme as String
+        : 'system';
     final String? locale =
-        (_readSetting?.call(_localeBox, _localeKey) ??
-            _readOpenBox(_localeBox, _localeKey)) as String?;
+        rawLocale is String && rawLocale.isNotEmpty ? rawLocale : null;
 
     return <String, Object?>{
       'format': exportFormat,
@@ -90,10 +96,11 @@ class PlayerDataManager {
           'hintsDay': pickStore.read(HintLedger.dayKey),
           'dailySolves': pickStore.read(DailySolveLedger.rowKey),
           'opened': pickStore.read(PickLedger.openedKey),
+          'seedHistory': pickStore.read(_seedHistoryKey),
         },
         'dealPreferences': pickStore.read(DealPreferencesStore.storageKey),
         'settings': <String, Object?>{
-          'theme': theme ?? 'system',
+          'theme': theme,
           'locale': locale,
         },
         'plus': plusStore.read(PlusStore.rowKey),

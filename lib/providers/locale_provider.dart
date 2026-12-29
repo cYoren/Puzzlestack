@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../data/safe_hive_open.dart';
+
 part 'locale_provider.g.dart';
 
 /// Persists the user-selected app locale (or `null` for system default).
@@ -15,7 +17,7 @@ class LocaleNotifier extends _$LocaleNotifier {
 
   static Future<Box> _getBox() async {
     if (_cachedBox != null && _cachedBox!.isOpen) return _cachedBox!;
-    _cachedBox = await Hive.openBox(_boxName);
+    _cachedBox = (await openHiveBoxSafely<dynamic>(_boxName)).box;
     return _cachedBox!;
   }
 

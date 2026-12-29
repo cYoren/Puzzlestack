@@ -64,6 +64,7 @@ void main() {
       find.byKey(const ValueKey<String>('completion_save_failed')),
       findsOneWidget,
     );
+    expect(find.byType(SnackBarAction), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 100));

@@ -5,6 +5,7 @@ import 'package:hive_ce/hive.dart';
 import '../damaged_box_copy.dart';
 import '../models/user_data.dart';
 import '../models/game_streak.dart';
+import '../safe_hive_open.dart';
 import '../storage_health.dart';
 
 class UserRepository {
@@ -31,19 +32,28 @@ class UserRepository {
     Box<dynamic>? metaBox;
 
     try {
-      userBox = await Hive.openBox<UserData>(userDataBoxName);
+      final SafeHiveOpen<UserData> opened =
+          await openHiveBoxSafely<UserData>(userDataBoxName);
+      userBox = opened.box;
+      if (opened.damaged) _markDamaged();
     } catch (error) {
       debugPrint('UserRepository could not open user data: $error');
       _markDamaged();
     }
     try {
-      streakBox = await Hive.openBox<GameStreak>(gameStreakBoxName);
+      final SafeHiveOpen<GameStreak> opened =
+          await openHiveBoxSafely<GameStreak>(gameStreakBoxName);
+      streakBox = opened.box;
+      if (opened.damaged) _markDamaged();
     } catch (error) {
       debugPrint('UserRepository could not open streaks: $error');
       _markDamaged();
     }
     try {
-      metaBox = await Hive.openBox<dynamic>(_metaBoxName);
+      final SafeHiveOpen<dynamic> opened =
+          await openHiveBoxSafely<dynamic>(_metaBoxName);
+      metaBox = opened.box;
+      if (opened.damaged) _markDamaged();
     } catch (error) {
       debugPrint('UserRepository could not open app meta: $error');
       _markDamaged();
@@ -81,7 +91,8 @@ class UserRepository {
     }
     if (rawVersion is! int) {
       _markDamaged();
-      await _quarantine(metaBox, _versionKey, rawVersion);
+      final bool kept = await _quarantine(metaBox, _versionKey, rawVersion);
+      if (!kept) _blockWrites = true;
       rawVersion = 0;
     }
     final int version = rawVersion;
@@ -110,13 +121,20 @@ class UserRepository {
     }
   }
 
-  Future<void> _quarantine(Box<dynamic> metaBox, String key, Object? raw) async {
+  Future<bool> _quarantine(
+    Box<dynamic> metaBox,
+    String key,
+    Object? raw,
+  ) async {
     try {
       final String stamp = DateTime.now().microsecondsSinceEpoch.toString();
-      await metaBox.put('damaged_${key}_$stamp', raw);
+      final String target = 'damaged_${key}_$stamp';
+      await metaBox.put(target, raw);
       await metaBox.flush();
+      return metaBox.get(target) == raw;
     } catch (error) {
       debugPrint('Could not keep damaged row "$key" aside: $error');
+      return false;
     }
   }
 
@@ -129,20 +147,29 @@ class UserRepository {
       if (data == null) return;
       if (!data.isValid) {
         _markDamaged();
-        await _quarantine(metaBox, 'user_data_current', data.toJson());
-        await box.put('current', data.sanitized());
-        await box.flush();
+        final bool kept =
+            await _quarantine(metaBox, 'user_data_current', data.toJson());
+        if (kept) {
+          await box.put('current', data.sanitized());
+          await box.flush();
+        } else {
+          _blockWrites = true;
+        }
       }
     } catch (error) {
       debugPrint('UserRepository could not read saved progress: $error');
       _markDamaged();
-      await copyDamagedBoxFile(userDataBoxName, box.path);
-      try {
-        await box.delete('current');
-        await box.flush();
-      } catch (_) {
-        // The original file was copied aside above; a row that will not even
-        // delete falls back to the getter's own guard.
+      final String? copy =
+          await copyDamagedBoxFile(userDataBoxName, box.path);
+      if (copy != null) {
+        try {
+          await box.delete('current');
+          await box.flush();
+        } catch (_) {
+          _blockWrites = true;
+        }
+      } else {
+        _blockWrites = true;
       }
     }
   }
@@ -167,26 +194,35 @@ class UserRepository {
         if (streak == null) continue;
         if (!streak.isValid) {
           _markDamaged();
-          await _quarantine(
+          final bool kept = await _quarantine(
             metaBox,
             'game_streak_$key',
             streak.toJson(),
           );
-          await box.put(key, streak.sanitized());
-          await box.flush();
+          if (kept) {
+            await box.put(key, streak.sanitized());
+            await box.flush();
+          } else {
+            _blockWrites = true;
+          }
         }
       } catch (error) {
         debugPrint('UserRepository could not read streak "$key": $error');
         _markDamaged();
+        bool canDelete = copied;
         if (!copied) {
-          await copyDamagedBoxFile(gameStreakBoxName, box.path);
-          copied = true;
+          copied = await copyDamagedBoxFile(gameStreakBoxName, box.path) != null;
+          canDelete = copied;
         }
-        try {
-          await box.delete(key);
-          await box.flush();
-        } catch (_) {
-          // Keep the readable streaks; the copied file holds the original.
+        if (canDelete) {
+          try {
+            await box.delete(key);
+            await box.flush();
+          } catch (_) {
+            _blockWrites = true;
+          }
+        } else {
+          _blockWrites = true;
         }
       }
     }
@@ -195,9 +231,10 @@ class UserRepository {
   Future<void> _quarantineLater(String key, Object? raw) async {
     try {
       final metaBox = Hive.box<dynamic>(_metaBoxName);
-      await _quarantine(metaBox, key, raw);
+      final bool kept = await _quarantine(metaBox, key, raw);
+      if (!kept) _blockWrites = true;
     } catch (_) {
-      // Storage unavailable; nothing else to do without crashing.
+      _blockWrites = true;
     }
   }
 

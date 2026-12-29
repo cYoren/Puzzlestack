@@ -150,8 +150,14 @@ class _MainShellState extends ConsumerState<MainShell>
             SnackBar(
               key: const ValueKey<String>('completion_save_failed'),
               behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 5),
+              duration: const Duration(seconds: 7),
               content: Text(l10n.dailyFiveSaveFailed),
+              action: SnackBarAction(
+                label: l10n.errorTryAgain,
+                onPressed: () {
+                  ref.read(gameStreakProvider.notifier).retryPendingCompletion();
+                },
+              ),
             ),
           );
       });

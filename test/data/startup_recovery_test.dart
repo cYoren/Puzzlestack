@@ -115,6 +115,71 @@ void main() {
   });
 
 
+
+  test('a corrupt box file is copied aside and recovers at startup',
+      () async {
+    final File file = File('${dir.path}/user_data.hive');
+    await file.writeAsBytes(<int>[1, 2, 3, 4, 5, 6, 7, 8]);
+    final List<int> original = await file.readAsBytes();
+
+    final UserRepository repository = UserRepository();
+    await repository.init();
+
+    expect(repository.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
+    expect(repository.getUserData().xp, 0);
+    final List<File> copies = dir
+        .listSync()
+        .whereType<File>()
+        .where((File f) => f.path.contains('user_data.hive.damaged'))
+        .toList();
+    expect(copies, isNotEmpty);
+    expect(await copies.first.readAsBytes(), original);
+  });
+
+
+  test('a corrupt picks box recovers with the original copied aside', () async {
+    final File file = File('${dir.path}/picks.hive');
+    await file.writeAsBytes(<int>[9, 8, 7, 6, 5, 4, 3, 2]);
+    final List<int> original = await file.readAsBytes();
+
+    final KeyValueStore? store = await HiveKeyValueStore.open('picks');
+
+    expect(store, isNotNull);
+    expect(StorageHealth.instance.damaged, isTrue);
+    await store!.write('day', {'day': '2026-12-29', 'used': 1});
+    expect(store.read('day'), {'day': '2026-12-29', 'used': 1});
+    final List<File> copies = dir
+        .listSync()
+        .whereType<File>()
+        .where((File f) => f.path.contains('picks.hive.damaged'))
+        .toList();
+    expect(copies, isNotEmpty);
+    expect(await copies.first.readAsBytes(), original);
+  });
+
+  test('a malformed inner stat row is reported and quarantined', () async {
+    final Box<dynamic> box = await Hive.openBox<dynamic>(
+      GameStatsRepository.boxName,
+    );
+    await box.put(
+      '_stats',
+      jsonEncode({
+        'sudoku': {'solves': 'oops', 'times': 'bad'},
+      }),
+    );
+    await box.close();
+
+    await GameStatsRepository.instance.init();
+
+    expect(GameStatsRepository.instance.hadDamagedData, isTrue);
+    final Box<dynamic> reopened = await Hive.openBox<dynamic>(
+      GameStatsRepository.boxName,
+    );
+    expect(reopened.get('_stats_damaged'), isNotNull);
+    expect(GameStatsRepository.instance.statFor('sudoku').solves, 0);
+  });
+
   test('an already-current schema still validates and repairs damaged rows',
       () async {
     final Box<dynamic> meta = await Hive.openBox<dynamic>('app_meta');

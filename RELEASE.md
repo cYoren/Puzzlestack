@@ -119,7 +119,7 @@ crash reporter. The body is:
     "locale": "en", "app_version": "1.1.0+17",
     "$process_person_profile": false, "game_id": "sudoku",
     "difficulty": "medium", "duration_bucket": "30_to_60s",
-    "duration_ms": 41520, "hints": "1", "assisted": false}}]}
+    "hints": "1", "assisted": false}}]}
 ```
 
 - **Identifier:** a random UUID v4, made on the device at first launch and kept
@@ -128,19 +128,18 @@ crash reporter. The body is:
   as `distinct_id` and is what makes two events look like one install.
 - **Events:** `app_opened`, `puzzle_started`, `puzzle_completed`,
   `first_value`, `daily_completed`, `paywall_viewed`, `purchase_started`,
-  `purchase_completed`, `purchase_restored`, `purchase_failed`, and
-  `settings_analytics_opt_out`.
-- **Properties:** `game_id`, `difficulty`, a duration bucket, the exact duration
-  in milliseconds, a hint count, `assisted`, the Plus sheet reason, and the
+  `purchase_completed`, `purchase_restored`, and `purchase_failed`.
+- **Properties:** `game_id`, `difficulty`, a duration bucket, a hint count, `assisted`, the Plus sheet reason, and the
   purchase result. Every key is filtered: a key matching
   `email|name|token|password|secret|message|text|query|prompt|content|transcript|note`
   is dropped before the payload is built.
-- **Never sent:** a board, a seed, an answer, a nickname, an email, a streak, a
-  solve history, a screen recording, an IP address the app chose.
+- **Never sent:** a board, a seed, an answer, an email, a streak, a solve
+  history, a screen recording, an IP address the app chose.
 - **The switch:** on by default, off in Settings > Privacy > Share anonymous
-  usage data. Off is stored as `posthog.consent=false`; the next launch reads it
-  and sends nothing. Turning it off first sends one event that records the
-  choice, then stops.
+  usage data. Off stops events at once, saves `posthog.consent=false` first
+  (with one retry and a fallback consent row if the write fails), and removes
+  the install id. Turning it on again saves a new id first. No opt-out event is
+  sent.
 - **Key on or off:** the key is present in the build (`postHogKey`), so the
   capability ships. Sending is still gated on four conditions: the key is
   present, the build is not the web build, the installed version is above
@@ -151,10 +150,12 @@ crash reporter. The body is:
   is a project setting (GeoIP), not something the repo can prove, so turn that
   setting off. The policy in `PRIVACY.md` claims neither way.
 
-Everything else the app stores is local, via Hive and SharedPreferences:
-nickname, XP, level, solve times, totals, per game streaks, Daily Five progress
-and streaks, daily pick and hint counters, favourites, hidden puzzles,
-difficulty preferences, theme settings, and the local Puzzlestack Plus row.
+Everything else the app stores is local, via Hive and SharedPreferences: XP,
+level, solve times, totals, per game streaks, Daily Five progress and streaks,
+daily pick and hint counters, favourites, hidden puzzles, difficulty
+preferences, theme settings, and the local Puzzlestack Plus row. Settings >
+Your data can export progress and reset all local data while keeping Plus and
+today's free pick and hint rows.
 
 The website has its own analytics, under the same PostHog project and the name
 `puzzlestack-web` (`docs/js/analytics.js`). It is not part of this form, which

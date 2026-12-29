@@ -1,6 +1,6 @@
 # Puzzlestack export format
 
-Status: current, version 1. Owner: Settings export and backup. Index: docs/README.md.
+Status: current, classified 2026-12-29. Owner: Settings export and backup. Index: docs/README.md.
 
 Settings > Your data > Export data writes one UTF-8 JSON file named
 `puzzlestack-export-YYYYMMDD.json` and opens the system share sheet. The file
@@ -43,6 +43,7 @@ All fields are optional readers should tolerate missing or null values.
 - `picks.hintsDay`: today's free hint row (`day`, `used`).
 - `picks.dailySolves`: today's finished-puzzle row (`day`, `count`).
 - `picks.opened`: list of game ids opened before.
+- `picks.seedHistory`: stored recent deal seeds per game, when present.
 - `dealPreferences`: onboarding answers, difficulty preference, disliked game
   ids, quick skips and cards seen.
 - `settings.theme`: `light`, `dark` or `system`.
@@ -53,7 +54,8 @@ All fields are optional readers should tolerate missing or null values.
 ## What the file leaves out
 
 The file never contains the usage analytics consent, the statistics install id,
-or any damaged-data quarantine copies. Those stay on the device.
+the review prompt counters, or any damaged-data quarantine copies. Those stay
+on the device.
 
 ## Reset
 

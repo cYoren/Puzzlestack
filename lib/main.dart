@@ -138,7 +138,7 @@ void main() async {
   final KeyValueStore? openedPicks =
       await HiveKeyValueStore.open(PickLedger.boxName);
   if (openedPicks == null) StorageHealth.instance.reportDamaged();
-  final KeyValueStore pickStore = openedPicks ?? MemoryKeyValueStore();
+  final KeyValueStore pickStore = openedPicks ?? SessionKeyValueStore();
 
   // The size last chosen per game. The rows share the stats box, which is
   // already open, so this reads synchronously while a board builds; a device
@@ -147,7 +147,7 @@ void main() async {
       await HiveKeyValueStore.open(GameTierStore.boxName);
   if (openedTiers == null) StorageHealth.instance.reportDamaged();
   final GameTierStore gameTierStore = GameTierStore(
-    openedTiers ?? MemoryKeyValueStore(),
+    openedTiers ?? SessionKeyValueStore(),
   );
 
   // Log app startup time

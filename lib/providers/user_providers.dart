@@ -299,6 +299,38 @@ class CompletionSaveFailure extends Notifier<int> {
 final NotifierProvider<CompletionSaveFailure, int> completionSaveFailureProvider =
     NotifierProvider<CompletionSaveFailure, int>(CompletionSaveFailure.new);
 
+/// A finish whose rows are not yet durable, kept so the player can retry it
+/// without replaying the board.
+@immutable
+class PendingCompletion {
+  const PendingCompletion({
+    required this.gameId,
+    required this.xpAmount,
+    required this.assisted,
+    required this.elapsed,
+    required this.now,
+  });
+
+  final String gameId;
+  final int xpAmount;
+  final bool assisted;
+  final Duration? elapsed;
+  final DateTime now;
+}
+
+class CompletionPendingNotifier extends Notifier<PendingCompletion?> {
+  @override
+  PendingCompletion? build() => null;
+
+  void set(PendingCompletion? value) => state = value;
+}
+
+final NotifierProvider<CompletionPendingNotifier, PendingCompletion?>
+completionPendingProvider =
+    NotifierProvider<CompletionPendingNotifier, PendingCompletion?>(
+      CompletionPendingNotifier.new,
+    );
+
 @Riverpod(keepAlive: true)
 class GameStreakNotifier extends _$GameStreakNotifier {
   Future<void> _queue = Future<void>.value();
@@ -486,6 +518,17 @@ class GameStreakNotifier extends _$GameStreakNotifier {
       if (!statsSaved) {
         debugPrint('Completion stats for $gameId were not saved; retry later.');
         if (assisted) GameAssist.markAssisted(gameId);
+        ref
+            .read(completionPendingProvider.notifier)
+            .set(
+              PendingCompletion(
+                gameId: gameId,
+                xpAmount: xpAmount,
+                assisted: assisted,
+                elapsed: elapsed,
+                now: now,
+              ),
+            );
         ref.read(completionSaveFailureProvider.notifier).report();
         return false;
       }
@@ -507,10 +550,25 @@ class GameStreakNotifier extends _$GameStreakNotifier {
       // A retry of the same assisted finish stays assisted instead of earning
       // XP or a streak it was never meant to have.
       if (assisted) GameAssist.markAssisted(gameId);
+      ref
+          .read(completionPendingProvider.notifier)
+          .set(
+            PendingCompletion(
+              gameId: gameId,
+              xpAmount: xpAmount,
+              assisted: assisted,
+              elapsed: elapsed,
+              now: now,
+            ),
+          );
       ref.read(completionSaveFailureProvider.notifier).report();
       return false;
     }
 
+    final PendingCompletion? pending = ref.read(completionPendingProvider);
+    if (pending != null && pending.gameId == gameId) {
+      ref.read(completionPendingProvider.notifier).set(null);
+    }
     state = <String, GameStreak>{...state, gameId: candidate};
     ref
         .read(lastStreakHitProvider.notifier)
@@ -554,6 +612,30 @@ class GameStreakNotifier extends _$GameStreakNotifier {
     }
 
     return true;
+  }
+
+  /// Retries the last failed finish with its original timing and assisted flag.
+  Future<bool> retryPendingCompletion() {
+    final PendingCompletion? pending = ref.read(completionPendingProvider);
+    if (pending == null) return Future<bool>.value(false);
+    final Future<bool>? existing = _inFlight[pending.gameId];
+    if (existing != null) return existing;
+    late final Future<bool> future;
+    future = _serialize(
+      () => _completeInner(
+        gameId: pending.gameId,
+        xpAmount: pending.xpAmount,
+        assisted: pending.assisted,
+        elapsed: pending.elapsed,
+        now: pending.now,
+      ),
+    ).whenComplete(() {
+      if (identical(_inFlight[pending.gameId], future)) {
+        _inFlight.remove(pending.gameId);
+      }
+    });
+    _inFlight[pending.gameId] = future;
+    return future;
   }
 
   Future<void> refreshStatus() async {

@@ -764,15 +764,20 @@ class SettingsScreen extends ConsumerWidget {
     WidgetRef ref,
     AppLocalizations l10n,
   ) async {
-    final PlayerDataManager manager = ref.read(playerDataManagerProvider);
-    final String json = manager.buildExportJson();
-    final DateTime now = DateTime.now();
-    final String stamp =
-        '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
-    final bool ok = await ref.read(exportFileSaverProvider)(
-      json,
-      'puzzlestack-export-$stamp.json',
-    );
+    bool ok = false;
+    try {
+      final PlayerDataManager manager = ref.read(playerDataManagerProvider);
+      final String json = manager.buildExportJson();
+      final DateTime now = DateTime.now();
+      final String stamp =
+          '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+      ok = await ref.read(exportFileSaverProvider)(
+        json,
+        'puzzlestack-export-$stamp.json',
+      );
+    } catch (_) {
+      ok = false;
+    }
     if (!context.mounted || ok) return;
     _showSnack(context, l10n.exportFailed);
   }
@@ -833,7 +838,7 @@ class SettingsScreen extends ConsumerWidget {
     ref.read(dealPreferencesProvider.notifier).reload();
     ref.read(dailyFiveProvider.notifier).refresh();
     ref.read(freeAllowanceProvider.notifier).refresh();
-    await ref.read(dailySolveProvider.notifier).refresh();
+    await ref.read(dailySolveProvider.notifier).refresh(force: true);
     ref.read(analyticsConsentProvider.notifier).set(postHog.consent);
     ref
         .read(analyticsConsentProblemProvider.notifier)

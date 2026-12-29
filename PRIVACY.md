@@ -42,8 +42,7 @@ this off in Settings, under Privacy, with "Share anonymous usage data".
 
 The events are a short list: the app was opened, a puzzle was opened, a puzzle
 was finished, today's Daily Five was finished, the first puzzle you ever
-finished, the Plus sheet was shown, what came of a purchase, and the switch
-being turned off. They carry a random identifier made on this device, the app
+finished, the Plus sheet was shown, and what came of a purchase. They carry a random identifier made on this device, the app
 version, the platform and the language. A finished puzzle adds a rough duration
 bucket, how many hints it took and whether it was helped. Never a board, a seed or an answer.
 

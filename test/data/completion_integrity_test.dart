@@ -6,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:puzzle/data/repositories/game_stats_repository.dart';
 import 'package:puzzle/data/daily/daily_five.dart';
+import 'package:puzzle/data/daily/daily_solves.dart';
 import 'package:puzzle/data/key_value_store.dart';
+import 'package:puzzle/data/picks/pick_ledger.dart';
 import 'package:puzzle/data/models/game_streak.dart';
 import 'package:puzzle/data/models/user_data.dart';
 import 'package:puzzle/data/repositories/user_repository.dart';
@@ -63,6 +65,16 @@ class _FlakyStore extends MemoryKeyValueStore {
     final Completer<void>? waiting = gate;
     if (waiting != null) await waiting.future;
     if (failWrites) return false;
+    return super.write(key, value);
+  }
+}
+
+class _GateStore extends MemoryKeyValueStore {
+  final Completer<void> gate = Completer<void>();
+
+  @override
+  Future<bool> write(String key, Object? value) async {
+    await gate.future;
     return super.write(key, value);
   }
 }
@@ -134,10 +146,13 @@ void main() {
     expect(c.read(userDataProvider).xp, 0);
     expect(c.read(gameStreakProvider.notifier).getStreak('sudoku').currentStreak, 0);
 
+    expect(c.read(completionPendingProvider), isNotNull);
     repository.failCompletion = false;
-    final bool second =
-        await c.read(gameStreakProvider.notifier).completeGame('sudoku', at: at);
+    final bool second = await c
+        .read(gameStreakProvider.notifier)
+        .retryPendingCompletion();
     expect(second, isTrue);
+    expect(c.read(completionPendingProvider), isNull);
     expect(c.read(userDataProvider).totalSolved, 1);
     expect(c.read(userDataProvider).xp, 20);
     expect(repository.streaks['sudoku']!.currentStreak, 1);
@@ -285,6 +300,25 @@ void main() {
     expect(c.read(gameStatsProvider)['sudoku']?.solves, 1);
   });
 
+
+  test('reset refresh drops today\'s solve count for the session', () async {
+    final String today = pickDayKey(DateTime.now());
+    final MemoryKeyValueStore pickRows = MemoryKeyValueStore(<String, Object?>{
+      DailySolveLedger.rowKey: {'day': today, 'count': 3},
+    });
+    final ProviderContainer c = ProviderContainer(
+      overrides: [pickStoreProvider.overrideWithValue(pickRows)],
+    );
+    addTearDown(c.dispose);
+    expect(c.read(dailySolveProvider), 3);
+    await pickRows.delete(DailySolveLedger.rowKey);
+    await c.read(dailySolveProvider.notifier).refresh(force: true);
+    expect(c.read(dailySolveProvider), 0);
+    await c.read(dailySolveProvider.notifier).record();
+    expect(c.read(dailySolveProvider), 1);
+    expect(c.read(dailySolveLedgerProvider).todayCount(), 1);
+  });
+
   group('Daily Five integrity', () {
     test('a slot is recorded once and a replay cannot overwrite it', () async {
       final _FlakyStore rows = _FlakyStore();
@@ -387,6 +421,25 @@ void main() {
       expect(progress, isNotNull);
       expect(progress!.timesMs, {0: 2000});
       expect(progress.hand, isNull);
+    });
+
+    test('two slots recorded at once both survive', () async {
+      final _GateStore rows = _GateStore();
+      final DailyFiveStore store = DailyFiveStore(rows);
+      final Future<DailyFiveProgress?> first = store.recordSlot(
+        dayKey: '2026-12-20',
+        slot: 0,
+        elapsedMs: 4000,
+      );
+      final Future<DailyFiveProgress?> second = store.recordSlot(
+        dayKey: '2026-12-20',
+        slot: 1,
+        elapsedMs: 5000,
+      );
+      rows.gate.complete();
+      await Future.wait([first, second]);
+      final DailyFiveProgress saved = store.progressFor('2026-12-20');
+      expect(saved.timesMs.keys.toSet(), {0, 1});
     });
 
     test('a damaged row and a replay keep an already saved day', () async {

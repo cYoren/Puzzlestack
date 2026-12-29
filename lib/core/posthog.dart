@@ -105,8 +105,8 @@ final RegExp postHogBlockedKey = RegExp(
   caseSensitive: false,
 );
 
-/// A duration as one of five buckets. Exact milliseconds are kept alongside,
-/// but a bucket survives a chart that a single 900 ms outlier would ruin.
+/// A duration as one of five buckets. Only the bucket is sent; exact
+/// milliseconds stay on the device.
 String postHogDurationBucket(Duration duration) {
   final int ms = duration.inMilliseconds;
   if (ms < 30000) return 'under_30s';
@@ -474,9 +474,9 @@ class PostHog {
     return true;
   }
 
-  /// Resets consent and the install id to a fresh install: both rows are
-  /// removed and a new identity is saved under the default consent. Answers
-  /// whether every step is durable.
+  /// Resets the statistics identity for a full data reset. An explicit off
+  /// stays off with no identity; when analytics is on, the rows are removed
+  /// and a fresh identity is saved under the same on choice.
   Future<bool> resetIdentity() async {
     final PostHogStorage? rows = _storage;
     if (rows == null) {
@@ -485,11 +485,24 @@ class PostHog {
       _installId = '';
       return false;
     }
+    if (!_consent) {
+      bool saved = await _boundedWrite(rows, _consentRow, 'false');
+      if (!saved) {
+        saved = await _boundedWrite(rows, _consentFallbackRow, 'false');
+      }
+      final bool idDeleted = await _boundedDelete(rows, _installIdRow);
+      _installId = '';
+      _consent = false;
+      _consentProblem = !saved || !idDeleted;
+      return !_consentProblem;
+    }
+
     final bool consentDeleted = await _boundedDelete(rows, _consentRow);
     final bool fallbackDeleted =
         await _boundedDelete(rows, _consentFallbackRow);
     final bool idDeleted = await _boundedDelete(rows, _installIdRow);
     if (!consentDeleted || !fallbackDeleted || !idDeleted) {
+      await _boundedWrite(rows, _consentRow, 'true');
       _consent = false;
       _consentProblem = true;
       _installId = '';
@@ -500,6 +513,7 @@ class PostHog {
     final bool consentSaved =
         idSaved && await _boundedWrite(rows, _consentRow, 'true');
     if (!idSaved || !consentSaved) {
+      await _boundedWrite(rows, _consentRow, 'true');
       _consent = false;
       _consentProblem = true;
       _installId = '';

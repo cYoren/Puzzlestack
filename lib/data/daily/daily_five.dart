@@ -310,6 +310,18 @@ class DailyFiveStore {
 
   final KeyValueStore _store;
   final Map<String, List<String>> _sessionHands = <String, List<String>>{};
+  Future<void>? _writes;
+
+  Future<T> _serialize<T>(Future<T> Function() work) {
+    final Future<void> tail = _writes ?? Future<void>.value();
+    final Future<T> turn = tail.then((_) => work());
+    late final Future<void> queued;
+    queued = turn.then<void>((_) {}, onError: (Object _) {}).whenComplete(() {
+      if (identical(_writes, queued)) _writes = null;
+    });
+    _writes = queued;
+    return turn;
+  }
 
   String _nextDamagedKey() {
     const String base = '${storageKey}_damaged';
@@ -386,7 +398,8 @@ class DailyFiveStore {
   Future<List<String>> ensureHand(
     String dayKey, {
     required String localeCode,
-  }) async {
+  }) {
+    return _serialize(() async {
     final List<String> hand = handFor(dayKey, localeCode: localeCode);
     if (!_dayPattern.hasMatch(dayKey)) return hand;
     final _DailyRead read = _readDetailed();
@@ -407,6 +420,7 @@ class DailyFiveStore {
       for (final entry in all.entries) entry.key: entry.value.toJson(),
     });
     return hand;
+    });
   }
 
   /// Records one finished slot once. Returns the reloaded progress when it is
@@ -419,7 +433,8 @@ class DailyFiveStore {
     String? badge,
     String? localeCode,
     List<String>? hand,
-  }) async {
+  }) {
+    return _serialize(() async {
     if (!_dayPattern.hasMatch(dayKey)) return null;
     if (slot < 0 || slot >= 5) return null;
     if (elapsedMs <= 0) return null;
@@ -458,6 +473,7 @@ class DailyFiveStore {
     }
     _sessionHands[dayKey] = chosenHand;
     return saved;
+    });
   }
 
   /// Consecutive days with a finished Daily Five up to [today].

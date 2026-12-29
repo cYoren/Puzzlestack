@@ -109,6 +109,10 @@ void main() {
       <String>['sudoku', 'akari'],
     );
     await pickRows.write(
+      'feed.seed_history',
+      <String, dynamic>{'sudoku': []},
+    );
+    await pickRows.write(
       DailySolveLedger.rowKey,
       {'day': '2026-12-29', 'count': 3},
     );
@@ -158,6 +162,7 @@ void main() {
     expect((progress['tiers'] as Map)['cube'], 'hard');
     expect(data['dailyFive'], isNotNull);
     expect((data['picks'] as Map)['day'], isNotNull);
+    expect((data['picks'] as Map)['seedHistory'], isNotNull);
     expect(data['dealPreferences'], isNotNull);
     expect((data['settings'] as Map)['theme'], 'dark');
     expect((data['settings'] as Map)['locale'], 'pt');
@@ -168,6 +173,53 @@ void main() {
     expect(json.contains('install_id'), isFalse);
     expect(json.contains('consent'), isFalse);
     expect(analytics.installId, 'old-id');
+  });
+
+  test('export tolerates corrupt theme and locale settings', () async {
+    await Hive.box<dynamic>('theme_settings').put('theme_mode', 42);
+    await Hive.box<dynamic>('app_settings').put('locale_code', <int>[1]);
+    final PostHog analytics = await seededPostHog();
+    final PlayerDataManager manager = PlayerDataManager(
+      users: users,
+      stats: GameStatsRepository.instance,
+      pickStore: pickRows,
+      plusStore: plusRows,
+      tierStore: tiers,
+    );
+    final Map<String, Object?> exported = manager.buildExport();
+    final Map<String, dynamic> settings =
+        (exported['data'] as Map)['settings'] as Map<String, dynamic>;
+    expect(settings['theme'], 'system');
+    expect(settings['locale'], isNull);
+    expect(analytics.consent, isTrue);
+  });
+
+  test('reset keeps an explicit analytics off and mints no new identity',
+      () async {
+    final PostHog analytics = PostHog(
+      apiKey: 'phc_test',
+      sender: (Uri _, String _) async => true,
+      newId: () => 'fresh-id',
+    );
+    await analytics.start(
+      platform: 'android',
+      storage: MemoryPostHogStorage(<String, String>{
+        'posthog.consent': 'false',
+      }),
+      nativeVersion: '1.1.0+17',
+    );
+    expect(analytics.consent, isFalse);
+    final PlayerDataManager manager = PlayerDataManager(
+      users: users,
+      stats: GameStatsRepository.instance,
+      pickStore: pickRows,
+      plusStore: plusRows,
+      tierStore: tiers,
+    );
+    expect(await manager.resetAll(analytics: analytics), isTrue);
+    expect(analytics.consent, isFalse);
+    expect(analytics.installId, isEmpty);
+    expect(analytics.consentProblem, isFalse);
   });
 
   test('reset clears everything but Plus and today\'s pick and hint rows',
@@ -318,6 +370,23 @@ void main() {
       expect(rules, contains('FlutterSharedPreferences'));
       expect(rules, isNot(contains('exclude domain="file" path="."')));
     }
+  });
+
+  test('release and privacy docs do not describe removed analytics', () {
+    final String release = File('RELEASE.md').readAsStringSync();
+    final String privacyMd = File('PRIVACY.md').readAsStringSync();
+    final String privacyHtml = File('docs/privacy.html').readAsStringSync();
+    expect(release, isNot(contains('duration_ms')));
+    expect(release, isNot(contains('settings_analytics_opt_out')));
+    expect(release.toLowerCase(), isNot(contains('nickname')));
+    for (final String copy in <String>[privacyMd, privacyHtml]) {
+      expect(copy, isNot(contains('switch being turned off')));
+      expect(copy, isNot(contains('exact length in milliseconds')));
+    }
+    expect(
+      File('lib/core/posthog.dart').readAsStringSync(),
+      isNot(contains('duration_ms')),
+    );
   });
 
   test('privacy copy matches the app: no nickname, reset is named', () {
