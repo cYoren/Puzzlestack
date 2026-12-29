@@ -17,8 +17,6 @@ off, and an update check once a release carries the updater.
 Puzzlestack stores a small amount of data **locally on your device only**, so the
 app can remember your progress between sessions:
 
-- A nickname you choose during onboarding (you may enter anything, including a
-  random one the app suggests).
 - Your experience points, level, solve times, and total puzzles solved.
 - Per-puzzle streaks, Daily Five completion times and streaks, and daily free
   pick and hint counters.
@@ -47,7 +45,7 @@ was finished, today's Daily Five was finished, the first puzzle you ever
 finished, the Plus sheet was shown, what came of a purchase, and the switch
 being turned off. They carry a random identifier made on this device, the app
 version, the platform and the language. A finished puzzle adds a rough duration
-bucket, how many hints it took and whether it was helped. Never a board, a seed, an answer or your nickname.
+bucket, how many hints it took and whether it was helped. Never a board, a seed or an answer.
 
 Outside the store's own billing and review prompt, this is the only network
 call the app makes. The rest of Puzzlestack plays with no connection at all.
@@ -83,7 +81,7 @@ carries an install id: a random value generated on this device and kept in the
 app's own storage, unique to this app, never linked to you and shown nowhere
 in the app, and deleted when you uninstall the app or clear its data.
 Shorebird sees the connection address as any server sees it. No account, no
-nickname, no puzzle data, nothing you type or play. If a newer version exists
+puzzle data, nothing you type or play. If a newer version exists
 it is downloaded and applied the next time you open the app. Playing offline
 is unaffected: the check fails quietly and the installed build keeps working.
 Builds older than that have no updater in them and make no such request.

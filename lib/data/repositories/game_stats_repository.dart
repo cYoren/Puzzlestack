@@ -257,6 +257,9 @@ class GameStatsRepository {
     if (milliseconds <= 0) return Future<GameStat?>.value(statFor(gameId));
     return _serialize(() async {
       if (milliseconds <= 0) return statFor(gameId);
+      // Storage that never opened cannot remember stats; the rest of the app
+      // still runs, so this is not a failed completion.
+      if (!_loaded) return statFor(gameId);
       final GameStat next = statFor(gameId).record(
         milliseconds,
         assisted: assisted,
@@ -296,6 +299,25 @@ class GameStatsRepository {
       debugPrint('GameStatsRepository write error: $error');
       return false;
     }
+  }
+
+  /// Puts one game's previous stat row back after a failed completion.
+  Future<bool> restoreStat(String gameId, GameStat oldStat) {
+    return _serialize(() async {
+      if (!_loaded) return true;
+      final Map<String, GameStat> candidate = Map<String, GameStat>.of(_stats);
+      if (oldStat.solves == 0 && oldStat.assisted == 0 && oldStat.times.isEmpty) {
+        candidate.remove(gameId);
+      } else {
+        candidate[gameId] = oldStat;
+      }
+      final bool saved = await _writeNow(_statsKey, {
+        for (final entry in candidate.entries) entry.key: entry.value.toJson(),
+      });
+      if (!saved) return false;
+      _stats = candidate;
+      return true;
+    });
   }
 
   /// Exports the readable rows for the player's backup file.

@@ -93,6 +93,7 @@ typedef PostHogSender = Future<bool> Function(Uri endpoint, String body);
 
 const String _installIdRow = 'posthog.install_id';
 const String _consentRow = 'posthog.consent';
+const String _consentFallbackRow = 'posthog.consent_fallback';
 
 /// Any property whose key looks like something a person typed or owns is
 /// dropped before the payload is built. It is applied to the properties a call
@@ -316,8 +317,10 @@ class PostHog {
     }
 
     String? storedConsent;
+    String? fallbackConsent;
     try {
       storedConsent = rows.read(_consentRow);
+      fallbackConsent = rows.read(_consentFallbackRow);
     } catch (_) {
       _consent = false;
       _consentProblem = true;
@@ -325,8 +328,10 @@ class PostHog {
       return;
     }
     // Today's default stays: a missing row means on for new and existing
-    // players. An explicit "false" is off.
-    _consent = storedConsent != 'false';
+    // players. An explicit "false" in either row is off, including a fallback
+    // saved when the first write failed.
+    _consent =
+        storedConsent != 'false' && fallbackConsent != 'false';
 
     if (!_consent) {
       // Off: keep the identity removed, never mint one while off.
@@ -420,7 +425,17 @@ class PostHog {
     }
     if (!enabled) {
       _consent = false;
-      final bool saved = await _boundedWrite(rows, _consentRow, 'false');
+      bool saved = await _boundedWrite(rows, _consentRow, 'false');
+      if (!saved) {
+        // A transient write failure gets one retry, then a fallback row so
+        // the next launch still reads off instead of resurrecting consent.
+        saved = await _boundedWrite(rows, _consentRow, 'false');
+      }
+      if (saved) {
+        await _boundedDelete(rows, _consentFallbackRow);
+      } else {
+        saved = await _boundedWrite(rows, _consentFallbackRow, 'false');
+      }
       final bool removed = await _boundedDelete(rows, _installIdRow);
       _installId = '';
       _consentProblem = !saved || !removed;
@@ -443,6 +458,16 @@ class PostHog {
       await _boundedDelete(rows, _installIdRow);
       return false;
     }
+    bool fallbackCleared = await _boundedDelete(rows, _consentFallbackRow);
+    if (!fallbackCleared) {
+      fallbackCleared = await _boundedWrite(rows, _consentFallbackRow, 'true');
+    }
+    if (!fallbackCleared) {
+      _consent = false;
+      _consentProblem = true;
+      _installId = '';
+      return false;
+    }
     _installId = fresh;
     _consent = true;
     _consentProblem = false;
@@ -461,8 +486,10 @@ class PostHog {
       return false;
     }
     final bool consentDeleted = await _boundedDelete(rows, _consentRow);
+    final bool fallbackDeleted =
+        await _boundedDelete(rows, _consentFallbackRow);
     final bool idDeleted = await _boundedDelete(rows, _installIdRow);
-    if (!consentDeleted || !idDeleted) {
+    if (!consentDeleted || !fallbackDeleted || !idDeleted) {
       _consent = false;
       _consentProblem = true;
       _installId = '';

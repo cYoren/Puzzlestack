@@ -8,6 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../data/models/user_data.dart';
 import '../data/models/game_streak.dart';
 import '../data/picks/pick_ledger.dart';
+import '../data/repositories/game_stats_repository.dart';
 import '../data/repositories/user_repository.dart';
 import '../core/posthog.dart';
 import '../core/review_prompt_service.dart';
@@ -287,6 +288,17 @@ lastStreakHitProvider = NotifierProvider<LastStreakHitNotifier, StreakHit?>(
   LastStreakHitNotifier.new,
 );
 
+/// Bumped when a finish could not be saved, so the shell can tell the player.
+class CompletionSaveFailure extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void report() => state++;
+}
+
+final NotifierProvider<CompletionSaveFailure, int> completionSaveFailureProvider =
+    NotifierProvider<CompletionSaveFailure, int>(CompletionSaveFailure.new);
+
 @Riverpod(keepAlive: true)
 class GameStreakNotifier extends _$GameStreakNotifier {
   Future<void> _queue = Future<void>.value();
@@ -465,6 +477,19 @@ class GameStreakNotifier extends _$GameStreakNotifier {
       ...state,
       gameId: candidate,
     };
+    final GameStat oldStat =
+        ref.read(gameStatsProvider)[gameId] ?? const GameStat();
+    if (elapsed != null) {
+      final bool statsSaved = await ref
+          .read(gameStatsProvider.notifier)
+          .recordChecked(gameId, elapsed, assisted: assisted);
+      if (!statsSaved) {
+        debugPrint('Completion stats for $gameId were not saved; retry later.');
+        if (assisted) GameAssist.markAssisted(gameId);
+        ref.read(completionSaveFailureProvider.notifier).report();
+        return false;
+      }
+    }
     final bool saved = await ref
         .read(userDataProvider.notifier)
         .commitCompletion(
@@ -476,9 +501,13 @@ class GameStreakNotifier extends _$GameStreakNotifier {
         );
     if (!saved) {
       debugPrint('Completion for $gameId was not saved; try again later.');
+      if (elapsed != null) {
+        await ref.read(gameStatsProvider.notifier).restore(gameId, oldStat);
+      }
       // A retry of the same assisted finish stays assisted instead of earning
       // XP or a streak it was never meant to have.
       if (assisted) GameAssist.markAssisted(gameId);
+      ref.read(completionSaveFailureProvider.notifier).report();
       return false;
     }
 
@@ -504,11 +533,6 @@ class GameStreakNotifier extends _$GameStreakNotifier {
       assisted: assisted,
       firstValue: solvedBefore == 0 && solvedAfter > 0 && !assisted,
     );
-    if (elapsed != null) {
-      await ref
-          .read(gameStatsProvider.notifier)
-          .record(gameId, elapsed, assisted: assisted);
-    }
     if (!assisted) {
       await ref.read(dailySolveProvider.notifier).record();
     }

@@ -25,16 +25,34 @@ class GameStatsNotifier extends Notifier<Map<String, GameStat>> {
   /// while there is not enough history to say anything honest.
   int? fasterThan(String gameId) => statFor(gameId).fasterThan;
 
+  /// Records one solve and answers whether the row is on disk.
+  Future<bool> recordChecked(
+    String gameId,
+    Duration elapsed, {
+    bool assisted = false,
+  }) async {
+    final GameStat? next = await GameStatsRepository.instance.recordChecked(
+      gameId,
+      elapsed,
+      assisted: assisted,
+    );
+    if (next == null) return false;
+    state = {...state, gameId: next};
+    return true;
+  }
+
   Future<void> record(
     String gameId,
     Duration elapsed, {
     bool assisted = false,
   }) async {
-    final next = await GameStatsRepository.instance.record(
-      gameId,
-      elapsed,
-      assisted: assisted,
-    );
-    state = {...state, gameId: next};
+    await recordChecked(gameId, elapsed, assisted: assisted);
+  }
+
+  /// Puts back a stat row rolled back after a failed completion.
+  Future<void> restore(String gameId, GameStat oldStat) async {
+    final bool restored =
+        await GameStatsRepository.instance.restoreStat(gameId, oldStat);
+    if (restored) state = GameStatsRepository.instance.stats;
   }
 }

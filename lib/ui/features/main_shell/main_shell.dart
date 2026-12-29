@@ -136,6 +136,26 @@ class _MainShellState extends ConsumerState<MainShell>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<int>(completionSaveFailureProvider, (int? previous, int next) {
+      if (previous == null || next <= previous) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final AppLocalizations? l10n = AppLocalizations.of(context);
+        final ScaffoldMessengerState? messenger =
+            ScaffoldMessenger.maybeOf(context);
+        if (l10n == null || messenger == null) return;
+        messenger
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(
+              key: const ValueKey<String>('completion_save_failed'),
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(seconds: 5),
+              content: Text(l10n.dailyFiveSaveFailed),
+            ),
+          );
+      });
+    });
     final Size size = MediaQuery.sizeOf(context);
     final bool wide = size.width > 600;
     // A short phone cannot spare 58dp of board for a tab bar; the deal goes

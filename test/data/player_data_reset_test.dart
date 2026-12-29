@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:puzzle/core/posthog.dart';
 import 'package:puzzle/data/daily/daily_five.dart';
 import 'package:puzzle/data/daily/daily_solves.dart';
@@ -36,6 +37,7 @@ void main() {
   late GameTierStore tiers;
 
   setUp(() async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
     dir = await Directory.systemTemp.createTemp('player-data');
     Hive.init(dir.path);
     if (!Hive.isAdapterRegistered(0)) Hive.registerAdapter(UserDataAdapter());
@@ -219,6 +221,8 @@ void main() {
     await PlusStore(plusRows).write(owned);
     await Hive.box<dynamic>('theme_settings').put('theme_mode', 'dark');
     await Hive.box<dynamic>('app_settings').put('locale_code', 'pt');
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('reviews/prompt-state-v1', '{"weight":2}');
     final PostHog analytics = await seededPostHog();
 
     final PlayerDataManager manager = PlayerDataManager(
@@ -230,6 +234,7 @@ void main() {
       now: () => now,
     );
     expect(await manager.resetAll(analytics: analytics), isTrue);
+    expect(prefs.getString('reviews/prompt-state-v1'), isNull);
 
     // Plus is kept exactly.
     expect(PlusStore(plusRows).read(), owned);
@@ -283,6 +288,7 @@ void main() {
 
   test('the export format is documented and versioned', () {
     final String doc = File('docs/EXPORT_FORMAT.md').readAsStringSync();
+    expect(File('docs/README.md').readAsStringSync(), contains('EXPORT_FORMAT.md'));
     expect(doc, contains(PlayerDataManager.exportFormat));
     expect(doc, contains('version'));
     expect(doc, contains('"version": ${PlayerDataManager.exportVersion}'));
@@ -311,6 +317,17 @@ void main() {
       final String rules = File(file).readAsStringSync();
       expect(rules, contains('FlutterSharedPreferences'));
       expect(rules, isNot(contains('exclude domain="file" path="."')));
+    }
+  });
+
+  test('privacy copy matches the app: no nickname, reset is named', () {
+    final String md = File('PRIVACY.md').readAsStringSync();
+    final String html = File('docs/privacy.html').readAsStringSync();
+    for (final String copy in <String>[md, html]) {
+      expect(copy.toLowerCase(), isNot(contains('nickname')));
+      expect(copy, isNot(contains('no delete button')));
+      expect(copy, contains('Reset all data'));
+      expect(copy, contains('Export data'));
     }
   });
 }

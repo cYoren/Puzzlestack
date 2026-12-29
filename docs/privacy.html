@@ -32,7 +32,6 @@
   <h2>What Puzzlestack stores</h2>
   <p>Puzzlestack stores a small amount of data <strong>locally on your device only</strong>, so the app can remember your progress between sessions:</p>
   <ul>
-    <li>A nickname you choose during onboarding (you may enter anything, including a random one the app suggests).</li>
     <li>Your experience points, level, solve times and total puzzles solved.</li>
     <li>Per-puzzle streaks, Daily Five completion times and streaks, and daily free pick and hint counters.</li>
     <li>Your favourite and hidden puzzles, saved difficulty choices, app settings such as theme, and whether your device owns Puzzlestack Plus.</li>
@@ -41,7 +40,7 @@
 
   <h2>Usage analytics</h2>
   <p>We use PostHog (PostHog, Inc., USA) to understand how Puzzlestack is used, for example which puzzles are opened and where people stop. PostHog receives anonymous usage events, never your name, your email, anything you type or a board. The app does not send your IP address; PostHog sees the connection address as any server does, and we do not use it to identify anyone. Data is transferred to the USA under the EU Standard Contractual Clauses. You can turn this off in Settings, under Privacy, with &quot;Share anonymous usage data&quot;.</p>
-  <p>The events are a short list: the app was opened, a puzzle was opened, a puzzle was finished, today's Daily Five was finished, the first puzzle you ever finished, the Plus sheet was shown, and what came of a purchase. They carry a random identifier made on this device, the app version, the platform and the language. A finished puzzle adds a rough duration bucket, how many hints it took and whether it was helped. Never a board, a seed, an answer or your nickname.</p>
+  <p>The events are a short list: the app was opened, a puzzle was opened, a puzzle was finished, today's Daily Five was finished, the first puzzle you ever finished, the Plus sheet was shown, and what came of a purchase. They carry a random identifier made on this device, the app version, the platform and the language. A finished puzzle adds a rough duration bucket, how many hints it took and whether it was helped. Never a board, a seed or an answer.</p>
   <p>Outside the store's own billing, the review prompt and the update check described further down, this is the only network call the app makes. The rest of Puzzlestack plays with no connection at all.</p>
 
   <h2>The website</h2>
@@ -51,7 +50,7 @@
   <p>Puzzlestack offers one optional, one-time purchase (<code>Puzzlestack Plus</code>). When you buy or restore Puzzlestack Plus, the payment and receipt check are processed directly by Apple (App Store) or Google (Google Play) under their respective privacy policies. Puzzlestack never receives your name, billing address or payment details, and records only a local unlock flag on your device.</p>
 
   <h2>App updates</h2>
-  <p>From the release that ships with the update service, Puzzlestack asks Shorebird (Shorebird, Inc., USA) at launch whether a newer version of its own Dart code exists for the build you have installed. The request carries the app id, the app version, the platform and architecture, the update channel, the release the build came from and the patch you are running, if any. It also carries an install id: a random value generated on this device and kept in the app's own storage, unique to this app, never linked to you and shown nowhere in the app, and deleted when you uninstall the app or clear its data. Shorebird sees the connection address as any server sees it. No account, no nickname, no puzzle data, nothing you type or play. If a newer version exists it is downloaded and applied the next time you open the app. Playing offline is unaffected: the check fails quietly and the installed build keeps working. Builds older than that have no updater in them and make no such request.</p>
+  <p>From the release that ships with the update service, Puzzlestack asks Shorebird (Shorebird, Inc., USA) at launch whether a newer version of its own Dart code exists for the build you have installed. The request carries the app id, the app version, the platform and architecture, the update channel, the release the build came from and the patch you are running, if any. It also carries an install id: a random value generated on this device and kept in the app's own storage, unique to this app, never linked to you and shown nowhere in the app, and deleted when you uninstall the app or clear its data. Shorebird sees the connection address as any server sees it. No account, no puzzle data, nothing you type or play. If a newer version exists it is downloaded and applied the next time you open the app. Playing offline is unaffected: the check fails quietly and the installed build keeps working. Builds older than that have no updater in them and make no such request.</p>
 
   <h2>What Puzzlestack does not do</h2>
   <ul>
@@ -65,7 +64,7 @@
   <h2 id="deleting-your-data">Deleting your data</h2>
   <p>All your progress is held in the app's own private storage. Uninstalling the app, or clearing its storage through your device's settings, permanently deletes everything listed above. No copy of it is retained anywhere else.</p>
   <p>Settings &gt; Your data &gt; Reset all data deletes your progress, streaks, statistics, saved game state, Daily Five, settings, usage consent and the statistics identity. Puzzlestack Plus and today's free pick and hint counters stay, so a reset never removes a paid purchase or hands out new free uses for the same day.</p>
-  <p>The usage events are different. They carry only the random install id, never a name or an email, and no screen in the app shows that id, so a request cannot be matched to a stored event. If you ask us to erase them, we answer as best we can with nothing to look up. What does stop the events is in your hands: switching analytics off in Settings stops everything further, and uninstalling removes the id from the device. There is no delete button in the app and no web form.</p>
+  <p>The usage events are different. They carry only the random install id, never a name or an email, and no screen in the app shows that id, so a request cannot be matched to a stored event. If you ask us to erase them, we answer as best we can with nothing to look up. What does stop the events is in your hands: switching analytics off in Settings stops everything further, and uninstalling removes the id from the device. Reset all data in Settings clears your local progress and starts a new statistics identity. There is no web form.</p>
 
   <h2>Links to other sites</h2>
   <p>Some screens link out to external pages, such as the project's source repository on GitHub or its store listing. Opening one hands off to your browser or store app, and those services have their own privacy policies. This policy covers the app and its own website, not the pages they link to.</p>

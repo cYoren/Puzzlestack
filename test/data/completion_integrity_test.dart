@@ -1,13 +1,17 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:puzzle/data/repositories/game_stats_repository.dart';
 import 'package:puzzle/data/daily/daily_five.dart';
 import 'package:puzzle/data/key_value_store.dart';
 import 'package:puzzle/data/models/game_streak.dart';
 import 'package:puzzle/data/models/user_data.dart';
 import 'package:puzzle/data/repositories/user_repository.dart';
 import 'package:puzzle/providers/daily_five_providers.dart';
+import 'package:puzzle/providers/game_stats_provider.dart';
 import 'package:puzzle/providers/pick_providers.dart';
 import 'package:puzzle/providers/user_providers.dart';
 import 'package:puzzle/utils/game_assist_state.dart';
@@ -125,6 +129,7 @@ void main() {
     final bool first =
         await c.read(gameStreakProvider.notifier).completeGame('sudoku', at: at);
     expect(first, isFalse);
+    expect(c.read(completionSaveFailureProvider), 1);
     expect(c.read(userDataProvider).totalSolved, 0);
     expect(c.read(userDataProvider).xp, 0);
     expect(c.read(gameStreakProvider.notifier).getStreak('sudoku').currentStreak, 0);
@@ -239,6 +244,45 @@ void main() {
     expect(c.read(gameStreakProvider.notifier).getStreak('old').currentStreak, 0);
     expect(c.read(gameStreakProvider.notifier).getStreak('future').currentStreak, 4);
     expect(c.read(gameStreakProvider.notifier).getStreak('future').solvedToday, isTrue);
+  });
+
+
+  test('a failed stats write aborts the finish and retry saves once',
+      () async {
+    final Directory dir =
+        await Directory.systemTemp.createTemp('completion-stats');
+    Hive.init(dir.path);
+    if (!Hive.isAdapterRegistered(0)) Hive.registerAdapter(UserDataAdapter());
+    if (!Hive.isAdapterRegistered(1)) {
+      Hive.registerAdapter(GameStreakAdapter());
+    }
+    addTearDown(() async {
+      await Hive.close();
+      if (dir.existsSync()) await dir.delete(recursive: true);
+    });
+    await GameStatsRepository.instance.init();
+    final Box<dynamic> box =
+        Hive.box<dynamic>(GameStatsRepository.boxName);
+    await box.close();
+
+    final _MemoryUserRepository repository = _MemoryUserRepository();
+    final ProviderContainer c = _container(repository);
+    final at = DateTime(2026, 12, 20, 10);
+    expect(
+      await c.read(gameStreakProvider.notifier).completeGame('sudoku', at: at),
+      isFalse,
+    );
+    expect(c.read(userDataProvider).totalSolved, 0);
+    expect(c.read(completionSaveFailureProvider), 1);
+    expect(c.read(gameStreakProvider.notifier).getStreak('sudoku').currentStreak, 0);
+
+    await Hive.openBox<dynamic>(GameStatsRepository.boxName);
+    expect(
+      await c.read(gameStreakProvider.notifier).completeGame('sudoku', at: at),
+      isTrue,
+    );
+    expect(c.read(userDataProvider).totalSolved, 1);
+    expect(c.read(gameStatsProvider)['sudoku']?.solves, 1);
   });
 
   group('Daily Five integrity', () {

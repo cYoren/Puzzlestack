@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:hive_ce/hive.dart';
 
 import '../core/posthog.dart';
+import '../core/review_prompt_service.dart';
 import 'daily/daily_five.dart';
 import 'daily/daily_solves.dart';
 import 'deal_preferences.dart';
@@ -143,6 +144,7 @@ class PlayerDataManager {
         _clearSettingsBox ?? _clearBox;
     ok = await clearBox(_themeBox) && ok;
     ok = await clearBox(_localeBox) && ok;
+    ok = await ReviewPromptService.reset() && ok;
     ok = await analytics.resetIdentity() && ok;
 
     // The Plus row is never touched; verify it survived this reset.

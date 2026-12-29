@@ -87,13 +87,13 @@ class ReviewPromptService {
     await _write(state);
   }
 
-  /// Wipe all state. Only for tests and "reset progress" menu items.
-  static Future<void> reset() async {
+  /// Wipe all state. Used by the full reset in Settings.
+  static Future<bool> reset() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_stateKey);
+      return await prefs.remove(_stateKey);
     } catch (_) {
-      // Nothing to do — the next read falls back to a fresh state.
+      return false;
     }
   }
 

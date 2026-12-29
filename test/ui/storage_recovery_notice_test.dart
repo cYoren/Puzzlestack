@@ -34,6 +34,41 @@ void main() {
     await Hive.close();
   });
 
+  testWidgets('a failed completion save tells the player', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          userRepositoryProvider.overrideWithValue(_FakeUserRepository()),
+          pickStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+        ],
+        child: MaterialApp(
+          theme: DesignSystem.lightTheme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const MainShell(),
+        ),
+      ),
+    );
+    await tester.pump();
+    final ProviderContainer container = ProviderScope.containerOf(
+      tester.element(find.byType(MainShell)),
+      listen: false,
+    );
+    container.read(completionSaveFailureProvider.notifier).report();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(
+      find.byKey(const ValueKey<String>('completion_save_failed')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+  });
+
   for (final (String name, Size size) in <(String, Size)>[
     ('phone', const Size(390, 844)),
     ('tablet', const Size(900, 1600)),

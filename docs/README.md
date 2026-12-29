@@ -25,6 +25,7 @@ line and no row here is unverified: check it against code before citing it.
 | `../SCREENSHOTS.md` | Store screenshot capture and framing |
 | `../SECURITY.md` | Security policy (supported-version table stale against 1.1.1, verify) |
 | `../PRIVACY.md` | Privacy policy text, paired with `privacy.html` in this folder |
+| `EXPORT_FORMAT.md` | Settings export file envelope, version and reset rules |
 | `../papercuts.md` | Codebase and machine traps |
 | `PRODUCT.md` | Direction, audience, business model |
 | `PUZZLE-BAR.md` | The ten checks a game passes to be dealt |
