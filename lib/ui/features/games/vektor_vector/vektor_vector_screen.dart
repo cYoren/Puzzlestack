@@ -427,5 +427,11 @@ class VectorGridPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant VectorGridPainter oldDelegate) =>
+      u != oldDelegate.u ||
+      v != oldDelegate.v ||
+      scaleA != oldDelegate.scaleA ||
+      scaleB != oldDelegate.scaleB ||
+      target != oldDelegate.target ||
+      isDark != oldDelegate.isDark;
 }

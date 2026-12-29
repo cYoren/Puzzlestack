@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
@@ -525,5 +526,8 @@ class _SymbolShapePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _SymbolShapePainter oldDelegate) =>
+      !listEquals(points, oldDelegate.points) ||
+      angle != oldDelegate.angle ||
+      color != oldDelegate.color;
 }

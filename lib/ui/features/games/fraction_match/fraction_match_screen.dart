@@ -183,8 +183,12 @@ class FractionPainter extends CustomPainter {
   final BuildContext context;
   final int numerator;
   final int denominator;
+  final ColorScheme colorScheme;
+  final bool isDark;
 
-  FractionPainter(this.context, this.numerator, this.denominator);
+  FractionPainter(this.context, this.numerator, this.denominator)
+      : colorScheme = Theme.of(context).colorScheme,
+        isDark = Theme.of(context).brightness == Brightness.dark;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -229,5 +233,9 @@ class FractionPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant FractionPainter oldDelegate) =>
+      numerator != oldDelegate.numerator ||
+      denominator != oldDelegate.denominator ||
+      colorScheme != oldDelegate.colorScheme ||
+      isDark != oldDelegate.isDark;
 }

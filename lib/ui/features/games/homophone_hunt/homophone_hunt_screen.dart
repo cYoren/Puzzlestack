@@ -127,7 +127,7 @@ class _HomophoneHuntScreenState extends ConsumerState<HomophoneHuntScreen> {
                           child: Text(
                             option,
                             style: TextStyle(
-                              color: DesignSystem.onColor(buttonColor ?? DesignSystem.gameBlue),
+                              color: DesignSystem.onColor(buttonColor),
                               fontSize: 20,
                               fontWeight: FontWeight.w900,
                             ),

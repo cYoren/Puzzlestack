@@ -243,5 +243,9 @@ class SilhouettePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant SilhouettePainter oldDelegate) =>
+      !identical(cubes, oldDelegate.cubes) ||
+      isWireframe != oldDelegate.isWireframe ||
+      onSurfaceColor != oldDelegate.onSurfaceColor ||
+      primaryColor != oldDelegate.primaryColor;
 }

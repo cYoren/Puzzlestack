@@ -343,5 +343,8 @@ class ScalePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant ScalePainter oldDelegate) => true;
+  bool shouldRepaint(covariant ScalePainter oldDelegate) =>
+      targetWeight != oldDelegate.targetWeight ||
+      currentWeight != oldDelegate.currentWeight ||
+      isDark != oldDelegate.isDark;
 }

@@ -346,5 +346,6 @@ class GraphPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant GraphPainter oldDelegate) => true;
+  bool shouldRepaint(covariant GraphPainter oldDelegate) =>
+      selectedPoint != oldDelegate.selectedPoint || isDark != oldDelegate.isDark;
 }

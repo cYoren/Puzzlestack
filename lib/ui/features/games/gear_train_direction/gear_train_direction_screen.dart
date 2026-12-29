@@ -390,5 +390,7 @@ class _GearTrainPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _GearTrainPainter oldDelegate) =>
+      !identical(puzzle, oldDelegate.puzzle) ||
+      colorScheme != oldDelegate.colorScheme;
 }

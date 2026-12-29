@@ -357,5 +357,9 @@ class _WireframePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _WireframePainter oldDelegate) =>
+      yawAngleRad != oldDelegate.yawAngleRad ||
+      color != oldDelegate.color ||
+      !identical(vertices, oldDelegate.vertices) ||
+      !identical(edges, oldDelegate.edges);
 }

@@ -1,4 +1,5 @@
 import 'package:puzzle/l10n/app_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../providers/user_providers.dart';
@@ -184,5 +185,24 @@ class TanglePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant TanglePainter oldDelegate) => true;
+  bool shouldRepaint(covariant TanglePainter oldDelegate) {
+    if (draggingNodeId != oldDelegate.draggingNodeId ||
+        isSolved != oldDelegate.isSolved ||
+        onSurfaceColor != oldDelegate.onSurfaceColor ||
+        primaryColor != oldDelegate.primaryColor ||
+        !setEquals(
+          intersectingEdgeIndices,
+          oldDelegate.intersectingEdgeIndices,
+        ) ||
+        !identical(edges, oldDelegate.edges) ||
+        nodes.length != oldDelegate.nodes.length) {
+      return true;
+    }
+    for (int i = 0; i < nodes.length; i++) {
+      final node = nodes[i];
+      final old = oldDelegate.nodes[i];
+      if (node.id != old.id || node.position != old.position) return true;
+    }
+    return false;
+  }
 }

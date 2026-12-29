@@ -29,22 +29,20 @@ class UserRepository {
   /// Opens every box. A box that cannot be opened never stops the launch: its
   /// rows read as empty, its saves fail, and the player is told.
   Future<void> init() async {
-    final Box<UserData>? users = await openHiveBoxSafely<UserData>(
-      userDataBoxName,
-    );
-    final Box<GameStreak>? streaks = await openHiveBoxSafely<GameStreak>(
-      gameStreakBoxName,
-    );
-    final Box<dynamic>? meta = await openHiveBoxSafely<dynamic>(metaBoxName);
+    // The three boxes are independent files: open them together so launch pays
+    // for the slowest open rather than the sum of all three.
+    final (Box<UserData>? users, Box<GameStreak>? streaks, Box<dynamic>? meta) =
+        await (
+          openHiveBoxSafely<UserData>(userDataBoxName),
+          openHiveBoxSafely<GameStreak>(gameStreakBoxName),
+          openHiveBoxSafely<dynamic>(metaBoxName),
+        ).wait;
 
     // Compacting only saves space. Hive keeps the old file when it fails.
-    for (final Box<dynamic>? box in <Box<dynamic>?>[users, streaks]) {
-      try {
-        await box?.compact();
-      } catch (error) {
-        debugPrint('UserRepository could not compact "${box?.name}": $error');
-      }
-    }
+    await Future.wait(<Future<void>>[
+      _compact(users),
+      _compact(streaks),
+    ]);
 
     // Reading every row once reports damage at launch, before the first save.
     getUserData();
@@ -61,6 +59,15 @@ class UserRepository {
       } catch (error) {
         debugPrint('UserRepository could not save schema version: $error');
       }
+    }
+  }
+
+  Future<void> _compact<T>(Box<T>? box) async {
+    if (box == null) return;
+    try {
+      await box.compact();
+    } catch (error) {
+      debugPrint('UserRepository could not compact "${box.name}": $error');
     }
   }
 

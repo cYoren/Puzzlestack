@@ -1,6 +1,7 @@
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../providers/user_providers.dart';
@@ -114,6 +115,8 @@ class MirrorTracingPainter extends CustomPainter {
   final List<bool> segmentsVisited;
   final int activeSegmentIndex;
   final BuildContext context;
+  final ColorScheme colorScheme;
+  final bool isDark;
 
   MirrorTracingPainter({
     required this.targetPath,
@@ -123,7 +126,8 @@ class MirrorTracingPainter extends CustomPainter {
     required this.segmentsVisited,
     required this.activeSegmentIndex,
     required this.context,
-  });
+  })  : colorScheme = Theme.of(context).colorScheme,
+        isDark = Theme.of(context).brightness == Brightness.dark;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -201,5 +205,13 @@ class MirrorTracingPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant MirrorTracingPainter oldDelegate) =>
+      currentTouch != oldDelegate.currentTouch ||
+      canvasSize != oldDelegate.canvasSize ||
+      activeSegmentIndex != oldDelegate.activeSegmentIndex ||
+      colorScheme != oldDelegate.colorScheme ||
+      isDark != oldDelegate.isDark ||
+      !listEquals(targetPath, oldDelegate.targetPath) ||
+      !listEquals(userTrace, oldDelegate.userTrace) ||
+      !listEquals(segmentsVisited, oldDelegate.segmentsVisited);
 }

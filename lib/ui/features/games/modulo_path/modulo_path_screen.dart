@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
@@ -348,7 +349,11 @@ class PathPainter extends CustomPainter {
   final double cellSize;
   final Color color;
 
-  PathPainter({required this.path, required this.cellSize, required this.color});
+  PathPainter({
+    required List<Point<int>> path,
+    required this.cellSize,
+    required this.color,
+  }) : path = List<Point<int>>.of(path);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -373,5 +378,8 @@ class PathPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant PathPainter oldDelegate) => true;
+  bool shouldRepaint(covariant PathPainter oldDelegate) =>
+      cellSize != oldDelegate.cellSize ||
+      color != oldDelegate.color ||
+      !listEquals(path, oldDelegate.path);
 }

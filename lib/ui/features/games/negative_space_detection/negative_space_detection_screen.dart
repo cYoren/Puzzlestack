@@ -303,7 +303,10 @@ class ShapePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant ShapePainter oldDelegate) =>
+      shape != oldDelegate.shape ||
+      color != oldDelegate.color ||
+      fill != oldDelegate.fill;
 }
 
 // Fixed the extension above to use dart:math
@@ -334,5 +337,6 @@ class NegativeSpacePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant NegativeSpacePainter oldDelegate) =>
+      shape != oldDelegate.shape || color != oldDelegate.color;
 }

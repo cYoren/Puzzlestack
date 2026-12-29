@@ -2,6 +2,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
 
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../providers/user_providers.dart';
@@ -360,7 +361,10 @@ class FoldStepPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant FoldStepPainter oldDelegate) =>
+      !listEquals(folds, oldDelegate.folds) ||
+      stepIndex != oldDelegate.stepIndex ||
+      colorScheme != oldDelegate.colorScheme;
 }
 
 class PunchStepPainter extends CustomPainter {
@@ -410,5 +414,8 @@ class PunchStepPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant PunchStepPainter oldDelegate) =>
+      !listEquals(folds, oldDelegate.folds) ||
+      punch != oldDelegate.punch ||
+      colorScheme != oldDelegate.colorScheme;
 }

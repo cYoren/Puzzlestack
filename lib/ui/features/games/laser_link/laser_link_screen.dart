@@ -213,7 +213,8 @@ class PathPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant PathPainter oldDelegate) =>
+      gridSize != oldDelegate.gridSize || path != oldDelegate.path;
 }
 
 class SourceTargetPainter extends CustomPainter {

@@ -359,5 +359,6 @@ class TunnelBackgroundPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant TunnelBackgroundPainter oldDelegate) =>
+      value != oldDelegate.value || isDark != oldDelegate.isDark;
 }
