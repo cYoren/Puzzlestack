@@ -408,6 +408,33 @@ class UserRepository {
     }
   }
 
+  Future<bool> resetAll() async {
+    try {
+      final userBox = Hive.isBoxOpen(userDataBoxName)
+          ? Hive.box<UserData>(userDataBoxName)
+          : await Hive.openBox<UserData>(userDataBoxName);
+      final streakBox = Hive.isBoxOpen(gameStreakBoxName)
+          ? Hive.box<GameStreak>(gameStreakBoxName)
+          : await Hive.openBox<GameStreak>(gameStreakBoxName);
+      final metaBox = Hive.isBoxOpen(_metaBoxName)
+          ? Hive.box<dynamic>(_metaBoxName)
+          : await Hive.openBox<dynamic>(_metaBoxName);
+      await userBox.clear();
+      await streakBox.clear();
+      await metaBox.clear();
+      await userBox.flush();
+      await streakBox.flush();
+      await metaBox.put(_versionKey, _currentSchemaVersion);
+      await metaBox.flush();
+      _hadDamage = false;
+      _blockWrites = false;
+      return true;
+    } catch (e) {
+      debugPrint('resetAll error: $e');
+      return false;
+    }
+  }
+
   Future<bool> clearAll() async {
     try {
       final userBox = Hive.box<UserData>(userDataBoxName);

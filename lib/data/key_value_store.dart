@@ -22,6 +22,17 @@ abstract class KeyValueStore {
   Future<bool> delete(String key);
 }
 
+/// Removes every row of [store] except [keepKeys], and answers whether all of
+/// them are gone. Stores that cannot list rows answer false rather than guess.
+Future<bool> clearKeyValueStoreExcept(
+  KeyValueStore store,
+  Set<String> keepKeys,
+) async {
+  if (store is HiveKeyValueStore) return store.clearExcept(keepKeys);
+  if (store is MemoryKeyValueStore) return store.clearExcept(keepKeys);
+  return false;
+}
+
 /// A store in memory only. The default in tests, and the fallback when storage
 /// could not be opened: the app still works, it just cannot remember.
 ///
@@ -44,6 +55,11 @@ class MemoryKeyValueStore implements KeyValueStore {
   @override
   Future<bool> delete(String key) async {
     _rows.remove(key);
+    return true;
+  }
+
+  Future<bool> clearExcept(Set<String> keepKeys) async {
+    _rows.removeWhere((String key, Object? _) => !keepKeys.contains(key));
     return true;
   }
 }
@@ -119,6 +135,23 @@ class HiveKeyValueStore implements KeyValueStore {
       return true;
     } catch (error) {
       debugPrint('Hive could not delete "$key": $error');
+      return false;
+    }
+  }
+
+  Future<bool> clearExcept(Set<String> keepKeys) async {
+    try {
+      final List<dynamic> keys = _box.keys.toList();
+      for (final dynamic key in keys) {
+        if (key is String && keepKeys.contains(key)) continue;
+        await _box.delete(key);
+      }
+      await _box.flush();
+      return !_box.keys.any(
+        (dynamic key) => key is! String || !keepKeys.contains(key),
+      );
+    } catch (error) {
+      debugPrint('Hive could not clear rows: $error');
       return false;
     }
   }

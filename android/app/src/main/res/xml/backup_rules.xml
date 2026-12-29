@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and below. Progress and Plus (Hive boxes in files) stay in the
+     backup; SharedPreferences holds the usage consent and statistics install
+     id, so that file is left out. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    <exclude domain="file" path="datastore/FlutterSharedPreferences.preferences_pb" />
+</full-backup-content>

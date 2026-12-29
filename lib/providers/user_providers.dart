@@ -44,6 +44,11 @@ class UserDataNotifier extends _$UserDataNotifier {
     return turn;
   }
 
+  /// Re-reads after a full reset.
+  void reload() {
+    state = ref.read(userRepositoryProvider).getUserData();
+  }
+
   int calculateLevel(int xp) {
     if (xp <= 0) return 1;
     var level = (pow(xp / 100, 1 / 2.04).floor() + 1).clamp(1, 100);
@@ -336,6 +341,12 @@ class GameStreakNotifier extends _$GameStreakNotifier {
         if (saved) state = updated;
       }
     });
+  }
+
+  /// Re-reads after a full reset.
+  void reload() {
+    final streaks = ref.read(userRepositoryProvider).getAllGameStreaks();
+    state = {for (final s in streaks) s.gameId: s};
   }
 
   GameStreak getStreak(String gameId) {

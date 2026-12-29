@@ -15,6 +15,9 @@ class GameStatsNotifier extends Notifier<Map<String, GameStat>> {
   @override
   Map<String, GameStat> build() => GameStatsRepository.instance.stats;
 
+  /// Re-reads after a full reset.
+  void reload() => state = GameStatsRepository.instance.stats;
+
   GameStat statFor(String gameId) =>
       state[gameId] ?? GameStatsRepository.instance.statFor(gameId);
 

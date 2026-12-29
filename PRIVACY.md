@@ -2,7 +2,7 @@
 
 # Privacy Policy for Puzzlestack
 
-**Last updated: 23 November 2026**
+**Last updated: 29 December 2026**
 
 Published at <https://cyoren.github.io/Puzzlestack/privacy.html>. The published page is
 `docs/privacy.html`; change both together.
@@ -26,8 +26,11 @@ app can remember your progress between sessions:
   as theme, and whether your device owns Puzzlestack Plus.
 
 This data never leaves your device. It is not uploaded to us or to anyone else,
-because Puzzlestack has no server to upload it to. The games you open and finish
-are counted anonymously; that is the next section.
+because Puzzlestack has no server to upload it to. Android cloud backup and
+device transfer keep your progress and Plus, and leave out the usage consent
+and statistics install id. Settings > Your data > Export data writes a copy of
+your progress to a file you choose. The games you open and finish are counted
+anonymously; that is the next section.
 
 ## Usage analytics
 
@@ -99,6 +102,12 @@ Builds older than that have no updater in them and make no such request.
 All your progress is held in the app's own private storage. Uninstalling the
 app, or clearing its storage through your device's settings, permanently
 deletes everything listed above. No copy of it is retained anywhere else.
+
+Settings > Your data > Reset all data deletes your progress, streaks,
+statistics, saved game state, Daily Five, settings, usage consent and the
+statistics identity. Puzzlestack Plus and today's free pick and hint counters
+stay, so a reset never removes a paid purchase or hands out new free uses for
+the same day.
 
 The usage events are different. They carry only the random install id, never a
 name or an email, and no screen in the app shows that id, so a request cannot be

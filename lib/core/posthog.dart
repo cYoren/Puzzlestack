@@ -449,6 +449,42 @@ class PostHog {
     return true;
   }
 
+  /// Resets consent and the install id to a fresh install: both rows are
+  /// removed and a new identity is saved under the default consent. Answers
+  /// whether every step is durable.
+  Future<bool> resetIdentity() async {
+    final PostHogStorage? rows = _storage;
+    if (rows == null) {
+      _consent = false;
+      _consentProblem = true;
+      _installId = '';
+      return false;
+    }
+    final bool consentDeleted = await _boundedDelete(rows, _consentRow);
+    final bool idDeleted = await _boundedDelete(rows, _installIdRow);
+    if (!consentDeleted || !idDeleted) {
+      _consent = false;
+      _consentProblem = true;
+      _installId = '';
+      return false;
+    }
+    final String fresh = _newId();
+    final bool idSaved = await _boundedWrite(rows, _installIdRow, fresh);
+    final bool consentSaved =
+        idSaved && await _boundedWrite(rows, _consentRow, 'true');
+    if (!idSaved || !consentSaved) {
+      _consent = false;
+      _consentProblem = true;
+      _installId = '';
+      await _boundedDelete(rows, _installIdRow);
+      return false;
+    }
+    _installId = fresh;
+    _consent = true;
+    _consentProblem = false;
+    return true;
+  }
+
   /// A board became visible. Resets the hint count for it.
   void boardStarted({required String gameId, String? difficulty}) {
     _boardHints = 0;

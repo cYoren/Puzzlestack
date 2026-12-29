@@ -161,7 +161,7 @@ class GameStatsRepository {
   Set<String> _seen = <String>{};
   bool _loaded = false;
   bool _hadDamage = false;
-  Future<void> _writes = Future<void>.value();
+  Future<void>? _writes;
 
   bool get isReady => _loaded;
 
@@ -228,8 +228,13 @@ class GameStatsRepository {
   bool get hasAnySeen => _seen.isNotEmpty;
 
   Future<T> _serialize<T>(Future<T> Function() work) {
-    final Future<T> turn = _writes.then((_) => work());
-    _writes = turn.then<void>((_) {}, onError: (Object _) {});
+    final Future<void> tail = _writes ?? Future<void>.value();
+    final Future<T> turn = tail.then((_) => work());
+    late final Future<void> queued;
+    queued = turn.then<void>((_) {}, onError: (Object _) {}).whenComplete(() {
+      if (identical(_writes, queued)) _writes = null;
+    });
+    _writes = queued;
     return turn;
   }
 
