@@ -168,6 +168,7 @@ void main() {
     // event in the wire is the launch `start()` reports.
     wire.bodies.clear();
     await _start(analytics, nativeVersion: _storeBuild);
+    await pumpEventQueue();
     expect(wire.bodies, hasLength(1));
     expect(wire.properties.single['app_version'], _storeBuild);
   });
@@ -242,6 +243,7 @@ void main() {
       'token': 'abc',
       'screen': 'settings',
     });
+    await pumpEventQueue();
 
     final List<String> events = wire.events
         .map((Map<String, Object?> e) => e['event'] as String)
@@ -382,6 +384,7 @@ void main() {
     expect(storage.read('posthog.install_id'), 'install-2');
     expect(storage.read('posthog.consent'), 'true');
     analytics.capture('after_on');
+    await pumpEventQueue();
     expect(wire.events.single['distinct_id'], 'install-2');
   });
 
@@ -409,6 +412,7 @@ void main() {
     final MemoryPostHogStorage storage = MemoryPostHogStorage();
     final PostHog analytics = _postHog(wire);
     await _start(analytics, storage: storage);
+    await pumpEventQueue();
     expect(analytics.consent, isTrue);
     expect(analytics.consentProblem, isFalse);
     expect(wire.events.single['event'], 'app_opened');
@@ -423,6 +427,20 @@ void main() {
     expect(analytics.consent, isFalse);
     expect(analytics.consentProblem, isTrue);
     expect(analytics.installId, isEmpty);
+    expect(wire.bodies, isEmpty);
+  });
+
+  test('a capture queued before off is rechecked and dropped', () async {
+    final _FakeWire wire = _FakeWire();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage();
+    final PostHog analytics = _postHog(wire);
+    await _start(analytics, storage: storage);
+    await pumpEventQueue();
+    wire.bodies.clear();
+
+    analytics.capture('queued');
+    await analytics.setConsent(false);
+    await pumpEventQueue();
     expect(wire.bodies, isEmpty);
   });
 

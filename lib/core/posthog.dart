@@ -539,7 +539,9 @@ class PostHog {
       'timestamp': _clock().toUtc().toIso8601String(),
       'properties': payload,
     };
-    unawaited(_post(<Map<String, Object?>>[entry]));
+    scheduleMicrotask(() {
+      unawaited(_post(<Map<String, Object?>>[entry]));
+    });
   }
 
   Future<void> _post(List<Map<String, Object?>> batch) async {

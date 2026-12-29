@@ -114,6 +114,33 @@ void main() {
     expect(damagedKeys.length, greaterThanOrEqualTo(2));
   });
 
+
+  test('an already-current schema still validates and repairs damaged rows',
+      () async {
+    final Box<dynamic> meta = await Hive.openBox<dynamic>('app_meta');
+    await meta.put('schema_version', 1);
+    await meta.close();
+    final Box<GameStreak> streaks = await Hive.openBox<GameStreak>(
+      UserRepository.gameStreakBoxName,
+    );
+    await streaks.put(
+      'sudoku',
+      GameStreak(
+        gameId: 'sudoku',
+        currentStreak: -2,
+        lastSolvedDate: DateTime(2026, 12, 20),
+        solvedToday: true,
+      ),
+    );
+    await streaks.close();
+
+    final UserRepository repository = UserRepository();
+    await repository.init();
+
+    expect(repository.hadDamagedData, isTrue);
+    expect(repository.getGameStreak('sudoku').currentStreak, 0);
+  });
+
   test('a non-integer schema version does not brick startup', () async {
     final Box<dynamic> meta = await Hive.openBox<dynamic>('app_meta');
     await meta.put('schema_version', 'oops');

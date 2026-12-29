@@ -138,6 +138,28 @@ void main() {
     expect(repository.streaks['sudoku']!.currentStreak, 1);
   });
 
+
+  test('a failed assisted save retries as assisted', () async {
+    final _MemoryUserRepository repository = _MemoryUserRepository()
+      ..failCompletion = true;
+    final ProviderContainer c = _container(repository);
+    final at = DateTime(2026, 12, 20, 10);
+    GameAssist.markAssisted('sudoku');
+    expect(
+      await c.read(gameStreakProvider.notifier).completeGame('sudoku', at: at),
+      isFalse,
+    );
+    expect(c.read(userDataProvider).totalSolved, 0);
+    repository.failCompletion = false;
+    expect(
+      await c.read(gameStreakProvider.notifier).completeGame('sudoku', at: at),
+      isTrue,
+    );
+    expect(c.read(userDataProvider).totalSolved, 1);
+    expect(c.read(userDataProvider).xp, 0);
+    expect(c.read(gameStreakProvider.notifier).getStreak('sudoku').currentStreak, 0);
+  });
+
   test('midnight, a new day and a clock set back', () async {
     final _MemoryUserRepository repository = _MemoryUserRepository();
     final ProviderContainer c = _container(repository);

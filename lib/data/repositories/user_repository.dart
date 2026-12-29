@@ -92,13 +92,15 @@ class UserRepository {
       _blockWrites = true;
       return;
     }
+    // Validate every launch, not only a schema bump: an installed app whose
+    // version row is already current can still hold a row damaged later.
+    if (userBox != null) {
+      await _validateUserBox(userBox, metaBox);
+    }
+    if (streakBox != null) {
+      await _validateStreakBox(streakBox, metaBox);
+    }
     if (version < _currentSchemaVersion) {
-      if (userBox != null) {
-        await _validateUserBox(userBox, metaBox);
-      }
-      if (streakBox != null) {
-        await _validateStreakBox(streakBox, metaBox);
-      }
       try {
         await metaBox.put(_versionKey, _currentSchemaVersion);
         await metaBox.flush();
@@ -376,6 +378,9 @@ class UserRepository {
         if (userBox != null) {
           if (oldData != null) {
             await userBox.put('current', oldData);
+            await userBox.flush();
+          } else if (userBox.containsKey('current')) {
+            await userBox.delete('current');
             await userBox.flush();
           }
         }

@@ -476,6 +476,9 @@ class GameStreakNotifier extends _$GameStreakNotifier {
         );
     if (!saved) {
       debugPrint('Completion for $gameId was not saved; try again later.');
+      // A retry of the same assisted finish stays assisted instead of earning
+      // XP or a streak it was never meant to have.
+      if (assisted) GameAssist.markAssisted(gameId);
       return false;
     }
 

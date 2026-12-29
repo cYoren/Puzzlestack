@@ -73,8 +73,8 @@ void main() {
 
     final String privacyMd = File('PRIVACY.md').readAsStringSync();
     final String privacyHtml = File('docs/privacy.html').readAsStringSync();
-    expect(privacyMd, contains('Last updated: 23 November 2026'));
-    expect(privacyHtml, contains('Last updated: 23 November 2026'));
+    expect(privacyMd, contains('Last updated: 29 December 2026'));
+    expect(privacyHtml, contains('Last updated: 29 December 2026'));
     // The lede of both copies says the same thing, including the update check.
     expect(privacyMd, contains('and an update check once a release carries the updater'));
     expect(privacyHtml, contains('and an update check once a release carries the updater'));
