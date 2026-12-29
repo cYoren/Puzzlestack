@@ -44,8 +44,7 @@ was finished, today's Daily Five was finished, the first puzzle you ever
 finished, the Plus sheet was shown, what came of a purchase, and the switch
 being turned off. They carry a random identifier made on this device, the app
 version, the platform and the language. A finished puzzle adds a rough duration
-bucket, its exact length in milliseconds, how many hints it took and whether it
-was helped. Never a board, a seed, an answer or your nickname.
+bucket, how many hints it took and whether it was helped. Never a board, a seed, an answer or your nickname.
 
 Outside the store's own billing and review prompt, this is the only network
 call the app makes. The rest of Puzzlestack plays with no connection at all.

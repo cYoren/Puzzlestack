@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -398,16 +396,37 @@ class SettingsScreen extends ConsumerWidget {
     AppLocalizations l10n,
   ) {
     final bool enabled = ref.watch(analyticsConsentProvider);
-    return _buildToggleRow(
-      context,
-      icon: Icons.insights_outlined,
-      title: l10n.shareUsageData,
-      subtitle: l10n.shareUsageDataDescription,
-      value: enabled,
-      onChanged: (bool value) {
-        ref.read(analyticsConsentProvider.notifier).set(value);
-        unawaited(setAnalyticsConsent(value));
-      },
+    final bool problem = ref.watch(analyticsConsentProblemProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildToggleRow(
+          context,
+          icon: Icons.insights_outlined,
+          title: l10n.shareUsageData,
+          subtitle: l10n.shareUsageDataDescription,
+          value: enabled,
+          onChanged: (bool value) async {
+            await setAnalyticsConsent(value);
+            ref.read(analyticsConsentProvider.notifier).set(postHog.consent);
+            ref
+                .read(analyticsConsentProblemProvider.notifier)
+                .set(postHog.consentProblem);
+          },
+        ),
+        if (problem) ...[
+          const SizedBox(height: DesignSystem.spaceXS),
+          Text(
+            l10n.analyticsConsentFailed,
+            key: const ValueKey<String>('analytics_consent_problem'),
+            style: TextStyle(
+              fontSize: DesignSystem.fontSizeXS,
+              height: 1.3,
+              color: Theme.of(context).colorScheme.error,
+            ),
+          ),
+        ],
+      ],
     );
   }
 

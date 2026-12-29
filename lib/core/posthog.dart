@@ -136,9 +136,13 @@ Map<String, Object?> postHogSafeProperties(Map<String, Object?> properties) {
 }
 
 /// Where the install id and the switch survive a restart.
+///
+/// A read that cannot answer throws, and a write or delete answers whether the
+/// row is durable. Consent treats both failures as off.
 abstract class PostHogStorage {
   String? read(String key);
-  Future<void> write(String key, String value);
+  Future<bool> write(String key, String value);
+  Future<bool> delete(String key);
 }
 
 /// The real one: `SharedPreferences`, already a dependency.
@@ -147,8 +151,8 @@ class PostHogPrefsStorage implements PostHogStorage {
 
   final SharedPreferences _prefs;
 
-  /// Null when the platform store cannot be opened. Analytics then works for
-  /// this launch and remembers nothing, which is the harmless way to fail.
+  /// Null when the platform store cannot be opened. Analytics then stays off
+  /// for the launch and Settings says so.
   static Future<PostHogPrefsStorage?> open() async {
     try {
       // Bounded: this runs before the first frame, and a device whose
@@ -163,20 +167,23 @@ class PostHogPrefsStorage implements PostHogStorage {
   }
 
   @override
-  String? read(String key) {
+  String? read(String key) => _prefs.getString(key);
+
+  @override
+  Future<bool> write(String key, String value) async {
     try {
-      return _prefs.getString(key);
+      return await _prefs.setString(key, value);
     } catch (_) {
-      return null;
+      return false;
     }
   }
 
   @override
-  Future<void> write(String key, String value) async {
+  Future<bool> delete(String key) async {
     try {
-      await _prefs.setString(key, value);
+      return await _prefs.remove(key);
     } catch (_) {
-      // A full disk must not be this module's problem.
+      return false;
     }
   }
 }
@@ -190,7 +197,16 @@ class MemoryPostHogStorage implements PostHogStorage {
   String? read(String key) => _rows[key];
 
   @override
-  Future<void> write(String key, String value) async => _rows[key] = value;
+  Future<bool> write(String key, String value) async {
+    _rows[key] = value;
+    return true;
+  }
+
+  @override
+  Future<bool> delete(String key) async {
+    _rows.remove(key);
+    return true;
+  }
 }
 
 class PostHog {
@@ -229,6 +245,7 @@ class PostHog {
   PostHogStorage? _storage;
   String _installId = '';
   bool _consent = true;
+  bool _consentProblem = false;
   int _boardHints = 0;
 
   /// The version of the **binary** this Dart code is running inside, read from
@@ -257,6 +274,10 @@ class PostHog {
   /// build happens to have a key.
   bool get consent => _consent;
 
+  /// True when the switch or the identity could not be read or saved, so the
+  /// session stays off and Settings explains why.
+  bool get consentProblem => _consentProblem;
+
   /// The random per-install id. Never an account, never a device id.
   String get installId => _installId;
 
@@ -281,16 +302,61 @@ class PostHog {
     _nativeVersion = nativeVersion != null && nativeVersion.isNotEmpty
         ? nativeVersion
         : (nativeVersion == null ? await _readNativeVersion() : null);
+    _consentProblem = false;
+    _installId = '';
 
-    final String? storedId = _storage?.read(_installIdRow);
+    final PostHogStorage? rows = _storage;
+    if (rows == null) {
+      // A storage that cannot open cannot remember "off", so fail closed and
+      // let Settings show that the choice is unavailable on this launch.
+      _consent = false;
+      _consentProblem = true;
+      capture('app_opened');
+      return;
+    }
+
+    String? storedConsent;
+    try {
+      storedConsent = rows.read(_consentRow);
+    } catch (_) {
+      _consent = false;
+      _consentProblem = true;
+      capture('app_opened');
+      return;
+    }
+    // Today's default stays: a missing row means on for new and existing
+    // players. An explicit "false" is off.
+    _consent = storedConsent != 'false';
+
+    if (!_consent) {
+      // Off: keep the identity removed, never mint one while off.
+      final bool removed = await _boundedDelete(rows, _installIdRow);
+      if (!removed) _consentProblem = true;
+      capture('app_opened');
+      return;
+    }
+
+    String? storedId;
+    try {
+      storedId = rows.read(_installIdRow);
+    } catch (_) {
+      _consent = false;
+      _consentProblem = true;
+      capture('app_opened');
+      return;
+    }
     if (storedId != null && storedId.isNotEmpty) {
       _installId = storedId;
     } else {
-      _installId = _newId();
-      await _boundedWrite(_installIdRow, _installId);
+      final String fresh = _newId();
+      final bool saved = await _boundedWrite(rows, _installIdRow, fresh);
+      if (!saved) {
+        _consent = false;
+        _consentProblem = true;
+      } else {
+        _installId = fresh;
+      }
     }
-
-    _consent = _storage?.read(_consentRow) != 'false';
 
     capture('app_opened');
   }
@@ -318,21 +384,69 @@ class PostHog {
     }
   }
 
-  Future<void> _boundedWrite(String key, String value) async {
+  Future<bool> _boundedWrite(
+    PostHogStorage rows,
+    String key,
+    String value,
+  ) async {
     try {
-      await _storage?.write(key, value).timeout(_startTimeout);
+      return await rows.write(key, value).timeout(_startTimeout);
     } catch (_) {
-      // A switch or an id that could not be written is not worth a delay.
+      return false;
     }
   }
 
-  /// The Settings switch. Turning it off follows the one event that records the
-  /// choice, so the reason a player disappears is visible in the funnel.
-  Future<void> setConsent(bool enabled) async {
-    if (_consent == enabled) return;
-    if (!enabled) capture('settings_analytics_opt_out');
-    _consent = enabled;
-    await _boundedWrite(_consentRow, enabled ? 'true' : 'false');
+  Future<bool> _boundedDelete(PostHogStorage rows, String key) async {
+    try {
+      return await rows.delete(key).timeout(_startTimeout);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// The Settings switch.
+  ///
+  /// Turning off stops everything at once, saves "false" first and then removes
+  /// the install id. Turning on again saves a brand new id and only then turns
+  /// events on. Any failed read or save stays off and answers false so Settings
+  /// can say so.
+  Future<bool> setConsent(bool enabled) async {
+    if (_consent == enabled && !_consentProblem) return true;
+    final PostHogStorage? rows = _storage;
+    if (rows == null) {
+      _consent = false;
+      _consentProblem = true;
+      return false;
+    }
+    if (!enabled) {
+      _consent = false;
+      final bool saved = await _boundedWrite(rows, _consentRow, 'false');
+      final bool removed = await _boundedDelete(rows, _installIdRow);
+      _installId = '';
+      _consentProblem = !saved || !removed;
+      return !_consentProblem;
+    }
+
+    // Off to on: start a new identity, then save consent on.
+    final String fresh = _newId();
+    final bool idSaved = await _boundedWrite(rows, _installIdRow, fresh);
+    if (!idSaved) {
+      _consent = false;
+      _consentProblem = true;
+      return false;
+    }
+    final bool consentSaved = await _boundedWrite(rows, _consentRow, 'true');
+    if (!consentSaved) {
+      _consent = false;
+      _consentProblem = true;
+      _installId = '';
+      await _boundedDelete(rows, _installIdRow);
+      return false;
+    }
+    _installId = fresh;
+    _consent = true;
+    _consentProblem = false;
+    return true;
   }
 
   /// A board became visible. Resets the hint count for it.
@@ -363,7 +477,6 @@ class PostHog {
       if (difficulty != null && difficulty.isNotEmpty) 'difficulty': difficulty,
       'duration_bucket':
           elapsed == null ? 'unknown' : postHogDurationBucket(elapsed),
-      if (elapsed != null) 'duration_ms': elapsed.inMilliseconds,
       'hints': postHogHintBucket(_boardHints),
       'assisted': assisted,
     });
@@ -394,7 +507,8 @@ class PostHog {
   }
 
   Future<void> _post(List<Map<String, Object?>> batch) async {
-    if (batch.isEmpty || apiKey.isEmpty) return;
+    // Rechecked at post time: an event captured just before off is dropped.
+    if (batch.isEmpty || apiKey.isEmpty || !active) return;
     final String body = jsonEncode(<String, Object?>{
       'api_key': apiKey,
       'batch': batch,
@@ -456,7 +570,22 @@ class AnalyticsConsent extends Notifier<bool> {
 final NotifierProvider<AnalyticsConsent, bool> analyticsConsentProvider =
     NotifierProvider<AnalyticsConsent, bool>(AnalyticsConsent.new);
 
-/// What the Settings row calls.
-Future<void> setAnalyticsConsent(bool enabled) async {
-  await postHog.setConsent(enabled);
+/// Whether the last read or save of the switch failed. Settings shows this so
+/// a failed switch is never silently treated as on.
+class AnalyticsConsentProblem extends Notifier<bool> {
+  @override
+  bool build() => postHog.consentProblem;
+
+  void set(bool value) => state = value;
+}
+
+final NotifierProvider<AnalyticsConsentProblem, bool>
+    analyticsConsentProblemProvider =
+    NotifierProvider<AnalyticsConsentProblem, bool>(
+      AnalyticsConsentProblem.new,
+    );
+
+/// What the Settings row calls. Answers whether the choice is durable.
+Future<bool> setAnalyticsConsent(bool enabled) async {
+  return postHog.setConsent(enabled);
 }
