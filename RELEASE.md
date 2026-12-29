@@ -38,9 +38,12 @@ referenced by ~126 files and is never shown to users.
 ## Building
 
 Release artifacts are built by `.github/workflows/build.yml` (Actions → Build &
-Release → Run workflow, with a version tag). It produces a universal APK,
-per-ABI APKs, an AAB, and a Linux tarball, then attaches them to a GitHub
-release.
+Release → Run workflow, with a version tag matching `pubspec.yaml`). It fails
+before building when the tag does not match the pubspec version, when no tests
+are present, when analyze or the test suite fails, or when release signing
+secrets are missing. It produces a universal APK, per-ABI APKs, an AAB, and a
+Linux tarball, verifies the APK is not debug signed, then attaches them to a
+GitHub release.
 
 Signing comes from repository secrets, decoded into `android/key.properties` at
 build time:
@@ -51,9 +54,9 @@ build time:
 **Keep a durable backup of that keystore.** If it is lost, the app can never be
 updated under the same Play identity again.
 
-Locally, `flutter build appbundle --release` works but falls back to the debug
-signing key when `android/key.properties` is absent, so local artifacts are not
-uploadable. That is fine for verifying the release compile path.
+Locally, `flutter build appbundle --release` needs `android/key.properties`; it
+no longer falls back to the debug signing key, so a missing or incomplete
+signing setup fails the release build.
 
 ### Verified builds
 

@@ -62,11 +62,9 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            // Never fall back to the debug key: without android/key.properties a
+            // release build fails at the signing step instead of shipping.
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

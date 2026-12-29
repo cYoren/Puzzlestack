@@ -805,7 +805,7 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (confirmed != true) return;
+    if (confirmed != true || !context.mounted) return;
     final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
 
     final bool ok = await ref

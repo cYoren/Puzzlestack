@@ -4,9 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version tag (e.g. v1.0.0)'
+        description: 'Version tag matching pubspec.yaml (e.g. v1.1.1)'
         required: true
-        default: 'v1.0.0'
 
 permissions:
   contents: write
@@ -15,21 +14,37 @@ jobs:
   build:
     name: Build & Release
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v5.1.0
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
 
       - name: Setup Java
-        uses: actions/setup-java@v4.9.1
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
           distribution: 'zulu'
           java-version: '17'
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2.23.0
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           channel: 'stable'
           cache: true
+
+      - name: Check version matches pubspec
+        shell: bash
+        run: |
+          set -euo pipefail
+          pubspec_version="$(sed -n 's/^version:[[:space:]]*\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' pubspec.yaml | head -n 1)"
+          if [ -z "$pubspec_version" ]; then
+            echo "::error::pubspec.yaml has no version line."
+            exit 1
+          fi
+          expected="v${pubspec_version}"
+          if [ "${{ inputs.version }}" != "$expected" ]; then
+            echo "::error::Version tag '${{ inputs.version }}' does not match pubspec.yaml '$expected'."
+            exit 1
+          fi
 
       - name: Install Linux dependencies
         run: |
@@ -39,19 +54,71 @@ jobs:
       - name: Get Dependencies
         run: flutter pub get
 
-      - name: Setup Keystore
+      - name: Check tests exist
+        shell: bash
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-keystore.jks
-          echo "storePassword=${{ secrets.STORE_PASSWORD }}" > android/key.properties
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/key.properties
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/key.properties
-          echo "storeFile=upload-keystore.jks" >> android/key.properties
+          set -euo pipefail
+          if [ ! -d test ] || ! find test -name '*_test.dart' -print -quit | grep -q .; then
+            echo "::error::No tests found; refusing to release."
+            exit 1
+          fi
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test -j 4
+
+      - name: Verify release signing secrets
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_BASE64 STORE_PASSWORD KEY_PASSWORD KEY_ALIAS; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Release signing secret $name is missing."
+              exit 1
+            fi
+          done
+
+      - name: Setup Keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          test -s android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=${STORE_PASSWORD}
+          keyPassword=${KEY_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          storeFile=upload-keystore.jks
+          EOF
+          test -s android/key.properties
 
       - name: Build Android Artifacts
         run: |
           flutter build apk --release
           flutter build apk --release --split-per-abi
           flutter build appbundle --release
+
+      - name: Verify release APK is not debug signed
+        shell: bash
+        run: |
+          set -euo pipefail
+          certificate="$(keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk)"
+          if printf '%s' "$certificate" | grep -qi 'Android Debug'; then
+            echo "::error::Release APK is signed with the Android debug key."
+            exit 1
+          fi
 
       - name: Build Linux Artifacts
         run: |
@@ -60,9 +127,9 @@ jobs:
           tar -czf puzzlestack-linux.tar.gz puzzlestack-linux
 
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844
         with:
-          tag_name: ${{ github.event.inputs.version }}
+          tag_name: ${{ inputs.version }}
           files: |
             build/app/outputs/flutter-apk/app-release.apk
             build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
