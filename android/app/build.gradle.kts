@@ -77,7 +77,7 @@ android {
         }
     }
 
-    packagingOptions {
+    packaging {
         // Modern packaging stores dex and native libraries uncompressed and
         // 16 KB page-aligned, which Android 15+ requires and which loads them
         // faster than extracting compressed copies at install time. Legacy

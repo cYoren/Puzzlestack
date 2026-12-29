@@ -63,8 +63,8 @@ void main() async {
   // Bounded on purpose: analytics may never delay the first frame, and a step
   // that times out simply reports nothing (the module fails closed).
   // Runs alongside storage startup: neither the storage open nor the launch
-  // event waits for the other, and the first frame still sees the saved
-  // analytics choice because main awaits this before runApp.
+  // event waits for the other, and main awaits analyticsReady before runApp
+  // (up to the 2s bound above; on timeout PostHog stays fail-closed).
   final Future<void> analyticsReady = postHog
       .start(
         platform: kIsWeb ? 'web' : defaultTargetPlatform.name,

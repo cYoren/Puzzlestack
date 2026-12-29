@@ -180,7 +180,8 @@ class MirrorPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant MirrorPainter oldDelegate) =>
+      oldDelegate.type != type || oldDelegate.color != color;
 }
 
 class PathPainter extends CustomPainter {
@@ -241,5 +242,8 @@ class SourceTargetPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant SourceTargetPainter oldDelegate) =>
+      oldDelegate.source != source ||
+      oldDelegate.targets != targets ||
+      oldDelegate.gridSize != gridSize;
 }
