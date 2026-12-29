@@ -7006,6 +7006,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get plusRestore => 'Kauf wiederherstellen';
 
   @override
+  String get plusNotSaved =>
+      'Plus ist vorerst aktiv, aber dieses Gerät konnte es nicht speichern. Gib etwas Speicherplatz frei und tippe dann auf „Kauf wiederherstellen“. Du zahlst nicht noch einmal.';
+
+  @override
+  String get plusNotListed =>
+      'Der Store führt Plus für das aktuell angemeldete Konto nicht auf. Plus bleibt auf diesem Gerät.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

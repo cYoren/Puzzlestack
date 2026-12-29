@@ -169,6 +169,9 @@ class GameStatsRepository {
 
   bool hasSeen(String gameId) => _seen.contains(gameId);
 
+  /// Every game this device has opened from the Stack.
+  Set<String> get playedGameIds => Set.unmodifiable(_seen);
+
   bool get hasAnySeen => _seen.isNotEmpty;
 
   Future<void> markSeen(String gameId) async {

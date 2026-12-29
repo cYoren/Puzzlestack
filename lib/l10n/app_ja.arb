@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes}分{seconds}秒",
   "plusPriceAtCheckout": "購入手続きで表示",
   "plusRestore": "購入を復元",
+  "plusNotSaved": "Plusは今は使えますが、この端末に保存できませんでした。空き容量を増やしてから「購入を復元」をタップしてください。もう一度請求されることはありません。",
+  "plusNotListed": "現在サインインしているアカウントでは、ストアにPlusが表示されません。Plusはこの端末でそのまま使えます。",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

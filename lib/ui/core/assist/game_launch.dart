@@ -123,10 +123,22 @@ Future<void> launchGame(
     if (!context.mounted) return;
   }
 
-  // The opening is happening: now the pick, or the first play, is written down.
-  await gate.commit(game.id, decision);
-  ref.read(freeAllowanceProvider.notifier).refresh();
+  // The opening is happening: the gate decides again and charges in one step.
+  // The look at the top can be old by now, because midnight, Plus or another
+  // opening can fall between it and the last question the player answered.
+  decision = await gate.request(game.id);
   if (!context.mounted) return;
+  if (decision is PickRefused) {
+    final bool bought = await showPlusSheet(
+      context,
+      usedToday: decision.usedToday,
+      freePerDay: decision.freePerDay,
+    );
+    if (!context.mounted || !bought) return;
+    decision = await gate.request(game.id);
+    if (!context.mounted || decision is PickRefused) return;
+  }
+  ref.read(freeAllowanceProvider.notifier).refresh();
 
   _open(context, ref, game);
 }

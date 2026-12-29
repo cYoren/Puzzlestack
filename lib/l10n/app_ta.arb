@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} நிமி {seconds} வி",
   "plusPriceAtCheckout": "பணம் செலுத்தும்போது விலை",
   "plusRestore": "கொள்முதலை மீட்டமை",
+  "plusNotSaved": "Plus இப்போதைக்கு இயங்குகிறது, ஆனால் இந்தச் சாதனத்தால் அதைச் சேமிக்க முடியவில்லை. சிறிது சேமிப்பிடத்தைக் காலி செய்து, \"கொள்முதலை மீட்டமை\" என்பதைத் தட்டவும். மீண்டும் கட்டணம் வசூலிக்கப்படாது.",
+  "plusNotListed": "இப்போது உள்நுழைந்துள்ள கணக்கில் ஸ்டோர் Plus-ஐக் காட்டவில்லை. Plus இந்தச் சாதனத்தில் தொடரும்.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

@@ -6940,6 +6940,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get plusRestore => 'Восстановить покупку';
 
   @override
+  String get plusNotSaved =>
+      'Plus пока включён, но устройство не смогло его сохранить. Освободите немного места и нажмите «Восстановить покупку». Повторно платить не придётся.';
+
+  @override
+  String get plusNotListed =>
+      'Магазин не показывает Plus для аккаунта, в который сейчас выполнен вход. Plus остаётся на этом устройстве.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../key_value_store.dart';
 import 'plus_entitlement.dart';
 
@@ -15,8 +17,27 @@ class PlusStore {
 
   PlusEntitlement read() => PlusEntitlement.fromJson(_store.read(rowKey));
 
-  Future<void> write(PlusEntitlement entitlement) =>
-      _store.write(rowKey, entitlement.toJson());
+  /// Saves the row and reads it back. True only when both worked, which is the
+  /// one answer that allows a purchase to be finished with the store. The rows
+  /// are compared as they are stored: a local time in the hour that a clock
+  /// change repeats does not survive the round trip as the same instant.
+  Future<bool> write(PlusEntitlement entitlement) async {
+    try {
+      return await _store.write(rowKey, entitlement.toJson()) &&
+          mapEquals(read().toJson(), entitlement.toJson());
+    } catch (error) {
+      debugPrint('The Plus row could not be saved: $error');
+      return false;
+    }
+  }
 
-  Future<void> clear() => _store.delete(rowKey);
+  /// Removes the row. False when it is still there, or may be after a restart.
+  Future<bool> clear() async {
+    try {
+      return await _store.delete(rowKey) && !read().ownsPlus;
+    } catch (error) {
+      debugPrint('The Plus row could not be removed: $error');
+      return false;
+    }
+  }
 }

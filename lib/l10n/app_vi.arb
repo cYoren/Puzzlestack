@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} phút {seconds} giây",
   "plusPriceAtCheckout": "Giá khi thanh toán",
   "plusRestore": "Khôi phục giao dịch mua",
+  "plusNotSaved": "Plus hiện đang bật, nhưng thiết bị này không lưu được. Hãy giải phóng bớt dung lượng rồi nhấn Khôi phục giao dịch mua. Bạn sẽ không bị tính phí lần nữa.",
+  "plusNotListed": "Cửa hàng không hiển thị Plus cho tài khoản đang đăng nhập. Plus vẫn ở trên thiết bị này.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

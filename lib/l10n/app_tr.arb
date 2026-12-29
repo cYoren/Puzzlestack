@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} dk {seconds} sn",
   "plusPriceAtCheckout": "Ödeme sırasında fiyat",
   "plusRestore": "Satın alımı geri yükle",
+  "plusNotSaved": "Plus şimdilik açık, ancak bu cihaz onu kaydedemedi. Biraz yer açın, ardından Satın alımı geri yükle'ye dokunun. Sizden tekrar ücret alınmaz.",
+  "plusNotListed": "Mağaza, şu anda oturum açık olan hesapta Plus'ı göstermiyor. Plus bu cihazda kalır.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

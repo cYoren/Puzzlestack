@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} मिनट {seconds} सेकंड",
   "plusPriceAtCheckout": "चेकआउट पर मूल्य",
   "plusRestore": "खरीदारी पुनर्स्थापित करें",
+  "plusNotSaved": "Plus अभी चालू है, लेकिन यह डिवाइस इसे सेव नहीं कर पाया। थोड़ा स्टोरेज खाली करें, फिर \"खरीदारी पुनर्स्थापित करें\" पर टैप करें। आपसे दोबारा पैसे नहीं लिए जाएंगे।",
+  "plusNotListed": "अभी साइन इन किए गए खाते में स्टोर Plus नहीं दिखा रहा है। Plus इस डिवाइस पर बना रहेगा।",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

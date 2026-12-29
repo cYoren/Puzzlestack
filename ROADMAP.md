@@ -10,7 +10,7 @@ and optional ports are parked until after the release review.
 1. G2: play and verify every Deck candidate, moving anything that fails to Library or archive.
 2. G5: record feed-size medians for every Deck game.
 3. G6: complete the cheap-Android and iPhone device pass.
-4. G9: complete Plus purchase, restore, refund, and entitlement revocation on both stores.
+4. G9: complete Plus purchase and restore on both stores, and refund and revocation on the App Store.
 5. G11: build signed Play and App Store binaries from one commit and open the iOS build from
    TestFlight.
 6. Submit only after the Play data-safety form, store metadata, and final site links are
@@ -39,7 +39,7 @@ The release ships when every line is true. Each gate names the evidence it needs
 | G6 | Cold start to a playable card under 2 s; the deal holds 60 fps on a low-end Android | device pass, recorded in the release PR |
 | G7 | Every visible game lays out at 320dp in both themes with no overflow | `test/board/game_audit.dart` standalone and with `AUDIT_FEED=1`, in each case in light and with `AUDIT_DARK=1` |
 | G8 | Store copy, screenshots and in-app counts all read the visible count from the registry | `registry_test` |
-| G9 | Plus can be bought, restored and refunded-then-revoked on both stores | sandbox purchase on each |
+| G9 | Plus can be bought and restored on both stores, and refunded-then-revoked on the App Store (Play shows the app no refund, so an Android install keeps Plus: `lib/data/purchase/plus_gateway.dart`) | sandbox purchase on each |
 | G10 | Zero open PRs older than the release branch | `gh pr list` |
 | G11 | Signed release builds for Play and the App Store come from one commit, built on the Mac (not GitHub Actions), and the iOS one has been opened from TestFlight | build ids in the release PR |
 | G12 | Nothing reachable is unfinished: no stub, no "coming soon", no empty room, no setting that does nothing (Gus, 2026-11-15) | a registry sweep test plus the device pass |
@@ -82,7 +82,7 @@ pending has landed; the table says where, so nobody starts it again.
 | `l10n-kept-games` | #82 | missing keys for kept games across 23 locales; guides translate objective and controls | G12 |
 | `crossword-supply` | #82 | enough hand-clued 5x5 minis to deal | G2 |
 | `word-wheel-curated` | #82 | 30 hand-made wheels, no generated ones from the wide dictionary | G2 |
-| `plus-purchase` | #79 | one non-consumable, one local entitlement row, restore, and a refund that takes it back | G9 (code; the sandbox is still owed) |
+| `plus-purchase` | #79 | one non-consumable, one local entitlement row, restore, and an App Store refund that takes it back | G9 (code; the sandbox is still owed) |
 | `picks` | #79 | three picks and three hints a day free, the first play of a game never counts | G12 |
 | `stack-chooser` | #79 | size and difficulty asked once before the board and remembered | G2 (check 1) |
 | `deal-order` | #81 | the order in FEED.md as a pure function with tests | none; FEED.md is the contract |
@@ -134,7 +134,7 @@ the detour started in, where the mirror that started it is waiting.
 times the cold start to a playable card, and looks at the deal holding 60 fps. Every stumble
 becomes a fix before the build. Nothing in the repo can stand in for this.
 
-**(f) G9, the Plus sandbox.** Buy, restore, and refund then revoke, on both stores, with a real
+**(f) G9, the Plus sandbox.** Buy and restore on both stores, refund then revoke on the App Store, with a real
 sandbox account. The code handles all of it and the purchase funnel has tests, but no purchase has
 been made in a store sandbox.
 

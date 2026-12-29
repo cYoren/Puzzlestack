@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} min {seconds} s",
   "plusPriceAtCheckout": "Prezzo al pagamento",
   "plusRestore": "Ripristina acquisto",
+  "plusNotSaved": "Plus è attivo per ora, ma questo dispositivo non è riuscito a salvarlo. Libera un po' di spazio, poi tocca Ripristina acquisto. Non pagherai di nuovo.",
+  "plusNotListed": "Lo store non mostra Plus per l'account con cui hai effettuato l'accesso. Plus resta su questo dispositivo.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

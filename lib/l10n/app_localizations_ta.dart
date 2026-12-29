@@ -7019,6 +7019,14 @@ class AppLocalizationsTa extends AppLocalizations {
   String get plusRestore => 'கொள்முதலை மீட்டமை';
 
   @override
+  String get plusNotSaved =>
+      'Plus இப்போதைக்கு இயங்குகிறது, ஆனால் இந்தச் சாதனத்தால் அதைச் சேமிக்க முடியவில்லை. சிறிது சேமிப்பிடத்தைக் காலி செய்து, \"கொள்முதலை மீட்டமை\" என்பதைத் தட்டவும். மீண்டும் கட்டணம் வசூலிக்கப்படாது.';
+
+  @override
+  String get plusNotListed =>
+      'இப்போது உள்நுழைந்துள்ள கணக்கில் ஸ்டோர் Plus-ஐக் காட்டவில்லை. Plus இந்தச் சாதனத்தில் தொடரும்.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

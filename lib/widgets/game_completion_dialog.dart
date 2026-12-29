@@ -13,6 +13,7 @@ import '../data/game_metadata.dart';
 import '../data/game_registry.dart';
 import '../data/game_tiers.dart';
 import '../data/picks/pick_ledger.dart';
+import '../data/purchase/plus_controller.dart';
 import '../core/posthog.dart';
 import '../providers/daily_five_providers.dart';
 import '../providers/game_tier_provider.dart';
@@ -375,7 +376,10 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
     final Color accent = DesignSystem.accent(context);
     final Color muted = DesignSystem.muted(context);
     final plus = ref.watch(plusProvider);
-    final String? notice = plusNoticeText(plus.notice);
+    final String? notice = plusNoticeText(
+      plus.saved ? plus.notice : PlusNotice.notSaved,
+      l10n,
+    );
     final String? price = plus.price;
 
     return Container(
@@ -433,68 +437,69 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
             ],
           ),
           const SizedBox(height: 6),
-          Row(
-            children: [
-              Expanded(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    price ?? l10n.plusPriceAtCheckout,
-                    style: TextStyle(
-                      fontFamily: 'Bebas Neue',
-                      fontSize: DesignSystem.fontSizeXL,
-                      letterSpacing: 0.6,
-                      height: 1,
-                      color: colors.onSurface,
+          if (!plus.ownsPlus)
+            Row(
+              children: [
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      price ?? l10n.plusPriceAtCheckout,
+                      style: TextStyle(
+                        fontFamily: 'Bebas Neue',
+                        fontSize: DesignSystem.fontSizeXL,
+                        letterSpacing: 0.6,
+                        height: 1,
+                        color: colors.onSurface,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: TangibleContainer(
-                  key: const ValueKey<String>('feed_second_look_buy'),
-                  color: accent,
-                  shadowColor: DesignSystem.primaryShadow,
-                  onTap: plus.busy
-                      ? null
-                      : () async {
-                          HapticFeedbackUtil.mediumImpact();
-                          await ref.read(plusProvider.notifier).buy();
-                        },
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  child: Center(
-                    child: plus.busy
-                        ? SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: DesignSystem.onAccent(context),
-                            ),
-                          )
-                        : FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              l10n.plusGetPlus.toUpperCase(),
-                              style: TextStyle(
-                                fontFamily: 'Bebas Neue',
-                                fontSize: DesignSystem.fontSizeMD,
-                                letterSpacing: 1.1,
-                                height: 1,
+                const SizedBox(width: 8),
+                Flexible(
+                  child: TangibleContainer(
+                    key: const ValueKey<String>('feed_second_look_buy'),
+                    color: accent,
+                    shadowColor: DesignSystem.primaryShadow,
+                    onTap: plus.busy
+                        ? null
+                        : () async {
+                            HapticFeedbackUtil.mediumImpact();
+                            await ref.read(plusProvider.notifier).buy();
+                          },
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    child: Center(
+                      child: plus.busy
+                          ? SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
                                 color: DesignSystem.onAccent(context),
                               ),
+                            )
+                          : FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                l10n.plusGetPlus.toUpperCase(),
+                                style: TextStyle(
+                                  fontFamily: 'Bebas Neue',
+                                  fontSize: DesignSystem.fontSizeMD,
+                                  letterSpacing: 1.1,
+                                  height: 1,
+                                  color: DesignSystem.onAccent(context),
+                                ),
+                              ),
                             ),
-                          ),
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
@@ -519,7 +524,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
               child: Text(l10n.plusRestore),
             ),
           ),
-          if (notice != null && !plus.ownsPlus) ...[
+          if (notice != null) ...[
             const SizedBox(height: 4),
             Text(
               notice,
@@ -704,7 +709,9 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
         unawaited(ref.read(plusProvider.notifier).ensurePrice());
       });
     }
-    final bool showSecondLook = _secondLookVisible && !plus.ownsPlus;
+    // A purchase the device could not save keeps this open, with its Restore.
+    final bool showSecondLook =
+        _secondLookVisible && (!plus.ownsPlus || !plus.saved);
 
     final String? askLine =
         widget.isVictory &&

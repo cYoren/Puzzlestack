@@ -6941,6 +6941,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get plusRestore => 'কেনাকাটা পুনরুদ্ধার করুন';
 
   @override
+  String get plusNotSaved =>
+      'Plus এখন চালু আছে, কিন্তু এই ডিভাইস এটি সংরক্ষণ করতে পারেনি। কিছু জায়গা খালি করুন, তারপর \"কেনাকাটা পুনরুদ্ধার করুন\" চাপুন। আপনার কাছ থেকে আবার টাকা নেওয়া হবে না।';
+
+  @override
+  String get plusNotListed =>
+      'এখন সাইন ইন করা অ্যাকাউন্টে স্টোর Plus দেখাচ্ছে না। Plus এই ডিভাইসে থাকবে।';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

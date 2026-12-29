@@ -97,14 +97,25 @@ void main() {
     });
   });
 
-  group('PickDay', () {
-    test('corrupt rows are rejected, huge use stays exhausted', () {
-      expect(PickDay.fromJson({'day': '2026-12-26', 'used': -1}), isNull);
-      expect(PickDay.fromJson({'day': '', 'used': 0}), isNull);
-      expect(PickDay.fromJson('garbage'), isNull);
-      final huge = PickDay.fromJson({'day': '2026-12-26', 'used': 1 << 40});
-      expect(huge!.remaining, 0);
-      expect(huge.exhausted, isTrue);
+  group('PickLedger', () {
+    test('a count no version could have written neither resets nor locks', () {
+      for (final Object? used in <Object?>[-1, 1 << 40, 1.5, 'x', null]) {
+        final store = MemoryKeyValueStore({
+          PickLedger.dayKey: {'day': '2026-12-26', 'used': used},
+        });
+        final ledger = PickLedger(store, now: () => DateTime(2026, 12, 26, 12));
+        expect(ledger.today().remaining, 1, reason: 'used: $used');
+      }
+    });
+
+    test('an overrun of one, which released versions could write, is spent',
+        () {
+      final store = MemoryKeyValueStore({
+        PickLedger.dayKey: {'day': '2026-12-26', 'used': 4},
+      });
+      final ledger = PickLedger(store, now: () => DateTime(2026, 12, 26, 12));
+      expect(ledger.today().exhausted, isTrue);
+      expect(ledger.today().remaining, 0);
     });
   });
 

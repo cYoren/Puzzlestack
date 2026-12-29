@@ -130,6 +130,8 @@ Think. Drawn only from Deck games whose generator takes a seed; the seed is the 
 - Opening a game from the Stack is a **pick**. It opens with a size and difficulty chooser
   that remembers the last choice per game.
 - The first play of any game is free and is not counted as a pick.
+- The gate decides and charges in one step, when the board opens. A damaged count leaves one pick
+  for that day: it neither refills the allowance nor locks the player out.
 - When picks run out the tile still opens, to the Plus sheet, with the game visible behind it.
   No lock icons on tiles.
 

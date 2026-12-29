@@ -1,27 +1,40 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
+import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 
 import 'plus_entitlement.dart';
 import 'plus_gateway.dart';
+
+/// One line of the store's own purchase history.
+typedef StoreRecord = ({String productId, bool revoked});
 
 /// The real store: `in_app_purchase`, one non-consumable.
 ///
 /// The purchase stream is subscribed in the constructor and kept until
 /// [dispose], because the store delivers purchases that completed outside the
-/// app — an Ask to Buy approved after a restart, an interrupted payment, a
-/// promo code — on that stream, and only on it. Every purchase the app has
-/// delivered is completed through [completePurchase], bought or restored, so
-/// the store never replays a purchase the player already has. Nothing leaves
+/// app (an Ask to Buy approved after a restart, an interrupted payment, a
+/// promo code) on that stream, and only on it. A purchase is completed through
+/// [completePurchase] once the app has saved it, and not before. Nothing leaves
 /// the device: the receipt is not sent anywhere, because there is no server to
 /// send it to and no DRM to enforce.
 class InAppPurchaseGateway implements PlusGateway {
   InAppPurchaseGateway({
     InAppPurchase? purchases,
     Duration restoreSettle = const Duration(seconds: 2),
+    Duration storeTimeout = const Duration(seconds: 15),
+    Duration buyWindow = const Duration(minutes: 5),
+    Future<List<StoreRecord>> Function()? history,
   })  : _iap = purchases ?? InAppPurchase.instance,
-        _restoreSettle = restoreSettle {
+        _restoreSettle = restoreSettle,
+        _storeTimeout = storeTimeout,
+        _buyWindow = buyWindow,
+        _history = history ?? _platformHistory {
     _attach();
   }
 
@@ -32,6 +45,13 @@ class InAppPurchaseGateway implements PlusGateway {
   /// is not proof of owning nothing; it is no answer, and a retry can still
   /// deliver it.
   final Duration _restoreSettle;
+
+  /// How long any other question may stay unanswered. A store that hangs must
+  /// not keep the buttons off for the rest of the session.
+  final Duration _storeTimeout;
+
+  /// Everything the store has ever recorded for this account, refunds included.
+  final Future<List<StoreRecord>> Function() _history;
 
   final StreamController<PurchaseEvent> _events =
       StreamController<PurchaseEvent>.broadcast();
@@ -50,9 +70,10 @@ class InAppPurchaseGateway implements PlusGateway {
   @override
   Stream<PurchaseEvent> get events => _events.stream;
 
-  /// How long a buy may stay open before it is reported as pending. The store
-  /// can take minutes when a bank asks for a step; the app does not block on it.
-  static const Duration _buyWindow = Duration(minutes: 5);
+  /// How long a buy may stay open, payment sheet included, before it is
+  /// reported as pending. The store can take minutes when a bank asks for a
+  /// step; the app does not block on it.
+  final Duration _buyWindow;
 
   /// Subscribes to the store's purchase stream, once, for the app's lifetime.
   void _attach() {
@@ -91,45 +112,55 @@ class InAppPurchaseGateway implements PlusGateway {
 
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     if (purchases.isEmpty) {
-      // The end of a restore that found nothing, told by each store in its own
-      // way: StoreKit 1 emits an empty list when the restore session finishes
-      // without a transaction, StoreKit 2 sends the entitlements it found (an
-      // empty list when there are none), and Google Play always reports the
-      // result of the ownership query it ran. An empty list here is therefore
-      // the store's own answer, not silence and not an error, so it is the one
-      // thing allowed to say the account owns nothing.
-      _settleRestore(RestoreAnswer.nothingOwned);
+      // The end of a restore that found nothing. All it says is that the store
+      // does not list the purchase right now; [restore] decides whether there
+      // is proof of more than that.
+      _settleRestore(RestoreAnswer.nothingListed);
       return;
     }
 
     for (final PurchaseDetails purchase in purchases) {
-      // An empty id is an error that belongs to no product; it can still be a
-      // failure of this one, so it is read rather than skipped.
+      // Play sends cancels and errors without a product id, so an empty id is
+      // still read for those: they answer the buy that is open.
       final String id = purchase.productID;
       if (id.isNotEmpty && id != plusProductId) continue;
 
       switch (purchase.status) {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
-          // Report it first; the app delivers it, then completes it through
-          // [completePurchase] once the entitlement is written down.
-          _emit(
-            PurchaseEvent(
-              status: purchase.status == PurchaseStatus.purchased
-                  ? PurchaseEventStatus.purchased
-                  : PurchaseEventStatus.restored,
-              pendingComplete: purchase.pendingCompletePurchase,
-            ),
-            purchase,
-          );
-          _settleRestore(RestoreAnswer.owned);
-          _settleBuy(PurchaseAnswer.purchased);
+          if (id != plusProductId) {
+            // "Purchased", but not what. Nothing is granted on that; the
+            // controller asks the store what the account owns instead.
+            _settleBuy(PurchaseAnswer.failed);
+          } else if (_isRevoked(purchase)) {
+            _emit(
+              PurchaseEvent.revoked(
+                pendingComplete: purchase.pendingCompletePurchase,
+              ),
+              purchase,
+            );
+          } else if (_isUnpaid(purchase)) {
+            _reportPending(purchase);
+          } else {
+            // Report it first; the app delivers it, then completes it through
+            // [completePurchase] once the entitlement is written down.
+            _emit(
+              PurchaseEvent(
+                status: purchase.status == PurchaseStatus.purchased
+                    ? PurchaseEventStatus.purchased
+                    : PurchaseEventStatus.restored,
+                pendingComplete: purchase.pendingCompletePurchase,
+              ),
+              purchase,
+            );
+            _settleRestore(RestoreAnswer.owned);
+            _settleBuy(PurchaseAnswer.purchased);
+          }
         case PurchaseStatus.canceled:
           _emit(const PurchaseEvent.canceled(), purchase);
           _settleBuy(PurchaseAnswer.cancelled);
         case PurchaseStatus.pending:
-          // The store is still processing; there is nothing to complete yet.
-          _emit(const PurchaseEvent.pending(), purchase);
+          _reportPending(purchase);
         case PurchaseStatus.error:
           final bool alreadyOwned = _errorSaysAlreadyOwned(purchase.error);
           _emit(
@@ -146,24 +177,91 @@ class InAppPurchaseGateway implements PlusGateway {
     }
   }
 
+  /// The store has the order and is waiting for the money or for a parent.
+  /// There is nothing to complete yet, and the buy is over for now: the
+  /// purchase arrives on the stream by itself, minutes or days later.
+  void _reportPending(PurchaseDetails purchase) {
+    _emit(const PurchaseEvent.pending(), purchase);
+    _settleRestore(RestoreAnswer.pending);
+    _settleBuy(PurchaseAnswer.pending);
+  }
+
+  /// The Play plugin calls every purchase in an ownership list "restored",
+  /// also one that waits for a cash payment. Only the wrapped state is true.
+  bool _isUnpaid(PurchaseDetails purchase) =>
+      purchase is GooglePlayPurchaseDetails &&
+      purchase.billingClientPurchase.purchaseState !=
+          PurchaseStateWrapper.purchased;
+
+  /// StoreKit 2 reports a refund on the same stream, with the same "purchased"
+  /// status, as a sale. The signed transaction is what tells them apart.
+  bool _isRevoked(PurchaseDetails purchase) =>
+      purchase is SK2PurchaseDetails &&
+      _hasRevocationDate(purchase.verificationData.localVerificationData);
+
+  static bool _hasRevocationDate(String? transactionJson) {
+    if (transactionJson == null || transactionJson.isEmpty) return false;
+    try {
+      final Object? decoded = jsonDecode(transactionJson);
+      return decoded is Map && decoded['revocationDate'] != null;
+    } on FormatException {
+      return false;
+    }
+  }
+
+  /// The App Store keeps a signed history on the device. No other store the app
+  /// ships on has one that shows refunds, so there it is always empty.
+  static Future<List<StoreRecord>> _platformHistory() async {
+    final bool appStore = !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.macOS);
+    if (!appStore) return const <StoreRecord>[];
+    return <StoreRecord>[
+      for (final SK2Transaction entry in await SK2Transaction.transactions())
+        (
+          productId: entry.productId,
+          revoked: _hasRevocationDate(entry.jsonRepresentation),
+        ),
+    ];
+  }
+
+  /// Called when the store lists nothing: does its history prove a refund?
+  /// Every recorded purchase of Plus must have been taken back. No record, or
+  /// one that still stands, proves nothing. See [RestoreAnswer].
+  Future<RestoreAnswer> _proofOfRefund() async {
+    try {
+      final List<StoreRecord> history =
+          await _history().timeout(_storeTimeout);
+      final Iterable<StoreRecord> plus = history
+          .where((StoreRecord entry) => entry.productId == plusProductId);
+      return plus.isNotEmpty && plus.every((StoreRecord entry) => entry.revoked)
+          ? RestoreAnswer.revoked
+          : RestoreAnswer.nothingListed;
+    } catch (error) {
+      debugPrint('Purchase history failed: $error');
+      return RestoreAnswer.nothingListed;
+    }
+  }
+
   /// A store error, read once. "You already own this" is not a failure to
-  /// charge twice, it is the account telling us the local row was missing.
+  /// charge twice, it is the account telling us the local row may be missing.
+  /// Play's own wording is `BillingResponse.itemAlreadyOwned`, in the message.
   bool _errorSaysAlreadyOwned(IAPError? error) {
-    final String code = error?.code ?? '';
-    final String message = (error?.message ?? '').toLowerCase();
-    return code.contains('alreadyOwned') ||
-        code.contains('itemAlreadyOwned') ||
-        message.contains('already own');
+    final String said =
+        '${error?.code ?? ''} ${error?.message ?? ''}'.toLowerCase();
+    return said.contains('alreadyowned') || said.contains('already own');
   }
 
   /// Tells the store this purchase is delivered and it can forget the
   /// transaction. Nothing happens for an event the store was not waiting on.
+  /// A call that fails costs the player nothing: the entitlement is saved, and
+  /// the next launch check finds the purchase still open and finishes it.
   @override
   Future<void> completePurchase(PurchaseEvent event) async {
     final PurchaseDetails? purchase = _undelivered.remove(event);
     if (purchase == null) return;
     try {
-      await _iap.completePurchase(purchase);
+      await _iap.completePurchase(purchase).timeout(_storeTimeout);
     } catch (error) {
       debugPrint('completePurchase failed: $error');
     }
@@ -171,7 +269,7 @@ class InAppPurchaseGateway implements PlusGateway {
 
   Future<bool> _available() async {
     try {
-      return await _iap.isAvailable();
+      return await _iap.isAvailable().timeout(_storeTimeout);
     } catch (error) {
       // A desktop build has no store. That is not a failure of the app.
       debugPrint('Store unavailable: $error');
@@ -204,7 +302,7 @@ class InAppPurchaseGateway implements PlusGateway {
   Future<ProductDetails?> _lookup() async {
     try {
       final ProductDetailsResponse response =
-          await _iap.queryProductDetails({plusProductId});
+          await _iap.queryProductDetails({plusProductId}).timeout(_storeTimeout);
       _product = response.productDetails.isEmpty
           ? null
           : response.productDetails.first;
@@ -238,21 +336,7 @@ class InAppPurchaseGateway implements PlusGateway {
 
     final Completer<PurchaseAnswer> answer = Completer<PurchaseAnswer>();
     _buy = answer;
-
-    bool started;
-    try {
-      started = await _iap.buyNonConsumable(
-        purchaseParam: PurchaseParam(productDetails: details),
-      );
-    } catch (error) {
-      debugPrint('buyNonConsumable failed: $error');
-      if (identical(_buy, answer)) _buy = null;
-      return PurchaseAnswer.failed;
-    }
-    if (!started) {
-      if (identical(_buy, answer)) _buy = null;
-      return PurchaseAnswer.failed;
-    }
+    unawaited(_startBuy(details, answer));
 
     try {
       return await answer.future.timeout(
@@ -261,6 +345,28 @@ class InAppPurchaseGateway implements PlusGateway {
       );
     } finally {
       if (identical(_buy, answer)) _buy = null;
+    }
+  }
+
+  /// Opens the store's payment sheet. Not awaited by [buy], which waits for
+  /// [answer] and for no longer than [_buyWindow]: StoreKit 2 returns from this
+  /// call only when the player closes the sheet, and a store that never returns
+  /// must not keep the buttons off for the rest of the session. A purchase that
+  /// ends after the window still arrives on the stream.
+  Future<void> _startBuy(
+    ProductDetails details,
+    Completer<PurchaseAnswer> answer,
+  ) async {
+    bool started = false;
+    try {
+      started = await _iap.buyNonConsumable(
+        purchaseParam: PurchaseParam(productDetails: details),
+      );
+    } catch (error) {
+      debugPrint('buyNonConsumable failed: $error');
+    }
+    if (!started && !answer.isCompleted) {
+      answer.complete(PurchaseAnswer.failed);
     }
   }
 
@@ -282,27 +388,30 @@ class InAppPurchaseGateway implements PlusGateway {
     _restored = settled;
 
     try {
-      await _iap.restorePurchases();
+      await _iap.restorePurchases().timeout(_storeTimeout);
     } catch (error) {
-      // The store did not answer. This is the one case that must not revoke.
+      // The store did not finish. Whatever list came before the failure is only
+      // believed when it shows the purchase: StoreKit sends an empty list and
+      // then fails when it cannot verify a receipt the account does have.
       debugPrint('restorePurchases failed: $error');
       _settleRestore(RestoreAnswer.noAnswer);
-      return RestoreAnswer.noAnswer;
+      final RestoreAnswer heard = await settled.future;
+      return heard == RestoreAnswer.nothingListed
+          ? RestoreAnswer.noAnswer
+          : heard;
     }
 
+    final RestoreAnswer heard;
     try {
-      return await settled.future.timeout(_restoreSettle);
+      heard = await settled.future.timeout(_restoreSettle);
     } on TimeoutException {
-      // A restore that finished answers either with a receipt or with the
-      // store's empty list, both of which settle this above; reaching the
-      // timeout means the store never finished at all. Silence is not the
-      // account owning nothing: the device keeps what it has, the player is
-      // told the store could not be reached, and a retry can still deliver the
-      // receipt.
+      // The store finished without a list. Silence is not an answer: the device
+      // keeps what it has, and a retry can still deliver the receipt.
       return RestoreAnswer.noAnswer;
     } finally {
       if (identical(_restored, settled)) _restored = null;
     }
+    return heard == RestoreAnswer.nothingListed ? _proofOfRefund() : heard;
   }
 
   @override

@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} 分 {seconds} 秒",
   "plusPriceAtCheckout": "结账时显示价格",
   "plusRestore": "恢复购买",
+  "plusNotSaved": "Plus 目前可用，但此设备未能保存。请腾出一些存储空间，然后点按“恢复购买”。不会再次收费。",
+  "plusNotListed": "商店没有显示当前登录账号拥有 Plus。Plus 会保留在此设备上。",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

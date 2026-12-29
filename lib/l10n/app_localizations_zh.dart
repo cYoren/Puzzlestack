@@ -6591,6 +6591,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get plusRestore => '恢复购买';
 
   @override
+  String get plusNotSaved => 'Plus 目前可用，但此设备未能保存。请腾出一些存储空间，然后点按“恢复购买”。不会再次收费。';
+
+  @override
+  String get plusNotListed => '商店没有显示当前登录账号拥有 Plus。Plus 会保留在此设备上。';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

@@ -21,7 +21,7 @@ class _ScriptedPlusGateway implements PlusGateway {
   _ScriptedPlusGateway({this.buyAnswer = PurchaseAnswer.purchased});
 
   PurchaseAnswer buyAnswer;
-  RestoreAnswer restoreAnswer = RestoreAnswer.nothingOwned;
+  RestoreAnswer restoreAnswer = RestoreAnswer.nothingListed;
   final StreamController<PurchaseEvent> _events =
       StreamController<PurchaseEvent>.broadcast();
 
@@ -50,6 +50,28 @@ class _FakeUserRepository extends UserRepository {
 
   @override
   Future<void> saveUserData(UserData data) async {}
+}
+
+/// A disk that answers late, so two taps overlap while the first is saved.
+class _SlowRows extends MemoryKeyValueStore {
+  _SlowRows([super.seed]);
+
+  @override
+  Future<bool> write(String key, Object? value) async {
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+    return super.write(key, value);
+  }
+}
+
+/// A disk that never answers a write.
+class _StuckDisk extends MemoryKeyValueStore {
+  @override
+  Future<bool> write(String key, Object? value) => Completer<bool>().future;
+}
+
+class _FullDisk extends MemoryKeyValueStore {
+  @override
+  Future<bool> write(String key, Object? value) async => false;
 }
 
 void main() {
@@ -82,10 +104,10 @@ void main() {
         await hints.request(),
         const HintRefused(usedToday: 3, freePerDay: 3),
       );
-      expect((await HintLedger(rows, now: () => now).today()).used, 3);
+      expect(HintLedger(rows, now: () => now).today().used, 3);
     });
 
-    test('rolls over cleanly at midnight and ignores corrupt rows', () async {
+    test('rolls over cleanly at midnight, and a corrupt row leaves one hint', () async {
       final HintGate hints = gate();
       for (int i = 0; i < 3; i++) {
         await hints.request();
@@ -95,10 +117,36 @@ void main() {
       now = DateTime(2026, 11, 18, 0, 1);
       expect(
           await hints.request(), const HintAllowed(HintReason.freeAllowance));
-      expect((await HintLedger(rows, now: () => now).today()).used, 1);
+      expect(HintLedger(rows, now: () => now).today().used, 1);
 
       final corrupt = MemoryKeyValueStore({HintLedger.dayKey: 'bad_value'});
-      expect((await HintLedger(corrupt, now: () => now).today()).used, 0);
+      expect(HintLedger(corrupt, now: () => now).today().remaining, 1);
+    });
+
+    test('two taps at two of three used give one hint, not two', () async {
+      rows = _SlowRows({
+        HintLedger.dayKey: {'day': '2026-11-17', 'used': 2},
+      });
+      final HintGate hints = gate();
+      final List<HintDecision> both = await Future.wait(<Future<HintDecision>>[
+        hints.request(),
+        hints.request(),
+      ]);
+      expect(both, const <HintDecision>[
+        HintAllowed(HintReason.freeAllowance),
+        HintRefused(usedToday: 3, freePerDay: 3),
+      ]);
+    });
+
+    test('a disk that saves nothing still counts for the session', () async {
+      rows = _FullDisk();
+      final HintGate hints = gate();
+      for (int i = 0; i < 3; i++) {
+        expect(await hints.request(), isA<HintAllowed>());
+      }
+      expect(await hints.request(), isA<HintRefused>());
+      now = DateTime(2026, 11, 18, 0, 1);
+      expect(await hints.request(), isA<HintAllowed>());
     });
 
     test('Plus makes hints unlimited without spending free allowance',
@@ -187,6 +235,33 @@ void main() {
       await tester.tap(find.text('USE HINT'));
       await tester.pumpAndSettle();
       expect(hintsDelivered, 5);
+    });
+
+    testWidgets('a paid hint is shown even if the screen closes right after',
+        (tester) async {
+      int hintsDelivered = 0;
+      final _StuckDisk disk = _StuckDisk();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            pickStoreProvider.overrideWithValue(disk),
+            plusStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+            plusGatewayProvider.overrideWithValue(_ScriptedPlusGateway.new),
+          ],
+          child: MaterialApp(
+            home: Consumer(
+              builder: (context, ref, _) => TextButton(
+                onPressed: () =>
+                    requestHint(context, ref, () => hintsDelivered++),
+                child: const Text('USE HINT'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('USE HINT'));
+      await tester.pumpWidget(const SizedBox());
+      expect(hintsDelivered, 1);
     });
 
     testWidgets('feed card footer exposes gated hint button on Think cards',
