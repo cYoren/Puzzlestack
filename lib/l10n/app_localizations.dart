@@ -12598,6 +12598,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every number counts the shaded cells in its room.'**
   String get choconaWinMessage;
+
+  /// No description provided for @caveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cave'**
+  String get caveTitle;
+
+  /// No description provided for @caveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant of Kurodoko: walls must reach the edge.'**
+  String get caveSubtitle;
+
+  /// No description provided for @caveDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get caveDecided;
+
+  /// No description provided for @caveWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ONE CAVE!'**
+  String get caveWinTitle;
+
+  /// No description provided for @caveWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every number sees its cave, and every wall reaches the edge.'**
+  String get caveWinMessage;
+
+  /// No description provided for @subsetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subsets'**
+  String get subsetsTitle;
+
+  /// No description provided for @subsetsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Place all 16 subsets. Horseshoes open toward the bigger set.'**
+  String get subsetsSubtitle;
+
+  /// No description provided for @subsetsPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get subsetsPlaced;
+
+  /// No description provided for @subsetsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get subsetsEmpty;
+
+  /// No description provided for @subsetsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get subsetsClear;
+
+  /// No description provided for @subsetsWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL 16 SETS!'**
+  String get subsetsWinTitle;
+
+  /// No description provided for @subsetsWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every subset placed, every sign obeyed.'**
+  String get subsetsWinMessage;
+
+  /// No description provided for @hexMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hex Match'**
+  String get hexMatchTitle;
+
+  /// No description provided for @hexMatchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate hexagon tiles so touching sides match.'**
+  String get hexMatchSubtitle;
+
+  /// No description provided for @hexMatchMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get hexMatchMatched;
+
+  /// No description provided for @hexMatchClockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'Clockwise'**
+  String get hexMatchClockwise;
+
+  /// No description provided for @hexMatchCounterclockwise.
+  ///
+  /// In en, this message translates to:
+  /// **'Counterclockwise'**
+  String get hexMatchCounterclockwise;
+
+  /// No description provided for @hexMatchWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL SIDES MATCH!'**
+  String get hexMatchWinTitle;
+
+  /// No description provided for @hexMatchWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every touching pair shows the same number.'**
+  String get hexMatchWinMessage;
+
+  /// No description provided for @mateInOneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mate in One'**
+  String get mateInOneTitle;
+
+  /// No description provided for @mateInOneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'White to move. Mate in one.'**
+  String get mateInOneSubtitle;
+
+  /// No description provided for @mateInOneAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempts'**
+  String get mateInOneAttempts;
+
+  /// No description provided for @mateInOneWhiteToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'White to move'**
+  String get mateInOneWhiteToMove;
+
+  /// No description provided for @mateInOneNotCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Not check'**
+  String get mateInOneNotCheck;
+
+  /// No description provided for @mateInOneCheckNotMate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check, no mate'**
+  String get mateInOneCheckNotMate;
+
+  /// No description provided for @mateInOneIllegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal move'**
+  String get mateInOneIllegal;
+
+  /// No description provided for @mateInOnePromoteQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'Queen'**
+  String get mateInOnePromoteQueen;
+
+  /// No description provided for @mateInOnePromoteRook.
+  ///
+  /// In en, this message translates to:
+  /// **'Rook'**
+  String get mateInOnePromoteRook;
+
+  /// No description provided for @mateInOnePromoteBishop.
+  ///
+  /// In en, this message translates to:
+  /// **'Bishop'**
+  String get mateInOnePromoteBishop;
+
+  /// No description provided for @mateInOnePromoteKnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Knight'**
+  String get mateInOnePromoteKnight;
+
+  /// No description provided for @mateInOneWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CHECKMATE!'**
+  String get mateInOneWinTitle;
+
+  /// No description provided for @mateInOneWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'One move, no escape. The black king is mated.'**
+  String get mateInOneWinMessage;
+
+  /// No description provided for @ruleGridsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule Grids'**
+  String get ruleGridsTitle;
+
+  /// No description provided for @ruleGridsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the hidden rule. Paint the result.'**
+  String get ruleGridsSubtitle;
+
+  /// No description provided for @ruleGridsTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get ruleGridsTask;
+
+  /// No description provided for @ruleGridsWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong'**
+  String get ruleGridsWrong;
+
+  /// No description provided for @ruleGridsCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get ruleGridsCheck;
+
+  /// No description provided for @ruleGridsYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn'**
+  String get ruleGridsYourTurn;
+
+  /// No description provided for @ruleGridsPaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint it'**
+  String get ruleGridsPaint;
+
+  /// No description provided for @ruleGridsWinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'RULE FOUND!'**
+  String get ruleGridsWinTitle;
+
+  /// No description provided for @ruleGridsWinMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact, cell for cell. Next task on the shelf.'**
+  String get ruleGridsWinMessage;
 }
 
 class _AppLocalizationsDelegate

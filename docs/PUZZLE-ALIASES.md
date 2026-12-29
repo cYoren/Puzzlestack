@@ -4,7 +4,7 @@ Status: current, checked 2026-12-27. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 208 visible games (103 Deck, 105 Library)
+Coverage: all 213 visible games (103 Deck, 110 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -58,7 +58,7 @@ Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box and U
 | Pattern | in_app | `nonogram` (Nonogram) | nonogram, picross, griddlers, paint by numbers, hanjie |  |
 | Pearl | in_app | `masyu` (Masyu Loop) | masyu, pearl |  |
 | Pegs | in_app | `pegs` (Pegs) | peg solitaire |  |
-| Range | in_app | `kurodoko` (Kurodoko) | kurodoko, kuromasu | Engine header already says this. Range = Kurodoko = Kuromasu. |
+| Range | in_app | `kurodoko` (Kurodoko) | kurodoko, kuromasu | Engine header already says this. Range = Kurodoko = Kuromasu. Cave (`cave`) is a Library variant: walls may touch and must reach the edge. |
 | Rectangles | in_app | `shikaku` (Shikaku) | shikaku, divide by boxes |  |
 | Same Game | in_app | `same_game` (Same Game) | clickomania, samegame |  |
 | Signpost | in_app | `signpost` (Signpost) | sign post |  |
@@ -91,7 +91,7 @@ Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box and U
 | Seismic | in_app | `seismic` (Ripple Effect) | ripple effect, seismic |  |
 | Spokes | in_app | `spokes` (Spokes) | spokes | Hubs, sockets as givens, degree numbers, one network. |
 | Sticks | in_app | `stick_counts` (Stick Counts) | sticks, tatebo-yokobo | White number is stick length, black number counts stick ends pointing in. Library first, teaching gated. |
-| Subsets | absent | - | subsets | Not in app. Check rules before pitching. |
+| Subsets | in_app | `subsets` (Subsets) | subsets, subset link | All 16 subsets once, horseshoe iff comparable, no sign means incomparable. |
 
 ## Nikoli, classic and brand names
 
@@ -126,18 +126,18 @@ Brand names stay out of app titles: use the app name in the third column.
 | Aqre | in_app | `aqre` (Aqre) | aqre | One connected shaded group, region counts, no four in a row of either colour. Eric Fox, 2020. Library. |
 | Country Road | in_app | `country_road` (Country Road) | country road | Loop through regions, counts per region. |
 | Castle Wall | in_app | `castle_wall` (Castle Wall) | castle wall | Loop, clues inside/outside. |
-| Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
+| Cave | variant | `cave` (Cave) | cave, bag, corral | Variant of Kurodoko (`kurodoko`), Library only. Same sightline count including the clue cell, but walls may touch and every wall group must reach the edge, unlike Kurodoko; no 2x2 checkerboard. |
 | Chocona | in_app | `chocona` (Chocona) | chocona | Shade rectangles, region counts shaded cells. |
 | Creek | in_app | `creek` (Creek) | creek | Corner clues count touching black cells. White connects, black is free, 2x2 black allowed. Not Nurikabe. Library. |
 | Stitches | in_app | `stitches` (Stitches) | stitches | Join touching regions with one stitch each. |
 | Tetravex | in_app | `edge_match` (Edge Match) | tetravex, edge matching tiles, edge match | Shipped as Edge Match. |
 | Atomix | in_app | `molecule_slide` (Molecule Slide) | atomix, katomic | Slide atoms to form molecule. Ships as Molecule Slide. |
-| Hexalate | absent | - | hexalate | Rotate hex tiles, touching colours match. |
+| Hexalate | in_app | `hex_match` (Hex Match) | hexalate, hex match, hex_match | Rotate-only hex tiles, touching sides match. Ships as Hex Match. |
 | Sokoban | in_app | `push_boxes` (Push Boxes) | sokoban, push boxes, boxoban | Push boxes onto targets. Ships as Push Boxes. |
 | Witness Line Panels | in_app | `line_panel` (Line Panel) | line panels, witness panels | One line separates black and white squares. Ships as Line Panel, own look. |
-| ARC Rule Grids | absent | - | arc, rule grids, arc-agi |  |
+| ARC Rule Grids | in_app | `rule_grids` (Rule Grids) | arc, rule grids, arc-agi, rule_grids | Curated before-and-after grid tasks. Descriptive name in app, Library only. |
 | Linjat | in_app | `linjat` | linjat | Cover dots with lines of given length. |
-| Chess Mate in One | absent | - | mate in one, chess puzzle, lichess puzzle |  |
+| Chess Mate in One | in_app | `mate_in_one` (Mate in One) | mate in one, chess puzzle, lichess puzzle, chess mate, mate in 1 | White to move, one mating move. Library only. |
 
 ## Every other visible game
 

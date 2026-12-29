@@ -219,6 +219,11 @@ import '../ui/features/games/yin_yang/yin_yang_metadata.dart';
 import '../ui/features/games/edge_match/edge_match_metadata.dart';
 import '../ui/features/games/castle_wall/castle_wall_metadata.dart';
 import '../ui/features/games/stitches/stitches_metadata.dart';
+import '../ui/features/games/cave/cave_metadata.dart';
+import '../ui/features/games/subsets/subsets_metadata.dart';
+import '../ui/features/games/hex_match/hex_match_metadata.dart';
+import '../ui/features/games/mate_in_one/mate_in_one_metadata.dart';
+import '../ui/features/games/rule_grids/rule_grids_metadata.dart';
 
 List<GameMetadata>? _cachedGames;
 
@@ -434,5 +439,10 @@ List<GameMetadata> _buildGameList() {
     edgeMatchMetadata,
     castleWallMetadata,
     stitchesMetadata,
+    caveMetadata,
+    subsetsMetadata,
+    hexMatchMetadata,
+    mateInOneMetadata,
+    ruleGridsMetadata,
   ];
 }

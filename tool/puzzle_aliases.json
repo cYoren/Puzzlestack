@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "rule": "Check this file before pitching or building any puzzle. in_app means the decision already exists under app_id. variant means the family exists, state the rule delta or do not build. absent means known canon, not original. A puzzle is original only if its decision is not in this file and not a twin of a Deck game. Renaming does not make a puzzle original.",
   "entries": [
     {
@@ -370,7 +370,7 @@
         "kuromasu"
       ],
       "source": "tatham/nikoli",
-      "note": "Engine header already says this. Range = Kurodoko = Kuromasu.",
+      "note": "Engine header already says this. Range = Kurodoko = Kuromasu. Cave (cave) is a Library variant: walls may touch and must reach the edge.",
       "tier": "deck",
       "kind": "think",
       "origin": "puzzle"
@@ -780,14 +780,18 @@
     },
     {
       "canonical": "Subsets",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "subsets",
+      "app_title": "Subsets",
       "aliases": [
-        "subsets"
+        "subsets",
+        "subset link"
       ],
       "source": "unreleased",
-      "note": "Not in app. Check rules before pitching."
+      "note": "Place all 16 subsets once, horseshoe iff comparable, no sign means incomparable. Not Futoshiki, not Sudoku.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Numberlink",
@@ -1217,16 +1221,19 @@
     },
     {
       "canonical": "Cave",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "variant",
+      "app_id": "cave",
+      "app_title": "Cave",
       "aliases": [
-        "cave",
         "bag",
-        "corral"
+        "corral",
+        "cave"
       ],
       "source": "nikoli",
-      "note": "Shade walls, numbered cells see counts."
+      "note": "Variant of Kurodoko (kurodoko), Library only. Same sightline count including the clue cell, but walls may touch and every wall group must reach the edge, unlike Kurodoko; no 2x2 checkerboard.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Chocona",
@@ -1297,14 +1304,19 @@
     },
     {
       "canonical": "Hexalate",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "hex_match",
+      "app_title": "Hex Match",
       "aliases": [
-        "hexalate"
+        "hexalate",
+        "hex match",
+        "hex_match"
       ],
       "source": "gottcode",
-      "note": "Rotate hex tiles, touching colours match."
+      "note": "Rotate-only hex tiles, touching sides match in number and colour. Ships as Hex Match. Not Bricks, not Reconnect.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Sokoban",
@@ -1339,16 +1351,20 @@
     },
     {
       "canonical": "ARC Rule Grids",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "rule_grids",
+      "app_title": "Rule Grids",
       "aliases": [
-        "arc",
         "rule grids",
+        "rule_grids",
+        "arc",
         "arc-agi"
       ],
       "source": "classic",
-      "note": ""
+      "note": "Curated before-and-after grid tasks, infer the rule and paint the result. Library only, descriptive name, no outside branding in the app. Not Matrix Reasoning or Rule Finder.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Linjat",
@@ -1363,16 +1379,21 @@
     },
     {
       "canonical": "Chess Mate in One",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "mate_in_one",
+      "app_title": "Mate in One",
       "aliases": [
         "mate in one",
+        "chess mate",
+        "mate in 1",
         "chess puzzle",
         "lichess puzzle"
       ],
       "source": "classic",
-      "note": ""
+      "note": "White to move, exactly one mating move, generated positions. Library only, chess movement is outside knowledge.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Affix Factory",
@@ -3027,9 +3048,9 @@
     }
   ],
   "coverage": {
-    "visible_games": 208,
+    "visible_games": 213,
     "deck": 103,
-    "library": 105,
-    "visible_ids_covered": 208
+    "library": 110,
+    "visible_ids_covered": 213
   }
 }

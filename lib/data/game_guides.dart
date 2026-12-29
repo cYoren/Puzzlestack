@@ -6353,6 +6353,91 @@ const Map<String, GameGuide> gameGuides = {
     strategies: [
       "A full row or column takes no more holes.",
       "A pair already stitched needs no second stitch.",
+      ],
+    ),
+  "cave": GameGuide(
+    title: "Cave",
+    category: "LOGIC",
+    objective: "A variant of Kurodoko: shade walls so every number sees that many cave cells, the cave stays one connected area, and every wall group reaches the edge.",
+    controls: "Tap a cell to shade a wall, tap it again to mark it cave, and a third time to clear it. Numbers are cave and cannot be changed.",
+    walkthrough: [
+      "Step 1: A number counts the cave cells in an unbroken line through it, across plus down, with the cell itself counted once. A wall stops the line.",
+      "Step 2: Start with a clue whose number is larger than the room around it. The cells it must reach have to be cave.",
+      "Step 3: When a clue already sees its number, the cells just past the line on both sides have to be walls. The number dims when your marks satisfy it.",
+      "Step 4: Walls may touch each other, but every wall group must reach the edge of the board, and no 2x2 square may be a checkerboard. That is what makes this a variant of Kurodoko, not Kurodoko itself.",
+      "Step 5: Keep the cave in one connected area. If shading a cell would cut the cave in two, that cell has to be cave.",
+    ],
+    strategies: [
+      "A clue of 1 means every neighbour is a wall.",
+      "A wall group that cannot reach the edge is wrong. Grow it toward the border or unshade it.",
+      "Three cells of a 2x2 in checkerboard pattern force the fourth to break the pattern.",
+      "Unlike Kurodoko, two walls may share an edge here. Do not waste that freedom, and do not import the Kurodoko habit of isolating walls.",
+    ],
+  ),
+  "subsets": GameGuide(
+    title: "Subsets",
+    category: "LOGIC",
+    objective: "Place all 16 subsets of A, B, C and D, each once, so every sign holds.",
+    controls: "Tap a cell to focus it, then tap the letter row to toggle its letters. Empty decides a cell holds no letters, Clear makes it undecided again.",
+    walkthrough: [
+      "Step 1: Every subset appears once, from the empty set with no letters to the full set ABCD. The ring marks a cell you decided is empty.",
+      "Step 2: A horseshoe between two cells means one set contains the other. The open end faces the bigger set, the closed back faces the smaller.",
+      "Step 3: No sign is also a clue: neither set contains the other. A and B side by side need no sign, A and AB always do.",
+      "Step 4: The empty set sits inside every other set and the full set contains every other set, so both always carry horseshoes on every side. Start there.",
+    ],
+    strategies: [
+      "Count horseshoes around a cell: a set with many neighbours containing it must be small, a set containing many neighbours must be large.",
+      "If a cell has no sign toward a neighbour, their sets must each hold a letter the other lacks. Look for the letter that forces the split.",
+    ],
+  ),
+  "hex_match": GameGuide(
+    title: "Hex Match",
+    category: "LOGIC",
+    objective: "Rotate the seven hexagon tiles so every touching pair of sides shows the same number and colour.",
+    controls: "Tap a tile to rotate it. Use the direction chips to switch between clockwise and counterclockwise.",
+    walkthrough: [
+      "Step 1: Each side shows a colour and a number. Touching sides must agree on both.",
+      "Step 2: A heavy line on a shared side marks a mismatch. A dot marks a match. The counter tracks matched seams out of 12.",
+      "Step 3: Start with the centre tile. It touches all six neighbours, so its turn settles the most seams.",
+      "Step 4: Outside sides touch nothing, so they never block a fit. The board is done at 12 of 12.",
+    ],
+    strategies: [
+      "A ring tile has three touching sides in a row. Find the turn where that run matches its three neighbours.",
+      "Play the numbers if the colours are hard to tell apart: the number is the same value in a second channel.",
+    ],
+  ),
+  "mate_in_one": GameGuide(
+    title: "Mate in One",
+    category: "LOGIC",
+    objective: "White to move. Find the one move that checkmates the black king.",
+    controls: "Tap a white piece, then tap a dotted square. A wrong move is not played, so keep trying.",
+    walkthrough: [
+      "Step 1: Tap a white piece to see where it can legally go. Dots are moves, rings are captures.",
+      "Step 2: Only one move is checkmate. Every other legal move is feedback only: the board does not change and the status says Not check or Check, no mate.",
+      "Step 3: Check the king's escape squares first, then the squares your pieces already cover. Mate usually covers the last flight square.",
+      "Step 4: A pawn reaching the last rank asks which piece to promote to. Sometimes only a knight or rook mates.",
+    ],
+    strategies: [
+      "Count checking moves first: the mate hides among decoy checks.",
+      "Hint rings the piece that mates, never the destination.",
+      "Wrong tries cost nothing but an attempt count. Use them to rule moves out.",
+    ],
+  ),
+  "rule_grids": GameGuide(
+    title: "Rule Grids",
+    category: "LOGIC",
+    objective: "Find the hidden rule in the example pairs and paint the grid it makes.",
+    controls: "Tap a colour, then tap cells to paint. Press Check when you think the grid is exact.",
+    walkthrough: [
+      "Step 1: Compare each before grid with its after grid. What changed, and what stayed?",
+      "Step 2: Say the rule in one sentence, then test it against every example pair.",
+      "Step 3: Paint the result for the test grid. The canvas shape is part of the lesson: some rules grow, crop or turn the grid.",
+      "Step 4: Press Check. Exact solves it; otherwise the wrong cells are marked and counted.",
+    ],
+    strategies: [
+      "Look for what the rule ignores. A colour that never changes is usually scenery.",
+      "Hint reveals one wrong cell. Use it to test a rule you almost believe, not to paint by hints.",
+      "Format inspired by public ARC-AGI tasks, distributed under Apache-2.0. Every grid on this shelf was authored for Puzzlestack; no task data was copied.",
     ],
   ),
 };
