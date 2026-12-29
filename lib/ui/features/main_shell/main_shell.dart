@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/storage_health.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../providers/daily_five_providers.dart';
 import '../../../providers/pick_providers.dart';
@@ -43,13 +44,18 @@ class _MainShellState extends ConsumerState<MainShell>
 
   Timer? _dayCheckTimer;
   DateTime? _lastCheckedDate;
+  bool _noticeShown = false;
+  bool _noticeScheduled = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    StorageHealth.instance.addListener(_onStorageHealth);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       ref.read(gameStreakProvider.notifier).refreshStatus();
+      _showRecoveryNoticeIfNeeded();
     });
     _lastCheckedDate = DateTime.now();
     _dayCheckTimer = Timer.periodic(const Duration(minutes: 1), (_) {
@@ -74,8 +80,36 @@ class _MainShellState extends ConsumerState<MainShell>
   @override
   void dispose() {
     _dayCheckTimer?.cancel();
+    StorageHealth.instance.removeListener(_onStorageHealth);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  void _onStorageHealth() {
+    if (!mounted || _noticeScheduled) return;
+    _noticeScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _noticeScheduled = false;
+      _showRecoveryNoticeIfNeeded();
+    });
+  }
+
+  void _showRecoveryNoticeIfNeeded() {
+    if (!mounted || _noticeShown || !StorageHealth.instance.damaged) return;
+    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
+    final AppLocalizations? l10n = AppLocalizations.of(context);
+    if (messenger == null || l10n == null) return;
+    _noticeShown = true;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          key: const ValueKey<String>('storage_damage_notice'),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 7),
+          content: Text(l10n.storageDamageNotice),
+        ),
+      );
   }
 
   @override

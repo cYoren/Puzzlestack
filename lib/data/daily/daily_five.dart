@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../../ui/features/feed/deal_order.dart';
 import '../game_profiles.dart';
 import '../key_value_store.dart';
+import '../storage_health.dart';
 import '../picks/pick_ledger.dart';
 
 /// Deck Think games whose generators accept a deterministic seed.
@@ -256,6 +258,15 @@ class DailyFiveProgress {
   }
 }
 
+class _DailyRead {
+  const _DailyRead(this.days, {this.raw});
+
+  final Map<String, DailyFiveProgress> days;
+  final Object? raw;
+
+  Object? get damagedRaw => raw;
+}
+
 /// Persistence and streak calculation for Daily Five.
 ///
 /// The streak counts days with a finished Daily Five and nothing else
@@ -267,16 +278,53 @@ class DailyFiveStore {
 
   final KeyValueStore _store;
 
-  Map<String, DailyFiveProgress> readAll() {
+  String _nextDamagedKey() {
+    const String base = '${storageKey}_damaged';
+    if (_store.read(base) == null) return base;
+    return '${base}_${DateTime.now().microsecondsSinceEpoch}';
+  }
+
+  Future<bool> _quarantine(Object? raw) async {
+    if (raw == null) return true;
+    try {
+      return await _store.write(_nextDamagedKey(), raw);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  _DailyRead _readDetailed() {
     final Object? raw = _store.read(storageKey);
-    if (raw is! Map) return <String, DailyFiveProgress>{};
+    if (raw == null) {
+      return const _DailyRead(<String, DailyFiveProgress>{});
+    }
+    if (raw is! Map) {
+      return _DailyRead(const <String, DailyFiveProgress>{}, raw: raw);
+    }
+    bool damaged = false;
     final Map<String, DailyFiveProgress> out = <String, DailyFiveProgress>{};
     raw.forEach((Object? k, Object? v) {
-      if (k is! String) return;
+      if (k is! String) {
+        damaged = true;
+        return;
+      }
       final DailyFiveProgress? parsed = DailyFiveProgress.fromJson(v);
-      if (parsed != null) out[k] = parsed;
+      if (parsed != null) {
+        out[k] = parsed;
+      } else {
+        damaged = true;
+      }
     });
-    return out;
+    return _DailyRead(out, raw: damaged ? raw : null);
+  }
+
+  Map<String, DailyFiveProgress> readAll() {
+    final _DailyRead read = _readDetailed();
+    if (read.damagedRaw != null) {
+      StorageHealth.instance.reportDamaged();
+      unawaited(_quarantine(read.damagedRaw));
+    }
+    return read.days;
   }
 
   DailyFiveProgress progressFor(String dayKey) =>
@@ -288,7 +336,15 @@ class DailyFiveStore {
     required int elapsedMs,
     String? badge,
   }) async {
-    final Map<String, DailyFiveProgress> all = readAll();
+    final _DailyRead read = _readDetailed();
+    if (read.damagedRaw != null) {
+      StorageHealth.instance.reportDamaged();
+      final bool kept = await _quarantine(read.damagedRaw);
+      if (!kept) {
+        return read.days[dayKey] ?? DailyFiveProgress(dayKey: dayKey);
+      }
+    }
+    final Map<String, DailyFiveProgress> all = Map.of(read.days);
     final DailyFiveProgress updated =
         (all[dayKey] ?? DailyFiveProgress(dayKey: dayKey))
             .recordSlot(slot, elapsedMs: elapsedMs, badge: badge);

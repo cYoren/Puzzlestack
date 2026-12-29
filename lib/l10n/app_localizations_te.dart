@@ -7315,4 +7315,49 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'సేవ్ చేసిన కొంత డేటా చదవలేకపోయాము, దాన్ని పక్కన ఉంచాము. మిగిలిన మీ పురోగతి సురక్షితంగా ఉంది.';
+
+  @override
+  String get dailyFiveSaveFailed =>
+      'ఈ ఫలితాన్ని సేవ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'ఈ సెట్టింగ్ చదవలేకపోవడం లేదా సేవ్ చేయలేకపోవడం వల్ల వినియోగ డేటా ఆఫ్‌లో ఉంది.';
+
+  @override
+  String get yourData => 'మీ డేటా';
+
+  @override
+  String get exportData => 'డేటాను ఎగుమతి చేయి';
+
+  @override
+  String get exportFailed =>
+      'ఎగుమతి ఫైల్‌ను సృష్టించలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get resetAllData => 'మొత్తం డేటాను రీసెట్ చేయి';
+
+  @override
+  String get resetDataTitle => 'మొత్తం డేటాను రీసెట్ చేయాలా?';
+
+  @override
+  String get resetDataBody =>
+      'ఇది మీ పురోగతి, స్ట్రీక్‌లు, గణాంకాలు, సేవ్ చేసిన గేమ్‌లు, Daily Five, సెట్టింగ్‌లు, వినియోగ అనుమతి మరియు గణాంక గుర్తింపును తొలగిస్తుంది. Puzzlestack Plus ఈ పరికరంలోనే ఉంటుంది.';
+
+  @override
+  String get resetDataConfirm => 'రీసెట్';
+
+  @override
+  String get cancelAction => 'రద్దు చేయి';
+
+  @override
+  String get resetDataDone => 'మొత్తం డేటా రీసెట్ అయింది.';
+
+  @override
+  String get resetDataFailed =>
+      'మొత్తం డేటాను రీసెట్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.';
 }

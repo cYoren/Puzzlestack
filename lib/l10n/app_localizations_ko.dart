@@ -6962,4 +6962,45 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      '저장된 데이터 일부를 읽을 수 없어 따로 보관했습니다. 나머지 진행 상황은 안전합니다.';
+
+  @override
+  String get dailyFiveSaveFailed => '이 결과를 저장할 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get analyticsConsentFailed => '이 설정을 읽거나 저장할 수 없어 이용 데이터가 꺼져 있습니다.';
+
+  @override
+  String get yourData => '내 데이터';
+
+  @override
+  String get exportData => '데이터 내보내기';
+
+  @override
+  String get exportFailed => '내보내기 파일을 만들 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get resetAllData => '모든 데이터 초기화';
+
+  @override
+  String get resetDataTitle => '모든 데이터를 초기화할까요?';
+
+  @override
+  String get resetDataBody =>
+      '진행 상황, 연속 기록, 통계, 저장된 게임, Daily Five, 설정, 이용 동의, 통계 식별자가 삭제됩니다. Puzzlestack Plus는 이 기기에 유지됩니다.';
+
+  @override
+  String get resetDataConfirm => '초기화';
+
+  @override
+  String get cancelAction => '취소';
+
+  @override
+  String get resetDataDone => '모든 데이터가 초기화되었습니다.';
+
+  @override
+  String get resetDataFailed => '모든 데이터를 초기화할 수 없습니다. 다시 시도하세요.';
 }

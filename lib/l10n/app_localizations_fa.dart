@@ -7257,4 +7257,46 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get ruleGridsWinMessage =>
       'Exact, cell for cell. Next task on the shelf.';
+
+  @override
+  String get storageDamageNotice =>
+      'برخی داده‌های ذخیره‌شده خوانده نشد و کنار گذاشته شد. پیشرفت دیگر شما سالم است.';
+
+  @override
+  String get dailyFiveSaveFailed => 'این نتیجه ذخیره نشد. دوباره تلاش کنید.';
+
+  @override
+  String get analyticsConsentFailed =>
+      'داده‌های استفاده خاموش است چون این تنظیم خوانده یا ذخیره نشد.';
+
+  @override
+  String get yourData => 'داده‌های شما';
+
+  @override
+  String get exportData => 'خروجی گرفتن از داده‌ها';
+
+  @override
+  String get exportFailed => 'فایل خروجی ساخته نشد. دوباره تلاش کنید.';
+
+  @override
+  String get resetAllData => 'بازنشانی همه داده‌ها';
+
+  @override
+  String get resetDataTitle => 'همه داده‌ها بازنشانی شوند؟';
+
+  @override
+  String get resetDataBody =>
+      'این کار پیشرفت، زنجیره‌ها، آمار، بازی‌های ذخیره‌شده، Daily Five، تنظیمات، رضایت استفاده و شناسه آمار را پاک می‌کند. Puzzlestack Plus روی این دستگاه می‌ماند.';
+
+  @override
+  String get resetDataConfirm => 'بازنشانی';
+
+  @override
+  String get cancelAction => 'لغو';
+
+  @override
+  String get resetDataDone => 'همه داده‌ها بازنشانی شد.';
+
+  @override
+  String get resetDataFailed => 'همه داده‌ها بازنشانی نشد. دوباره تلاش کنید.';
 }

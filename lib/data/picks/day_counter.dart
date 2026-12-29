@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../key_value_store.dart';
+import '../storage_health.dart';
 
 /// The local date as a key, `2026-11-16`.
 String pickDayKey(DateTime at) {
@@ -36,6 +37,7 @@ class LedgerRows {
 
   /// Replaces a damaged row with [repaired] and keeps the original.
   void repair(String key, Object? damaged, Object repaired) {
+    StorageHealth.instance.reportDamaged();
     unawaited(_try(() => _store.write(damagedKey(key), damaged)));
     unawaited(write(key, repaired));
   }

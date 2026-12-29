@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "साठवलेला काही डेटा वाचता आला नाही आणि तो बाजूला ठेवला आहे. तुमची उर्वरित प्रगती सुरक्षित आहे.",
+  "dailyFiveSaveFailed": "हा निकाल साठवता आला नाही. पुन्हा प्रयत्न करा.",
+  "analyticsConsentFailed": "ही सेटिंग वाचता किंवा साठवता आली नाही म्हणून वापर डेटा बंद आहे.",
+  "yourData": "तुमचा डेटा",
+  "exportData": "डेटा निर्यात करा",
+  "exportFailed": "निर्यात फाइल तयार करता आली नाही. पुन्हा प्रयत्न करा.",
+  "resetAllData": "सर्व डेटा रीसेट करा",
+  "resetDataTitle": "सर्व डेटा रीसेट करायचा का?",
+  "resetDataBody": "यामुळे तुमची प्रगती, स्ट्रीक, आकडेवारी, साठवलेले खेळ, Daily Five, सेटिंग्ज, वापर संमती आणि आकडेवारी ओळख हटते. Puzzlestack Plus या डिव्हाइसवर राहतो.",
+  "resetDataConfirm": "रीसेट करा",
+  "cancelAction": "रद्द करा",
+  "resetDataDone": "सर्व डेटा रीसेट झाला.",
+  "resetDataFailed": "सर्व डेटा रीसेट करता आला नाही. पुन्हा प्रयत्न करा."
 }

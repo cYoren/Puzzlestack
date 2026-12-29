@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "Sebagian data tersimpan tidak dapat dibaca dan disisihkan. Perkembangan lainnya aman.",
+  "dailyFiveSaveFailed": "Hasil ini tidak dapat disimpan. Coba lagi.",
+  "analyticsConsentFailed": "Data penggunaan dimatikan karena pengaturan ini tidak dapat dibaca atau disimpan.",
+  "yourData": "Data Anda",
+  "exportData": "Ekspor data",
+  "exportFailed": "File ekspor tidak dapat dibuat. Coba lagi.",
+  "resetAllData": "Atur ulang semua data",
+  "resetDataTitle": "Atur ulang semua data?",
+  "resetDataBody": "Ini menghapus kemajuan, rentetan, statistik, game tersimpan, Daily Five, pengaturan, persetujuan penggunaan, dan identitas statistik. Puzzlestack Plus tetap di perangkat ini.",
+  "resetDataConfirm": "Atur ulang",
+  "cancelAction": "Batal",
+  "resetDataDone": "Semua data telah diatur ulang.",
+  "resetDataFailed": "Semua data tidak dapat diatur ulang. Coba lagi."
 }

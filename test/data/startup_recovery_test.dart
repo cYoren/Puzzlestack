@@ -1,0 +1,248 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:puzzle/data/daily/daily_five.dart';
+import 'package:puzzle/data/key_value_store.dart';
+import 'package:puzzle/data/models/game_streak.dart';
+import 'package:puzzle/data/models/user_data.dart';
+import 'package:puzzle/data/repositories/game_stats_repository.dart';
+import 'package:puzzle/data/repositories/user_repository.dart';
+import 'package:puzzle/data/storage_health.dart';
+
+Future<bool> _hasFileStarting(Directory dir, String prefix) async {
+  return dir.listSync().any(
+    (entity) => entity.path.split(Platform.pathSeparator).last.startsWith(prefix),
+  );
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory dir;
+
+  setUp(() async {
+    StorageHealth.instance.reset();
+    dir = await Directory.systemTemp.createTemp('startup-recovery');
+    Hive.init(dir.path);
+    if (!Hive.isAdapterRegistered(0)) Hive.registerAdapter(UserDataAdapter());
+    if (!Hive.isAdapterRegistered(1)) {
+      Hive.registerAdapter(GameStreakAdapter());
+    }
+  });
+
+  tearDown(() async {
+    await Hive.close();
+    if (dir.existsSync()) await dir.delete(recursive: true);
+  });
+
+  test('a corrupt typed row is copied aside and startup continues', () async {
+    final Box<dynamic> raw = await Hive.openBox<dynamic>(
+      UserRepository.userDataBoxName,
+    );
+    await raw.put('current', 'not a user data row');
+    await raw.close();
+    final Box<GameStreak> streaks = await Hive.openBox<GameStreak>(
+      UserRepository.gameStreakBoxName,
+    );
+    await streaks.put(
+      'sudoku',
+      GameStreak(
+        gameId: 'sudoku',
+        currentStreak: 4,
+        lastSolvedDate: DateTime(2026, 12, 20),
+        solvedToday: false,
+      ),
+    );
+    await streaks.close();
+
+    final UserRepository repository = UserRepository();
+    await repository.init();
+
+    expect(repository.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
+    expect(repository.getUserData().xp, 0);
+    // The readable streak is still there.
+    expect(repository.getGameStreak('sudoku').currentStreak, 4);
+    // The original file was kept aside, not overwritten.
+    expect(
+      await _hasFileStarting(dir, 'user_data.hive.damaged'),
+      isTrue,
+    );
+  });
+
+  test('an invalid row keeps its readable fields and the original is set aside',
+      () async {
+    final Box<UserData> users = await Hive.openBox<UserData>(
+      UserRepository.userDataBoxName,
+    );
+    await users.put(
+      'current',
+      const UserData(xp: 120, level: 150, totalSolved: 8),
+    );
+    await users.close();
+    final Box<GameStreak> streaks = await Hive.openBox<GameStreak>(
+      UserRepository.gameStreakBoxName,
+    );
+    await streaks.put(
+      'akari',
+      GameStreak(
+        gameId: 'akari',
+        currentStreak: -3,
+        lastSolvedDate: DateTime(2026, 12, 20),
+        solvedToday: true,
+      ),
+    );
+    await streaks.close();
+
+    final UserRepository repository = UserRepository();
+    await repository.init();
+
+    expect(repository.hadDamagedData, isTrue);
+    // Readable values survive: xp and totalSolved are kept, level clamped.
+    final UserData data = repository.getUserData();
+    expect(data.xp, 120);
+    expect(data.level, 100);
+    expect(data.totalSolved, 8);
+    expect(repository.getGameStreak('akari').currentStreak, 0);
+    // The original rows are kept in the meta box.
+    final Box<dynamic> meta = await Hive.openBox<dynamic>('app_meta');
+    final List<String> damagedKeys = meta.keys
+        .whereType<String>()
+        .where((key) => key.startsWith('damaged_'))
+        .toList();
+    expect(damagedKeys.length, greaterThanOrEqualTo(2));
+  });
+
+  test('a non-integer schema version does not brick startup', () async {
+    final Box<dynamic> meta = await Hive.openBox<dynamic>('app_meta');
+    await meta.put('schema_version', 'oops');
+    await meta.close();
+
+    final UserRepository repository = UserRepository();
+    await repository.init();
+
+    expect(repository.hadDamagedData, isTrue);
+    expect(StorageHealth.instance.damaged, isTrue);
+    final Box<dynamic> reopened = await Hive.openBox<dynamic>('app_meta');
+    expect(reopened.get('schema_version'), 1);
+    expect(
+      reopened.keys.whereType<String>().any((k) => k.startsWith('damaged_')),
+      isTrue,
+    );
+  });
+
+  test('corrupt stats are put aside while seen games and other rows survive',
+      () async {
+    final Box<dynamic> box = await Hive.openBox<dynamic>(
+      GameStatsRepository.boxName,
+    );
+    await box.put('_stats', '{not valid json');
+    await box.put('_seen_games', jsonEncode(['sudoku', 'nonogram']));
+    await box.close();
+
+    await GameStatsRepository.instance.init();
+
+    expect(GameStatsRepository.instance.hadDamagedData, isTrue);
+    expect(GameStatsRepository.instance.playedGameIds, {'sudoku', 'nonogram'});
+    expect(GameStatsRepository.instance.stats, isEmpty);
+    final Box<dynamic> reopened = await Hive.openBox<dynamic>(
+      GameStatsRepository.boxName,
+    );
+    expect(reopened.get('_stats_damaged'), '{not valid json');
+
+    await GameStatsRepository.instance.record(
+      'akari',
+      const Duration(seconds: 12),
+    );
+    final Box<dynamic> after = await Hive.openBox<dynamic>(
+      GameStatsRepository.boxName,
+    );
+    // The next write does not erase the damaged original.
+    expect(after.get('_stats_damaged'), '{not valid json');
+    expect(GameStatsRepository.instance.statFor('akari').solves, 1);
+  });
+
+  test('readable stat rows survive when one row is damaged', () async {
+    final Box<dynamic> box = await Hive.openBox<dynamic>(
+      GameStatsRepository.boxName,
+    );
+    await box.put(
+      '_stats',
+      jsonEncode({
+        'sudoku': {
+          'solves': 7,
+          'assisted': 1,
+          'times': [4000, 5000],
+        },
+        'broken': 'not a map',
+      }),
+    );
+    await box.close();
+
+    await GameStatsRepository.instance.init();
+
+    expect(GameStatsRepository.instance.statFor('sudoku').solves, 7);
+    expect(GameStatsRepository.instance.hadDamagedData, isTrue);
+    final Box<dynamic> reopened = await Hive.openBox<dynamic>(
+      GameStatsRepository.boxName,
+    );
+    expect(reopened.get('_stats_damaged'), isNotNull);
+  });
+
+  test('damaged Daily Five days are set aside and readable days survive',
+      () async {
+    final MemoryKeyValueStore rows = MemoryKeyValueStore({
+      DailyFiveStore.storageKey: <String, dynamic>{
+        '2026-12-01': DailyFiveProgress(
+          dayKey: '2026-12-01',
+          timesMs: {0: 2000, 1: 3000},
+        ).toJson(),
+        '2026-12-02': 'broken row',
+      },
+    });
+    final DailyFiveStore store = DailyFiveStore(rows);
+
+    expect(store.progressFor('2026-12-01').solvedCount, 2);
+    expect(StorageHealth.instance.damaged, isTrue);
+
+    final DailyFiveProgress next = await store.recordSlot(
+      dayKey: '2026-12-03',
+      slot: 0,
+      elapsedMs: 4000,
+    );
+    expect(next.solvedCount, 1);
+    expect(rows.read('${DailyFiveStore.storageKey}_damaged'), isNotNull);
+    // The readable day was not dropped by the later write.
+    expect(store.progressFor('2026-12-01').solvedCount, 2);
+  });
+
+  test('Daily Five refuses to overwrite when the damaged copy cannot be saved',
+      () async {
+    final _FullDisk rows = _FullDisk({
+      DailyFiveStore.storageKey: <String, dynamic>{'broken': 1},
+    });
+    final DailyFiveStore store = DailyFiveStore(rows);
+    rows.full = true;
+
+    final DailyFiveProgress next = await store.recordSlot(
+      dayKey: '2026-12-03',
+      slot: 0,
+      elapsedMs: 4000,
+    );
+    expect(next.solvedCount, 0);
+    expect(rows.read(DailyFiveStore.storageKey), {'broken': 1});
+  });
+}
+
+class _FullDisk extends MemoryKeyValueStore {
+  _FullDisk(Map<String, Object?> seed) : super(seed);
+
+  bool full = false;
+
+  @override
+  Future<bool> write(String key, Object? value) async {
+    if (full) return false;
+    return super.write(key, value);
+  }
+}

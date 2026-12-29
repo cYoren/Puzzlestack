@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "ข้อมูลที่บันทึกบางส่วนอ่านไม่ได้และถูกเก็บแยกไว้ ความคืบหน้าอื่นของคุณยังปลอดภัย",
+  "dailyFiveSaveFailed": "บันทึกผลลัพธ์นี้ไม่ได้ โปรดลองอีกครั้ง",
+  "analyticsConsentFailed": "ข้อมูลการใช้งานปิดอยู่เพราะอ่านหรือบันทึกการตั้งค่านี้ไม่ได้",
+  "yourData": "ข้อมูลของคุณ",
+  "exportData": "ส่งออกข้อมูล",
+  "exportFailed": "สร้างไฟล์ส่งออกไม่ได้ โปรดลองอีกครั้ง",
+  "resetAllData": "รีเซ็ตข้อมูลทั้งหมด",
+  "resetDataTitle": "รีเซ็ตข้อมูลทั้งหมดหรือไม่",
+  "resetDataBody": "การทำเช่นนี้จะลบความคืบหน้า สตรีค สถิติ เกมที่บันทึกไว้ Daily Five การตั้งค่า ความยินยอมในการใช้งาน และตัวระบุสถิติ Puzzlestack Plus จะยังอยู่บนอุปกรณ์นี้",
+  "resetDataConfirm": "รีเซ็ต",
+  "cancelAction": "ยกเลิก",
+  "resetDataDone": "รีเซ็ตข้อมูลทั้งหมดแล้ว",
+  "resetDataFailed": "รีเซ็ตข้อมูลทั้งหมดไม่ได้ โปรดลองอีกครั้ง"
 }

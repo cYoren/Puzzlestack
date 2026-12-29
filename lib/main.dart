@@ -8,6 +8,7 @@ import 'package:puzzle/l10n/app_localizations.dart';
 
 import 'hive_registrar.g.dart';
 import 'data/key_value_store.dart';
+import 'data/storage_health.dart';
 import 'data/game_tiers.dart';
 import 'data/picks/pick_ledger.dart';
 import 'data/purchase/plus_store.dart';
@@ -100,14 +101,24 @@ void main() async {
     };
   }
 
-  await Hive.initFlutter();
+  try {
+    await Hive.initFlutter();
 
-  // Every generated adapter, from the registrar hive_ce_generator writes, so a
-  // new persisted model cannot be added without being registered.
-  Hive.registerAdapters();
+    // Every generated adapter, from the registrar hive_ce_generator writes, so a
+    // new persisted model cannot be added without being registered.
+    Hive.registerAdapters();
+  } catch (error) {
+    debugPrint('Storage could not start: $error');
+    StorageHealth.instance.reportDamaged();
+  }
 
   final userRepository = UserRepository();
-  await userRepository.init();
+  try {
+    await userRepository.init();
+  } catch (error) {
+    debugPrint('User data could not start: $error');
+    StorageHealth.instance.reportDamaged();
+  }
 
   // Per-game times and the first-play flag. Storage failure is not fatal: the
   // app falls back to a session without a memory.
@@ -116,21 +127,27 @@ void main() async {
   // The Plus row. Opened before the first frame because the pick gate reads it
   // while a screen builds. A device whose storage will not open still runs: the
   // launch check asks the store again, and Plus lasts until the app closes.
-  final KeyValueStore plusStore =
-      await HiveKeyValueStore.open(PlusStore.boxName) ?? SessionKeyValueStore();
+  final KeyValueStore? openedPlus =
+      await HiveKeyValueStore.open(PlusStore.boxName);
+  if (openedPlus == null) StorageHealth.instance.reportDamaged();
+  final KeyValueStore plusStore = openedPlus ?? SessionKeyValueStore();
 
   // Today's picks. The gate reads it before a screen builds, so it is opened
   // here; a device that cannot store anything gets three free picks every
   // launch rather than none.
-  final KeyValueStore pickStore =
-      await HiveKeyValueStore.open(PickLedger.boxName) ?? MemoryKeyValueStore();
+  final KeyValueStore? openedPicks =
+      await HiveKeyValueStore.open(PickLedger.boxName);
+  if (openedPicks == null) StorageHealth.instance.reportDamaged();
+  final KeyValueStore pickStore = openedPicks ?? MemoryKeyValueStore();
 
   // The size last chosen per game. The rows share the stats box, which is
   // already open, so this reads synchronously while a board builds; a device
   // that cannot store anything still plays, at each game's default size.
+  final KeyValueStore? openedTiers =
+      await HiveKeyValueStore.open(GameTierStore.boxName);
+  if (openedTiers == null) StorageHealth.instance.reportDamaged();
   final GameTierStore gameTierStore = GameTierStore(
-    await HiveKeyValueStore.open(GameTierStore.boxName) ??
-        MemoryKeyValueStore(),
+    openedTiers ?? MemoryKeyValueStore(),
   );
 
   // Log app startup time

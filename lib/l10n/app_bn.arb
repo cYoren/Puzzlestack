@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "সংরক্ষিত কিছু ডেটা পড়া যায়নি এবং আলাদা রাখা হয়েছে। আপনার বাকি অগ্রগতি নিরাপদ।",
+  "dailyFiveSaveFailed": "এই ফলাফল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+  "analyticsConsentFailed": "ব্যবহারের ডেটা বন্ধ আছে কারণ এই সেটিং পড়া বা সংরক্ষণ করা যায়নি।",
+  "yourData": "আপনার ডেটা",
+  "exportData": "ডেটা রপ্তানি করুন",
+  "exportFailed": "রপ্তানি ফাইল তৈরি করা যায়নি। আবার চেষ্টা করুন।",
+  "resetAllData": "সব ডেটা রিসেট করুন",
+  "resetDataTitle": "সব ডেটা রিসেট করবেন?",
+  "resetDataBody": "এটি আপনার অগ্রগতি, স্ট্রিক, পরিসংখ্যান, সংরক্ষিত খেলা, Daily Five, সেটিংস, ব্যবহারের সম্মতি এবং পরিসংখ্যান পরিচয় মুছে দেবে। Puzzlestack Plus এই ডিভাইসে থাকবে।",
+  "resetDataConfirm": "রিসেট",
+  "cancelAction": "বাতিল",
+  "resetDataDone": "সব ডেটা রিসেট হয়েছে।",
+  "resetDataFailed": "সব ডেটা রিসেট করা যায়নি। আবার চেষ্টা করুন।"
 }

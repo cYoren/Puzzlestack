@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "部分已保存的数据无法读取，已另行保留。你的其他进度是安全的。",
+  "dailyFiveSaveFailed": "无法保存此结果。请重试。",
+  "analyticsConsentFailed": "无法读取或保存此设置，因此使用数据已关闭。",
+  "yourData": "你的数据",
+  "exportData": "导出数据",
+  "exportFailed": "无法创建导出文件。请重试。",
+  "resetAllData": "重置所有数据",
+  "resetDataTitle": "重置所有数据？",
+  "resetDataBody": "这会删除你的进度、连续记录、统计、已保存的游戏、Daily Five、设置、使用同意和统计身份。Puzzlestack Plus 会保留在此设备上。",
+  "resetDataConfirm": "重置",
+  "cancelAction": "取消",
+  "resetDataDone": "所有数据已重置。",
+  "resetDataFailed": "无法重置所有数据。请重试。"
 }

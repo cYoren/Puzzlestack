@@ -2118,5 +2118,18 @@
   "ruleGridsYourTurn": "Your turn",
   "ruleGridsPaint": "Paint it",
   "ruleGridsWinTitle": "RULE FOUND!",
-  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf."
+  "ruleGridsWinMessage": "Exact, cell for cell. Next task on the shelf.",
+  "storageDamageNotice": "Một số dữ liệu đã lưu không đọc được và đã được để riêng. Tiến độ còn lại của bạn vẫn an toàn.",
+  "dailyFiveSaveFailed": "Không thể lưu kết quả này. Hãy thử lại.",
+  "analyticsConsentFailed": "Dữ liệu sử dụng đang tắt vì không thể đọc hoặc lưu cài đặt này.",
+  "yourData": "Dữ liệu của bạn",
+  "exportData": "Xuất dữ liệu",
+  "exportFailed": "Không thể tạo tệp xuất. Hãy thử lại.",
+  "resetAllData": "Đặt lại toàn bộ dữ liệu",
+  "resetDataTitle": "Đặt lại toàn bộ dữ liệu?",
+  "resetDataBody": "Thao tác này xóa tiến độ, chuỗi ngày, thống kê, trò chơi đã lưu, Daily Five, cài đặt, sự đồng ý sử dụng và danh tính thống kê. Puzzlestack Plus vẫn ở trên thiết bị này.",
+  "resetDataConfirm": "Đặt lại",
+  "cancelAction": "Hủy",
+  "resetDataDone": "Đã đặt lại toàn bộ dữ liệu.",
+  "resetDataFailed": "Không thể đặt lại toàn bộ dữ liệu. Hãy thử lại."
 }
