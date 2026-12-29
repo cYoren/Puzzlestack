@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'hint_ledger.dart';
@@ -67,13 +69,16 @@ class HintGate {
   /// Asks for one hint, and charges for it in the same step. The count changes
   /// before anything else can run, so two taps can never both take the last
   /// hint. The answer is for this one hint: a caller that waits asks again.
+  ///
+  /// It does not wait for the disk. Waiting would let the screen close between
+  /// the charge and the hint, and the hint would be paid for and never shown.
   Future<HintDecision> request() async {
     if (_hasPlus()) return const HintAllowed(HintReason.plus);
     final HintDay day = _ledger.today();
     if (day.exhausted) {
       return HintRefused(usedToday: day.used, freePerDay: freeHintsPerDay);
     }
-    await _ledger.spend();
+    unawaited(_ledger.spend());
     return const HintAllowed(HintReason.freeAllowance);
   }
 }

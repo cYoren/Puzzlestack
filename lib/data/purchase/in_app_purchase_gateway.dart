@@ -28,10 +28,12 @@ class InAppPurchaseGateway implements PlusGateway {
     InAppPurchase? purchases,
     Duration restoreSettle = const Duration(seconds: 2),
     Duration storeTimeout = const Duration(seconds: 15),
+    Duration buyWindow = const Duration(minutes: 5),
     Future<List<StoreRecord>> Function()? history,
   })  : _iap = purchases ?? InAppPurchase.instance,
         _restoreSettle = restoreSettle,
         _storeTimeout = storeTimeout,
+        _buyWindow = buyWindow,
         _history = history ?? _platformHistory {
     _attach();
   }
@@ -68,9 +70,10 @@ class InAppPurchaseGateway implements PlusGateway {
   @override
   Stream<PurchaseEvent> get events => _events.stream;
 
-  /// How long a buy may stay open before it is reported as pending. The store
-  /// can take minutes when a bank asks for a step; the app does not block on it.
-  static const Duration _buyWindow = Duration(minutes: 5);
+  /// How long a buy may stay open, payment sheet included, before it is
+  /// reported as pending. The store can take minutes when a bank asks for a
+  /// step; the app does not block on it.
+  final Duration _buyWindow;
 
   /// Subscribes to the store's purchase stream, once, for the app's lifetime.
   void _attach() {
@@ -333,21 +336,7 @@ class InAppPurchaseGateway implements PlusGateway {
 
     final Completer<PurchaseAnswer> answer = Completer<PurchaseAnswer>();
     _buy = answer;
-
-    bool started;
-    try {
-      started = await _iap.buyNonConsumable(
-        purchaseParam: PurchaseParam(productDetails: details),
-      );
-    } catch (error) {
-      debugPrint('buyNonConsumable failed: $error');
-      if (identical(_buy, answer)) _buy = null;
-      return PurchaseAnswer.failed;
-    }
-    if (!started) {
-      if (identical(_buy, answer)) _buy = null;
-      return PurchaseAnswer.failed;
-    }
+    unawaited(_startBuy(details, answer));
 
     try {
       return await answer.future.timeout(
@@ -356,6 +345,28 @@ class InAppPurchaseGateway implements PlusGateway {
       );
     } finally {
       if (identical(_buy, answer)) _buy = null;
+    }
+  }
+
+  /// Opens the store's payment sheet. Not awaited by [buy], which waits for
+  /// [answer] and for no longer than [_buyWindow]: StoreKit 2 returns from this
+  /// call only when the player closes the sheet, and a store that never returns
+  /// must not keep the buttons off for the rest of the session. A purchase that
+  /// ends after the window still arrives on the stream.
+  Future<void> _startBuy(
+    ProductDetails details,
+    Completer<PurchaseAnswer> answer,
+  ) async {
+    bool started = false;
+    try {
+      started = await _iap.buyNonConsumable(
+        purchaseParam: PurchaseParam(productDetails: details),
+      );
+    } catch (error) {
+      debugPrint('buyNonConsumable failed: $error');
+    }
+    if (!started && !answer.isCompleted) {
+      answer.complete(PurchaseAnswer.failed);
     }
   }
 

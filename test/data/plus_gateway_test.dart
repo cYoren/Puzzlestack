@@ -66,6 +66,7 @@ class _FakeIap implements InAppPurchase {
   @override
   Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) async {
     buyCalls++;
+    if (buyHangs) return Completer<bool>().future;
     return buyStarted;
   }
 
@@ -92,6 +93,7 @@ class _FakeIap implements InAppPurchase {
   /// What the store lists as soon as it is asked, before the call returns.
   List<PurchaseDetails>? restoreList;
   bool restoreHangs = false;
+  bool buyHangs = false;
 
   @override
   T getPlatformAddition<T extends InAppPurchasePlatformAddition?>() =>
@@ -144,6 +146,7 @@ void main() {
         purchases: iap,
         restoreSettle: settle,
         storeTimeout: const Duration(milliseconds: 200),
+        buyWindow: const Duration(milliseconds: 400),
         history: () async {
           final Object? error = historyError;
           if (error != null) throw error;
@@ -608,6 +611,44 @@ void main() {
     iap.restoreHangs = false;
     iap.restoreList = [_purchase(PurchaseStatus.restored)];
     expect(await g.restore(), RestoreAnswer.owned);
+  });
+
+  test('a payment sheet that never returns ends as pending, and still grants',
+      () async {
+    iap.products = <ProductDetails>[_plus];
+    iap.buyHangs = true;
+    final InAppPurchaseGateway g = gateway();
+    addTearDown(g.dispose);
+    final List<PurchaseEvent> received = await collect(g);
+
+    expect(
+      await g.buy().timeout(const Duration(seconds: 5)),
+      PurchaseAnswer.pending,
+    );
+
+    // The payment went through after all.
+    iap.deliver([_purchase(PurchaseStatus.purchased, pendingComplete: true)]);
+    await pumpEventQueue();
+    expect(received.single.status, PurchaseEventStatus.purchased);
+
+    // And the store can be asked and bought from again.
+    iap.restoreList = [_purchase(PurchaseStatus.restored)];
+    expect(await g.restore(), RestoreAnswer.owned);
+    iap.buyHangs = false;
+    iap.buyStarted = false;
+    expect(await g.buy(), PurchaseAnswer.failed);
+  });
+
+  test('a purchase that arrives while the sheet has not returned is an answer',
+      () async {
+    iap.products = <ProductDetails>[_plus];
+    iap.buyHangs = true;
+    final InAppPurchaseGateway g = gateway();
+    addTearDown(g.dispose);
+    final Future<PurchaseAnswer> buying = g.buy();
+    await pumpEventQueue();
+    iap.deliver([_purchase(PurchaseStatus.purchased)]);
+    expect(await buying, PurchaseAnswer.purchased);
   });
 }
 

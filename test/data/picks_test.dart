@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puzzle/data/key_value_store.dart';
 import 'package:puzzle/data/picks/pick_gate.dart';
@@ -24,6 +26,14 @@ class _FullDisk extends MemoryKeyValueStore {
 /// Everything here is the app's own data layer with a clock and a store poser,
 /// because the rule is one function and a screen that repeated it would be the
 /// fifth place it could disagree with itself.
+/// A disk that never answers a write.
+class _StuckDisk extends MemoryKeyValueStore {
+  _StuckDisk([super.seed]);
+
+  @override
+  Future<bool> write(String key, Object? value) => Completer<bool>().future;
+}
+
 void main() {
   late MemoryKeyValueStore rows;
   late DateTime now;
@@ -283,6 +293,7 @@ void main() {
         PickAllowed(PickReason.freeAllowance),
         PickRefused(usedToday: 3, freePerDay: 3),
       ]);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(rows.read(PickLedger.dayKey), {'day': '2026-11-16', 'used': 3});
     });
 
@@ -337,6 +348,29 @@ void main() {
     });
   });
 
+  test('a pick is answered before the disk is, so none is paid and not played',
+      () async {
+    rows = _StuckDisk({
+      PickLedger.openedKey: <String>['sudoku'],
+    });
+    final PickGate picks = gate();
+    expect(
+      await picks.request('sudoku').timeout(const Duration(seconds: 1)),
+      const PickAllowed(PickReason.freeAllowance),
+    );
+    expect(
+      await picks.request('akari').timeout(const Duration(seconds: 1)),
+      const PickAllowed(PickReason.firstPlay),
+    );
+  });
+
+  test('a small overrun by a released version is a spent day, not damage', () {
+    rows = MemoryKeyValueStore({
+      PickLedger.dayKey: {'day': '2026-11-16', 'used': 5},
+    });
+    expect(PickLedger(rows, now: () => now).remainingToday(), 0);
+  });
+
   group('a disk that saves nothing', () {
     test('still counts picks and first plays for the session', () async {
       rows = _FullDisk();
@@ -359,6 +393,8 @@ void main() {
         'nonsense',
         <Object?>[],
         {'day': '2026-11-16', 'used': -5},
+        {'day': '2026-11-16', 'used': 7},
+        {'day': '2026-11-16', 'used': 50},
         {'day': '2026-11-16'},
         {'used': 1},
         {'day': 'soon', 'used': 1},

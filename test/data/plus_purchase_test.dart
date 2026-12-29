@@ -71,6 +71,17 @@ class _FakeStore implements PlusGateway {
 
 enum _DiskFault { answersFalse, throws, losesTheRow }
 
+/// A disk that answers when the test says so.
+class _LateDisk extends MemoryKeyValueStore {
+  final Completer<void> ready = Completer<void>();
+
+  @override
+  Future<bool> write(String key, Object? value) async {
+    await ready.future;
+    return super.write(key, value);
+  }
+}
+
 /// A disk that fails the way disks do: it says no, it throws, or it says yes
 /// and the row is not there when it is read back.
 class _BadDisk extends MemoryKeyValueStore {
@@ -393,6 +404,29 @@ void main() {
 
       expect(plus.state.ownsPlus, isTrue);
       expect(store.completed, isEmpty);
+    });
+
+    test('a save that ends after dispose opens no second store connection',
+        () async {
+      int connections = 0;
+      final _LateDisk disk = _LateDisk();
+      final PlusController closing = PlusController(
+        store: PlusStore(disk),
+        gateway: () {
+          connections++;
+          return store;
+        },
+        now: () => DateTime.utc(2026, 11, 16, 9),
+      );
+      await closing.start();
+      store.emit(const PurchaseEvent.purchased(pendingComplete: true));
+      await pumpEventQueue();
+      await closing.dispose();
+      disk.ready.complete();
+      await pumpEventQueue();
+
+      expect(PlusStore(disk).read().ownsPlus, isTrue);
+      expect(connections, 1);
     });
 
     test('arrives even on a device that already owns Plus', () async {

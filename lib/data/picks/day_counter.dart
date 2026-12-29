@@ -67,7 +67,7 @@ class DayCounter {
 
   /// Released versions could overrun the allowance by a tap or two, never by
   /// this much. A larger count is damage.
-  static const int _mostPlausible = 99;
+  int get _mostPlausible => perDay * 2;
 
   /// Uses spent on [today]. Only reads, except that a damaged row is repaired.
   ///

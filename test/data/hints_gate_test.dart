@@ -63,6 +63,12 @@ class _SlowRows extends MemoryKeyValueStore {
   }
 }
 
+/// A disk that never answers a write.
+class _StuckDisk extends MemoryKeyValueStore {
+  @override
+  Future<bool> write(String key, Object? value) => Completer<bool>().future;
+}
+
 class _FullDisk extends MemoryKeyValueStore {
   @override
   Future<bool> write(String key, Object? value) async => false;
@@ -229,6 +235,33 @@ void main() {
       await tester.tap(find.text('USE HINT'));
       await tester.pumpAndSettle();
       expect(hintsDelivered, 5);
+    });
+
+    testWidgets('a paid hint is shown even if the screen closes right after',
+        (tester) async {
+      int hintsDelivered = 0;
+      final _StuckDisk disk = _StuckDisk();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            pickStoreProvider.overrideWithValue(disk),
+            plusStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+            plusGatewayProvider.overrideWithValue(_ScriptedPlusGateway.new),
+          ],
+          child: MaterialApp(
+            home: Consumer(
+              builder: (context, ref, _) => TextButton(
+                onPressed: () =>
+                    requestHint(context, ref, () => hintsDelivered++),
+                child: const Text('USE HINT'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('USE HINT'));
+      await tester.pumpWidget(const SizedBox());
+      expect(hintsDelivered, 1);
     });
 
     testWidgets('feed card footer exposes gated hint button on Think cards',

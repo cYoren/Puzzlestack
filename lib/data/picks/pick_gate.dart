@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'pick_ledger.dart';
@@ -86,14 +88,17 @@ class PickGate {
   /// before anything else can run, so two openings can never both take the last
   /// pick. The answer is for this one opening of this one game: a caller that
   /// waits, or opens another game, asks again.
+  ///
+  /// It does not wait for the disk. Waiting would let the screen close between
+  /// the charge and the opening, and the pick would be paid for and not played.
   Future<PickDecision> request(String gameId) async {
     final PickDecision decision = _decide(gameId);
     if (decision is PickAllowed) {
       switch (decision.reason) {
         case PickReason.firstPlay:
-          await _ledger.markOpened(gameId);
+          unawaited(_ledger.markOpened(gameId));
         case PickReason.freeAllowance:
-          await _ledger.spend();
+          unawaited(_ledger.spend());
         case PickReason.plus:
           break;
       }

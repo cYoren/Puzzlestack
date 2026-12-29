@@ -515,8 +515,8 @@ class PlusController {
   Future<void> dispose() async {
     await _events?.cancel();
     _events = null;
-    final PlusGateway? gateway = _storeConnection;
-    _storeConnection = null;
-    await gateway?.dispose();
+    // Kept, not forgotten: work that is still running must meet this closed
+    // connection and never open a second one that nobody closes.
+    await _storeConnection?.dispose();
   }
 }
