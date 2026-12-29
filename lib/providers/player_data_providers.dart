@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../data/export_file_saver.dart';
 import '../data/player_data.dart';
 import '../data/repositories/game_stats_repository.dart';
 import 'game_tier_provider.dart';
@@ -30,9 +31,10 @@ Future<bool> _shareExportFile(String json, String fileName) async {
         mailToFallbackEnabled: false,
       ),
     );
-    return result.status != ShareResultStatus.unavailable;
+    if (result.status != ShareResultStatus.unavailable) return true;
+    return await saveExportFile(json, fileName);
   } catch (_) {
-    return false;
+    return await saveExportFile(json, fileName);
   }
 }
 
