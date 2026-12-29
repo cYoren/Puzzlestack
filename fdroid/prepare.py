@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_DEPENDENCIES = (
     'in_app_review',
     'in_app_purchase',
+    'in_app_purchase_android',
+    'in_app_purchase_storekit',
     'shorebird_code_push',
 )
 

@@ -6948,6 +6948,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get plusRestore => 'खरीदारी पुनर्स्थापित करें';
 
   @override
+  String get plusNotSaved =>
+      'Plus अभी चालू है, लेकिन यह डिवाइस इसे सेव नहीं कर पाया। थोड़ा स्टोरेज खाली करें, फिर \"खरीदारी पुनर्स्थापित करें\" पर टैप करें। आपसे दोबारा पैसे नहीं लिए जाएंगे।';
+
+  @override
+  String get plusNotListed =>
+      'अभी साइन इन किए गए खाते में स्टोर Plus नहीं दिखा रहा है। Plus इस डिवाइस पर बना रहेगा।';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

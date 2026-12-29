@@ -45,7 +45,7 @@ class _ScriptedPlusGateway implements PlusGateway {
   Future<PurchaseAnswer> buy() async => PurchaseAnswer.cancelled;
 
   @override
-  Future<RestoreAnswer> restore() async => RestoreAnswer.nothingOwned;
+  Future<RestoreAnswer> restore() async => RestoreAnswer.nothingListed;
 
   @override
   Future<void> completePurchase(PurchaseEvent event) async {}
@@ -88,13 +88,17 @@ class _DelayedStore implements KeyValueStore {
   Object? read(String key) => _row;
 
   @override
-  Future<void> write(String key, Object? value) async {
+  Future<bool> write(String key, Object? value) async {
     await _gate.future;
     _row = value;
+    return true;
   }
 
   @override
-  Future<void> delete(String key) async => _row = null;
+  Future<bool> delete(String key) async {
+    _row = null;
+    return true;
+  }
 
   void release() {
     if (!_gate.isCompleted) _gate.complete();
@@ -109,16 +113,20 @@ class _FlakyStore implements KeyValueStore {
   Object? read(String key) => _row;
 
   @override
-  Future<void> write(String key, Object? value) async {
+  Future<bool> write(String key, Object? value) async {
     if (failNext) {
       failNext = false;
       throw StateError('disk full');
     }
     _row = value;
+    return true;
   }
 
   @override
-  Future<void> delete(String key) async => _row = null;
+  Future<bool> delete(String key) async {
+    _row = null;
+    return true;
+  }
 }
 
 Widget _app(Widget home) => MaterialApp(

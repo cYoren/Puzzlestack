@@ -6912,6 +6912,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get plusRestore => 'بازیابی خرید';
 
   @override
+  String get plusNotSaved =>
+      'Plus فعلاً روشن است، اما این دستگاه نتوانست آن را ذخیره کند. کمی فضای ذخیره‌سازی آزاد کنید و سپس «بازیابی خرید» را بزنید. دوباره پولی از شما گرفته نمی‌شود.';
+
+  @override
+  String get plusNotListed =>
+      'فروشگاه برای حسابی که اکنون وارد شده است Plus را نشان نمی‌دهد. Plus روی این دستگاه می‌ماند.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

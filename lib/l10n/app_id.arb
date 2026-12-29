@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} mnt {seconds} dtk",
   "plusPriceAtCheckout": "Harga saat checkout",
   "plusRestore": "Pulihkan pembelian",
+  "plusNotSaved": "Plus aktif untuk saat ini, tetapi perangkat ini tidak bisa menyimpannya. Kosongkan sebagian penyimpanan, lalu ketuk Pulihkan pembelian. Anda tidak akan ditagih lagi.",
+  "plusNotListed": "Toko tidak mencantumkan Plus untuk akun yang sedang masuk. Plus tetap ada di perangkat ini.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

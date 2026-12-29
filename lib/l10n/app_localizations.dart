@@ -12209,6 +12209,18 @@ abstract class AppLocalizations {
   /// **'Restore purchase'**
   String get plusRestore;
 
+  /// No description provided for @plusNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus is on for now, but this device could not save it. Free up some storage, then tap Restore purchase. You will not be charged again.'**
+  String get plusNotSaved;
+
+  /// No description provided for @plusNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'The store does not list Plus for the account that is signed in now. Plus stays on this device.'**
+  String get plusNotListed;
+
   /// No description provided for @palisadeTitle.
   ///
   /// In en, this message translates to:

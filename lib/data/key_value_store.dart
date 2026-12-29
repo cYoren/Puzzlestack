@@ -13,13 +13,20 @@ abstract class KeyValueStore {
   /// hydrated by [HiveKeyValueStore.open] before the first frame.
   Object? read(String key);
 
-  Future<void> write(String key, Object? value);
+  /// Stores [value], and answers whether it will still be there after a
+  /// restart. A caller that only wants a memory may ignore the answer; one that
+  /// took money, or counts something, may not.
+  Future<bool> write(String key, Object? value);
 
-  Future<void> delete(String key);
+  /// Removes the row, and answers whether it will stay removed.
+  Future<bool> delete(String key);
 }
 
 /// A store in memory only. The default in tests, and the fallback when storage
 /// could not be opened: the app still works, it just cannot remember.
+///
+/// It answers `true` because in a test it stands in for a disk. Where a row
+/// must outlive the session, the fallback is [SessionKeyValueStore].
 class MemoryKeyValueStore implements KeyValueStore {
   MemoryKeyValueStore([Map<String, Object?>? seed]) : _rows = {...?seed};
 
@@ -29,16 +36,40 @@ class MemoryKeyValueStore implements KeyValueStore {
   Object? read(String key) => _rows[key];
 
   @override
-  Future<void> write(String key, Object? value) async => _rows[key] = value;
+  Future<bool> write(String key, Object? value) async {
+    _rows[key] = value;
+    return true;
+  }
 
   @override
-  Future<void> delete(String key) async => _rows.remove(key);
+  Future<bool> delete(String key) async {
+    _rows.remove(key);
+    return true;
+  }
+}
+
+/// Memory that says it is only memory: every row is gone when the app closes.
+///
+/// Stands in for a box that would not open, so that a purchase is never told
+/// it was saved on a device where nothing was.
+class SessionKeyValueStore extends MemoryKeyValueStore {
+  @override
+  Future<bool> write(String key, Object? value) async {
+    await super.write(key, value);
+    return false;
+  }
+
+  @override
+  Future<bool> delete(String key) async {
+    await super.delete(key);
+    return false;
+  }
 }
 
 /// A Hive box as a [KeyValueStore].
 ///
-/// A write that fails is logged and dropped: a full disk must never take the
-/// screen down, and the next successful write puts the row back.
+/// A write that fails is logged and answers `false`: a full disk must never
+/// take the screen down, and only the caller knows whether the row mattered.
 class HiveKeyValueStore implements KeyValueStore {
   HiveKeyValueStore(this._box);
 
@@ -66,21 +97,29 @@ class HiveKeyValueStore implements KeyValueStore {
     }
   }
 
+  /// The flush is what makes `true` honest: without it the row can still be in
+  /// the system's write cache, and a phone that dies there loses it.
   @override
-  Future<void> write(String key, Object? value) async {
+  Future<bool> write(String key, Object? value) async {
     try {
       await _box.put(key, value);
+      await _box.flush();
+      return true;
     } catch (error) {
       debugPrint('Hive could not write "$key": $error');
+      return false;
     }
   }
 
   @override
-  Future<void> delete(String key) async {
+  Future<bool> delete(String key) async {
     try {
       await _box.delete(key);
+      await _box.flush();
+      return true;
     } catch (error) {
       debugPrint('Hive could not delete "$key": $error');
+      return false;
     }
   }
 }

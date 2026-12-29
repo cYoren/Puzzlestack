@@ -6968,6 +6968,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get plusRestore => 'Przywróć zakup';
 
   @override
+  String get plusNotSaved =>
+      'Plus na razie działa, ale to urządzenie nie mogło go zapisać. Zwolnij trochę miejsca, a potem stuknij Przywróć zakup. Nie zapłacisz drugi raz.';
+
+  @override
+  String get plusNotListed =>
+      'Sklep nie pokazuje Plus na koncie, które jest teraz zalogowane. Plus zostaje na tym urządzeniu.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

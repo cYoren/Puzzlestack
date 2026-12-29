@@ -116,6 +116,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
   }
 
   String _body(PlusState state) {
+    if (!state.saved) return _notSavedText(AppLocalizations.of(context));
     if (state.ownsPlus) {
       return 'Unlimited picks, unlimited hints, and every past Daily Five, '
           'on this store account, for good.';
@@ -143,6 +144,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     final PlusState state = ref.watch(plusProvider);
     final DailyFiveSummaryState dailyFive = ref.watch(dailyFiveProvider);
     final AppLocalizations? l10n = AppLocalizations.of(context);
+    final String? notice = plusNoticeText(state.notice, l10n);
     final ColorScheme colors = Theme.of(context).colorScheme;
     final Color muted = DesignSystem.muted(context);
     final Color accent = DesignSystem.accent(context);
@@ -176,175 +178,187 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
         ? (l10n?.plusStreakNeedsFive(dailyFive.streak) ?? streakFallback)
         : null;
 
+    // It scrolls, so that Restore stays reachable on a small phone with large
+    // text.
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          DesignSystem.spaceMD,
-          0,
-          DesignSystem.spaceMD,
-          DesignSystem.spaceMD,
-        ),
-        child: DeckCard(
-          key: ValueKey<String>(
-            widget.compact ? 'plus_sheet_compact' : 'plus_sheet',
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            DesignSystem.spaceMD,
+            0,
+            DesignSystem.spaceMD,
+            DesignSystem.spaceMD,
           ),
-          padding: widget.compact
-              ? const EdgeInsets.all(DesignSystem.spaceMD)
-              : const EdgeInsets.fromLTRB(
-                  DesignSystem.spaceLG,
-                  DesignSystem.spaceLG,
-                  DesignSystem.spaceLG,
-                  DesignSystem.spaceLG,
-                ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const DeckMark(size: 22),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        'PUZZLESTACK PLUS',
-                        style: TextStyle(
-                          fontFamily: 'Bebas Neue',
-                          fontSize: DesignSystem.fontSizeLG,
-                          letterSpacing: 1.4,
-                          height: 1,
-                          color: colors.onSurface,
+          child: DeckCard(
+            key: ValueKey<String>(
+              widget.compact ? 'plus_sheet_compact' : 'plus_sheet',
+            ),
+            padding: widget.compact
+                ? const EdgeInsets.all(DesignSystem.spaceMD)
+                : const EdgeInsets.fromLTRB(
+                    DesignSystem.spaceLG,
+                    DesignSystem.spaceLG,
+                    DesignSystem.spaceLG,
+                    DesignSystem.spaceLG,
+                  ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const DeckMark(size: 22),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'PUZZLESTACK PLUS',
+                          style: TextStyle(
+                            fontFamily: 'Bebas Neue',
+                            fontSize: DesignSystem.fontSizeLG,
+                            letterSpacing: 1.4,
+                            height: 1,
+                            color: colors.onSurface,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: widget.compact
-                    ? DesignSystem.spaceSM
-                    : DesignSystem.spaceMD,
-              ),
-              if (widget.compact) ...[
-                Text(
-                  _headline(state),
-                  style: TextStyle(
-                    fontFamily: 'Bebas Neue',
-                    fontSize: DesignSystem.fontSize2XL,
-                    height: 1,
-                    letterSpacing: 0.4,
-                    color: colors.onSurface,
-                  ),
+                  ],
                 ),
-                const SizedBox(height: DesignSystem.spaceXS),
-                Text(
-                  l10n?.plusSecondLookBody ??
-                      'Unlimited picks and hints, and every past Daily Five. '
-                          'One purchase.',
-                  key: const ValueKey<String>('plus_second_look_body'),
-                  style: TextStyle(
-                    fontSize: DesignSystem.fontSizeSM,
-                    height: 1.4,
-                    color: muted,
-                  ),
+                SizedBox(
+                  height: widget.compact
+                      ? DesignSystem.spaceSM
+                      : DesignSystem.spaceMD,
                 ),
-              ] else ...[
-                if (usedLine != null) ...[
+                if (widget.compact) ...[
                   Text(
-                    usedLine,
-                    key: const ValueKey<String>('plus_used_line'),
+                    _headline(state),
                     style: TextStyle(
-                      fontSize: DesignSystem.fontSizeXS,
-                      fontWeight: FontWeight.w600,
-                      height: 1.3,
+                      fontFamily: 'Bebas Neue',
+                      fontSize: DesignSystem.fontSize2XL,
+                      height: 1,
+                      letterSpacing: 0.4,
                       color: colors.onSurface,
                     ),
                   ),
                   const SizedBox(height: DesignSystem.spaceXS),
-                ],
-                Text(
-                  _headline(state),
-                  style: TextStyle(
-                    fontFamily: 'Bebas Neue',
-                    fontSize: DesignSystem.fontSize3XL,
-                    height: 1,
-                    letterSpacing: 0.4,
-                    color: colors.onSurface,
+                  Text(
+                    !state.saved
+                        ? _notSavedText(l10n)
+                        : l10n?.plusSecondLookBody ??
+                              'Unlimited picks and hints, and every past Daily Five. '
+                                  'One purchase.',
+                    key: const ValueKey<String>('plus_second_look_body'),
+                    style: TextStyle(
+                      fontSize: DesignSystem.fontSizeSM,
+                      height: 1.4,
+                      color: muted,
+                    ),
                   ),
-                ),
-                const SizedBox(height: DesignSystem.spaceSM),
-                Text(
-                  _body(state),
-                  style: TextStyle(
-                    fontSize: DesignSystem.fontSizeSM,
-                    height: 1.45,
-                    color: muted,
+                ] else ...[
+                  if (usedLine != null) ...[
+                    Text(
+                      usedLine,
+                      key: const ValueKey<String>('plus_used_line'),
+                      style: TextStyle(
+                        fontSize: DesignSystem.fontSizeXS,
+                        fontWeight: FontWeight.w600,
+                        height: 1.3,
+                        color: colors.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: DesignSystem.spaceXS),
+                  ],
+                  Text(
+                    _headline(state),
+                    style: TextStyle(
+                      fontFamily: 'Bebas Neue',
+                      fontSize: DesignSystem.fontSize3XL,
+                      height: 1,
+                      letterSpacing: 0.4,
+                      color: colors.onSurface,
+                    ),
                   ),
-                ),
-              ],
-              if (streakLine != null) ...[
-                const SizedBox(height: DesignSystem.spaceSM),
-                Text(
-                  streakLine,
-                  key: const ValueKey<String>('plus_streak_line'),
-                  style: TextStyle(
-                    fontSize: DesignSystem.fontSizeSM,
-                    height: 1.35,
-                    fontWeight: FontWeight.w600,
-                    color: colors.onSurface,
-                  ),
-                ),
-              ],
-              const SizedBox(height: DesignSystem.spaceLG),
-              if (!state.ownsPlus && state.storeReachable) ...[
-                _price(context, state, muted),
-                const SizedBox(height: DesignSystem.spaceMD),
-                if (showStreakLoss) ...[
-                  _playFiveButton(context, accent, l10n),
                   const SizedBox(height: DesignSystem.spaceSM),
-                  _buyButton(context, state, accent, secondary: true),
-                ] else
-                  _buyButton(context, state, accent),
-                const SizedBox(height: DesignSystem.spaceXS),
-                _restoreButton(context, state, muted),
-              ] else if (!state.ownsPlus) ...[
-                if (showStreakLoss) ...[
-                  _playFiveButton(context, accent, l10n),
-                  const SizedBox(height: DesignSystem.spaceSM),
-                ],
-                Text(
-                  'Plus is sold in the App Store and on Google Play.',
-                  style: TextStyle(
-                    fontSize: DesignSystem.fontSizeSM,
-                    height: 1.4,
-                    color: muted,
+                  Text(
+                    _body(state),
+                    style: TextStyle(
+                      fontSize: DesignSystem.fontSizeSM,
+                      height: 1.45,
+                      color: muted,
+                    ),
                   ),
-                ),
-              ] else
-                _doneButton(context, accent),
-              if (plusNoticeText(state.notice) != null) ...[
+                ],
+                if (streakLine != null) ...[
+                  const SizedBox(height: DesignSystem.spaceSM),
+                  Text(
+                    streakLine,
+                    key: const ValueKey<String>('plus_streak_line'),
+                    style: TextStyle(
+                      fontSize: DesignSystem.fontSizeSM,
+                      height: 1.35,
+                      fontWeight: FontWeight.w600,
+                      color: colors.onSurface,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: DesignSystem.spaceLG),
+                if (!state.ownsPlus && state.storeReachable) ...[
+                  _price(context, state, muted),
+                  const SizedBox(height: DesignSystem.spaceMD),
+                  if (showStreakLoss) ...[
+                    _playFiveButton(context, accent, l10n),
+                    const SizedBox(height: DesignSystem.spaceSM),
+                    _buyButton(context, state, accent, secondary: true),
+                  ] else
+                    _buyButton(context, state, accent),
+                  const SizedBox(height: DesignSystem.spaceXS),
+                  _restoreButton(context, state, muted),
+                ] else if (!state.ownsPlus) ...[
+                  if (showStreakLoss) ...[
+                    _playFiveButton(context, accent, l10n),
+                    const SizedBox(height: DesignSystem.spaceSM),
+                  ],
+                  Text(
+                    'Plus is sold in the App Store and on Google Play.',
+                    style: TextStyle(
+                      fontSize: DesignSystem.fontSizeSM,
+                      height: 1.4,
+                      color: muted,
+                    ),
+                  ),
+                ] else ...[
+                  _doneButton(context, accent),
+                  if (!state.saved) ...[
+                    const SizedBox(height: DesignSystem.spaceXS),
+                    _restoreButton(context, state, muted),
+                  ],
+                ],
+                // The body already says it when the purchase is not saved.
+                if (notice != null && state.saved) ...[
+                  const SizedBox(height: DesignSystem.spaceSM),
+                  Text(
+                    notice,
+                    style: TextStyle(
+                      fontSize: DesignSystem.fontSizeXS,
+                      height: 1.4,
+                      color: colors.onSurface,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: DesignSystem.spaceSM),
                 Text(
-                  plusNoticeText(state.notice)!,
+                  'No account, no subscription, nothing collected.',
                   style: TextStyle(
-                    fontSize: DesignSystem.fontSizeXS,
-                    height: 1.4,
-                    color: colors.onSurface,
+                    fontSize: DesignSystem.fontSize2XS,
+                    color: muted.withValues(alpha: 0.8),
                   ),
                 ),
               ],
-              const SizedBox(height: DesignSystem.spaceSM),
-              Text(
-                'No account, no subscription, nothing collected.',
-                style: TextStyle(
-                  fontSize: DesignSystem.fontSize2XS,
-                  color: muted.withValues(alpha: 0.8),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -528,7 +542,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
 ///
 /// Kept next to the sheet rather than in the controller: the controller reports
 /// what the store answered, and the words are a UI concern.
-String? plusNoticeText(PlusNotice notice) {
+String? plusNoticeText(PlusNotice notice, AppLocalizations? l10n) {
   switch (notice) {
     case PlusNotice.none:
       return null;
@@ -545,6 +559,12 @@ String? plusNoticeText(PlusNotice notice) {
       return 'Restored. Plus is on this device.';
     case PlusNotice.nothingToRestore:
       return 'The store found no purchase to restore.';
+    case PlusNotice.notSaved:
+      return _notSavedText(l10n);
+    case PlusNotice.notListed:
+      return l10n?.plusNotListed ??
+          'The store does not list Plus for the account that is signed in now. '
+              'Plus stays on this device.';
     case PlusNotice.revoked:
       return 'The store no longer lists this purchase, so Plus is off.';
     case PlusNotice.unavailable:
@@ -553,6 +573,11 @@ String? plusNoticeText(PlusNotice notice) {
       return 'Could not reach the store. Nothing was changed; try again.';
   }
 }
+
+String _notSavedText(AppLocalizations? l10n) =>
+    l10n?.plusNotSaved ??
+    'Plus is on for now, but this device could not save it. Free up some '
+        'storage, then tap Restore purchase. You will not be charged again.';
 
 /// The settings row: what this device owns, and the way to get it back.
 ///
@@ -594,11 +619,15 @@ class PlusSettingsRow extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    state.ownsPlus
+                    !state.saved
+                        ? _notSavedText(AppLocalizations.of(context))
+                        : state.ownsPlus
                         ? 'Owned: unlimited picks, hints, and Daily Five archive'
                         : '$freePicksPerDay free picks and hints a day',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: state.saved ? 2 : null,
+                    overflow: state.saved
+                        ? TextOverflow.ellipsis
+                        : TextOverflow.clip,
                     style: TextStyle(
                       fontSize: DesignSystem.fontSize2XS,
                       color: muted,
@@ -616,7 +645,11 @@ class PlusSettingsRow extends ConsumerWidget {
                           .restore();
                       if (!context.mounted) return;
                       final String message =
-                          plusNoticeText(notice) ?? 'Plus is on this device.';
+                          plusNoticeText(
+                            notice,
+                            AppLocalizations.of(context),
+                          ) ??
+                          'Plus is on this device.';
                       ScaffoldMessenger.of(context)
                         ..clearSnackBars()
                         ..showSnackBar(
@@ -628,7 +661,7 @@ class PlusSettingsRow extends ConsumerWidget {
                         );
                     },
               child: Text(
-                state.ownsPlus ? 'VERIFY' : 'RESTORE',
+                state.ownsPlus && state.saved ? 'VERIFY' : 'RESTORE',
                 style: TextStyle(
                   fontFamily: 'Bebas Neue',
                   fontSize: DesignSystem.fontSizeMD,

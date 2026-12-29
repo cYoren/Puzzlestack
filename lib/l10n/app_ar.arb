@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} د {seconds} ث",
   "plusPriceAtCheckout": "السعر عند الدفع",
   "plusRestore": "استعادة الشراء",
+  "plusNotSaved": "Plus مفعّل الآن، لكن تعذّر على هذا الجهاز حفظه. أفرغ بعض مساحة التخزين، ثم اضغط على «استعادة الشراء». لن تُدفع منك أي مبالغ مرة أخرى.",
+  "plusNotListed": "لا يظهر Plus في المتجر للحساب المسجّل حاليًا. سيبقى Plus على هذا الجهاز.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

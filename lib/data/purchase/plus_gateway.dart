@@ -18,21 +18,53 @@ enum PurchaseAnswer {
 
 /// What the store said when asked what this account owns.
 ///
-/// [noAnswer] is deliberately **not** [nothingOwned]. A request that failed,
-/// a store that never answered, or a receipt that did not arrive in time must
-/// never take Plus away from someone who paid; only an explicit answer that
-/// lists nothing may revoke.
-enum RestoreAnswer { owned, nothingOwned, noAnswer }
+/// Only [revoked] may take Plus away, and it is not the same as an empty list.
+/// What counts as definite, per platform:
+///
+/// - **iOS and macOS** (StoreKit 2): the App Store's own signed history lists
+///   the purchase, and every entry for it carries a revocation date (a refund,
+///   or Family Sharing that ended). An empty entitlement list alone proves
+///   nothing: it is also what a signed-out or not yet synced device answers.
+/// - **Android** (Google Play): nothing is definite. Play drops a refunded
+///   purchase from the list without a word, and the list is just as empty for
+///   another account, a signed-out one, or a Play cache that was cleared. Only
+///   a server could tell these apart and this app has none, so on Android an
+///   install that has Plus keeps it.
+/// - **Windows, Linux, the web and F-Droid**: there is no store, so there is
+///   never an answer.
+enum RestoreAnswer {
+  /// The store lists the purchase, paid.
+  owned,
+
+  /// The store lists the purchase, but the money has not arrived yet.
+  pending,
+
+  /// The store answered, and does not list the purchase. Not proof of a refund.
+  nothingListed,
+
+  /// The store itself says the purchase was taken back.
+  revoked,
+
+  /// The request failed, never came back, or there is no store to ask.
+  noAnswer,
+}
 
 /// What one update on the purchase stream is, in the app's words.
-enum PurchaseEventStatus { purchased, restored, pending, canceled, error }
+enum PurchaseEventStatus {
+  purchased,
+  restored,
+  pending,
+  canceled,
+  error,
+  revoked,
+}
 
 /// A purchase the store reported, whether or not anything asked for one.
 ///
 /// This is the whole contract of a purchase update: what happened, whether the
 /// store is waiting to be told the purchase was delivered ([pendingComplete]),
-/// and — for an error — whether the error was the account saying it already
-/// owns this ([alreadyOwned]), which is not a failure at all.
+/// and, for an error, whether the error was the account saying it already owns
+/// this ([alreadyOwned]).
 @immutable
 class PurchaseEvent {
   const PurchaseEvent({
@@ -66,6 +98,13 @@ class PurchaseEvent {
           alreadyOwned: alreadyOwned,
         );
 
+  /// The store took this purchase back.
+  const PurchaseEvent.revoked({bool pendingComplete = false})
+      : this(
+          status: PurchaseEventStatus.revoked,
+          pendingComplete: pendingComplete,
+        );
+
   /// What the store said about this purchase. Every status is handled, so no
   /// update is ever swallowed.
   final PurchaseEventStatus status;
@@ -75,7 +114,8 @@ class PurchaseEvent {
   final bool pendingComplete;
 
   /// Only meaningful with [PurchaseEventStatus.error]: the store's answer was
-  /// "this account already owns it", which grants rather than fails.
+  /// "this account already owns it". A sentence in an error is a reason to ask
+  /// the store what the account owns, never a reason to grant.
   final bool alreadyOwned;
 }
 
@@ -101,9 +141,9 @@ abstract class PlusGateway {
   Stream<PurchaseEvent> get events;
 
   /// Tells the store the purchase behind [event] was delivered, so it can
-  /// forget the transaction. Called whenever the event said the store was
-  /// waiting ([PurchaseEvent.pendingComplete]); an uncompleted purchase is
-  /// re-sent on every launch and blocks the next one.
+  /// forget the transaction. Called only after the entitlement is saved: the
+  /// store hands an unfinished purchase over again, and that second delivery is
+  /// what saves a player whose device could not write the first one down.
   Future<void> completePurchase(PurchaseEvent event);
 
   Future<void> dispose();

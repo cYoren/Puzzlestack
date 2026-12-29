@@ -6836,6 +6836,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get plusRestore => 'กู้คืนการซื้อ';
 
   @override
+  String get plusNotSaved =>
+      'ตอนนี้ Plus เปิดอยู่ แต่อุปกรณ์นี้บันทึกไม่ได้ เพิ่มพื้นที่ว่าง แล้วแตะ \"กู้คืนการซื้อ\" คุณจะไม่ถูกเรียกเก็บเงินอีก';
+
+  @override
+  String get plusNotListed =>
+      'ร้านค้าไม่แสดง Plus ในบัญชีที่ลงชื่อเข้าใช้อยู่ตอนนี้ Plus ยังอยู่ในอุปกรณ์นี้';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

@@ -6838,6 +6838,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get plusRestore => 'استعادة الشراء';
 
   @override
+  String get plusNotSaved =>
+      'Plus مفعّل الآن، لكن تعذّر على هذا الجهاز حفظه. أفرغ بعض مساحة التخزين، ثم اضغط على «استعادة الشراء». لن تُدفع منك أي مبالغ مرة أخرى.';
+
+  @override
+  String get plusNotListed =>
+      'لا يظهر Plus في المتجر للحساب المسجّل حاليًا. سيبقى Plus على هذا الجهاز.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

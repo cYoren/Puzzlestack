@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} دقیقه {seconds} ثانیه",
   "plusPriceAtCheckout": "قیمت هنگام پرداخت",
   "plusRestore": "بازیابی خرید",
+  "plusNotSaved": "Plus فعلاً روشن است، اما این دستگاه نتوانست آن را ذخیره کند. کمی فضای ذخیره‌سازی آزاد کنید و سپس «بازیابی خرید» را بزنید. دوباره پولی از شما گرفته نمی‌شود.",
+  "plusNotListed": "فروشگاه برای حسابی که اکنون وارد شده است Plus را نشان نمی‌دهد. Plus روی این دستگاه می‌ماند.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

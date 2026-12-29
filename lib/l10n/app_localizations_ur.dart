@@ -6938,6 +6938,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get plusRestore => 'خریداری بحال کریں';
 
   @override
+  String get plusNotSaved =>
+      'Plus ابھی چالو ہے، لیکن یہ ڈیوائس اسے محفوظ نہیں کر سکی۔ کچھ اسٹوریج خالی کریں، پھر \"خریداری بحال کریں\" پر ٹیپ کریں۔ آپ سے دوبارہ رقم نہیں لی جائے گی۔';
+
+  @override
+  String get plusNotListed =>
+      'اس وقت سائن اِن اکاؤنٹ کے لیے اسٹور Plus نہیں دکھا رہا۔ Plus اس ڈیوائس پر رہے گا۔';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

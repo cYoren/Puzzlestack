@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../key_value_store.dart';
-import 'pick_ledger.dart';
+import 'day_counter.dart';
 
 /// How many hints a day the free product allows across the whole app.
 const int freeHintsPerDay = 3;
@@ -20,17 +20,6 @@ class HintDay {
 
   HintDay spend() => HintDay(day: day, used: used + 1);
 
-  Map<String, dynamic> toJson() => {'day': day, 'used': used};
-
-  static HintDay? fromJson(Object? raw) {
-    if (raw is! Map) return null;
-    final Object? day = raw['day'];
-    if (day is! String || day.isEmpty) return null;
-    final Object? used = raw['used'];
-    if (used is! int || used < 0) return null;
-    return HintDay(day: day, used: used);
-  }
-
   @override
   bool operator ==(Object other) =>
       other is HintDay && other.day == day && other.used == used;
@@ -44,34 +33,36 @@ class HintDay {
 /// Shares the `picks` box with [PickLedger] under a distinct key so startup
 /// opens no extra Hive box before the first frame.
 class HintLedger {
-  HintLedger(this._store, {DateTime Function()? now})
-    : _now = now ?? DateTime.now;
+  HintLedger(KeyValueStore store, {DateTime Function()? now})
+    : _days = DayCounter(
+        LedgerRows(store),
+        rowKey: dayKey,
+        perDay: freeHintsPerDay,
+      ),
+      _now = now ?? DateTime.now;
 
   static const String dayKey = 'hints_day';
 
-  final KeyValueStore _store;
+  final DayCounter _days;
   final DateTime Function() _now;
 
-  Future<HintDay> today() async {
+  /// Today as it stands. Another day's row reads as nothing used, so midnight
+  /// needs no write.
+  HintDay today() {
     final String key = pickDayKey(_now());
-    final HintDay? stored = HintDay.fromJson(_store.read(dayKey));
-    if (stored != null && stored.day == key) return stored;
-    final HintDay fresh = HintDay(day: key);
-    await _store.write(dayKey, fresh.toJson());
-    return fresh;
+    return HintDay(day: key, used: _days.usedOn(key));
   }
 
+  /// One more hint today, never more than the allowance. The count is raised
+  /// before the first `await`, so nothing can read the old one in between.
   Future<HintDay> spend() async {
-    final HintDay spent = (await today()).spend();
-    await _store.write(dayKey, spent.toJson());
+    final HintDay day = today();
+    if (day.exhausted) return day;
+    final HintDay spent = day.spend();
+    await _days.write(spent.day, spent.used);
     return spent;
   }
 
-  /// Today's remaining free hints without writing a rollover.
-  int remainingToday() {
-    final String key = pickDayKey(_now());
-    final HintDay? stored = HintDay.fromJson(_store.read(dayKey));
-    if (stored == null || stored.day != key) return freeHintsPerDay;
-    return stored.remaining;
-  }
+  /// Today's remaining free hints.
+  int remainingToday() => today().remaining;
 }

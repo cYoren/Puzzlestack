@@ -6964,6 +6964,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get plusRestore => 'Pulihkan pembelian';
 
   @override
+  String get plusNotSaved =>
+      'Plus aktif untuk saat ini, tetapi perangkat ini tidak bisa menyimpannya. Kosongkan sebagian penyimpanan, lalu ketuk Pulihkan pembelian. Anda tidak akan ditagih lagi.';
+
+  @override
+  String get plusNotListed =>
+      'Toko tidak mencantumkan Plus untuk akun yang sedang masuk. Plus tetap ada di perangkat ini.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

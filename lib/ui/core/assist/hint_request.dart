@@ -16,7 +16,7 @@ Future<bool> requestHint(
   VoidCallback onHint,
 ) async {
   final HintGate gate = ref.read(hintGateProvider);
-  HintDecision decision = await gate.preview();
+  HintDecision decision = await gate.request();
   if (!context.mounted) return false;
 
   if (decision is HintRefused) {
@@ -27,13 +27,11 @@ Future<bool> requestHint(
       freePerDay: decision.freePerDay,
     );
     if (!context.mounted || !owned) return false;
-    decision = await gate.preview();
+    decision = await gate.request();
     if (!context.mounted || decision is HintRefused) return false;
   }
 
-  await gate.commit(decision);
   ref.read(freeAllowanceProvider.notifier).refresh();
-  if (!context.mounted) return false;
   postHog.boardHinted();
   onHint();
   return true;

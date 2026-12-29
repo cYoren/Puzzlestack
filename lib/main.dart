@@ -114,10 +114,10 @@ void main() async {
   await GameStatsRepository.instance.init();
 
   // The Plus row. Opened before the first frame because the pick gate reads it
-  // while a screen builds; a device whose storage will not open still runs,
-  // with Plus off and nothing remembered.
+  // while a screen builds. A device whose storage will not open still runs: the
+  // launch check asks the store again, and Plus lasts until the app closes.
   final KeyValueStore plusStore =
-      await HiveKeyValueStore.open(PlusStore.boxName) ?? MemoryKeyValueStore();
+      await HiveKeyValueStore.open(PlusStore.boxName) ?? SessionKeyValueStore();
 
   // Today's picks. The gate reads it before a screen builds, so it is opened
   // here; a device that cannot store anything gets three free picks every

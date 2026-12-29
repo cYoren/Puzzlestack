@@ -6938,6 +6938,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get plusRestore => 'Khôi phục giao dịch mua';
 
   @override
+  String get plusNotSaved =>
+      'Plus hiện đang bật, nhưng thiết bị này không lưu được. Hãy giải phóng bớt dung lượng rồi nhấn Khôi phục giao dịch mua. Bạn sẽ không bị tính phí lần nữa.';
+
+  @override
+  String get plusNotListed =>
+      'Cửa hàng không hiển thị Plus cho tài khoản đang đăng nhập. Plus vẫn ở trên thiết bị này.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

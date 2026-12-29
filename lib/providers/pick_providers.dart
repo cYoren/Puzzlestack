@@ -6,6 +6,7 @@ import '../data/picks/hint_gate.dart';
 import '../data/picks/hint_ledger.dart';
 import '../data/picks/pick_gate.dart';
 import '../data/picks/pick_ledger.dart';
+import '../data/repositories/game_stats_repository.dart';
 import 'plus_providers.dart';
 
 /// Where today's picks, today's hints and the "ever opened" list live.
@@ -15,13 +16,27 @@ final Provider<KeyValueStore> pickStoreProvider = Provider<KeyValueStore>(
   (ref) => MemoryKeyValueStore(),
 );
 
+/// The one ledger of today's picks, shared by the gate and the header, so what
+/// the disk could not save is still the same number in both.
+final Provider<PickLedger> pickLedgerProvider = Provider<PickLedger>(
+  (ref) => PickLedger(
+    ref.watch(pickStoreProvider),
+    playedBefore: () => GameStatsRepository.instance.playedGameIds,
+  ),
+);
+
+/// The one ledger of today's hints.
+final Provider<HintLedger> hintLedgerProvider = Provider<HintLedger>(
+  (ref) => HintLedger(ref.watch(pickStoreProvider)),
+);
+
 /// The one gate every "open a game" passes through.
 ///
 /// Plus is read at the moment of the question, not cached: a purchase made two
 /// seconds ago must lift the limit on the next pick.
 final Provider<PickGate> pickGateProvider = Provider<PickGate>(
   (ref) => PickGate(
-    ledger: PickLedger(ref.watch(pickStoreProvider)),
+    ledger: ref.watch(pickLedgerProvider),
     hasPlus: () => ref.read(plusProvider).ownsPlus,
   ),
 );
@@ -29,7 +44,7 @@ final Provider<PickGate> pickGateProvider = Provider<PickGate>(
 /// The one gate every hint button passes through.
 final Provider<HintGate> hintGateProvider = Provider<HintGate>(
   (ref) => HintGate(
-    ledger: HintLedger(ref.watch(pickStoreProvider)),
+    ledger: ref.watch(hintLedgerProvider),
     hasPlus: () => ref.read(plusProvider).ownsPlus,
   ),
 );
@@ -60,19 +75,18 @@ class FreeAllowanceState {
 
 class FreeAllowanceNotifier extends Notifier<FreeAllowanceState> {
   @override
-  FreeAllowanceState build() => _read(ref.watch(pickStoreProvider));
-
-  FreeAllowanceState _read(KeyValueStore store) {
-    final DateTime now = DateTime.now();
-    return FreeAllowanceState(
-      picksRemaining: PickLedger(store, now: () => now).remainingToday(),
-      hintsRemaining: HintLedger(store, now: () => now).remainingToday(),
-    );
+  FreeAllowanceState build() {
+    ref.watch(pickLedgerProvider);
+    ref.watch(hintLedgerProvider);
+    return _read();
   }
 
-  void refresh() {
-    state = _read(ref.read(pickStoreProvider));
-  }
+  FreeAllowanceState _read() => FreeAllowanceState(
+    picksRemaining: ref.read(pickLedgerProvider).remainingToday(),
+    hintsRemaining: ref.read(hintLedgerProvider).remainingToday(),
+  );
+
+  void refresh() => state = _read();
 }
 
 final NotifierProvider<FreeAllowanceNotifier, FreeAllowanceState>

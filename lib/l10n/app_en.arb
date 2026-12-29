@@ -3458,6 +3458,8 @@
   },
   "plusPriceAtCheckout": "Price at checkout",
   "plusRestore": "Restore purchase",
+  "plusNotSaved": "Plus is on for now, but this device could not save it. Free up some storage, then tap Restore purchase. You will not be charged again.",
+  "plusNotListed": "The store does not list Plus for the account that is signed in now. Plus stays on this device.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

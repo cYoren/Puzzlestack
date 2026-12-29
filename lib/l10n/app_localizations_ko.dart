@@ -6617,6 +6617,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get plusRestore => '구매 복원';
 
   @override
+  String get plusNotSaved =>
+      'Plus가 지금은 켜져 있지만 이 기기에 저장하지 못했습니다. 저장 공간을 확보한 다음 \'구매 복원\'을 누르세요. 다시 결제되지 않습니다.';
+
+  @override
+  String get plusNotListed =>
+      '현재 로그인한 계정의 스토어 목록에 Plus가 없습니다. Plus는 이 기기에 그대로 유지됩니다.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

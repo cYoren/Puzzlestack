@@ -30,6 +30,10 @@ void main() {
           violations.add('$path imports ${entry.value}');
         }
       }
+      if (path != 'lib/data/purchase/in_app_purchase_gateway.dart' &&
+          source.contains('package:in_app_purchase_')) {
+        violations.add('$path imports a platform purchase package');
+      }
       if (source.contains('package:shorebird_code_push')) {
         violations.add('$path imports shorebird_code_push');
       }

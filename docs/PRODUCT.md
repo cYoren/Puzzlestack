@@ -130,7 +130,8 @@ Look and motion for all three: `DESIGN.md` (lands with PR #40). Behaviour: [FEED
   collected" is on the store page and is true.
 - **No subscription.** There is no server and no recurring cost to justify one.
 - The repo is GPL-3.0 and public. We sell the convenience of the store build, which the GPL
-  allows. Entitlement is local plus the store receipt; do not build DRM.
+  allows. Entitlement is local plus the store receipt; do not build DRM. Only proof of a refund takes
+  Plus away, never a silent, failed or empty store answer.
 
 This refines the 2026-11-11 rule (every puzzle playable once, some free forever, the gate is
 replays and volume) into something a player can read in one line.

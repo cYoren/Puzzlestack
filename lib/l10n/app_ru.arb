@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} мин {seconds} с",
   "plusPriceAtCheckout": "Цена при оплате",
   "plusRestore": "Восстановить покупку",
+  "plusNotSaved": "Plus пока включён, но устройство не смогло его сохранить. Освободите немного места и нажмите «Восстановить покупку». Повторно платить не придётся.",
+  "plusNotListed": "Магазин не показывает Plus для аккаунта, в который сейчас выполнен вход. Plus остаётся на этом устройстве.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

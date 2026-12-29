@@ -19,6 +19,14 @@ enum PlusNotice {
   pending,
   restored,
   nothingToRestore,
+
+  /// Plus is on, but this device could not save it. The purchase stays open at
+  /// the store, and Restore tries again.
+  notSaved,
+
+  /// The store does not list Plus for the account signed in now, which proves
+  /// nothing. Plus stays.
+  notListed,
   revoked,
   unavailable,
   failed,
@@ -30,6 +38,7 @@ enum PlusNotice {
 class PlusState {
   const PlusState({
     this.entitlement = const PlusEntitlement.free(),
+    this.saved = true,
     this.busy = false,
     this.notice = PlusNotice.none,
     this.price,
@@ -37,6 +46,11 @@ class PlusState {
   });
 
   final PlusEntitlement entitlement;
+
+  /// False when the store confirmed Plus but the row is not on disk. The player
+  /// paid, so Plus is on; it lasts until the app closes, and the sheet says so
+  /// next to a Restore button.
+  final bool saved;
 
   /// A store call is in flight. The buttons are off, not disabled-looking.
   final bool busy;
@@ -54,6 +68,7 @@ class PlusState {
 
   PlusState copyWith({
     PlusEntitlement? entitlement,
+    bool? saved,
     bool? busy,
     PlusNotice? notice,
     String? price,
@@ -61,6 +76,7 @@ class PlusState {
   }) =>
       PlusState(
         entitlement: entitlement ?? this.entitlement,
+        saved: saved ?? this.saved,
         busy: busy ?? this.busy,
         notice: notice ?? this.notice,
         price: price ?? this.price,
@@ -71,6 +87,7 @@ class PlusState {
   bool operator ==(Object other) =>
       other is PlusState &&
       other.entitlement == entitlement &&
+      other.saved == saved &&
       other.busy == busy &&
       other.notice == notice &&
       other.price == price &&
@@ -78,7 +95,7 @@ class PlusState {
 
   @override
   int get hashCode =>
-      Object.hash(entitlement, busy, notice, price, storeReachable);
+      Object.hash(entitlement, saved, busy, notice, price, storeReachable);
 }
 
 /// Buys Plus, restores it, and takes it back when the store says it is gone.
@@ -87,6 +104,15 @@ class PlusState {
 /// an action and reads the state, and never decides for itself what an answer
 /// from the store means. It has no widgets and no Riverpod in it, so every path
 /// — bought, cancelled, restored, refunded — is tested without a store login.
+///
+/// Three rules hold it together:
+///
+/// 1. **Save, then finish.** A purchase is finished with the store only after
+///    the row is written and read back ([_grant]). Until then it stays open.
+/// 2. **One question at a time.** Buy, restore and the launch check share one
+///    queue ([_oneAtATime]), so no answer is judged against another's state.
+/// 3. **Only proof takes Plus away.** [RestoreAnswer.revoked] is the single
+///    answer that does, and not when a purchase arrived in the meantime.
 class PlusController {
   PlusController({
     required PlusStore store,
@@ -104,8 +130,27 @@ class PlusController {
 
   PlusGateway? _storeConnection;
   StreamSubscription<PurchaseEvent>? _events;
-  bool _inFlight = false;
   late PlusState _state;
+
+  /// The player pressed Buy or Restore and has no answer yet.
+  bool _asked = false;
+
+  /// The tail of the store queue, and of the queue that writes the row. They
+  /// are two because a purchase can arrive on the stream during a buy, and must
+  /// be saved without waiting for that buy to end.
+  Future<void> _storeQueue = Future<void>.value();
+  Future<void> _rowQueue = Future<void>.value();
+
+  /// Purchases the store handed over and still holds open.
+  final Set<PurchaseEvent> _unfinished = <PurchaseEvent>{};
+
+  /// How often the store has confirmed Plus in this session. A refund answer
+  /// that was asked for before the latest confirmation is out of date.
+  int _confirmations = 0;
+
+  /// The store holds an order it has not been paid for, so a second buy must
+  /// not start on top of it.
+  bool _orderPending = false;
 
   PlusState get state => _state;
 
@@ -119,22 +164,35 @@ class PlusController {
     onChanged?.call(next);
   }
 
-  /// Starts listening, and re-checks a purchase this device already has.
+  static Future<T> _after<T>(Future<void> tail, Future<T> Function() work) =>
+      tail.then((_) => work());
+
+  Future<T> _oneAtATime<T>(Future<T> Function() work) {
+    final Future<T> turn = _after(_storeQueue, work);
+    _storeQueue = turn.then<void>((_) {}, onError: (Object _) {});
+    return turn;
+  }
+
+  Future<T> _onRow<T>(Future<T> Function() work) {
+    final Future<T> turn = _after(_rowQueue, work);
+    _rowQueue = turn.then<void>((_) {}, onError: (Object _) {});
+    return turn;
+  }
+
+  /// Starts listening, and asks the store what this account owns.
   ///
-  /// Runs once, after the first frame, so it can never slow the first card down
-  /// and can never put a store dialog in front of a player who just opened the
-  /// app. The subscription comes first and happens whether or not this device
-  /// owns Plus: a purchase that completed while the app was closed — an Ask to
-  /// Buy approval, an interrupted payment, a promo code — is delivered on the
-  /// store's stream without the player tapping anything, and this is the only
-  /// place it is caught. It is kept for the app's lifetime and cancelled in
-  /// [dispose].
+  /// Runs once, after the first frame, so it can never slow the first card
+  /// down. Neither store shows a dialog for it: Play answers from its own list
+  /// and StoreKit 2 from the entitlements on the device.
+  ///
+  /// The subscription comes first and happens whether or not this device owns
+  /// Plus: a purchase that completed while the app was closed (an Ask to Buy
+  /// approval, an interrupted payment, a promo code) is delivered on the
+  /// store's stream without the player tapping anything. It is kept for the
+  /// app's lifetime and cancelled in [dispose].
   Future<void> start() async {
     _listen();
-    if (_state.ownsPlus) {
-      await verifyOnLaunch();
-    }
-    await ensurePrice();
+    await Future.wait(<Future<void>>[verifyOnLaunch(), ensurePrice()]);
   }
 
   void _listen() {
@@ -151,30 +209,49 @@ class PlusController {
   }
 
   /// One purchase update, as it arrives: no button started it, and none is
-  /// needed. Every status is handled, the entitlement is written down, and
-  /// whatever the store is waiting on is completed.
+  /// needed.
   Future<void> _onEvent(PurchaseEvent event) async {
     switch (event.status) {
       case PurchaseEventStatus.purchased:
       case PurchaseEventStatus.restored:
-        await _grant(PlusNotice.purchased);
+        // Remembered before the save, so that whichever save works first, this
+        // one or a later Restore, is the one that finishes it.
+        if (event.pendingComplete) _unfinished.add(event);
+        await _grant(
+          event.status == PurchaseEventStatus.purchased
+              ? PlusNotice.purchased
+              : PlusNotice.restored,
+        );
       case PurchaseEventStatus.pending:
+        _orderPending = true;
         _tell(PlusNotice.pending);
       case PurchaseEventStatus.canceled:
-        _tell(PlusNotice.cancelled);
+        // An open buy gets the same answer and says it, once.
+        _orderPending = false;
+        if (!_asked) _tell(PlusNotice.cancelled);
       case PurchaseEventStatus.error:
+        // A failed transaction holds no purchase, so it is finished whatever
+        // happens next: left open, it blocks every later one.
+        _orderPending = false;
+        if (event.pendingComplete) await _connection().completePurchase(event);
+        if (_asked) return;
         if (event.alreadyOwned) {
-          await _grant(PlusNotice.alreadyOwned);
+          _tell(
+            await _oneAtATime(
+              () => _checkAfterFailure(PlusNotice.alreadyOwned),
+            ),
+          );
         } else {
           _tell(PlusNotice.failed);
         }
-    }
-    // Deliver first, then tell the store it can forget the purchase: an
-    // uncompleted purchase is re-delivered on every launch, and a failed one
-    // blocks the next. Completing is owed whenever the store is waiting,
-    // whatever the outcome was.
-    if (event.pendingComplete) {
-      await _connection().completePurchase(event);
+      case PurchaseEventStatus.revoked:
+        // One transaction was taken back. The account can still own Plus
+        // through another one, so the whole account is asked.
+        final RestoreAnswer answer = await _oneAtATime(_check);
+        final bool settled = answer == RestoreAnswer.owned || !_state.ownsPlus;
+        if (settled && event.pendingComplete) {
+          await _connection().completePurchase(event);
+        }
     }
   }
 
@@ -195,170 +272,242 @@ class PlusController {
     _set(_state.copyWith(price: price, storeReachable: true));
   }
 
-  Future<PlusNotice> buy() async {
-    if (_inFlight || _state.busy) return _state.notice;
-    _inFlight = true;
-    _set(_state.copyWith(busy: true, notice: PlusNotice.none));
-    postHog.capture('purchase_started', <String, Object?>{'product': 'plus'});
+  /// Buys Plus. A second tap while the first is open changes nothing.
+  Future<PlusNotice> buy() => _ask(() async {
+        // The launch check may have found the purchase while this waited.
+        if (_state.ownsPlus && _state.saved) return PlusNotice.alreadyOwned;
+        // Paid but not saved, or ordered but not paid: buying again is the one
+        // thing that cannot help.
+        if (_state.ownsPlus) return _grant(PlusNotice.purchased);
+        if (_orderPending) {
+          final RestoreAnswer answer = await _check();
+          return answer == RestoreAnswer.owned
+              ? _ownedNotice(PlusNotice.purchased)
+              : PlusNotice.pending;
+        }
 
-    final PurchaseAnswer answer;
-    try {
-      answer = await _connection().buy();
-    } finally {
-      _inFlight = false;
-    }
-
-    switch (answer) {
-      case PurchaseAnswer.purchased:
-        return _grant(PlusNotice.purchased);
-      case PurchaseAnswer.alreadyOwned:
-        return _grant(PlusNotice.alreadyOwned);
-      case PurchaseAnswer.cancelled:
-        return _tell(PlusNotice.cancelled);
-      case PurchaseAnswer.pending:
-        return _tell(PlusNotice.pending);
-      case PurchaseAnswer.storeUnavailable:
-        _set(
-          _state.copyWith(
-            busy: false,
-            notice: PlusNotice.unavailable,
-            storeReachable: false,
-          ),
+        postHog.capture(
+          'purchase_started',
+          <String, Object?>{'product': 'plus'},
         );
-        return PlusNotice.unavailable;
-      case PurchaseAnswer.failed:
-        return _tell(PlusNotice.failed);
-    }
-  }
+        final PurchaseAnswer answer;
+        try {
+          answer = await _connection().buy();
+        } catch (error) {
+          debugPrint('Buy failed: $error');
+          return _checkAfterFailure(PlusNotice.purchased);
+        }
+        switch (answer) {
+          case PurchaseAnswer.purchased:
+            return _grant(PlusNotice.purchased);
+          case PurchaseAnswer.alreadyOwned:
+            return _checkAfterFailure(PlusNotice.alreadyOwned);
+          case PurchaseAnswer.failed:
+            return _checkAfterFailure(PlusNotice.purchased);
+          case PurchaseAnswer.cancelled:
+            return PlusNotice.cancelled;
+          case PurchaseAnswer.pending:
+            _orderPending = true;
+            return PlusNotice.pending;
+          case PurchaseAnswer.storeUnavailable:
+            _set(_state.copyWith(storeReachable: false));
+            return PlusNotice.unavailable;
+        }
+      });
 
   /// Asks the store what this account owns, and follows the answer.
   ///
-  /// The player presses this when they changed phone or reinstalled; the launch
-  /// check uses the same path, which is why a refund behaves the same however
-  /// it comes in.
-  Future<PlusNotice> restore() async {
-    if (_inFlight || _state.busy) return _state.notice;
-    _inFlight = true;
-    _set(_state.copyWith(busy: true, notice: PlusNotice.none));
+  /// The player presses this when they changed phone or reinstalled, or when
+  /// the device could not save the purchase.
+  Future<PlusNotice> restore() => _ask(() async {
+        // The store already confirmed this one in this session, so saving it
+        // needs no connection.
+        if (_state.ownsPlus && !_state.saved) {
+          return _grant(PlusNotice.restored);
+        }
+        final bool owned = _state.ownsPlus;
+        switch (await _check()) {
+          case RestoreAnswer.owned:
+            return _ownedNotice(PlusNotice.restored);
+          case RestoreAnswer.pending:
+            return PlusNotice.pending;
+          case RestoreAnswer.revoked:
+            if (!owned) return PlusNotice.nothingToRestore;
+            // Still owned means the row would not go, or a purchase arrived.
+            return _state.ownsPlus ? PlusNotice.failed : PlusNotice.revoked;
+          case RestoreAnswer.nothingListed:
+            return owned ? PlusNotice.notListed : PlusNotice.nothingToRestore;
+          case RestoreAnswer.noAnswer:
+            return PlusNotice.failed;
+        }
+      });
 
-    final RestoreAnswer answer;
+  /// The launch check, for every player and silent.
+  ///
+  /// It matters most for a player this device believes is free: Play never
+  /// sends an unfinished purchase again by itself, it only lists it when asked,
+  /// and refunds it after three days. So asking is how a purchase that could
+  /// not be saved last time gets here.
+  Future<PlusNotice> verifyOnLaunch() => _oneAtATime(() async {
+        final bool owned = _state.ownsPlus;
+        await _check();
+        return owned && !_state.ownsPlus ? PlusNotice.revoked : PlusNotice.none;
+      });
+
+  /// Runs what a button asked for, one at a time, and shows how it ended.
+  Future<PlusNotice> _ask(Future<PlusNotice> Function() work) async {
+    if (_asked) return _state.notice;
+    _asked = true;
+    _set(_state.copyWith(busy: true, notice: PlusNotice.none));
+    PlusNotice notice = PlusNotice.failed;
+    try {
+      notice = await _oneAtATime(work);
+    } catch (error) {
+      debugPrint('Plus: $error');
+    } finally {
+      _asked = false;
+      _tell(notice);
+    }
+    return notice;
+  }
+
+  /// Asks the store and applies the answer. Runs inside the store queue only.
+  Future<RestoreAnswer> _check() async {
+    final int before = _confirmations;
+    RestoreAnswer answer;
     try {
       answer = await _connection().restore();
-    } finally {
-      _inFlight = false;
+    } catch (error) {
+      debugPrint('Restore failed: $error');
+      answer = RestoreAnswer.noAnswer;
     }
-
     switch (answer) {
       case RestoreAnswer.owned:
-        return _grant(PlusNotice.restored);
-      case RestoreAnswer.nothingOwned:
-        // A definitive answer that lists nothing. If this device thought it
-        // owned Plus, the purchase has been refunded or revoked, and Plus goes
-        // with it. If it did not, there was simply nothing to restore.
-        if (!_state.ownsPlus) return _tell(PlusNotice.nothingToRestore);
-        await _revoke();
-        return PlusNotice.revoked;
+        await _grant(PlusNotice.restored);
+      case RestoreAnswer.revoked:
+        await _revoke(confirmationsSeen: before);
+      case RestoreAnswer.pending:
+        _orderPending = true;
+      case RestoreAnswer.nothingListed:
       case RestoreAnswer.noAnswer:
-        // The store could not be reached, or did not answer in time. Keeping
-        // Plus is the only safe reading: a failed request is not a refund. The
-        // player is told it failed, and a retry can still resolve it.
-        return _tell(PlusNotice.failed);
+        break;
+    }
+    return answer;
+  }
+
+  /// A buy that ended in an error may still have gone through, or may have
+  /// failed because the account owns Plus already. The store's list decides,
+  /// never the error.
+  Future<PlusNotice> _checkAfterFailure(PlusNotice whenOwned) async {
+    switch (await _check()) {
+      case RestoreAnswer.owned:
+        return _ownedNotice(whenOwned);
+      case RestoreAnswer.pending:
+        return PlusNotice.pending;
+      case RestoreAnswer.nothingListed:
+      case RestoreAnswer.revoked:
+      case RestoreAnswer.noAnswer:
+        return PlusNotice.failed;
     }
   }
 
-  /// The launch check. Silent unless something changed, because a purchase
-  /// re-checked every morning is not news.
-  Future<PlusNotice> verifyOnLaunch() async {
-    if (!_state.ownsPlus) return PlusNotice.none;
-    final RestoreAnswer answer = await _connection().restore();
-    switch (answer) {
-      case RestoreAnswer.owned:
-        final PlusEntitlement confirmed = _state.entitlement.verifiedAtTime(
-          _now(),
+  PlusNotice _ownedNotice(PlusNotice whenSaved) =>
+      _state.saved ? whenSaved : PlusNotice.notSaved;
+
+  /// Turns Plus on: save the row, read it back, and only then let the store
+  /// forget the purchase. The same purchase may come through here many times
+  /// (the stream, the answer to the buy, the next launch); it counts once.
+  Future<PlusNotice> _grant(PlusNotice notice) => _onRow(() async {
+        _confirmations++;
+        _orderPending = false;
+        final bool hadSaved = _state.ownsPlus && _state.saved;
+        final PlusEntitlement entitlement = PlusEntitlement.owned(
+          since: _state.entitlement.since ?? _now(),
+          verifiedAt: _now(),
         );
-        _state = _state.copyWith(entitlement: confirmed);
-        await _store.write(confirmed);
-        notify();
-        return PlusNotice.none;
-      case RestoreAnswer.nothingOwned:
-        await _revoke();
-        return PlusNotice.revoked;
-      case RestoreAnswer.noAnswer:
-        return PlusNotice.none;
+        // A failed re-check of a row that is already on disk loses nothing.
+        final bool saved = await _store.write(entitlement) || hadSaved;
+        final PlusNotice result = saved ? notice : PlusNotice.notSaved;
+        if (!hadSaved) _trackGrant(result);
+        _set(
+          _state.copyWith(
+            entitlement: entitlement,
+            saved: saved,
+            notice: hadSaved ? null : result,
+            storeReachable: true,
+          ),
+        );
+        if (saved) unawaited(_finishPurchases());
+        return result;
+      });
+
+  Future<void> _finishPurchases() async {
+    for (final PurchaseEvent event in _unfinished.toList()) {
+      _unfinished.remove(event);
+      await _connection().completePurchase(event);
     }
   }
 
-  Future<PlusNotice> _grant(PlusNotice notice) async {
-    final PlusEntitlement entitlement = PlusEntitlement.owned(
-      since: _state.entitlement.since ?? _now(),
-      verifiedAt: _now(),
-    );
-    await _store.write(entitlement);
-    _trackNotice(notice);
-    _state = _state.copyWith(
-      entitlement: entitlement,
-      busy: _inFlight,
-      notice: notice,
-      storeReachable: true,
-    );
-    notify();
-    return notice;
+  /// Turns Plus off, unless a purchase arrived after the question was asked.
+  /// A row that will not go keeps Plus on: showing it as gone now and owned
+  /// again tomorrow helps nobody, and the next check tries again.
+  Future<void> _revoke({required int confirmationsSeen}) => _onRow(() async {
+        if (!_state.ownsPlus || _confirmations != confirmationsSeen) return;
+        if (!await _store.clear()) return;
+        _set(
+          _state.copyWith(
+            entitlement: const PlusEntitlement.free(),
+            saved: true,
+            notice: PlusNotice.revoked,
+            storeReachable: true,
+          ),
+        );
+      });
+
+  /// Shows how something ended. The buttons come back only when nothing the
+  /// player asked for is still open.
+  void _tell(PlusNotice notice) {
+    if (notice == PlusNotice.failed ||
+        notice == PlusNotice.unavailable ||
+        notice == PlusNotice.cancelled) {
+      _trackFailure(notice);
+    }
+    _set(_state.copyWith(busy: _asked, notice: notice));
   }
 
-  Future<void> _revoke() async {
-    await _store.clear();
-    _state = _state.copyWith(
-      entitlement: const PlusEntitlement.free(),
-      busy: _inFlight,
-      notice: PlusNotice.revoked,
-      storeReachable: true,
-    );
-    notify();
-  }
-
-  PlusNotice _tell(PlusNotice notice) {
-    _trackNotice(notice);
-    // A pending stream update arrives while `buy()` is still waiting on the
-    // store; keeping `busy` tied to `_inFlight` shows the pending notice
-    // without unlocking the buttons for an overlapping store call.
-    _set(_state.copyWith(busy: _inFlight, notice: notice));
-    return notice;
-  }
-
-  /// The purchase funnel in one place: every outcome the sheet can show passes
-  /// through [_tell] or [_grant], so no store path is missed.
-  void _trackNotice(PlusNotice notice) {
+  /// The sale side of the funnel, sent once: when Plus is first saved.
+  void _trackGrant(PlusNotice notice) {
     switch (notice) {
       case PlusNotice.purchased:
-      case PlusNotice.alreadyOwned:
         postHog.capture('purchase_completed', <String, Object?>{
           'product': 'plus',
           'result': notice.name,
         });
-      case PlusNotice.restored:
+      case PlusNotice.notSaved:
+        _trackFailure(notice);
+      default:
         postHog.capture('purchase_restored', <String, Object?>{
           'product': 'plus',
         });
-      case PlusNotice.failed:
-      case PlusNotice.unavailable:
-      case PlusNotice.cancelled:
-        postHog.capture('purchase_failed', <String, Object?>{
-          'product': 'plus',
-          'result': notice.name,
-        });
-      case PlusNotice.none:
-      case PlusNotice.pending:
-      case PlusNotice.nothingToRestore:
-      case PlusNotice.revoked:
-        break;
     }
   }
 
-  void notify() => onChanged?.call(_state);
+  void _trackFailure(PlusNotice notice) {
+    postHog.capture('purchase_failed', <String, Object?>{
+      'product': 'plus',
+      'result': notice.name,
+    });
+  }
 
   /// Forgets what the sheet said last time it was open. Opening the sheet must
   /// not replay a cancel from an hour ago.
+  ///
+  /// It also lifts the block that a pending order puts on Buy: the player was
+  /// told, came back, and may try again, because a parent who declined sends
+  /// the app nothing. Neither store charges twice for a one-time product.
   void clearNotice() {
+    if (_asked) return;
+    _orderPending = false;
     if (_state.notice == PlusNotice.none) return;
     _set(_state.copyWith(notice: PlusNotice.none));
   }

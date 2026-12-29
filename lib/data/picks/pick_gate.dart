@@ -79,51 +79,45 @@ class PickGate {
   final PickLedger _ledger;
   final bool Function() _hasPlus;
 
-  /// Asks to open [gameId] and records what the answer used.
+  /// Asks to open [gameId], and charges for it in the same step.
   ///
-  /// For a caller that opens the board straight away. A surface that asks the
-  /// player something before the board exists — the size chooser, the rules
-  /// page — uses [preview] and [commit] instead, so walking away costs nothing.
+  /// This is the only call that lets a board open. It looks at Plus, today's
+  /// count and the first play at the moment it is called, and the count changes
+  /// before anything else can run, so two openings can never both take the last
+  /// pick. The answer is for this one opening of this one game: a caller that
+  /// waits, or opens another game, asks again.
   Future<PickDecision> request(String gameId) async {
-    final PickDecision decision = await preview(gameId);
-    await commit(gameId, decision);
+    final PickDecision decision = _decide(gameId);
+    if (decision is PickAllowed) {
+      switch (decision.reason) {
+        case PickReason.firstPlay:
+          await _ledger.markOpened(gameId);
+        case PickReason.freeAllowance:
+          await _ledger.spend();
+        case PickReason.plus:
+          break;
+      }
+    }
     return decision;
   }
 
-  /// Asks whether [gameId] may open, and writes nothing down.
-  ///
-  /// The answer is only good until [commit]: nothing has been spent yet, so
-  /// the same opening can be asked about again, and a player who dismisses the
-  /// sheet in front of the board keeps their pick and keeps the first play.
-  Future<PickDecision> preview(String gameId) async {
+  /// What [request] would answer right now. Charges nothing and promises
+  /// nothing: it is for a surface that wants to show the Plus sheet before it
+  /// asks about sizes and rules, and that calls [request] when the board opens.
+  Future<PickDecision> preview(String gameId) async => _decide(gameId);
+
+  /// Synchronous on purpose, see [request].
+  PickDecision _decide(String gameId) {
     if (!_ledger.hasOpened(gameId)) {
       return const PickAllowed(PickReason.firstPlay);
     }
     if (_hasPlus()) {
       return const PickAllowed(PickReason.plus);
     }
-    final PickDay day = await _ledger.today();
+    final PickDay day = _ledger.today();
     if (!day.exhausted) {
       return const PickAllowed(PickReason.freeAllowance);
     }
     return PickRefused(usedToday: day.used, freePerDay: freePicksPerDay);
-  }
-
-  /// Writes down what [decision] used, once the opening is actually happening.
-  ///
-  /// A refusal and a Plus opening write nothing. A first play is remembered so
-  /// the second opening of that game is not free; a free pick is spent. Calling
-  /// this twice for one opening would charge twice, so it is called at the one
-  /// point where the board is about to be built.
-  Future<void> commit(String gameId, PickDecision decision) async {
-    if (decision is! PickAllowed) return;
-    switch (decision.reason) {
-      case PickReason.firstPlay:
-        await _ledger.markOpened(gameId);
-      case PickReason.freeAllowance:
-        await _ledger.spend();
-      case PickReason.plus:
-        break;
-    }
   }
 }

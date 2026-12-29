@@ -6934,6 +6934,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get plusRestore => 'Satın alımı geri yükle';
 
   @override
+  String get plusNotSaved =>
+      'Plus şimdilik açık, ancak bu cihaz onu kaydedemedi. Biraz yer açın, ardından Satın alımı geri yükle\'ye dokunun. Sizden tekrar ücret alınmaz.';
+
+  @override
+  String get plusNotListed =>
+      'Mağaza, şu anda oturum açık olan hesapta Plus\'ı göstermiyor. Plus bu cihazda kalır.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

@@ -6617,6 +6617,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get plusRestore => '購入を復元';
 
   @override
+  String get plusNotSaved =>
+      'Plusは今は使えますが、この端末に保存できませんでした。空き容量を増やしてから「購入を復元」をタップしてください。もう一度請求されることはありません。';
+
+  @override
+  String get plusNotListed =>
+      '現在サインインしているアカウントでは、ストアにPlusが表示されません。Plusはこの端末でそのまま使えます。';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

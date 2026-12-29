@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} นาที {seconds} วิ",
   "plusPriceAtCheckout": "ราคาตอนชำระ",
   "plusRestore": "กู้คืนการซื้อ",
+  "plusNotSaved": "ตอนนี้ Plus เปิดอยู่ แต่อุปกรณ์นี้บันทึกไม่ได้ เพิ่มพื้นที่ว่าง แล้วแตะ \"กู้คืนการซื้อ\" คุณจะไม่ถูกเรียกเก็บเงินอีก",
+  "plusNotListed": "ร้านค้าไม่แสดง Plus ในบัญชีที่ลงชื่อเข้าใช้อยู่ตอนนี้ Plus ยังอยู่ในอุปกรณ์นี้",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",

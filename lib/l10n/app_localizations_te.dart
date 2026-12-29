@@ -6970,6 +6970,14 @@ class AppLocalizationsTe extends AppLocalizations {
   String get plusRestore => 'కొనుగోలును పునరుద్ధరించండి';
 
   @override
+  String get plusNotSaved =>
+      'Plus ప్రస్తుతానికి ఆన్‌లో ఉంది, కానీ ఈ పరికరం దాన్ని సేవ్ చేయలేకపోయింది. కొంత స్టోరేజ్ ఖాళీ చేసి, \"కొనుగోలును పునరుద్ధరించండి\" నొక్కండి. మీ నుంచి మళ్లీ డబ్బు తీసుకోబడదు.';
+
+  @override
+  String get plusNotListed =>
+      'ఇప్పుడు సైన్ ఇన్ చేసిన ఖాతాకు స్టోర్ Plus‌ను చూపడం లేదు. Plus ఈ పరికరంలోనే ఉంటుంది.';
+
+  @override
   String get palisadeTitle => 'Palisade';
 
   @override

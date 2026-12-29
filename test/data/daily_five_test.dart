@@ -40,7 +40,7 @@ class _ScriptedPlusGateway implements PlusGateway {
   Future<PurchaseAnswer> buy() async => buyAnswer;
 
   @override
-  Future<RestoreAnswer> restore() async => RestoreAnswer.nothingOwned;
+  Future<RestoreAnswer> restore() async => RestoreAnswer.nothingListed;
 
   @override
   Future<void> completePurchase(PurchaseEvent event) async {}

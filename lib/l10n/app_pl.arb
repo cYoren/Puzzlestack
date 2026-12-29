@@ -2011,6 +2011,8 @@
   "shareSolvedDurationMinutes": "{minutes} min {seconds} s",
   "plusPriceAtCheckout": "Cena przy kasie",
   "plusRestore": "Przywróć zakup",
+  "plusNotSaved": "Plus na razie działa, ale to urządzenie nie mogło go zapisać. Zwolnij trochę miejsca, a potem stuknij Przywróć zakup. Nie zapłacisz drugi raz.",
+  "plusNotListed": "Sklep nie pokazuje Plus na koncie, które jest teraz zalogowane. Plus zostaje na tym urządzeniu.",
   "palisadeTitle": "Palisade",
   "palisadeSubtitle": "Wall off regions of five. Numbers count a cell's walls.",
   "palisadeRegions": "Regions",
