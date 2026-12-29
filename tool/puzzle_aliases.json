@@ -273,9 +273,9 @@
     },
     {
       "canonical": "Net",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "reconnect",
+      "app_title": "Reconnect",
       "aliases": [
         "netwalk",
         "rotate pipes",
@@ -283,7 +283,10 @@
         "pipe rotation"
       ],
       "source": "tatham",
-      "note": "Rotate tiles to reconnect network. Pipes in app is NOT this, see Numberlink."
+      "note": "Rotate tiles to reconnect network. Ships as Reconnect, no pipes art. Pipes in app is Numberlink, not this.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Netslide",
@@ -303,7 +306,7 @@
       "canonical": "Palisade",
       "status": "in_app",
       "app_id": "palisade",
-      "app_title": null,
+      "app_title": "Palisade",
       "aliases": [
         "palisade"
       ],
@@ -748,14 +751,17 @@
     },
     {
       "canonical": "Spokes",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "spokes",
+      "app_title": "Spokes",
       "aliases": [
         "spokes"
       ],
       "source": "unreleased",
-      "note": "Not in app. Check rules before pitching."
+      "note": "Hubs, sockets as givens, degree numbers, one network.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Sticks",
@@ -1134,7 +1140,7 @@
       "canonical": "Yin-Yang",
       "status": "in_app",
       "app_id": "yin_yang",
-      "app_title": null,
+      "app_title": "Yin-Yang",
       "aliases": [
         "yin yang",
         "yin-yang"
@@ -1186,20 +1192,23 @@
     },
     {
       "canonical": "Country Road",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "country_road",
+      "app_title": "Country Road",
       "aliases": [
         "country road"
       ],
       "source": "nikoli",
-      "note": "Loop through regions, counts per region."
+      "note": "Loop through regions, counts per region.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Castle Wall",
       "status": "in_app",
       "app_id": "castle_wall",
-      "app_title": null,
+      "app_title": "Castle Wall",
       "aliases": [
         "castle wall"
       ],
@@ -1221,14 +1230,17 @@
     },
     {
       "canonical": "Chocona",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "chocona",
+      "app_title": "Chocona",
       "aliases": [
         "chocona"
       ],
       "source": "nikoli",
-      "note": "Shade rectangles, region counts."
+      "note": "Shade rectangles, region counts shaded cells. Generator fix passed Dec 27 2026.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Creek",
@@ -1248,7 +1260,7 @@
       "canonical": "Stitches",
       "status": "in_app",
       "app_id": "stitches",
-      "app_title": null,
+      "app_title": "Stitches",
       "aliases": [
         "stitches"
       ],
@@ -1259,7 +1271,7 @@
       "canonical": "Tetravex",
       "status": "in_app",
       "app_id": "edge_match",
-      "app_title": null,
+      "app_title": "Edge Match",
       "aliases": [
         "tetravex",
         "edge matching tiles",
@@ -1270,15 +1282,18 @@
     },
     {
       "canonical": "Atomix",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "molecule_slide",
+      "app_title": "Molecule Slide",
       "aliases": [
         "atomix",
         "katomic"
       ],
       "source": "gnome/kde",
-      "note": "Slide atoms to form molecule."
+      "note": "Slide atoms to form molecule. Ships as Molecule Slide.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Hexalate",
@@ -1293,28 +1308,34 @@
     },
     {
       "canonical": "Sokoban",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "push_boxes",
+      "app_title": "Push Boxes",
       "aliases": [
         "sokoban",
         "push boxes",
         "boxoban"
       ],
       "source": "classic",
-      "note": "Brand check, app name would be Push Boxes."
+      "note": "Push boxes onto targets, deadlock warning. Ships as Push Boxes.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "Witness Line Panels",
-      "status": "absent",
-      "app_id": null,
-      "app_title": null,
+      "status": "in_app",
+      "app_id": "line_panel",
+      "app_title": "Line Panel",
       "aliases": [
         "line panels",
         "witness panels"
       ],
       "source": "classic",
-      "note": "Brand check, never call it after the source game."
+      "note": "One line separates black and white squares, dots visited, broken edges. Ships as Line Panel, own look.",
+      "tier": "library",
+      "kind": "think",
+      "origin": "puzzle"
     },
     {
       "canonical": "ARC Rule Grids",
@@ -3006,9 +3027,9 @@
     }
   ],
   "coverage": {
-    "visible_games": 201,
+    "visible_games": 208,
     "deck": 103,
-    "library": 98,
-    "visible_ids_covered": 201
+    "library": 105,
+    "visible_ids_covered": 208
   }
 }

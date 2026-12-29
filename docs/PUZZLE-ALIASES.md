@@ -4,7 +4,7 @@ Status: current, checked 2026-12-27. Owner: name ambiguity. Machine copy:
 `tool/puzzle_aliases.json`. Checker: `python3 tool/check_puzzle_alias.py "Light Up"`.
 Tiers: CATALOG.md. Sources and licences: SOURCES.md. Bar: PUZZLE-BAR.md.
 
-Coverage: all 201 visible games (103 Deck, 98 Library)
+Coverage: all 208 visible games (103 Deck, 105 Library)
 appear in this registry, plus known canon that is absent. Archived games are
 in CATALOG.md with their twin keeper where one exists.
 
@@ -29,8 +29,8 @@ listed five unported Tatham puzzles and missed Net for the same reason.
 
 ## Simon Tatham's Portable Puzzle Collection: all 40
 
-35 in app as the same decision, 4 as a variant, 1 absent:
-Net. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box and Undead in Wave 3, 2026-12-27.
+36 in app as the same decision, 4 as a variant, none absent.
+Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box and Undead in Wave 3, 2026-12-27; Net in Wave 4 as Reconnect.
 
 | Canonical | Status | In app as | Also called | Note |
 | --- | --- | --- | --- | --- |
@@ -52,9 +52,9 @@ Net. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box 
 | Map | in_app | `map` (Four Colours) | map colouring, map coloring, four colours, four colors |  |
 | Mines | in_app | `minesweeper` (Minesweeper) | minesweeper |  |
 | Mosaic | in_app | `mosaic` | mosaic | Clue counts black cells in 3x3 block. |
-| Net | absent | - | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Pipes in app is NOT this, see Numberlink. |
+| Net | in_app | `reconnect` (Reconnect) | netwalk, rotate pipes, plumber, pipe rotation | Rotate tiles to reconnect network. Ships as Reconnect. Pipes in app is NOT this, see Numberlink. |
 | Netslide | in_app | `netslide` (Netslide) | net slide | Slide rows/columns to reconnect network. |
-| Palisade | in_app | `palisade` | palisade | Divide into equal areas, clue counts border edges. |
+| Palisade | in_app | `palisade` (Palisade) | palisade | Divide into equal areas, clue counts border edges. |
 | Pattern | in_app | `nonogram` (Nonogram) | nonogram, picross, griddlers, paint by numbers, hanjie |  |
 | Pearl | in_app | `masyu` (Masyu Loop) | masyu, pearl |  |
 | Pegs | in_app | `pegs` (Pegs) | peg solitaire |  |
@@ -89,7 +89,7 @@ Net. Mosaic and Tracks entered Library in Wave 1, Palisade in Wave 2, Black Box 
 | Rome | in_app | `rome` (Rome) | rome, arrow paths |  |
 | Salad | in_app | `salad` (Salad) | salad, abc end view variant | Border first-letter clues with holes. |
 | Seismic | in_app | `seismic` (Ripple Effect) | ripple effect, seismic |  |
-| Spokes | absent | - | spokes | Not in app. Check rules before pitching. |
+| Spokes | in_app | `spokes` (Spokes) | spokes | Hubs, sockets as givens, degree numbers, one network. |
 | Sticks | in_app | `stick_counts` (Stick Counts) | sticks, tatebo-yokobo | White number is stick length, black number counts stick ends pointing in. Library first, teaching gated. |
 | Subsets | absent | - | subsets | Not in app. Check rules before pitching. |
 
@@ -120,21 +120,21 @@ Brand names stay out of app titles: use the app name in the third column.
 | Einstein Riddle | in_app | `einstein_riddle` (House Logic) | zebra puzzle, einstein riddle, house logic |  |
 | Aquarium | in_app | `aquarium` | aquarium, water tanks | Tanks, water level, row/column counts. |
 | Suguru | in_app | `suguru` | suguru, tectonic | Regions 1..size, equal digits never touch incl diagonal. |
-| Yin-Yang | in_app | `yin_yang` | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
+| Yin-Yang | in_app | `yin_yang` (Yin-Yang) | yin yang, yin-yang | Both colours connected, no 2x2 monochrome. |
 | LITS | in_app | `lits` (LITS) | lits | Shade one L, I, T or S tetromino per region, connected, no 2x2, same shapes never touch side by side. Library. |
 | Shakashaka | in_app | `shakashaka` (Shakashaka) | shakashaka | Place triangles, white regions rectangular. Library. |
 | Aqre | in_app | `aqre` (Aqre) | aqre | One connected shaded group, region counts, no four in a row of either colour. Eric Fox, 2020. Library. |
-| Country Road | absent | - | country road | Loop through regions, counts per region. |
-| Castle Wall | in_app | `castle_wall` | castle wall | Loop, clues inside/outside. |
+| Country Road | in_app | `country_road` (Country Road) | country road | Loop through regions, counts per region. |
+| Castle Wall | in_app | `castle_wall` (Castle Wall) | castle wall | Loop, clues inside/outside. |
 | Cave | absent | - | cave, bag, corral | Shade walls, numbered cells see counts. |
-| Chocona | absent | - | chocona | Shade rectangles, region counts. |
+| Chocona | in_app | `chocona` (Chocona) | chocona | Shade rectangles, region counts shaded cells. |
 | Creek | in_app | `creek` (Creek) | creek | Corner clues count touching black cells. White connects, black is free, 2x2 black allowed. Not Nurikabe. Library. |
-| Stitches | in_app | `stitches` | stitches | Join touching regions with one stitch each. |
-| Tetravex | in_app | `edge_match` | tetravex, edge matching tiles, edge match | Shipped as Edge Match. |
-| Atomix | absent | - | atomix, katomic | Slide atoms to form molecule. |
+| Stitches | in_app | `stitches` (Stitches) | stitches | Join touching regions with one stitch each. |
+| Tetravex | in_app | `edge_match` (Edge Match) | tetravex, edge matching tiles, edge match | Shipped as Edge Match. |
+| Atomix | in_app | `molecule_slide` (Molecule Slide) | atomix, katomic | Slide atoms to form molecule. Ships as Molecule Slide. |
 | Hexalate | absent | - | hexalate | Rotate hex tiles, touching colours match. |
-| Sokoban | absent | - | sokoban, push boxes, boxoban | Brand check, app name would be Push Boxes. |
-| Witness Line Panels | absent | - | line panels, witness panels | Brand check, never call it after the source game. |
+| Sokoban | in_app | `push_boxes` (Push Boxes) | sokoban, push boxes, boxoban | Push boxes onto targets. Ships as Push Boxes. |
+| Witness Line Panels | in_app | `line_panel` (Line Panel) | line panels, witness panels | One line separates black and white squares. Ships as Line Panel, own look. |
 | ARC Rule Grids | absent | - | arc, rule grids, arc-agi |  |
 | Linjat | in_app | `linjat` | linjat | Cover dots with lines of given length. |
 | Chess Mate in One | absent | - | mate in one, chess puzzle, lichess puzzle |  |

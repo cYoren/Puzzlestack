@@ -6919,4 +6919,132 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get stitchesWinMessage =>
       'Every neighbouring pair of regions is stitched.';
+
+  @override
+  String get reconnectTitle => 'Reconnect';
+
+  @override
+  String get reconnectSubtitle =>
+      'Rotate tiles so every wire joins one network.';
+
+  @override
+  String get reconnectConnected => 'Connected';
+
+  @override
+  String get reconnectClockwise => 'Clockwise';
+
+  @override
+  String get reconnectCounterclockwise => 'Counterclockwise';
+
+  @override
+  String get reconnectWinTitle => 'ONE NETWORK!';
+
+  @override
+  String get reconnectWinMessage => 'Every wire joined, nothing dangling.';
+
+  @override
+  String get countryRoadTitle => 'Country Road';
+
+  @override
+  String get countryRoadSubtitle => 'Draw one loop through every region once.';
+
+  @override
+  String get countryRoadLoop => 'Loop';
+
+  @override
+  String get countryRoadWinTitle => 'ONE LOOP!';
+
+  @override
+  String get countryRoadWinMessage =>
+      'Every region visited once, every number met.';
+
+  @override
+  String get spokesTitle => 'Spokes';
+
+  @override
+  String get spokesSubtitle => 'Match every hub number. One connected network.';
+
+  @override
+  String get spokesHubs => 'Hubs matched';
+
+  @override
+  String get spokesWinTitle => 'NETWORK CONNECTED!';
+
+  @override
+  String get spokesWinMessage =>
+      'Every hub holds exactly its number of spokes.';
+
+  @override
+  String get pushBoxesTitle => 'Push Boxes';
+
+  @override
+  String get pushBoxesSubtitle => 'Push every box onto a target square.';
+
+  @override
+  String get pushBoxesBoxes => 'Boxes home';
+
+  @override
+  String get pushBoxesPushes => 'Pushes';
+
+  @override
+  String get pushBoxesDeadlock =>
+      'That box is stuck. This room cannot be finished from here. Undo or restart.';
+
+  @override
+  String get pushBoxesWinTitle => 'EVERY BOX HOME!';
+
+  @override
+  String get pushBoxesWinMessage => 'Every box sits on a target square.';
+
+  @override
+  String get moleculeSlideTitle => 'Molecule Slide';
+
+  @override
+  String get moleculeSlideSubtitle => 'Slide atoms into the molecule.';
+
+  @override
+  String get moleculeSlideSlides => 'Slides';
+
+  @override
+  String get moleculeSlideTarget => 'Target';
+
+  @override
+  String get moleculeSlideWinTitle => 'MOLECULE BUILT!';
+
+  @override
+  String get moleculeSlideWinMessage =>
+      'H-O-H, assembled. The atoms hold together.';
+
+  @override
+  String get linePanelTitle => 'Line Panel';
+
+  @override
+  String get linePanelSubtitle => 'Separate black from white with one line.';
+
+  @override
+  String get linePanelDots => 'Dots';
+
+  @override
+  String get linePanelWinTitle => 'PANEL SOLVED!';
+
+  @override
+  String get linePanelWinMessage =>
+      'One line, every dot visited, black and white apart.';
+
+  @override
+  String get choconaTitle => 'Chocona';
+
+  @override
+  String get choconaSubtitle =>
+      'Shade rectangles. Numbers count shaded cells in each room.';
+
+  @override
+  String get choconaDecided => 'Decided';
+
+  @override
+  String get choconaWinTitle => 'RECTANGLES COMPLETE!';
+
+  @override
+  String get choconaWinMessage =>
+      'Every number counts the shaded cells in its room.';
 }
