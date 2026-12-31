@@ -755,7 +755,9 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.text("PLAY TODAY'S FIVE"));
-      await tester.pumpAndSettle();
+      // Check navigation without waiting for the daily puzzle to load.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(DailyFiveScreen), findsOneWidget);
 
       Navigator.of(tester.element(find.byType(DailyFiveScreen))).pop();
