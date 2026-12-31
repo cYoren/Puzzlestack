@@ -27,6 +27,7 @@ import '../providers/game_stats_provider.dart';
 import '../utils/haptic_feedback.dart';
 import '../utils/navigation_utils.dart';
 import '../utils/solved_share.dart';
+import '../utils/store_review_url.dart';
 import '../providers/game_providers.dart';
 import '../providers/game_session_provider.dart';
 import '../providers/user_providers.dart';
@@ -818,9 +819,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     InkWell(
-                      onTap: () => _launchUrl(
-                        'https://play.google.com/store/apps/details?id=com.medhub.puzzlestack',
-                      ),
+                      onTap: () => _launchUrl(storeReviewUrl),
                       borderRadius: BorderRadius.circular(
                         DesignSystem.radiusXS,
                       ),

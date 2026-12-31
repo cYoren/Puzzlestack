@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
@@ -53,6 +55,56 @@ void main() {
   tearDown(() async {
     await Hive.close();
   });
+
+  for (final platform in [
+    TargetPlatform.iOS,
+    TargetPlatform.macOS,
+    TargetPlatform.android,
+  ]) {
+    testWidgets('Settings shows the expected store links on ${platform.name}', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      tester.view.physicalSize = const Size(1200, 3200);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+
+      const channel = MethodChannel('plugins.flutter.io/url_launcher');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      String? launchedUrl;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'launch');
+        launchedUrl = call.arguments['url'] as String;
+        return true;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      await tester.pumpWidget(_app());
+      await tester.pumpAndSettle();
+
+      final donationRows = platform == TargetPlatform.android
+          ? findsOneWidget
+          : findsNothing;
+      expect(find.text('Ko-fi'), donationRows);
+      expect(find.text('GitHub Sponsors'), donationRows);
+
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(SettingsScreen)),
+      )!;
+      final review = find.text(l10n.leaveReview);
+      await tester.ensureVisible(review);
+      await tester.tap(review);
+      await tester.pumpAndSettle();
+
+      expect(
+        launchedUrl,
+        platform == TargetPlatform.iOS
+            ? 'https://apps.apple.com/app/id6833566126?action=write-review'
+            : 'https://play.google.com/store/apps/details?id=com.medhub.puzzlestack',
+      );
+    });
+  }
 
   testWidgets('Settings offers the usage switch and flipping it turns it off', (
     tester,

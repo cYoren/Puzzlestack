@@ -15,13 +15,13 @@ import '../daily/daily_five_screen.dart';
 /// Why the sheet is open. It changes the headline and nothing else, so there is
 /// exactly one paywall in the app and it always says the same thing about what
 /// Plus is.
-enum PlusReason { picks, hints, dailyArchive, pride, secondLook }
+enum PlusReason { picks, hints, dailyArchive, pride, secondLook, settings }
 
 /// The one paywall.
 ///
 /// This is the only place in the app that can start a purchase, opened on the
 /// fourth pick or fourth hint of a day, from the quiet post-solve line, or when
-/// opening a past Daily Five. It shows the store's price, never ours, and it
+/// opening a past Daily Five or Settings. It shows the store's price, never ours, and it
 /// can always restore.
 ///
 /// [usedToday] and [freePerDay] come from the refusing gate, so the sheet can
@@ -103,6 +103,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     if (state.ownsPlus) return 'Plus is yours.';
     switch (widget.reason) {
       case PlusReason.picks:
+      case PlusReason.settings:
       case PlusReason.pride:
         return 'Choose any game, any time.';
       case PlusReason.secondLook:
@@ -123,6 +124,7 @@ class _PlusSheetState extends ConsumerState<_PlusSheet> {
     }
     switch (widget.reason) {
       case PlusReason.picks:
+      case PlusReason.settings:
       case PlusReason.pride:
       case PlusReason.secondLook:
         return 'Three picks and three hints a day are free, along with '
@@ -579,11 +581,7 @@ String _notSavedText(AppLocalizations? l10n) =>
     'Plus is on for now, but this device could not save it. Free up some '
         'storage, then tap Restore purchase. You will not be charged again.';
 
-/// The settings row: what this device owns, and the way to get it back.
-///
-/// No buy button here. The paywall appears in one place (the fourth pick of a
-/// day); restore is support, not a sale, and belongs where a player who changed
-/// phone will look for it.
+/// Shows Plus ownership and offers purchase and restore actions.
 class PlusSettingsRow extends ConsumerWidget {
   const PlusSettingsRow({super.key});
 
@@ -636,39 +634,57 @@ class PlusSettingsRow extends ConsumerWidget {
                 ],
               ),
             ),
-            TextButton(
-              onPressed: state.busy
-                  ? null
-                  : () async {
-                      final PlusNotice notice = await ref
-                          .read(plusProvider.notifier)
-                          .restore();
-                      if (!context.mounted) return;
-                      final String message =
-                          plusNoticeText(
-                            notice,
-                            AppLocalizations.of(context),
-                          ) ??
-                          'Plus is on this device.';
-                      ScaffoldMessenger.of(context)
-                        ..clearSnackBars()
-                        ..showSnackBar(
-                          SnackBar(
-                            behavior: SnackBarBehavior.floating,
-                            content: Text(message),
-                            duration: const Duration(seconds: 4),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (!state.ownsPlus)
+                  TextButton(
+                    onPressed: state.busy
+                        ? null
+                        : () => showPlusSheet(
+                            context,
+                            reason: PlusReason.settings,
                           ),
-                        );
-                    },
-              child: Text(
-                state.ownsPlus && state.saved ? 'VERIFY' : 'RESTORE',
-                style: TextStyle(
-                  fontFamily: 'Bebas Neue',
-                  fontSize: DesignSystem.fontSizeMD,
-                  letterSpacing: 1.1,
-                  color: DesignSystem.accent(context),
+                    child: Text(
+                      AppLocalizations.of(context)?.plusGetPlus ?? 'Get Plus',
+                    ),
+                  ),
+                TextButton(
+                  onPressed: state.busy
+                      ? null
+                      : () async {
+                          final PlusNotice notice = await ref
+                              .read(plusProvider.notifier)
+                              .restore();
+                          if (!context.mounted) return;
+                          final String message =
+                              plusNoticeText(
+                                notice,
+                                AppLocalizations.of(context),
+                              ) ??
+                              'Plus is on this device.';
+                          ScaffoldMessenger.of(context)
+                            ..clearSnackBars()
+                            ..showSnackBar(
+                              SnackBar(
+                                behavior: SnackBarBehavior.floating,
+                                content: Text(message),
+                                duration: const Duration(seconds: 4),
+                              ),
+                            );
+                        },
+                  child: Text(
+                    state.ownsPlus && state.saved ? 'VERIFY' : 'RESTORE',
+                    style: TextStyle(
+                      fontFamily: 'Bebas Neue',
+                      fontSize: DesignSystem.fontSizeMD,
+                      letterSpacing: 1.1,
+                      color: DesignSystem.accent(context),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ],
         ),
