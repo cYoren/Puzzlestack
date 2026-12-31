@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -17,6 +18,7 @@ import '../../../providers/theme_provider.dart';
 import '../../../providers/user_providers.dart';
 import '../../../utils/design_system.dart';
 import '../../../utils/l10n_game_helpers.dart';
+import '../../../utils/store_review_url.dart';
 import '../../../widgets/deck.dart';
 import '../feed/deal_tuner_card.dart';
 import '../plus/plus_sheet.dart';
@@ -58,6 +60,10 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final bool hideDonationLinks =
+        !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.macOS);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final themeMode = ref.watch(themeProvider);
@@ -162,9 +168,6 @@ class SettingsScreen extends ConsumerWidget {
                       const SizedBox(height: DesignSystem.spaceXL),
                       _buildSectionTitle(context, 'Puzzlestack Plus'),
                       const SizedBox(height: DesignSystem.spaceSM),
-                      // What this device owns, and the way back from a new
-                      // phone. The sale itself lives in one place only: the
-                      // sheet the fourth pick of a day opens.
                       _buildGroup(context, const [PlusSettingsRow()]),
                       const SizedBox(height: DesignSystem.spaceXL),
                       _buildSectionTitle(context, l10n.supportUs),
@@ -178,26 +181,27 @@ class SettingsScreen extends ConsumerWidget {
                             'https://github.com/cYoren/Puzzlestack',
                           ),
                         ),
-                        _buildRow(
-                          context,
-                          'Ko-fi',
-                          Icons.favorite_outline_rounded,
-                          () => _launchUrl('https://ko-fi.com/gustvmar'),
-                        ),
-                        _buildRow(
-                          context,
-                          'GitHub Sponsors',
-                          Icons.volunteer_activism_outlined,
-                          () =>
-                              _launchUrl('https://github.com/sponsors/cYoren'),
-                        ),
+                        if (!hideDonationLinks) ...[
+                          _buildRow(
+                            context,
+                            'Ko-fi',
+                            Icons.favorite_outline_rounded,
+                            () => _launchUrl('https://ko-fi.com/gustvmar'),
+                          ),
+                          _buildRow(
+                            context,
+                            'GitHub Sponsors',
+                            Icons.volunteer_activism_outlined,
+                            () => _launchUrl(
+                              'https://github.com/sponsors/cYoren',
+                            ),
+                          ),
+                        ],
                         _buildRow(
                           context,
                           l10n.leaveReview,
                           Icons.rate_review_outlined,
-                          () => _launchUrl(
-                            'https://play.google.com/store/apps/details?id=com.medhub.puzzlestack',
-                          ),
+                          () => _launchUrl(storeReviewUrl),
                         ),
                         _buildRow(
                           context,

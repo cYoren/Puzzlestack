@@ -54,6 +54,7 @@ void main() {
     Locale locale = const Locale('en'),
     Size size = const Size(390, 844),
     double textScale = 1,
+    bool openSheet = true,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -93,7 +94,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('open'));
+    if (openSheet) await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
   }
 
@@ -106,6 +107,21 @@ void main() {
           w.data != 'PUZZLESTACK PLUS',
     ),
   );
+
+  testWidgets('Settings opens the Plus purchase sheet and keeps Restore', (
+    tester,
+  ) async {
+    await pump(tester, size: const Size(320, 640), openSheet: false);
+    final restore = find.widgetWithText(TextButton, 'RESTORE');
+    expect(tester.widget<TextButton>(restore).onPressed, isNotNull);
+
+    await tester.tap(find.widgetWithText(TextButton, 'Get Plus'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey<String>('plus_sheet')), findsOneWidget);
+    expect(find.text('GET PLUS'), findsOneWidget);
+    expect(find.text(r'US$4.99'), findsWidgets);
+  });
 
   testWidgets('a purchase that was not saved says so and offers Restore', (
     tester,
