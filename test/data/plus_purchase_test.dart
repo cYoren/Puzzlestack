@@ -822,7 +822,7 @@ void main() {
       // A store build that may send: above `kLiveStoreVersion`.
       await PostHog.instance.start(
         platform: 'android',
-        storage: MemoryPostHogStorage(),
+        storage: MemoryPostHogStorage(<String, String>{'posthog.consent': 'true'}),
         nativeVersion: '1.1.0+17',
       );
       await pumpEventQueue();

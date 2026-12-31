@@ -79,6 +79,11 @@ class _FakeUserRepository extends UserRepository {
 }
 
 void main() {
+  test('export passes the iPad popover anchor to SharePlus', () {
+    const origin = Rect.fromLTWH(512, 384, 1, 1);
+    expect(exportShareParams('{}', 'data.json', origin).sharePositionOrigin, origin);
+  });
+
   late Directory dir;
   late _FakeUserRepository users;
   late MemoryKeyValueStore pickRows;
@@ -130,7 +135,8 @@ void main() {
       userRepositoryProvider.overrideWithValue(users),
       pickStoreProvider.overrideWithValue(pickRows),
       plusStoreProvider.overrideWithValue(plusRows),
-      exportFileSaverProvider.overrideWithValue((String json, String name) async {
+      exportFileSaverProvider.overrideWithValue((String json, String name, Rect origin) async {
+        expect(origin.isEmpty, isFalse);
         exports.add((json: json, fileName: name));
         return exportResult;
       }),

@@ -21,6 +21,7 @@ class _FailingReadStorage extends MemoryPostHogStorage {
 }
 
 class _FailOnceStorage extends MemoryPostHogStorage {
+  _FailOnceStorage() : super(<String, String>{'posthog.consent': 'true'});
   bool failed = false;
 
   @override
@@ -34,6 +35,7 @@ class _FailOnceStorage extends MemoryPostHogStorage {
 }
 
 class _SlowWriteStorage extends MemoryPostHogStorage {
+  _SlowWriteStorage() : super(<String, String>{'posthog.consent': 'true'});
   Completer<void>? gate;
 
   @override
@@ -45,6 +47,7 @@ class _SlowWriteStorage extends MemoryPostHogStorage {
 }
 
 class _FailingWriteStorage extends MemoryPostHogStorage {
+  _FailingWriteStorage() : super(<String, String>{'posthog.consent': 'true'});
   bool failWrite = false;
   bool failDelete = false;
 
@@ -100,7 +103,7 @@ Future<void> _start(
     analytics.start(
       platform: 'android',
       locale: 'en',
-      storage: storage ?? MemoryPostHogStorage(),
+      storage: storage ?? MemoryPostHogStorage(<String, String>{'posthog.consent': 'true'}),
       nativeVersion: nativeVersion,
     );
 
@@ -323,7 +326,7 @@ void main() {
   test('turning the switch off saves off, removes the id and sends nothing',
       () async {
     final _FakeWire wire = _FakeWire();
-    final MemoryPostHogStorage storage = MemoryPostHogStorage();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage(<String, String>{'posthog.consent': 'true'});
     final PostHog analytics = _postHog(wire);
     await _start(analytics, storage: storage);
     wire.bodies.clear();
@@ -378,7 +381,7 @@ void main() {
 
   test('turning consent on again starts a brand new identity', () async {
     final _FakeWire wire = _FakeWire();
-    final MemoryPostHogStorage storage = MemoryPostHogStorage();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage(<String, String>{'posthog.consent': 'true'});
     int ids = 0;
     final PostHog analytics = PostHog(
       apiKey: 'phc_test',
@@ -434,15 +437,21 @@ void main() {
     expect(analytics.installId, isEmpty);
   });
 
-  test('the default for a missing consent row stays on', () async {
-    final _FakeWire wire = _FakeWire();
-    final MemoryPostHogStorage storage = MemoryPostHogStorage();
-    final PostHog analytics = _postHog(wire);
+  test('fresh installs send nothing until explicit consent', () async {
+    final wire = _FakeWire();
+    final storage = MemoryPostHogStorage();
+    final analytics = _postHog(wire);
     await _start(analytics, storage: storage);
+    analytics.capture('before');
     await pumpEventQueue();
-    expect(analytics.consent, isTrue);
+    expect(analytics.consent, isFalse);
     expect(analytics.consentProblem, isFalse);
-    expect(wire.events.single['event'], 'app_opened');
+    expect(storage.read('posthog.install_id'), isNull);
+    expect(wire.bodies, isEmpty);
+    expect(await analytics.setConsent(true), isTrue);
+    analytics.capture('after');
+    await pumpEventQueue();
+    expect(wire.events.single['event'], 'after');
   });
 
   test('a failed identity save keeps analytics off and is shown', () async {
@@ -481,7 +490,7 @@ void main() {
 
   test('a capture queued before off is rechecked and dropped', () async {
     final _FakeWire wire = _FakeWire();
-    final MemoryPostHogStorage storage = MemoryPostHogStorage();
+    final MemoryPostHogStorage storage = MemoryPostHogStorage(<String, String>{'posthog.consent': 'true'});
     final PostHog analytics = _postHog(wire);
     await _start(analytics, storage: storage);
     await pumpEventQueue();

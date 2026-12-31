@@ -120,11 +120,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get moves => 'ఎత్తుగడలు';
 
   @override
-  String get trialMode => 'ట్రయల్ మోడ్';
+  String get trialMode => 'నిర్దిష్ట లక్ష్యం';
 
   @override
   String get trialModeDescription =>
-      '60 సెకన్ల టైమర్ బదులుగా 20 పరిష్కరించి ముగించండి';
+      'ఈ ఎంపిక ఉన్న పజిల్స్‌లో సమయ పరిమితి లేకుండా లక్ష్యాన్ని చేరుకోండి';
 
   @override
   String get keepScreenAwake => 'స్క్రీన్ ఆన్‌లో ఉంచండి';

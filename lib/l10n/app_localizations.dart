@@ -362,13 +362,13 @@ abstract class AppLocalizations {
   /// No description provided for @trialMode.
   ///
   /// In en, this message translates to:
-  /// **'Trial Mode'**
+  /// **'Fixed goal'**
   String get trialMode;
 
   /// No description provided for @trialModeDescription.
   ///
   /// In en, this message translates to:
-  /// **'Solve 20 to finish instead of 60s timer'**
+  /// **'In supported puzzles, reach a set goal instead of racing the clock.'**
   String get trialModeDescription;
 
   /// No description provided for @keepScreenAwake.

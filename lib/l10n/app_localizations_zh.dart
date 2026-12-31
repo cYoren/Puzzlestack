@@ -120,10 +120,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moves => '步数';
 
   @override
-  String get trialMode => '挑战模式';
+  String get trialMode => '固定目标';
 
   @override
-  String get trialModeDescription => '解决20个即可完成，而不是60秒计时';
+  String get trialModeDescription => '在支持此模式的谜题中，不限时完成指定目标。';
 
   @override
   String get keepScreenAwake => '保持屏幕常亮';

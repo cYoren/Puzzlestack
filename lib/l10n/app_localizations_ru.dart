@@ -120,10 +120,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get moves => 'Ходы';
 
   @override
-  String get trialMode => 'Режим испытаний';
+  String get trialMode => 'Заданная цель';
 
   @override
-  String get trialModeDescription => 'Решите 20 задач вместо таймера на 60 сек';
+  String get trialModeDescription =>
+      'В некоторых головоломках можно играть до цели без ограничения времени.';
 
   @override
   String get keepScreenAwake => 'Не выключать экран';

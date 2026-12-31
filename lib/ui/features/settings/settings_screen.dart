@@ -773,9 +773,12 @@ class SettingsScreen extends ConsumerWidget {
       final DateTime now = DateTime.now();
       final String stamp =
           '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+      final center = MediaQuery.sizeOf(context).center(Offset.zero);
+      final origin = Rect.fromCenter(center: center, width: 1, height: 1);
       ok = await ref.read(exportFileSaverProvider)(
         json,
         'puzzlestack-export-$stamp.json',
+        origin,
       );
     } catch (_) {
       ok = false;

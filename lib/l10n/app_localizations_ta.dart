@@ -120,11 +120,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get moves => 'நகர்வுகள்';
 
   @override
-  String get trialMode => 'முயற்சி முறை';
+  String get trialMode => 'நிர்ணயித்த இலக்கு';
 
   @override
   String get trialModeDescription =>
-      '60 வினாடி நேரத்திற்குப் பதில் 20 புதிர்களைத் தீர்த்து முடிக்கவும்';
+      'ஆதரிக்கும் புதிர்களில் நேர வரம்பின்றி இலக்கை அடையுங்கள்.';
 
   @override
   String get keepScreenAwake => 'திரையை விழித்திருக்கச் செய்';

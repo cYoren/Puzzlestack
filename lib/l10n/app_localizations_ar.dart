@@ -120,11 +120,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moves => 'الحركات';
 
   @override
-  String get trialMode => 'وضع التجربة';
+  String get trialMode => 'هدف ثابت';
 
   @override
   String get trialModeDescription =>
-      'حل 20 لغزاً للإنهاء بدلاً من مؤقت الـ 60 ثانية';
+      'العب حتى تصل إلى الهدف دون مؤقت في الألغاز المدعومة';
 
   @override
   String get keepScreenAwake => 'إبقاء الشاشة قيد التشغيل';

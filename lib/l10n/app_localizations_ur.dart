@@ -120,11 +120,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get moves => 'چالیں';
 
   @override
-  String get trialMode => 'ٹرائل موڈ';
+  String get trialMode => 'مقررہ ہدف';
 
   @override
   String get trialModeDescription =>
-      '60 سیکنڈ ٹائمر کے بجائے 20 حل کرکے ختم کریں';
+      'اس سہولت والی پہیلیوں میں وقت کی پابندی کے بغیر ہدف تک پہنچیں۔';
 
   @override
   String get keepScreenAwake => 'اسکرین روشن رکھیں';

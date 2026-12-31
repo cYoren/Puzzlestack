@@ -120,11 +120,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get moves => 'Lượt đi';
 
   @override
-  String get trialMode => 'Chế độ thử thách';
+  String get trialMode => 'Mục tiêu cố định';
 
   @override
   String get trialModeDescription =>
-      'Giải 20 câu để kết thúc thay vì hẹn giờ 60 giây';
+      'Đạt mục tiêu mà không bị giới hạn thời gian trong các trò chơi hỗ trợ.';
 
   @override
   String get keepScreenAwake => 'Giữ màn hình luôn sáng';

@@ -429,7 +429,7 @@ void main() {
       await PostHog.instance.start(
         platform: 'android',
         locale: 'en',
-        storage: MemoryPostHogStorage(),
+        storage: MemoryPostHogStorage(<String, String>{'posthog.consent': 'true'}),
         nativeVersion: '9.9.9',
       );
 
@@ -638,7 +638,7 @@ void main() {
       await PostHog.instance.start(
         platform: 'android',
         locale: 'en',
-        storage: MemoryPostHogStorage(),
+        storage: MemoryPostHogStorage(<String, String>{'posthog.consent': 'true'}),
         nativeVersion: '9.9.9',
       );
       share.resultStatus = ShareResultStatus.dismissed;

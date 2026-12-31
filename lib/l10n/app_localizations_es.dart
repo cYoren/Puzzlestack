@@ -120,11 +120,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get moves => 'Movimientos';
 
   @override
-  String get trialMode => 'Modo de prueba';
+  String get trialMode => 'Objetivo fijo';
 
   @override
   String get trialModeDescription =>
-      'Resuelve 20 para terminar en lugar del temporizador de 60s';
+      'En los puzles compatibles, alcanza la meta sin límite de tiempo.';
 
   @override
   String get keepScreenAwake => 'Mantener pantalla encendida';

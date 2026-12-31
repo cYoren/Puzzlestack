@@ -120,10 +120,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get moves => '手数';
 
   @override
-  String get trialMode => '試行モード';
+  String get trialMode => '目標モード';
 
   @override
-  String get trialModeDescription => '60秒タイマーの代わりに20個解いて終了';
+  String get trialModeDescription => '対応するパズルで、時間制限なしで目標達成を目指します。';
 
   @override
   String get keepScreenAwake => '画面を常時点灯';

@@ -120,11 +120,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moves => 'Mouvements';
 
   @override
-  String get trialMode => 'Mode Essai';
+  String get trialMode => 'Objectif fixe';
 
   @override
   String get trialModeDescription =>
-      'Résolvez 20 pour terminer au lieu du minuteur de 60s';
+      'Dans les jeux compatibles, atteignez un objectif sans limite de temps.';
 
   @override
   String get keepScreenAwake => 'Garder l\'écran allumé';

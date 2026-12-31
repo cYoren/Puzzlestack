@@ -120,11 +120,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get moves => 'Ruchy';
 
   @override
-  String get trialMode => 'Tryb prób';
+  String get trialMode => 'Stały cel';
 
   @override
   String get trialModeDescription =>
-      'Rozwiąż 20, aby zakończyć, zamiast timera 60s';
+      'W obsługiwanych łamigłówkach osiągnij cel bez limitu czasu.';
 
   @override
   String get keepScreenAwake => 'Nie wygaszaj ekranu';

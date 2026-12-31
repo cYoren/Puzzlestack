@@ -120,11 +120,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get moves => 'حرکات';
 
   @override
-  String get trialMode => 'حالت تمرینی';
+  String get trialMode => 'هدف ثابت';
 
   @override
   String get trialModeDescription =>
-      'حل ۲۰ مورد برای پایان به جای تایمر ۶۰ ثانیه‌ای';
+      'در معماهای سازگار بدون محدودیت زمانی به هدف برسید';
 
   @override
   String get keepScreenAwake => 'روشن نگه داشتن صفحه';

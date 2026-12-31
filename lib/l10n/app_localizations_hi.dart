@@ -120,10 +120,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get moves => 'चालें';
 
   @override
-  String get trialMode => 'ट्रायल मोड';
+  String get trialMode => 'तय लक्ष्य';
 
   @override
-  String get trialModeDescription => '60 सेकंड के टाइमर के बजाय 20 हल करें';
+  String get trialModeDescription =>
+      'इस विकल्प वाली पहेलियों में बिना समय सीमा के लक्ष्य पूरा करें।';
 
   @override
   String get keepScreenAwake => 'स्क्रीन चालू रखें';

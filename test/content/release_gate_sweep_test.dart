@@ -68,13 +68,13 @@ void main() {
   test('Wave 6 ship contract: version 1.1.2, privacy parity, and Plus notes',
       () {
     final String pubspec = File('pubspec.yaml').readAsStringSync();
-    expect(pubspec, contains('version: 1.1.2+20'));
+    expect(pubspec, contains('version: 1.1.2+21'));
     expect(pubspec, contains('${visibleIds.length} minimalist brain puzzles'));
 
     final String privacyMd = File('PRIVACY.md').readAsStringSync();
     final String privacyHtml = File('docs/privacy.html').readAsStringSync();
-    expect(privacyMd, contains('Last updated: 29 December 2026'));
-    expect(privacyHtml, contains('Last updated: 29 December 2026'));
+    expect(privacyMd, contains('Last updated: 30 December 2026'));
+    expect(privacyHtml, contains('Last updated: 30 December 2026'));
     // The lede of both copies says the same thing, including the update check.
     expect(privacyMd, contains('and an update check once a release carries the updater'));
     expect(privacyHtml, contains('and an update check once a release carries the updater'));
@@ -85,6 +85,7 @@ void main() {
     for (final String copy in <String>[privacyMd, privacyHtml]) {
       final String flat = copy.replaceAll(RegExp(r'\s+'), ' ');
       expect(flat, contains('PostHog'));
+      expect(flat, contains('Usage analytics is off by default'));
       expect(flat, contains('EU Standard Contractual Clauses'));
       expect(flat, contains('You can turn this off in Settings'));
       // And so does the update disclosure, because from 1.1.0 the released
