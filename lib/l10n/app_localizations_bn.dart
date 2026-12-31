@@ -120,11 +120,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get moves => 'চাল';
 
   @override
-  String get trialMode => 'ট্রায়াল মোড';
+  String get trialMode => 'নির্দিষ্ট লক্ষ্য';
 
   @override
   String get trialModeDescription =>
-      '৬০ সেকেন্ডের টাইমারের পরিবর্তে ২০টি সমাধান করে শেষ করুন';
+      'সমর্থিত ধাঁধায় সময়সীমা ছাড়াই লক্ষ্য পূরণ করুন';
 
   @override
   String get keepScreenAwake => 'স্ক্রিন চালু রাখুন';

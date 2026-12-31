@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'posthog_transport.dart';
 
-/// The whole PostHog integration: events, the opt-out, and the off switches.
+/// The whole PostHog integration: events, the opt-in, and the off switches.
 ///
 /// Nothing here is an SDK. One plain HTTPS POST to PostHog's batch endpoint,
 /// fire and forget, small enums and numbers only. No board, no seed, no answer,
@@ -244,7 +244,7 @@ class PostHog {
 
   PostHogStorage? _storage;
   String _installId = '';
-  bool _consent = true;
+  bool _consent = false;
   bool _consentProblem = false;
   int _boardHints = 0;
 
@@ -307,9 +307,8 @@ class PostHog {
     capture('app_opened');
   }
 
-  /// Reads the switch and the install id. A missing switch means on, as it
-  /// always has. A switch or an id that cannot be read or kept means off for
-  /// this launch, and Settings says so.
+  /// Only a saved opt-in enables analytics. Storage failures keep it off
+  /// for this launch and show a notice in Settings.
   Future<void> _readChoice() async {
     _installId = '';
     _consent = false;
@@ -320,7 +319,7 @@ class PostHog {
       final String? choice = rows.read(_consentRow);
       // Not a choice this app ever wrote, so it cannot be read as a yes.
       if (choice != null && choice != 'true' && choice != 'false') return;
-      final bool on = choice != 'false';
+      final bool on = choice == 'true';
       final String storedId = rows.read(_installIdRow) ?? '';
       if (!on) {
         // Off keeps no identity, also when a restored backup brings one.

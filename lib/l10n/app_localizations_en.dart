@@ -120,10 +120,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moves => 'Moves';
 
   @override
-  String get trialMode => 'Trial Mode';
+  String get trialMode => 'Fixed goal';
 
   @override
-  String get trialModeDescription => 'Solve 20 to finish instead of 60s timer';
+  String get trialModeDescription =>
+      'In supported puzzles, reach a set goal instead of racing the clock.';
 
   @override
   String get keepScreenAwake => 'Keep Screen Awake';

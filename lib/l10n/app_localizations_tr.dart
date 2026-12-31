@@ -120,11 +120,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get moves => 'Hamleler';
 
   @override
-  String get trialMode => 'Deneme Modu';
+  String get trialMode => 'Sabit hedef';
 
   @override
   String get trialModeDescription =>
-      '60 saniyelik zamanlayıcı yerine 20 tanesini çözerek bitir';
+      'Desteklenen bulmacalarda süre sınırı olmadan hedefe ulaş.';
 
   @override
   String get keepScreenAwake => 'Ekranı Açık Tut';

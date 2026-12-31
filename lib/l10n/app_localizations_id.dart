@@ -120,11 +120,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get moves => 'Langkah';
 
   @override
-  String get trialMode => 'Mode Percobaan';
+  String get trialMode => 'Target tetap';
 
   @override
   String get trialModeDescription =>
-      'Selesaikan 20 teka-teki untuk selesai, bukan dengan pengatur waktu 60 detik';
+      'Capai target tanpa batas waktu di teka-teki yang mendukungnya.';
 
   @override
   String get keepScreenAwake => 'Biarkan Layar Menyala';

@@ -120,11 +120,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get moves => 'Mosse';
 
   @override
-  String get trialMode => 'Modalità Prova';
+  String get trialMode => 'Obiettivo fisso';
 
   @override
   String get trialModeDescription =>
-      'Risolvi 20 per finire invece del timer da 60s';
+      'Nei rompicapi compatibili, raggiungi un obiettivo senza limiti di tempo.';
 
   @override
   String get keepScreenAwake => 'Mantieni schermo attivo';

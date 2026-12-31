@@ -120,10 +120,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get moves => 'Züge';
 
   @override
-  String get trialMode => 'Versuchsmodus';
+  String get trialMode => 'Festes Ziel';
 
   @override
-  String get trialModeDescription => 'Löse 20 zum Beenden statt 60s Timer';
+  String get trialModeDescription =>
+      'Spiele bei unterstützten Rätseln ohne Zeitlimit bis zum Ziel.';
 
   @override
   String get keepScreenAwake => 'Bildschirm anlassen';

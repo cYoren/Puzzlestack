@@ -120,10 +120,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get moves => '이동';
 
   @override
-  String get trialMode => '시도 모드';
+  String get trialMode => '목표 모드';
 
   @override
-  String get trialModeDescription => '60초 타이머 대신 20개 해결 시 종료';
+  String get trialModeDescription => '지원되는 퍼즐에서 시간 제한 없이 목표를 달성하세요.';
 
   @override
   String get keepScreenAwake => '화면 켜짐 유지';

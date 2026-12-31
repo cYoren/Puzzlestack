@@ -35,7 +35,6 @@ class _FakeRepository extends UserRepository {
 Widget _app([UserRepository? repository]) => ProviderScope(
   overrides: [
     userRepositoryProvider.overrideWithValue(repository ?? _FakeRepository()),
-    analyticsConsentProvider.overrideWithBuild((ref, notifier) => true),
   ],
   child: MaterialApp(
     theme: DesignSystem.lightTheme,
@@ -106,11 +105,12 @@ void main() {
     });
   }
 
-  testWidgets('Settings offers the usage switch and flipping it turns it off', (
+  testWidgets('Settings starts with usage off and allows explicit opt-in and opt-out', (
     tester,
   ) async {
     final PostHog saved = PostHog.instance;
     PostHog.instance = PostHog(apiKey: '');
+    await PostHog.instance.start(storage: MemoryPostHogStorage(), nativeVersion: '1.1.2+21');
     addTearDown(() => PostHog.instance = saved);
 
     tester.view.physicalSize = const Size(1200, 3200);
@@ -133,6 +133,10 @@ void main() {
       matching: find.byType(Switch),
     );
     expect(switchFinder, findsOneWidget);
+    expect(tester.widget<Switch>(switchFinder).value, isFalse);
+    await tester.tap(switchFinder);
+    await tester.pumpAndSettle();
+    expect(PostHog.instance.consent, isTrue);
     expect(tester.widget<Switch>(switchFinder).value, isTrue);
 
     await tester.tap(switchFinder);
@@ -151,6 +155,7 @@ void main() {
     addTearDown(tester.view.reset);
     final PostHog saved = PostHog.instance;
     PostHog.instance = PostHog(apiKey: '');
+    await PostHog.instance.start(storage: MemoryPostHogStorage(), nativeVersion: '1.1.2+21');
     addTearDown(() => PostHog.instance = saved);
 
     await tester.pumpWidget(

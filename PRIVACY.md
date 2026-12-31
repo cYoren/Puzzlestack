@@ -2,15 +2,15 @@
 
 # Privacy Policy for Puzzlestack
 
-**Last updated: 29 December 2026**
+**Last updated: 30 December 2026**
 
 Published at <https://cyoren.github.io/Puzzlestack/privacy.html>. The published page is
 `docs/privacy.html`; change both together.
 
 Puzzlestack is a collection of offline brain puzzles. It does not sell your
-data, does not ask who you are, and has no accounts and no advertising. The
-things it sends are the anonymous usage described below, which you can switch
-off, and an update check once a release carries the updater.
+data, does not ask who you are, and has no accounts, advertising or ad tracking. The
+things it sends are anonymous usage events if you opt in,
+and an update check once a release carries the updater.
 
 ## What Puzzlestack stores
 
@@ -26,15 +26,14 @@ app can remember your progress between sessions:
 Puzzlestack has no server, so we never receive this data and neither does anyone
 else from us. If the backup of your phone is on (Google on Android, iCloud on
 iPhone and iPad), the system keeps its own copy in your account and can bring
-your progress, Plus and the choices you made in Settings to a new phone. The
-random install id described below moves with them.
+your progress, Plus and the choices you made in Settings to a new phone. If you opt in, the
+random install id can move with them.
 Settings > Your data > Export data writes your progress to a file, and you
-choose where it goes. The games you open and finish are counted anonymously;
-that is the next section.
+choose where it goes. If you opt in, we count game starts and finishes anonymously.
 
 ## Usage analytics
 
-We use PostHog (PostHog, Inc., USA) to understand how Puzzlestack is used, for
+Usage analytics is off by default. Only after you enable it in Settings do we use PostHog (PostHog, Inc., USA) to understand how Puzzlestack is used, for
 example which puzzles are opened and where people stop. PostHog receives
 anonymous usage events, never your name, your email, anything you type or a
 board. The app does not send your IP address; PostHog sees the connection

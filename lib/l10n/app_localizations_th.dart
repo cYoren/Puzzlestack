@@ -120,11 +120,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get moves => 'การเคลื่อนที่';
 
   @override
-  String get trialMode => 'โหมดทดสอบ';
+  String get trialMode => 'เป้าหมายคงที่';
 
   @override
   String get trialModeDescription =>
-      'แก้ให้ได้ 20 ข้อเพื่อจบแทนการจับเวลา 60 วินาที';
+      'เล่นให้ถึงเป้าหมายโดยไม่จำกัดเวลาในเกมที่รองรับ';
 
   @override
   String get keepScreenAwake => 'เปิดหน้าจอค้างไว้';

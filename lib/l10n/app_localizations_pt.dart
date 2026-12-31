@@ -120,11 +120,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moves => 'Movimentos';
 
   @override
-  String get trialMode => 'Modo de Tentativa';
+  String get trialMode => 'Meta fixa';
 
   @override
   String get trialModeDescription =>
-      'Resolva 20 para terminar em vez do cronômetro de 60s';
+      'Nos jogos compatíveis, alcance a meta sem limite de tempo.';
 
   @override
   String get keepScreenAwake => 'Manter tela ligada';

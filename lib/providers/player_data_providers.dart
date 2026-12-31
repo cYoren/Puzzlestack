@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
+import 'dart:ui' show Rect;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
@@ -21,22 +22,27 @@ import 'user_providers.dart';
 
 /// Writes the export JSON as a file and opens the share sheet. Tests override
 /// this to capture the file without a platform channel.
-typedef ExportFileSaver = Future<bool> Function(String json, String fileName);
+typedef ExportFileSaver =
+    Future<bool> Function(String json, String fileName, Rect origin);
 
-Future<bool> _shareExportFile(String json, String fileName) async {
+ShareParams exportShareParams(String json, String fileName, Rect origin) =>
+    ShareParams(
+      sharePositionOrigin: origin,
+      files: <XFile>[
+        XFile.fromData(
+          Uint8List.fromList(utf8.encode(json)),
+          name: fileName,
+          mimeType: 'application/json',
+        ),
+      ],
+      subject: 'Puzzlestack data',
+      mailToFallbackEnabled: false,
+    );
+
+Future<bool> _shareExportFile(String json, String fileName, Rect origin) async {
   try {
     final ShareResult result = await SharePlus.instance.share(
-      ShareParams(
-        files: <XFile>[
-          XFile.fromData(
-            Uint8List.fromList(utf8.encode(json)),
-            name: fileName,
-            mimeType: 'application/json',
-          ),
-        ],
-        subject: 'Puzzlestack data',
-        mailToFallbackEnabled: false,
-      ),
+      exportShareParams(json, fileName, origin),
     );
     if (result.status != ShareResultStatus.unavailable) return true;
     return await saveExportFile(json, fileName);
